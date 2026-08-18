@@ -1,0 +1,482 @@
+[
+  {
+    "job_id": "4453248150",
+    "title": "Back End Developer",
+    "company": "",
+    "status": "failed",
+    "note": "Ollama planning failed: RuntimeError: Ollama failed to produce a valid BrowserAction after 3 attempts.",
+    "application_type": "unknown",
+    "application_url": "",
+    "timestamp": "2026-08-13T21:30:24.499500+00:00"
+  },
+  {
+    "job_id": "4433471833",
+    "title": "LinkedIn job 4433471833",
+    "company": "",
+    "status": "failed",
+    "note": "Semantic planning failed: RuntimeError: qwen3.5:9b returned an empty response.",
+    "application_type": "external",
+    "application_url": "https://career.infosys.com/jobdesc?jobReferenceCode=INFSYS-EXTERNAL-247889&sourceId=4003",
+    "timestamp": "2026-08-13T22:25:19.267543+00:00"
+  },
+  {
+    "job_id": "4444524349",
+    "title": "Full Stack / MERN Stack Engineer (PAN India)",
+    "company": "",
+    "status": "needs_review",
+    "note": "Some required questions could not be resolved.",
+    "application_type": "linkedin_easy_apply",
+    "application_url": "https://www.linkedin.com/jobs/view/4444524349/?companyName=HCLTech&trackingId=otAiUP1lSmuP8Tj3kldvjg%3D%3D&applicantTrackingSystemName=LinkedIn",
+    "timestamp": "2026-08-14T14:58:57.247710+00:00"
+  },
+  {
+    "job_id": "4451683117",
+    "title": "Software Engineer Intern",
+    "company": "",
+    "status": "failed",
+    "note": "'ApplicationResult' object has no attribute 'note'",
+    "application_type": "linkedin_easy_apply",
+    "application_url": "https://www.linkedin.com/jobs/view/4451683117/",
+    "timestamp": "2026-08-14T00:09:38.994116+00:00"
+  },
+  {
+    "job_id": "4453256107",
+    "title": "Web Developer",
+    "company": "",
+    "status": "failed",
+    "note": "Ollama planning failed: RuntimeError: Ollama failed to produce a valid BrowserAction after 3 attempts.",
+    "application_type": "unknown",
+    "application_url": "",
+    "timestamp": "2026-08-13T20:32:07.277775+00:00"
+  },
+  {
+    "job_id": "4452793349",
+    "title": "Software Engineer Intern",
+    "company": "",
+    "status": "failed",
+    "note": "Ollama planning failed: RuntimeError: Ollama failed to produce a valid BrowserAction after 3 attempts.",
+    "application_type": "unknown",
+    "application_url": "",
+    "timestamp": "2026-08-13T20:46:47.381405+00:00"
+  },
+  {
+    "job_id": "4450943862",
+    "title": "React JS Developer",
+    "company": "",
+    "status": "failed",
+    "note": "Exceeded max agent steps (20).",
+    "application_type": "unknown",
+    "application_url": "",
+    "timestamp": "2026-08-13T21:36:10.358557+00:00"
+  },
+  {
+    "job_id": "4412800625",
+    "title": "Prompt Intern",
+    "company": "",
+    "status": "failed",
+    "note": "Ollama planning failed: RuntimeError: Ollama failed to produce a valid BrowserAction after 3 attempts.",
+    "application_type": "unknown",
+    "application_url": "",
+    "timestamp": "2026-08-13T20:55:52.935042+00:00"
+  },
+  {
+    "job_id": "4427403531",
+    "title": "Web Developer Intern",
+    "company": "",
+    "status": "failed",
+    "note": "Ollama planning failed: RuntimeError: Ollama failed to produce a valid BrowserAction after 3 attempts.",
+    "application_type": "unknown",
+    "application_url": "",
+    "timestamp": "2026-08-13T21:14:39.051559+00:00"
+  },
+  {
+    "job_id": "4306130209",
+    "title": "NodeJS Developer",
+    "company": "",
+    "status": "failed",
+    "note": "Exceeded max agent steps (1).",
+    "application_type": "unknown",
+    "application_url": "",
+    "timestamp": "2026-08-13T21:27:53.517283+00:00"
+  },
+  {
+    "job_id": "4453245846",
+    "title": "LinkedIn job 4453245846",
+    "company": "",
+    "status": "ready_to_submit",
+    "note": "Application reached review; auto_submit is disabled.",
+    "application_type": "external",
+    "application_url": "https://docs.google.com/forms/d/e/1FAIpQLSdX4IwhuoPyENAY-3rHgo7EU-Hd_dvkNXkcpovNRJ03yo0v6w/viewform",
+    "timestamp": "2026-08-13T22:24:32.348406+00:00"
+  },
+  {
+    "job_id": "4444419266",
+    "title": "Full Stack - Front End Intern",
+    "company": "",
+    "status": "needs_review",
+    "note": "Some required questions could not be resolved.",
+    "application_type": "linkedin_easy_apply",
+    "application_url": "https://www.linkedin.com/jobs/view/4444419266/?companyName=CAST&trackingId=8n5tv7YiQHSRHU5lpgiwRg%3D%3D&applicantTrackingSystemName=LinkedIn",
+    "timestamp": "2026-08-14T14:56:24.180478+00:00"
+  },
+  {
+    "job_id": "4451667922",
+    "title": "SDE I (Frontend)",
+    "company": "",
+    "status": "ready_to_submit",
+    "note": "Application reached review; auto_submit is disabled.",
+    "application_type": "linkedin_easy_apply",
+    "application_url": "https://www.linkedin.com/jobs/view/4451667922/?companyName=Navi&trackingId=gQBcpGDxSnu7SZTZJngtOQ%3D%3D&applicantTrackingSystemName=LinkedIn",
+    "timestamp": "2026-08-14T14:56:41.195249+00:00"
+  },
+  {
+    "job_id": "4452964312",
+    "title": "Mobile App Developer required @Avadeti Media — The Ojas Group , Salary - (20,000 INR to 25,000 INR) Location- Gurugram, Haryana",
+    "company": "",
+    "status": "needs_review",
+    "note": "Required form fields could not be resolved.",
+    "application_type": "linkedin_easy_apply",
+    "application_url": "https://www.linkedin.com/jobs/view/4452964312/?companyName=Avadeti&trackingId=IgTd0FSKQFWA4KUhFxmUMQ%3D%3D",
+    "timestamp": "2026-08-16T05:01:06.935111+00:00"
+  },
+  {
+    "job_id": "4450311963",
+    "title": "Senior Backend Engineer (MERN)",
+    "company": "",
+    "status": "needs_review",
+    "note": "Required form fields could not be resolved.",
+    "application_type": "linkedin_easy_apply",
+    "application_url": "https://www.linkedin.com/jobs/view/4450311963/?companyName=WeKan&trackingId=6hooQ4XcR96xpWmZctIoXA%3D%3D&applicantTrackingSystemName=LinkedIn",
+    "timestamp": "2026-08-15T06:57:37.418968+00:00"
+  },
+  {
+    "job_id": "4443497986",
+    "title": "Team Lead",
+    "company": "",
+    "status": "skipped",
+    "note": "Easy Apply not available.",
+    "application_type": "linkedin_easy_apply",
+    "application_url": "https://www.linkedin.com/jobs/view/4443497986/",
+    "timestamp": "2026-08-13T23:11:04.611872+00:00"
+  },
+  {
+    "job_id": "4450997713",
+    "title": "React Js Developer",
+    "company": "",
+    "status": "needs_review",
+    "note": "Form requires manual review or contains unknown fields.",
+    "application_type": "linkedin_easy_apply",
+    "application_url": "https://www.linkedin.com/jobs/view/4450997713/?companyName=Tata+Consultancy+Services&trackingId=zidF1WrrTpiA%2FcrXIaflRQ%3D%3D&applicantTrackingSystemName=LinkedIn",
+    "timestamp": "2026-08-13T23:32:27.665833+00:00"
+  },
+  {
+    "job_id": "4451178470",
+    "title": "Full Stack Engineer",
+    "company": "",
+    "status": "needs_review",
+    "note": "Apply was clicked but the application dialog could not be verified.",
+    "application_type": "linkedin_easy_apply",
+    "application_url": "https://www.linkedin.com/jobs/view/4451178470/?companyName=Adstia+Agency&trackingId=pmYnjtzwRKKBKh9NRgM0HA%3D%3D&applicantTrackingSystemName=LinkedIn",
+    "timestamp": "2026-08-13T23:48:08.792889+00:00"
+  },
+  {
+    "job_id": "4441690499",
+    "title": "Frontend Developer",
+    "company": "",
+    "status": "needs_review",
+    "note": "Required application fields remain unanswered.",
+    "application_type": "linkedin_easy_apply",
+    "application_url": "https://www.linkedin.com/jobs/view/4441690499/?companyName=LightSpun&trackingId=Ps8tHi1TQy2gKtmK%2BjkVHg%3D%3D&applicantTrackingSystemName=LinkedIn",
+    "timestamp": "2026-08-13T23:57:22.944739+00:00"
+  },
+  {
+    "job_id": "4451100700",
+    "title": "REACT Developer",
+    "company": "",
+    "status": "failed",
+    "note": "'ApplicationResult' object has no attribute 'note'",
+    "application_type": "linkedin_easy_apply",
+    "application_url": "https://www.linkedin.com/jobs/view/4451100700/",
+    "timestamp": "2026-08-14T00:10:34.394773+00:00"
+  },
+  {
+    "job_id": "4449248701",
+    "title": "Junior Web Developer",
+    "company": "",
+    "status": "failed",
+    "note": "'ApplicationResult' object has no attribute 'application_url'",
+    "application_type": "linkedin_easy_apply",
+    "application_url": "https://www.linkedin.com/jobs/view/4449248701/",
+    "timestamp": "2026-08-14T00:12:25.480051+00:00"
+  },
+  {
+    "job_id": "4452922159",
+    "title": "SWE Intern (80K - 120K INR)",
+    "company": "",
+    "status": "needs_review",
+    "note": "Next was clicked but the form did not transition.",
+    "application_type": "linkedin_easy_apply",
+    "application_url": "https://www.linkedin.com/jobs/view/4452922159/",
+    "timestamp": "2026-08-14T00:29:54.989283+00:00"
+  },
+  {
+    "job_id": "4449538948",
+    "title": "Full Stack Engineer(React)",
+    "company": "",
+    "status": "needs_review",
+    "note": "Form contains unknown questions that require knowledge resolution.",
+    "application_type": "linkedin_easy_apply",
+    "application_url": "https://www.linkedin.com/jobs/view/4449538948/",
+    "timestamp": "2026-08-14T00:30:46.291290+00:00"
+  },
+  {
+    "job_id": "4426226418",
+    "title": "Full Stack Engineer",
+    "company": "",
+    "status": "skipped",
+    "note": "Maximum agent steps reached (50).",
+    "application_type": "linkedin_easy_apply",
+    "application_url": "https://www.linkedin.com/jobs/view/4426226418/?companyName=Keen+%26+Able+Computers+Pvt+Ltd&trackingId=G%2BMy5xZpRm2PfUxKvMGfcg%3D%3D&applicantTrackingSystemName=LinkedIn",
+    "timestamp": "2026-08-14T00:39:16.182079+00:00"
+  },
+  {
+    "job_id": "4453278037",
+    "title": "Senior Full Stack Engineer (Noida, BLR, India)",
+    "company": "",
+    "status": "skipped",
+    "note": "Maximum agent steps reached (50).",
+    "application_type": "linkedin_easy_apply",
+    "application_url": "https://www.linkedin.com/jobs/view/4453278037/?companyName=Level+AI&trackingId=fnnKH8QOR56Kzctk6t%2FGUA%3D%3D&applicantTrackingSystemName=Lever",
+    "timestamp": "2026-08-14T00:39:47.719918+00:00"
+  },
+  {
+    "job_id": "4450464883",
+    "title": "Full Stack Developer (UI Focussed)",
+    "company": "",
+    "status": "skipped",
+    "note": "Maximum agent steps reached (50).",
+    "application_type": "linkedin_easy_apply",
+    "application_url": "https://www.linkedin.com/jobs/view/4450464883/?companyName=ZeepleWork&trackingId=e1%2BE7R9YTSyqCdU%2BKG7xtg%3D%3D&applicantTrackingSystemName=LinkedIn",
+    "timestamp": "2026-08-14T00:40:02.843086+00:00"
+  },
+  {
+    "job_id": "4449558400",
+    "title": "Full Stack Intern ( 6 months internship)",
+    "company": "",
+    "status": "needs_review",
+    "note": "Next was clicked but the form transition could not be verified.",
+    "application_type": "linkedin_easy_apply",
+    "application_url": "https://www.linkedin.com/jobs/view/4449558400/?companyName=Viionn+Labs&trackingId=idPdvRn3QxeS4g8uRY5z2Q%3D%3D&applicantTrackingSystemName=LinkedIn",
+    "timestamp": "2026-08-17T16:52:47.499172+00:00"
+  },
+  {
+    "job_id": "4449508190",
+    "title": "Full-Stack Developer (AI-First Development)",
+    "company": "",
+    "status": "needs_review",
+    "note": "Some required questions could not be resolved.",
+    "application_type": "linkedin_easy_apply",
+    "application_url": "https://www.linkedin.com/jobs/view/4449508190/?companyName=Grand+Motorcars+Group&trackingId=lYmmUoqDQ0%2BW8rdW0ZNjxQ%3D%3D&applicantTrackingSystemName=LinkedIn",
+    "timestamp": "2026-08-14T14:58:29.756500+00:00"
+  },
+  {
+    "job_id": "4453720504",
+    "title": "Full Stack Developer Intern",
+    "company": "",
+    "status": "failed",
+    "note": "AttributeError: 'str' object has no attribute 'get'",
+    "application_type": "linkedin_easy_apply",
+    "application_url": "https://www.linkedin.com/jobs/view/4453720504/?companyName=Linkup+Group+Pvt+Ltd&trackingId=BS37k7cdSIyqg1rrw6YW3w%3D%3D&applicantTrackingSystemName=LinkedIn",
+    "timestamp": "2026-08-15T07:12:31.498231+00:00"
+  },
+  {
+    "job_id": "4452918406",
+    "title": "ReactJs Developer (ImmediateJoiner)",
+    "company": "",
+    "status": "needs_review",
+    "note": "Required form fields could not be resolved.",
+    "application_type": "linkedin_easy_apply",
+    "application_url": "https://www.linkedin.com/jobs/view/4452918406/?companyName=Origins+AI%3A+Helping+you+build+and+scale&trackingId=tagBF12gR06OZqCzrpCXRA%3D%3D&applicantTrackingSystemName=LinkedIn",
+    "timestamp": "2026-08-15T06:57:17.620079+00:00"
+  },
+  {
+    "job_id": "4451651051",
+    "title": "Frontend Developer",
+    "company": "",
+    "status": "needs_review",
+    "note": "Required form fields could not be resolved.",
+    "application_type": "linkedin_easy_apply",
+    "application_url": "https://www.linkedin.com/jobs/view/4451651051/?companyName=Netweb+Technologies+India+Ltd.&trackingId=KEeL4ET%2FRqq25kijIfEnGw%3D%3D&applicantTrackingSystemName=Zoho",
+    "timestamp": "2026-08-15T07:04:10.842779+00:00"
+  },
+  {
+    "job_id": "4435955804",
+    "title": "Full Stack Developer",
+    "company": "",
+    "status": "failed",
+    "note": "AttributeError: 'str' object has no attribute 'get'",
+    "application_type": "linkedin_easy_apply",
+    "application_url": "https://www.linkedin.com/jobs/view/4435955804/?companyName=Deloitte&trackingId=QX8AktO6Q8mX%2FGGqAJxuOQ%3D%3D&applicantTrackingSystemName=LinkedIn",
+    "timestamp": "2026-08-15T07:13:02.964695+00:00"
+  },
+  {
+    "job_id": "4451331667",
+    "title": "Frontend Developer",
+    "company": "",
+    "status": "failed",
+    "note": "AttributeError: 'str' object has no attribute 'get'",
+    "application_type": "linkedin_easy_apply",
+    "application_url": "https://www.linkedin.com/jobs/view/4451331667/?companyName=StarZen&trackingId=So8o7ofnTtqT6A3jfIbCvw%3D%3D&applicantTrackingSystemName=LinkedIn",
+    "timestamp": "2026-08-15T07:08:37.312869+00:00"
+  },
+  {
+    "job_id": "4448989095",
+    "title": "Frontend Developer",
+    "company": "",
+    "status": "failed",
+    "note": "AttributeError: 'str' object has no attribute 'get'",
+    "application_type": "linkedin_easy_apply",
+    "application_url": "https://www.linkedin.com/jobs/view/4448989095/?companyName=SmartQ&trackingId=bjE4ZnsUQUS2SqAcT3%2BVmA%3D%3D&applicantTrackingSystemName=LinkedIn",
+    "timestamp": "2026-08-15T07:21:04.359327+00:00"
+  },
+  {
+    "job_id": "4452352553",
+    "title": "Frontend Developer",
+    "company": "",
+    "status": "failed",
+    "note": "AttributeError: 'str' object has no attribute 'get'",
+    "application_type": "linkedin_easy_apply",
+    "application_url": "https://www.linkedin.com/jobs/view/4452352553/?companyName=Onified.ai&trackingId=LS56fKG8Tuaj%2BeN60dUmZg%3D%3D&applicantTrackingSystemName=LinkedIn",
+    "timestamp": "2026-08-15T07:12:46.746099+00:00"
+  },
+  {
+    "job_id": "4436651049",
+    "title": "Web Developer",
+    "company": "",
+    "status": "failed",
+    "note": "AttributeError: 'str' object has no attribute 'get'",
+    "application_type": "linkedin_easy_apply",
+    "application_url": "https://www.linkedin.com/jobs/view/4436651049/?companyName=Lascade&trackingId=QBqe5LeMSKWe3Js6kphALg%3D%3D",
+    "timestamp": "2026-08-15T07:13:33.180977+00:00"
+  },
+  {
+    "job_id": "4445878655",
+    "title": "Software Engineering Intern",
+    "company": "",
+    "status": "ready_to_submit",
+    "note": "Application reached review; auto_submit is disabled.",
+    "application_type": "linkedin_easy_apply",
+    "application_url": "https://www.linkedin.com/jobs/view/4445878655/?companyName=Flam&trackingId=BJXYb65ZSZuAjKUv%2Bg93sQ%3D%3D&applicantTrackingSystemName=LinkedIn",
+    "timestamp": "2026-08-18T07:00:06.940840+00:00"
+  },
+  {
+    "job_id": "4451182566",
+    "title": "Tech Intern",
+    "company": "",
+    "status": "ready_to_submit",
+    "note": "Application reached review; auto_submit is disabled.",
+    "application_type": "linkedin_easy_apply",
+    "application_url": "https://www.linkedin.com/jobs/view/4451182566/?companyName=Resollect&trackingId=4yIUrHxhQ863jMqGtXWmXg%3D%3D&applicantTrackingSystemName=LinkedIn",
+    "timestamp": "2026-08-17T16:51:48.677590+00:00"
+  },
+  {
+    "job_id": "4436632910",
+    "title": "Product Engineer (Full Stack)",
+    "company": "",
+    "status": "failed",
+    "note": "AttributeError: 'str' object has no attribute 'get'",
+    "application_type": "linkedin_easy_apply",
+    "application_url": "https://www.linkedin.com/jobs/view/4436632910/?companyName=Lascade&trackingId=GCvHpTL3Ro%2BNmMEYZIVw1Q%3D%3D",
+    "timestamp": "2026-08-15T07:21:32.551588+00:00"
+  },
+  {
+    "job_id": "4446616938",
+    "title": "Software Engineering Intern (Full Stack)",
+    "company": "",
+    "status": "needs_review",
+    "note": "Required form fields could not be resolved.",
+    "application_type": "linkedin_easy_apply",
+    "application_url": "https://www.linkedin.com/jobs/view/4446616938/?companyName=Joveo&trackingId=3qJWdH%2BDSxKdZHXeG6D0rw%3D%3D",
+    "timestamp": "2026-08-16T05:00:23.083869+00:00"
+  },
+  {
+    "job_id": "4453574365",
+    "title": "React.js Developer (Frontend + Backend)",
+    "company": "",
+    "status": "needs_review",
+    "note": "Required form fields could not be resolved.",
+    "application_type": "linkedin_easy_apply",
+    "application_url": "https://www.linkedin.com/jobs/view/4453574365/?companyName=Technonex+%7C+Software+Development+Partner+for+Healthcare+%26+SaaS+Leaders&trackingId=Ha4G6xOhS%2B6JpzGN%2F%2FjSaQ%3D%3D",
+    "timestamp": "2026-08-16T05:01:36.909781+00:00"
+  },
+  {
+    "job_id": "4446654430",
+    "title": "Frontend Developer",
+    "company": "",
+    "status": "needs_review",
+    "note": "Form is complete, but Next or Review could not be detected.",
+    "application_type": "linkedin_easy_apply",
+    "application_url": "https://www.linkedin.com/jobs/view/4446654430/?companyName=Concentrix&trackingId=bZAi2qFkSOStQysYlOOGzw%3D%3D&applicantTrackingSystemName=LinkedIn",
+    "timestamp": "2026-08-17T16:53:06.802232+00:00"
+  },
+  {
+    "job_id": "4450519377",
+    "title": "Developer",
+    "company": "",
+    "status": "needs_review",
+    "note": "Form is complete, but Next or Review could not be detected.",
+    "application_type": "linkedin_easy_apply",
+    "application_url": "https://www.linkedin.com/jobs/view/4450519377/?companyName=Synergetic+Communication+INC&trackingId=9%2B83wOhbQLqD6Lmd3O7zzw%3D%3D&applicantTrackingSystemName=LinkedIn",
+    "timestamp": "2026-08-18T14:25:49.233191+00:00"
+  },
+  {
+    "job_id": "4455256298",
+    "title": "Software Development Engineer",
+    "company": "",
+    "status": "needs_review",
+    "note": "Review was clicked, but the final submission state could not be verified.",
+    "application_type": "linkedin_easy_apply",
+    "application_url": "https://www.linkedin.com/jobs/view/4455256298/?companyName=Trademo&trackingId=sQcINdQNSqClG1jxP4XdbA%3D%3D&applicantTrackingSystemName=LinkedIn",
+    "timestamp": "2026-08-18T14:43:36.756500+00:00"
+  },
+  {
+    "job_id": "4445519091",
+    "title": "Software Engineer",
+    "company": "",
+    "status": "needs_review",
+    "note": "Form is complete, but Next or Review could not be detected.",
+    "application_type": "linkedin_easy_apply",
+    "application_url": "https://www.linkedin.com/jobs/view/4445519091/?companyName=inMorphis&trackingId=5bWfDdZnRm%2BrvDZqYcUPNw%3D%3D&applicantTrackingSystemName=LinkedIn",
+    "timestamp": "2026-08-18T14:08:34.835881+00:00"
+  },
+  {
+    "job_id": "4455269730",
+    "title": "Frontend Developer",
+    "company": "",
+    "status": "applied",
+    "note": "Application submitted successfully.",
+    "application_type": "linkedin_easy_apply",
+    "application_url": "https://www.linkedin.com/jobs/view/4455269730/",
+    "timestamp": "2026-08-18T14:44:51.004970+00:00"
+  },
+  {
+    "job_id": "4425361291",
+    "title": "Python Full stack Developer",
+    "company": "",
+    "status": "needs_review",
+    "note": "Form is complete, but Next or Review could not be detected.",
+    "application_type": "linkedin_easy_apply",
+    "application_url": "https://www.linkedin.com/jobs/view/4425361291/?companyName=Integrated+Consultancy+Services&trackingId=GB%2FvTzRkReCft3T7sjhNSQ%3D%3D",
+    "timestamp": "2026-08-18T14:12:04.697248+00:00"
+  },
+  {
+    "job_id": "4452590936",
+    "title": "Full Stack Developer",
+    "company": "",
+    "status": "needs_review",
+    "note": "Form is complete, but Next or Review could not be detected.",
+    "application_type": "linkedin_easy_apply",
+    "application_url": "https://www.linkedin.com/jobs/view/4452590936/?companyName=T%26M+Services+Consulting+Pvt+Ltd&trackingId=MpYhC%2Fv1RamBzZS9%2BDuqIw%3D%3D&applicantTrackingSystemName=LinkedIn",
+    "timestamp": "2026-08-18T14:12:54.567966+00:00"
+  }
+]

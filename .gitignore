@@ -1,0 +1,6 @@
+venv/
+tests/
+logs/
+__pycache__/
+config/
+data/** */
