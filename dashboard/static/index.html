@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jobagent Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<style>
+  :root {
+    --bg: #0d1117;
+    --panel: #161b22;
+    --border: #30363d;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --green: #3fb950;
+    --red: #f85149;
+    --yellow: #d29922;
+    --blue: #58a6ff;
+    --purple: #bc8cff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    min-height: 100vh;
+  }
+  header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 24px; border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; background: rgba(13,17,23,.95); backdrop-filter: blur(6px); z-index: 10;
+  }
+  header h1 { font-size: 18px; font-weight: 600; }
+  header h1 span { color: var(--blue); }
+  .live { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 12px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); animation: pulse 2s infinite; }
+  .dot.err { background: var(--red); animation: none; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+  main { padding: 20px 24px; max-width: 1500px; margin: 0 auto; }
+
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 18px; }
+  .card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
+    padding: 14px 16px;
+  }
+  .card .label { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 6px; }
+  .card .value { font-size: 26px; font-weight: 700; }
+  .card .sub { color: var(--muted); font-size: 11px; margin-top: 4px; }
+  .v-green { color: var(--green); } .v-red { color: var(--red); }
+  .v-yellow { color: var(--yellow); } .v-blue { color: var(--blue); }
+
+  .grid-2 { display: grid; grid-template-columns: 2fr 1fr; gap: 12px; margin-bottom: 18px; }
+  @media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
+  .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 16px; }
+  .panel h2 { font-size: 13px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 12px; }
+  .chart-wrap { position: relative; height: 240px; }
+
+  .config-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    background: #21262d; border: 1px solid var(--border); border-radius: 20px;
+    padding: 4px 12px; font-size: 12px; color: var(--text);
+  }
+  .chip b { color: var(--blue); font-weight: 600; }
+  .config-meta { margin-top: 10px; display: grid; grid-template-columns: repeat(auto-fit, minmax(140px,1fr)); gap: 8px; }
+  .config-meta div { font-size: 12px; color: var(--muted); }
+  .config-meta b { color: var(--text); display: block; font-size: 15px; }
+
+  .tabs { display: flex; gap: 4px; margin-bottom: 0; border-bottom: 1px solid var(--border); }
+  .tab {
+    background: none; border: none; color: var(--muted); padding: 10px 16px; cursor: pointer;
+    font-size: 13px; font-weight: 500; border-bottom: 2px solid transparent; margin-bottom: -1px;
+  }
+  .tab.active { color: var(--text); border-bottom-color: var(--blue); }
+  .tab .badge {
+    background: #21262d; border-radius: 10px; padding: 1px 7px; font-size: 11px; margin-left: 5px; color: var(--muted);
+  }
+  .tab .badge.red { background: rgba(248,81,73,.15); color: var(--red); }
+
+  .toolbar { display: flex; gap: 8px; padding: 12px 0; align-items: center; flex-wrap: wrap; }
+  input[type=text], select {
+    background: #0d1117; border: 1px solid var(--border); color: var(--text);
+    border-radius: 6px; padding: 6px 10px; font-size: 13px; outline: none;
+  }
+  input[type=text]:focus, select:focus { border-color: var(--blue); }
+
+  table { width: 100%; border-collapse: collapse; }
+  th {
+    text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .05em;
+    color: var(--muted); padding: 8px 10px; border-bottom: 1px solid var(--border);
+  }
+  td { padding: 9px 10px; border-bottom: 1px solid #21262d; vertical-align: top; font-size: 13px; }
+  tr:hover td { background: #1c2129; }
+  td a { color: var(--blue); text-decoration: none; }
+  td a:hover { text-decoration: underline; }
+  .note-cell { color: var(--muted); max-width: 380px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  .status-pill {
+    display: inline-block; padding: 2px 10px; border-radius: 12px; font-size: 11px; font-weight: 600; text-transform: capitalize;
+  }
+  .status-applied { background: rgba(63,185,80,.15); color: var(--green); }
+  .status-skipped { background: rgba(210,153,34,.15); color: var(--yellow); }
+  .status-failed { background: rgba(248,81,73,.15); color: var(--red); }
+  .status-sent { background: rgba(63,185,80,.15); color: var(--green); }
+  .status-other { background: rgba(88,166,255,.15); color: var(--blue); }
+
+  .error-card {
+    border: 1px solid var(--border); border-left: 3px solid var(--red);
+    border-radius: 6px; padding: 12px 14px; margin-bottom: 10px; background: #10151c;
+  }
+  .error-card.sev-warning { border-left-color: var(--yellow); }
+  .error-card.sev-info { border-left-color: var(--blue); }
+  .error-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .error-title { font-weight: 600; font-size: 13px; }
+  .error-time { color: var(--muted); font-size: 11px; white-space: nowrap; }
+  .error-note {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px;
+    color: var(--red); background: rgba(248,81,73,.07); border-radius: 4px;
+    padding: 6px 8px; margin: 8px 0; word-break: break-word;
+  }
+  .sev-warning .error-note { color: var(--yellow); background: rgba(210,153,34,.07); }
+  .sev-info .error-note { color: var(--blue); background: rgba(88,166,255,.07); }
+  .error-explain { font-size: 13px; margin-bottom: 6px; }
+  .error-fix { font-size: 12px; color: var(--muted); }
+  .error-fix b { color: var(--green); font-weight: 600; }
+
+  .log-box {
+    background: #010409; border: 1px solid var(--border); border-radius: 6px;
+    padding: 12px; height: 480px; overflow-y: auto;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; line-height: 1.55;
+    white-space: pre-wrap; word-break: break-all;
+  }
+  .log-line { color: #c9d1d9; }
+  .log-line.is-error { color: var(--red); }
+  .log-line.is-warn { color: var(--yellow); }
+  .log-empty { color: var(--muted); font-style: italic; }
+
+  .empty-state { text-align: center; color: var(--muted); padding: 48px 20px; }
+  .footer-note { text-align: center; color: var(--muted); font-size: 11px; padding: 20px 0; }
+
+  /* ---------- controls ---------- */
+  button.btn {
+    background: #21262d; border: 1px solid var(--border); color: var(--text);
+    border-radius: 6px; padding: 7px 14px; font-size: 13px; font-weight: 500;
+    cursor: pointer; transition: background .12s, border-color .12s;
+  }
+  button.btn:hover { background: #30363d; border-color: #8b949e; }
+  button.btn:disabled { opacity: .45; cursor: not-allowed; }
+  button.btn.primary { background: #1f6feb; border-color: #1f6feb; color: #fff; }
+  button.btn.primary:hover:not(:disabled) { background: #388bfd; }
+  button.btn.danger { background: rgba(248,81,73,.12); border-color: var(--red); color: var(--red); }
+  button.btn.danger:hover:not(:disabled) { background: rgba(248,81,73,.25); }
+  button.btn.small { padding: 3px 10px; font-size: 12px; }
+  button.btn.success { background: rgba(63,185,80,.12); border-color: var(--green); color: var(--green); }
+  button.btn.success:hover:not(:disabled) { background: rgba(63,185,80,.25); }
+
+  input[type=text].form-input, input[type=number].form-input, textarea.form-input {
+    width: 100%; background: #0d1117; border: 1px solid var(--border); color: var(--text);
+    border-radius: 6px; padding: 7px 10px; font-size: 13px; outline: none;
+  }
+  input[type=text].form-input:focus, input[type=number].form-input:focus, textarea.form-input:focus { border-color: var(--blue); }
+  textarea.form-input { resize: vertical; }
+  .field label { display: block; color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 5px; }
+  .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 14px; }
+  .check-grid { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-bottom: 14px; }
+  .check-item { display: flex; align-items: center; gap: 6px; font-size: 13px; cursor: pointer; user-select: none; }
+  .check-item input { accent-color: #1f6feb; cursor: pointer; }
+  .switch-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 0; border-bottom: 1px solid #21262d; }
+  .switch-row:last-child { border-bottom: none; }
+  .switch-label { font-size: 13px; }
+  .switch-label small { display: block; color: var(--muted); font-size: 11px; }
+
+  /* chips editor */
+  .chips-editor {
+    display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+    background: #0d1117; border: 1px solid var(--border); border-radius: 6px;
+    padding: 6px 8px; min-height: 36px;
+  }
+  .chips-editor .chip button {
+    background: none; border: none; color: var(--red); cursor: pointer;
+    font-weight: 700; margin-left: 5px; padding: 0; font-size: 12px;
+  }
+  .chip-input {
+    background: transparent !important; border: none !important; outline: none;
+    color: var(--text); font-size: 13px; min-width: 140px; flex: 1; padding: 4px !important;
+  }
+
+  /* run control */
+  .run-banner {
+    display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+    background: #10151c; border: 1px solid var(--border); border-radius: 8px;
+    padding: 12px 16px; margin-bottom: 14px;
+  }
+  .run-state {
+    font-size: 15px; font-weight: 700; padding: 4px 14px; border-radius: 16px; text-transform: uppercase; letter-spacing: .04em;
+  }
+  .run-state.idle { background: rgba(139,148,158,.15); color: var(--muted); }
+  .run-state.running { background: rgba(63,185,80,.15); color: var(--green); animation: pulse 2s infinite; }
+  .run-state.done-ok { background: rgba(88,166,255,.15); color: var(--blue); }
+  .run-state.done-fail { background: rgba(248,81,73,.15); color: var(--red); }
+  .run-meta { color: var(--muted); font-size: 12px; line-height: 1.5; }
+  .run-actions { margin-left: auto; display: flex; gap: 8px; }
+  .section-divider { border-top: 1px solid var(--border); margin: 18px 0 14px; }
+
+  /* settings sub-nav */
+  .subtabs { display: flex; gap: 2px; margin-bottom: 16px; flex-wrap: wrap; }
+  .subtab {
+    background: #161b22; border: 1px solid var(--border); color: var(--muted);
+    padding: 6px 14px; cursor: pointer; font-size: 12px; font-weight: 600;
+    border-radius: 6px; text-transform: uppercase; letter-spacing: .03em;
+  }
+  .subtab.active { color: #fff; background: #1f6feb; border-color: #1f6feb; }
+  .save-bar { display: flex; align-items: center; gap: 12px; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border); }
+  .save-msg { font-size: 12px; }
+  .save-msg.ok { color: var(--green); } .save-msg.err { color: var(--red); }
+
+  /* toast */
+  #toast {
+    position: fixed; bottom: 24px; right: 24px; z-index: 100;
+    background: #1c2129; border: 1px solid var(--border); border-left: 3px solid var(--green);
+    color: var(--text); padding: 12px 18px; border-radius: 8px; font-size: 13px;
+    box-shadow: 0 8px 24px rgba(0,0,0,.5); opacity: 0; transform: translateY(10px);
+    transition: opacity .2s, transform .2s; pointer-events: none; max-width: 420px;
+  }
+  #toast.show { opacity: 1; transform: translateY(0); }
+  #toast.err { border-left-color: var(--red); }
+
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🤖 Job<span>agent</span> Dashboard</h1>
+  <div class="live"><div class="dot" id="liveDot"></div><span id="lastUpdate">connecting…</span></div>
+</header>
+
+<main>
+  <section class="cards" id="cards"></section>
+
+  <section class="grid-2">
+    <div class="panel">
+      <h2>Activity — last 14 days</h2>
+      <div class="chart-wrap"><canvas id="trendChart"></canvas></div>
+    </div>
+    <div class="panel">
+      <h2>Status breakdown</h2>
+      <div class="chart-wrap"><canvas id="statusChart"></canvas></div>
+      <h2 style="margin-top:14px;">Applications by source</h2>
+      <div class="config-row" id="sourceChips"></div>
+    </div>
+  </section>
+
+  <section class="panel" style="margin-bottom:18px;">
+    <h2>Search configuration</h2>
+    <div class="config-row" id="keywordChips"></div>
+    <div class="config-meta" id="configMeta"></div>
+  </section>
+
+  <section class="panel">
+    <div class="tabs">
+      <button class="tab active" data-tab="run">▶ Run Control</button>
+      <button class="tab" data-tab="data">🗃 Data <span class="badge" id="badgeData">0</span></button>
+      <button class="tab" data-tab="settings">⚙ Settings</button>
+      <button class="tab" data-tab="apps">Applications <span class="badge" id="badgeApps">0</span></button>
+      <button class="tab" data-tab="outreach">Outreach <span class="badge" id="badgeOutreach">0</span></button>
+      <button class="tab" data-tab="errors">Errors &amp; Issues <span class="badge red" id="badgeErrors">0</span></button>
+      <button class="tab" data-tab="logs">Live Logs</button>
+    </div>
+
+    <!-- ============ RUN CONTROL ============ -->
+    <div id="tab-run">
+      <div class="run-banner">
+        <span class="run-state idle" id="runState">IDLE</span>
+        <div class="run-meta" id="runMeta">No run yet. Configure options below and press Start.</div>
+        <div class="run-actions">
+          <button class="btn danger" id="btnStopRun" onclick="stopRun()" disabled>■ Stop run</button>
+        </div>
+      </div>
+
+      <h2 style="font-size:13px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px;">Launch a new run</h2>
+      <div class="field" style="margin-bottom:14px;">
+        <label>Job boards</label>
+        <div class="check-grid" id="boardChecks"></div>
+      </div>
+
+      <div class="form-grid">
+        <div class="field"><label>Application limit for this run</label>
+          <input type="number" class="form-input" id="runLimit" min="0" placeholder="from search config"></div>
+        <div class="field"><label>Single career page URL (optional)</label>
+          <input type="text" class="form-input" id="runCareerUrl" placeholder="https://boards.greenhouse.io/acme"></div>
+      </div>
+
+      <div class="check-grid">
+        <label class="check-item"><input type="checkbox" id="optCareerPages"> Apply on career pages (config list)</label>
+        <label class="check-item"><input type="checkbox" id="optOutreach"> HR outreach on LinkedIn</label>
+        <label class="check-item"><input type="checkbox" id="optHeadless"> Headless browser</label>
+        <label class="check-item"><input type="checkbox" id="optAutoSubmit" checked> Auto-submit applications</label>
+      </div>
+
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn primary" id="btnStartRun" onclick="startRun()">▶ Start agent run</button>
+        <button class="btn success" onclick="quickCareerPages()">⚡ Quick: apply to career pages only</button>
+        <button class="btn" onclick="startRunFromConfigDefaults()">Use saved defaults</button>
+      </div>
+
+      <div class="section-divider"></div>
+      <h2 style="font-size:13px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px;">Run console — live output</h2>
+      <label style="color:var(--muted);font-size:12px;display:flex;align-items:center;gap:5px;margin-bottom:8px;">
+        <input type="checkbox" id="runErrorsOnly"> errors only
+      </label>
+      <div class="log-box" id="runConsole" style="height:340px;"><span class="log-empty">Console output appears here when a run starts…</span></div>
+    </div>
+
+    <!-- ============ DATA (question bank CRUD) ============ -->
+    <div id="tab-data" style="display:none;">
+      <div class="toolbar">
+        <input type="text" id="qSearch" placeholder="Search questions, answers, aliases, keywords…" style="flex:1;min-width:220px;" class="form-input">
+        <select id="qStatusFilter">
+          <option value="">All statuses</option>
+          <option value="answered">Answered</option>
+          <option value="unanswered">Unanswered</option>
+        </select>
+        <select id="qCategoryFilter"><option value="">All categories</option></select>
+        <select id="qSort">
+          <option value="frequency">Most frequent</option>
+          <option value="recent">Recently updated</option>
+          <option value="alpha">A → Z</option>
+        </select>
+        <span id="qCountLabel" style="color:var(--muted);font-size:12px;white-space:nowrap;"></span>
+      </div>
+
+      <div class="panel" style="background:#10151c;margin-bottom:14px;">
+        <h2 id="qFormTitle">Add question</h2>
+        <div class="form-grid">
+          <div class="field"><label>Semantic key (unique id)</label><input type="text" class="form-input" id="qKey" placeholder="e.g. years_of_experience"></div>
+          <div class="field"><label>Canonical question</label><input type="text" class="form-input" id="qCanonical" placeholder="defaults to semantic key"></div>
+          <div class="field"><label>Category</label><input type="text" class="form-input" id="qCategory" placeholder="e.g. work_authorization"></div>
+          <div class="field"><label>Technology / topic</label><input type="text" class="form-input" id="qTechnology" placeholder="e.g. python"></div>
+        </div>
+        <div class="field" style="margin-bottom:12px;"><label>Question text *</label>
+          <textarea class="form-input" id="qText" rows="2" placeholder="How many years of experience do you have?"></textarea></div>
+        <div class="field" style="margin-bottom:12px;"><label>Answer</label>
+          <textarea class="form-input" id="qAnswer" rows="2" placeholder="5"></textarea></div>
+        <div class="form-grid">
+          <div class="field"><label>Aliases (comma separated)</label><input type="text" class="form-input" id="qAliases" placeholder="yoe, experience years"></div>
+          <div class="field"><label>Keywords (comma separated)</label><input type="text" class="form-input" id="qKeywords" placeholder="years, experience"></div>
+        </div>
+        <p style="color:var(--muted);font-size:11px;margin-bottom:10px;">Editing the question text clears its embedding so it gets rebuilt on the next embedding run. Answer empty ⇒ status becomes unanswered.</p>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button class="btn primary" onclick="saveQuestion()" id="qSaveBtn">+ Add question</button>
+          <button class="btn" onclick="resetQuestionForm()" id="qCancelBtn" style="display:none;">✕ Cancel edit</button>
+          <span class="save-msg" id="msgQuestion"></span>
+        </div>
+      </div>
+
+      <div style="overflow-x:auto;">
+        <table>
+          <thead><tr><th style="width:40px;">ID</th><th>Question</th><th>Answer</th><th>Status</th><th>Category</th><th style="width:60px;">Freq</th><th style="width:130px;">Actions</th></tr></thead>
+          <tbody id="qBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ============ SETTINGS ============ -->
+    <div id="tab-settings" style="display:none;">
+      <div class="subtabs">
+        <button class="subtab active" data-subtab="search">Search config</button>
+        <button class="subtab" data-subtab="ats">ATS boards</button>
+        <button class="subtab" data-subtab="pages">Career pages</button>
+        <button class="subtab" data-subtab="knowledge">Knowledge base</button>
+        <button class="subtab" data-subtab="profile">Profile (JSON)</button>
+      </div>
+
+      <!-- search config -->
+      <div id="subtab-search">
+        <div class="field" style="margin-bottom:14px;"><label>Search keywords (Enter to add)</label>
+          <div class="chips-editor" id="cfgKeywords"><input class="chip-input" placeholder="add keyword…"></div></div>
+        <div class="form-grid">
+          <div class="field"><label>Location</label><input type="text" class="form-input" id="cfgLocation"></div>
+          <div class="field"><label>Min salary</label><input type="number" class="form-input" id="cfgMinSalary" min="0"></div>
+          <div class="field"><label>Max applications / run (0 = unlimited)</label><input type="number" class="form-input" id="cfgMaxApps" min="0"></div>
+          <div class="field"><label>Max pages / keyword</label><input type="number" class="form-input" id="cfgMaxPages" min="1"></div>
+          <div class="field"><label>Max agent steps / job</label><input type="number" class="form-input" id="cfgMaxSteps" min="1"></div>
+          <div class="field"><label>Max outreach / run</label><input type="number" class="form-input" id="cfgMaxOutreach" min="0"></div>
+        </div>
+        <div class="field" style="margin-bottom:14px;"><label>Job types</label>
+          <div class="check-grid" id="jobTypeChecks"></div></div>
+        <div id="searchSwitches"></div>
+        <div class="section-divider"></div>
+        <div class="field" style="margin-bottom:14px;"><label>Outreach role</label><input type="text" class="form-input" id="cfgOutreachRole" placeholder="e.g. Software Engineer"></div>
+        <div class="field" style="margin-bottom:6px;"><label>Outreach companies (Enter to add)</label>
+          <div class="chips-editor" id="cfgOutreachCompanies"><input class="chip-input" placeholder="add company…"></div></div>
+        <div class="save-bar">
+          <button class="btn primary" onclick="saveSearchConfig()">💾 Save search config</button>
+          <span class="save-msg" id="msgSearch"></span>
+        </div>
+      </div>
+
+      <!-- ats config -->
+      <div id="subtab-ats" style="display:none;">
+        <div class="field" style="margin-bottom:14px;"><label>Enabled ATS providers</label>
+          <div class="check-grid" id="providerChecks"></div></div>
+        <div class="form-grid">
+          <div class="field"><label>Min jobs per board (filter small boards)</label><input type="number" class="form-input" id="atsMinBoardJobs" min="0"></div>
+          <div class="field"><label>Max jobs per board</label><input type="number" class="form-input" id="atsMaxJobsPerBoard" min="1"></div>
+        </div>
+        <div class="switch-row"><div class="switch-label">Allow global remote<small>Accept remote roles outside the allowed locations</small></div>
+          <input type="checkbox" id="atsGlobalRemote" style="accent-color:#1f6feb;"></div>
+        <div class="field" style="margin:14px 0;"><label>Allowed locations (Enter to add)</label>
+          <div class="chips-editor" id="atsLocations"><input class="chip-input" placeholder="add location…"></div></div>
+        <div class="field" style="margin-bottom:14px;"><label>Title include keywords</label>
+          <div class="chips-editor" id="atsInclude"><input class="chip-input" placeholder="add keyword…"></div></div>
+        <div class="field" style="margin-bottom:6px;"><label>Title exclude keywords</label>
+          <div class="chips-editor" id="atsExclude"><input class="chip-input" placeholder="add keyword…"></div></div>
+        <div class="save-bar">
+          <button class="btn primary" onclick="saveAtsConfig()">💾 Save ATS config</button>
+          <span class="save-msg" id="msgAts"></span>
+        </div>
+      </div>
+
+      <!-- career pages -->
+      <div id="subtab-pages" style="display:none;">
+        <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;">
+          <button class="btn success" onclick="applyAllCareerPages()">⚡ Apply to ALL career pages now</button>
+          <span style="color:var(--muted);font-size:12px;align-self:center;" id="pagesCount"></span>
+        </div>
+        <div class="form-grid" style="grid-template-columns: 2fr 1fr auto auto; align-items:end;">
+          <div class="field"><label>New career page URL</label><input type="text" class="form-input" id="newPageUrl" placeholder="https://jobs.lever.co/company"></div>
+          <div class="field"><label>Note / company name</label><input type="text" class="form-input" id="newPageComment" placeholder="Acme Inc"></div>
+          <button class="btn primary" onclick="addCareerPage()">+ Add page</button>
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead><tr><th>Career page</th><th>Note</th><th style="width:190px;">Actions</th></tr></thead>
+            <tbody id="pagesBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- knowledge base -->
+      <div id="subtab-knowledge" style="display:none;">
+        <div class="toolbar">
+          <input type="text" id="kbSearch" placeholder="Search questions & answers…" style="flex:1;min-width:200px;" class="form-input">
+        </div>
+        <div class="form-grid" style="grid-template-columns: 1fr 2fr 2fr auto; align-items:end;">
+          <div class="field"><label>Key (id)</label><input type="text" class="form-input" id="kbKey" placeholder="e.g. visa_status"></div>
+          <div class="field"><label>Question</label><input type="text" class="form-input" id="kbQuestion" placeholder="Are you authorized to work?"></div>
+          <div class="field"><label>Answer</label><input type="text" class="form-input" id="kbAnswer" placeholder="Yes"></div>
+          <button class="btn primary" onclick="saveKnowledgeEntry()" id="kbSaveBtn">+ Add / update</button>
+        </div>
+        <p style="color:var(--muted);font-size:12px;margin-bottom:10px;">These Q&amp;A pairs are used to answer application forms automatically (checked before LLM fallback).</p>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead><tr><th>Key</th><th>Question</th><th>Answer</th><th style="width:120px;">Actions</th></tr></thead>
+            <tbody id="kbBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- profile -->
+      <div id="subtab-profile" style="display:none;">
+        <p style="color:var(--muted);font-size:12px;margin-bottom:10px;">Full candidate profile used by the form-filling engine. Edit as JSON — validated before saving. A backup is created automatically.</p>
+        <textarea class="form-input" id="profileJson" rows="22" spellcheck="false" style="font-family:ui-monospace,Menlo,monospace;font-size:12px;"></textarea>
+        <div class="save-bar">
+          <button class="btn primary" onclick="saveProfile()">💾 Validate &amp; save profile</button>
+          <button class="btn" onclick="loadProfile()">↺ Reload from disk</button>
+          <span class="save-msg" id="msgProfile"></span>
+        </div>
+      </div>
+    </div>
+
+
+    <div id="tab-apps" style="display:none;">
+      <div class="toolbar">
+        <input type="text" id="appSearch" placeholder="Search title, company, note…" style="flex:1;min-width:200px;">
+        <select id="statusFilter">
+          <option value="">All statuses</option>
+          <option value="applied">Applied</option>
+          <option value="skipped">Skipped</option>
+          <option value="failed">Failed</option>
+        </select>
+      </div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead><tr><th>Time</th><th>Job</th><th>Company</th><th>Status</th><th>Note</th><th></th></tr></thead>
+          <tbody id="appsBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="tab-outreach" style="display:none;">
+      <div class="toolbar">
+        <input type="text" id="outSearch" placeholder="Search name, company…" style="flex:1;min-width:200px;">
+        <select id="outStatusFilter">
+          <option value="">All statuses</option>
+          <option value="sent_note">Sent note</option>
+          <option value="sent_message">Sent message</option>
+          <option value="pending">Pending</option>
+          <option value="failed">Failed</option>
+          <option value="skipped">Skipped</option>
+        </select>
+        <span id="outCountLabel" style="color:var(--muted);font-size:12px;white-space:nowrap;"></span>
+      </div>
+      <div class="config-row" id="outreachChips" style="margin-bottom:12px;"></div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead><tr><th>Time</th><th>Name</th><th>Company</th><th>Status</th><th></th></tr></thead>
+          <tbody id="outBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="tab-errors" style="display:none;">
+      <div class="toolbar" id="errorSevBar"></div>
+      <div id="errorsList"></div>
+    </div>
+
+    <div id="tab-logs" style="display:none;">
+      <div class="toolbar">
+        <select id="logSelect" style="min-width:260px;"></select>
+        <label style="color:var(--muted);font-size:12px;display:flex;align-items:center;gap:5px;">
+          <input type="checkbox" id="autoScroll" checked> auto-scroll
+        </label>
+        <label style="color:var(--muted);font-size:12px;display:flex;align-items:center;gap:5px;">
+          <input type="checkbox" id="errorsOnly"> errors only
+        </label>
+      </div>
+      <div class="log-box" id="logBox"><span class="log-empty">No log output yet…</span></div>
+    </div>
+  </section>
+
+  <div id="toast"></div>
+  <p class="footer-note">Data sources: data/jobagent.db · data/applied_jobs.json · data/outreach_log.json · logs/run_*.log · config/* — refreshes every 3s</p>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+let trendChart = null, statusChart = null;
+let activeTab = 'run';
+let logFile = null;
+
+function fmtTime(ts) {
+  if (!ts) return '—';
+  const d = new Date(ts);
+  if (isNaN(d)) return ts;
+  return d.toLocaleString(undefined, { month:'short', day:'numeric', hour:'2-digit', minute:'2-digit' });
+}
+
+function pill(status) {
+  const sent = ['sent_note','sent_message','pending'].includes(status);
+  const cls = sent ? 'status-sent'
+    : (['applied','skipped','failed'].includes(status) ? `status-${status}` : 'status-other');
+  return `<span class="status-pill ${cls}">${status}</span>`;
+}
+
+async function fetchJSON(url) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(`${url}: ${r.status}`);
+  return r.json();
+}
+
+/* ---------- summary + charts ---------- */
+async function refreshSummary() {
+  const s = await fetchJSON('/api/summary');
+  const c = s.status_counts || {};
+  const applied = c.applied || 0, skipped = c.skipped || 0, failed = c.failed || 0;
+
+  const outreach = s.outreach || {};
+  $('cards').innerHTML = `
+    <div class="card"><div class="label">Total processed</div><div class="value">${s.total_processed}</div><div class="sub">${s.processed_today} today</div></div>
+    <div class="card"><div class="label">Applications today</div><div class="value v-green">${s.applied_today}</div><div class="sub">${applied} applied all-time</div></div>
+    <div class="card"><div class="label">HR texted</div><div class="value v-blue">${outreach.total_contacted ?? 0}</div><div class="sub">${outreach.texted_today ?? 0} today</div></div>
+    <div class="card"><div class="label">Skipped</div><div class="value v-yellow">${skipped}</div><div class="sub">retried on next run</div></div>
+    <div class="card"><div class="label">Failed</div><div class="value v-red">${failed}</div><div class="sub">see Errors tab</div></div>
+    <div class="card"><div class="label">Success rate</div><div class="value v-blue">${s.success_rate}%</div><div class="sub">of all processed</div></div>`;
+
+  // applications-by-source chips
+  const srcPretty = { linkedin_easy_apply: 'Easy Apply', external: 'External site', career_page: 'Career page', ats_board: 'ATS board', unknown: 'Unknown' };
+  const srcEntries = Object.entries(s.by_source || {});
+  $('sourceChips').innerHTML = srcEntries.length
+    ? srcEntries.map(([k, v]) => `<span class="chip">${srcPretty[k] || k} <b>${v}</b></span>`).join('')
+    : '<span class="chip">no application data yet</span>';
+
+  $('badgeApps').textContent = s.total_processed;
+
+  // keyword chips + meta
+  const cfg = s.config || {};
+  $('keywordChips').innerHTML = (cfg.keywords || []).map(k => `<span class="chip">${k}</span>`).join('');
+  $('configMeta').innerHTML = `
+    <div>Location<b>${cfg.location || '—'}</b></div>
+    <div>Per-run limit<b>${cfg.max_applications_per_run ?? '—'}</b></div>
+    <div>Pages/keyword<b>${cfg.max_pages_per_keyword ?? '—'}</b></div>
+    <div>Agent steps/job<b>${cfg.max_agent_steps_per_job ?? '—'}</b></div>
+    <div>Auto-submit<b style="color:${cfg.auto_submit ? 'var(--green)' : 'var(--yellow)'}">${cfg.auto_submit ? 'ON' : 'OFF'}</b></div>
+    <div>Easy Apply only<b>${cfg.easy_apply_only ? 'Yes' : 'No'}</b></div>`;
+
+  // trend chart
+  const labels = s.trend.map(d => d.date.slice(5));
+  const data = {
+    labels,
+    datasets: [
+      { label:'Applied', data:s.trend.map(d=>d.applied), backgroundColor:'#3fb950', stack:'a' },
+      { label:'Skipped', data:s.trend.map(d=>d.skipped), backgroundColor:'#d29922', stack:'a' },
+      { label:'Failed',  data:s.trend.map(d=>d.failed),  backgroundColor:'#f85149', stack:'a' },
+    ]
+  };
+  if (trendChart) { trendChart.data = data; trendChart.update('none'); }
+  else {
+    trendChart = new Chart($('trendChart'), {
+      type:'bar', data,
+      options:{ responsive:true, maintainAspectRatio:false, scales:{ x:{stacked:true,grid:{color:'#21262d'},ticks:{color:'#8b949e'}}, y:{stacked:true,beginAtZero:true,ticks:{precision:0,color:'#8b949e'},grid:{color:'#21262d'}} }, plugins:{ legend:{labels:{color:'#c9d1d9',boxWidth:12}} } }
+    });
+  }
+
+  // status donut
+  const sd = {
+    labels:['Applied','Skipped','Failed'],
+    datasets:[{ data:[applied, skipped, failed], backgroundColor:['#3fb950','#d29922','#f85149'], borderWidth:0 }]
+  };
+  if (statusChart) { statusChart.data = sd; statusChart.update('none'); }
+  else {
+    statusChart = new Chart($('statusChart'), {
+      type:'doughnut', data:sd,
+      options:{ responsive:true, maintainAspectRatio:false, cutout:'65%', plugins:{ legend:{position:'bottom',labels:{color:'#c9d1d9',boxWidth:12}} } }
+    });
+  }
+}
+
+/* ---------- applications ---------- */
+async function refreshApps() {
+  const q = encodeURIComponent($('appSearch').value.trim());
+  const st = $('statusFilter').value;
+  const d = await fetchJSON(`/api/applications?q=${q}&status=${st}&limit=300`);
+  $('badgeApps').textContent = d.count;
+  if (!d.applications.length) {
+    $('appsBody').innerHTML = `<tr><td colspan="6"><div class="empty-state">No applications match.</div></td></tr>`;
+    return;
+  }
+  $('appsBody').innerHTML = d.applications.map(a => `
+    <tr>
+      <td style="white-space:nowrap;color:var(--muted)">${fmtTime(a.timestamp)}</td>
+      <td>${a.title || '—'}<br><span style="color:var(--muted);font-size:11px">#${a.job_id}</span></td>
+      <td>${a.company || '—'}</td>
+      <td>${pill(a.status)}</td>
+      <td class="note-cell" title="${(a.note||'').replace(/"/g,'&quot;')}">${a.note || '—'}</td>
+      <td>${a.application_url ? `<a href="${a.application_url}" target="_blank">open ↗</a>` : ''}</td>
+    </tr>`).join('');
+}
+
+/* ---------- outreach ---------- */
+async function refreshOutreach() {
+  try {
+    const q = encodeURIComponent($('outSearch').value.trim());
+    const st = $('outStatusFilter').value;
+    const d = await fetchJSON(`/api/outreach/contacts?q=${q}&status=${st}&limit=300`);
+    $('badgeOutreach').textContent = d.count;
+    $('outCountLabel').textContent = `${d.count} shown`;
+    if (!d.contacts.length) {
+      $('outBody').innerHTML = `<tr><td colspan="5"><div class="empty-state">No HR contacts yet. Enable “HR outreach on LinkedIn” on the Run Control tab.</div></td></tr>`;
+    } else {
+      $('outBody').innerHTML = d.contacts.map(c => `
+        <tr>
+          <td style="white-space:nowrap;color:var(--muted)">${fmtTime(c.timestamp)}</td>
+          <td>${esc(c.name || '—')}</td>
+          <td>${esc(c.company || '—')}</td>
+          <td>${pill(c.status)}</td>
+          <td>${c.profile_url ? `<a href="${c.profile_url}" target="_blank">profile ↗</a>` : ''}</td>
+        </tr>`).join('');
+    }
+
+    const s = await fetchJSON('/api/outreach/summary');
+    const bs = s.by_status || {};
+    $('outreachChips').innerHTML = [
+      ['sent_note', 'var(--green)', 'notes sent'],
+      ['sent_message', 'var(--green)', 'messages sent'],
+      ['pending', 'var(--blue)', 'pending invites'],
+      ['failed', 'var(--red)', 'failed'],
+      ['skipped', 'var(--yellow)', 'skipped'],
+    ].map(([k, color, label]) => `<span class="chip" style="color:${color}"><b>${bs[k] || 0}</b> ${label}</span>`).join('');
+  } catch (err) { /* server restarting etc */ }
+}
+
+/* ---------- errors ---------- */
+async function refreshErrors() {
+  const d = await fetchJSON('/api/errors?limit=100');
+  $('badgeErrors').textContent = d.count;
+  const sc = d.severity_counts || {};
+  $('errorSevBar').innerHTML = `
+    <span class="chip"><b style="color:var(--red)">${sc.error||0}</b> errors</span>
+    <span class="chip"><b style="color:var(--yellow)">${sc.warning||0}</b> warnings</span>
+    <span class="chip"><b style="color:var(--blue)">${sc.info||0}</b> info</span>`;
+  if (!d.errors.length) {
+    $('errorsList').innerHTML = `<div class="empty-state">✓ No errors recorded. All clear.</div>`;
+    return;
+  }
+  $('errorsList').innerHTML = d.errors.map(e => `
+    <div class="error-card sev-${e.severity}">
+      <div class="error-head">
+        <span class="error-title">${e.title || 'Unknown job'} ${e.company ? `· ${e.company}` : ''} ${pill(e.status)}</span>
+        <span class="error-time">${fmtTime(e.timestamp)}</span>
+      </div>
+      <div class="error-note">${e.note || '(no message)'}</div>
+      <div class="error-explain">${e.explanation}</div>
+      ${e.suggestion ? `<div class="error-fix"><b>Suggested fix:</b> ${e.suggestion}</div>` : ''}
+    </div>`).join('');
+}
+
+/* ---------- logs ---------- */
+async function initLogs() {
+  const d = await fetchJSON('/api/logs');
+  $('logSelect').innerHTML = d.logs.length
+    ? d.logs.map(l => `<option value="${l.name}">${l.name} (${(l.size_bytes/1024).toFixed(0)} KB)</option>`).join('')
+    : '<option value="">no log files yet</option>';
+}
+
+async function refreshLogs() {
+  const sel = $('logSelect');
+  const name = sel.value || null;
+  const d = await fetchJSON(`/api/logs/tail${name ? '?file=' + encodeURIComponent(name) : ''}&lines=400`);
+  const box = $('logBox');
+  let lines = d.lines || [];
+  if ($('errorsOnly').checked) lines = lines.filter(l => /error|exception|traceback|failed|critical|warn/i.test(l));
+  if (!lines.length) {
+    box.innerHTML = '<span class="log-empty">No matching log lines…</span>';
+    return;
+  }
+  const atBottom = box.scrollTop + box.clientHeight >= box.scrollHeight - 30;
+  box.innerHTML = lines.map(l => {
+    const cls = /error|exception|traceback|critical/i.test(l) ? 'is-error' : (/warn/i.test(l) ? 'is-warn' : '');
+    return `<div class="log-line ${cls}">${l.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</div>`;
+  }).join('');
+  if ($('autoScroll').checked && atBottom) box.scrollTop = box.scrollHeight;
+}
+
+/* ---------- tabs & events ---------- */
+document.querySelectorAll('.tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeTab = btn.dataset.tab;
+    ['apps','errors','logs','run','settings','data','outreach'].forEach(t => $(`tab-${t}`).style.display = t === activeTab ? '' : 'none');
+    if (activeTab === 'logs') refreshLogs();
+    if (activeTab === 'run') refreshRunStatus();
+    if (activeTab === 'data') { loadQuestionMeta(); refreshQuestions(); }
+    if (activeTab === 'settings') loadSettingsSection(document.querySelector('.subtab.active').dataset.subtab);
+    if (activeTab === 'outreach') refreshOutreach();
+  });
+});
+let toastTimer = null;
+function toast(msg, isErr = false) {
+  const el = $('toast');
+  el.textContent = msg;
+  el.classList.toggle('err', isErr);
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 3500);
+}
+
+async function postJSON(url, body, method = 'POST') {
+  const r = await fetch(url, {
+    method,
+    headers: { 'Content-Type': 'application/json' },
+    body: body === undefined ? undefined : JSON.stringify(body),
+  });
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(data.detail || `${r.status} ${r.statusText}`);
+  return data;
+}
+
+/* ---------- run control ---------- */
+const ALL_BOARDS = ['linkedin', 'glassdoor', 'indeed', 'wellfound', 'ats'];
+$('boardChecks').innerHTML = ALL_BOARDS.map(b =>
+  `<label class="check-item"><input type="checkbox" value="${b}" class="board-check" ${b === 'linkedin' ? 'checked' : ''}> ${b}</label>`
+).join('');
+
+let lastRunWasActive = false;
+
+async function refreshRunStatus() {
+  try {
+    const s = await fetchJSON('/api/run/status?lines=200');
+    const state = $('runState');
+    let cls = 'idle', label = 'IDLE';
+    if (s.running) { cls = 'running'; label = 'RUNNING'; }
+    else if (s.last_exit_code === 0 && s.log_file) { cls = 'done-ok'; label = 'FINISHED'; }
+    else if (s.last_exit_code !== null && s.last_exit_code !== 0) { cls = 'done-fail'; label = `EXITED (${s.last_exit_code})`; }
+    state.className = `run-state ${cls}`;
+    state.textContent = label;
+
+    if (s.running) {
+      $('runMeta').innerHTML =
+        `<b style="color:var(--text)">${(s.command || []).join(' ').replace(/</g,'&lt;')}</b><br>` +
+        `elapsed ${Math.floor((s.elapsed_seconds||0)/60)}m ${Math.floor((s.elapsed_seconds||0)%60)}s · log: ${s.log_file || '—'} · errors: ${(s.error_lines||[]).length}`;
+    } else if (s.started_at) {
+      $('runMeta').textContent = `Last run finished · log: ${s.log_file || '—'} · exit code: ${s.exit_code ?? s.last_exit_code}`;
+    } else {
+      $('runMeta').textContent = 'No run yet. Configure options below and press Start.';
+    }
+    $('btnStopRun').disabled = !s.running;
+    $('btnStartRun').disabled = s.running;
+
+    // live console
+    let lines = s.lines || [];
+    if ($('runErrorsOnly').checked) lines = lines.filter(l => /error|exception|traceback|failed|critical|warn/i.test(l));
+    const box = $('runConsole');
+    const atBottom = box.scrollTop + box.clientHeight >= box.scrollHeight - 40;
+    box.innerHTML = lines.length
+      ? lines.map(l => {
+          const cls = /error|exception|traceback|critical/i.test(l) ? 'is-error' : (/warn/i.test(l) ? 'is-warn' : '');
+          return `<div class="log-line ${cls}">${l.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</div>`;
+        }).join('')
+      : '<span class="log-empty">Console output appears here when a run starts…</span>';
+    if (atBottom) box.scrollTop = box.scrollHeight;
+
+    // transition notification
+    if (lastRunWasActive && !s.running) {
+      toast(`Run finished with exit code ${s.exit_code ?? s.last_exit_code}`);
+      refreshApps(); refreshErrors(); refreshSummary();
+    }
+    lastRunWasActive = s.running;
+  } catch (err) { /* server restarting etc */ }
+}
+
+function collectRunOptions() {
+  return {
+    boards: [...document.querySelectorAll('.board-check:checked')].map(c => c.value),
+    career_pages: $('optCareerPages').checked,
+    career_url: $('runCareerUrl').value.trim() || null,
+    outreach: $('optOutreach').checked,
+    headless: $('optHeadless').checked,
+    auto_submit: $('optAutoSubmit').checked,
+    limit: $('runLimit').value === '' ? null : parseInt($('runLimit').value, 10),
+  };
+}
+
+async function startRun() {
+  const opts = collectRunOptions();
+  if (!opts.boards.length && !opts.career_pages && !opts.career_url && !opts.outreach) {
+    toast('Select at least one board or enable career pages / outreach.', true);
+    return;
+  }
+  try {
+    const r = await postJSON('/api/run/start', opts);
+    toast(`Agent started (PID ${r.pid})`);
+    setTimeout(refreshRunStatus, 500);
+  } catch (err) { toast(err.message, true); }
+}
+
+async function quickCareerPages() {
+  document.querySelectorAll('.board-check').forEach(c => c.checked = false);
+  $('optCareerPages').checked = true;
+  $('runCareerUrl').value = '';
+  await startRun();
+}
+
+function startRunFromConfigDefaults() {
+  document.querySelectorAll('.board-check').forEach(c => c.checked = c.value === 'linkedin');
+  $('runLimit').value = '';
+  startRun();
+}
+
+async function stopRun() {
+  if (!confirm('Stop the running agent? The browser will be closed mid-run.')) return;
+  try {
+    const r = await postJSON('/api/run/stop', {});
+    toast(r.stopped ? 'Run stopped.' : r.detail || 'No active run.');
+  } catch (err) { toast(err.message, true); }
+}
+$('runErrorsOnly').addEventListener('change', refreshRunStatus);
+
+/* ---------- chips editor helper ---------- */
+function makeChipsEditor(containerId, items) {
+  const el = $(containerId);
+  let values = [...items];
+  const input = el.querySelector('.chip-input');
+  function render() {
+    el.querySelectorAll('.chip').forEach(c => c.remove());
+    values.forEach((v, i) => {
+      const chip = document.createElement('span');
+      chip.className = 'chip';
+      chip.innerHTML = `${String(v).replace(/</g,'&lt;')}<button type="button" title="remove">×</button>`;
+      chip.querySelector('button').onclick = () => { values.splice(i, 1); render(); };
+      el.insertBefore(chip, input);
+    });
+  }
+  input.addEventListener('keydown', e => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      const v = input.value.trim();
+      if (v && !values.includes(v)) { values.push(v); render(); }
+      input.value = '';
+    } else if (e.key === 'Backspace' && !input.value && values.length) {
+      values.pop(); render();
+    }
+  });
+  render();
+  return { get: () => values };
+}
+
+/* ---------- settings sub-tabs ---------- */
+document.querySelectorAll('.subtab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.subtab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('#tab-settings > div[id^="subtab-"]').forEach(d => d.style.display = 'none');
+    $(`subtab-${btn.dataset.subtab}`).style.display = '';
+    loadSettingsSection(btn.dataset.subtab);
+  });
+});
+
+const settingsLoaded = {};
+function loadSettingsSection(name) {
+  if (name === 'search') loadSearchConfig();
+  else if (name === 'ats') loadAtsConfig();
+  else if (name === 'pages') loadCareerPages();
+  else if (name === 'knowledge') loadKnowledge();
+  else if (name === 'profile') loadProfile();
+}
+
+function setMsg(id, text, ok) {
+  const el = $(id);
+  el.textContent = text;
+  el.className = `save-msg ${ok ? 'ok' : 'err'}`;
+  setTimeout(() => { el.textContent = ''; }, 5000);
+}
+
+/* ---------- search config ---------- */
+let kwEditor = null, outreachCoEditor = null;
+async function loadSearchConfig() {
+  const d = await fetchJSON('/api/config/search');
+  const cfg = d.config;
+  $('cfgLocation').value = cfg.location || '';
+  $('cfgMinSalary').value = cfg.min_salary ?? 0;
+  $('cfgMaxApps').value = cfg.max_applications_per_run ?? 5;
+  $('cfgMaxPages').value = cfg.max_pages_per_keyword ?? 3;
+  $('cfgMaxSteps').value = cfg.max_agent_steps_per_job ?? 15;
+  $('cfgMaxOutreach').value = cfg.max_outreach_per_run ?? '';
+  $('cfgOutreachRole').value = cfg.outreach_role || '';
+
+  $('jobTypeChecks').innerHTML = d.valid_job_types.map(t =>
+    `<label class="check-item"><input type="checkbox" value="${t}" class="jobtype-check" ${(cfg.job_type || []).includes(t) ? 'checked' : ''}> ${t}</label>`
+  ).join('');
+  $('searchSwitches').innerHTML = [
+    ['easy_apply_only', 'Easy Apply only', 'Skip jobs without LinkedIn Easy Apply'],
+    ['allow_external_applications', 'Allow external applications', 'Also apply on company sites outside LinkedIn'],
+    ['auto_submit', 'Auto-submit applications', 'Actually submit at the final step (uncheck for dry-run)'],
+  ].map(([k, label, sub]) =>
+    `<div class="switch-row"><div class="switch-label">${label}<small>${sub}</small></div>
+     <input type="checkbox" id="sw_${k}" ${cfg[k] ? 'checked' : ''} style="accent-color:#1f6feb;"></div>`
+  ).join('');
+
+  kwEditor = makeChipsEditor('cfgKeywords', cfg.keywords || []);
+  outreachCoEditor = makeChipsEditor('cfgOutreachCompanies', cfg.outreach_companies || []);
+}
+
+async function saveSearchConfig() {
+  try {
+    const payload = {
+      keywords: kwEditor.get(),
+      location: $('cfgLocation').value.trim(),
+      job_type: [...document.querySelectorAll('.jobtype-check:checked')].map(c => c.value),
+      min_salary: parseInt($('cfgMinSalary').value, 10) || 0,
+      max_applications_per_run: parseInt($('cfgMaxApps').value, 10) || 0,
+      max_pages_per_keyword: parseInt($('cfgMaxPages').value, 10) || 3,
+      max_agent_steps_per_job: parseInt($('cfgMaxSteps').value, 10) || 15,
+      max_outreach_per_run: $('cfgMaxOutreach').value === '' ? null : parseInt($('cfgMaxOutreach').value, 10),
+      outreach_role: $('cfgOutreachRole').value.trim() || null,
+      outreach_companies: outreachCoEditor.get().length ? outreachCoEditor.get() : null,
+      easy_apply_only: $('sw_easy_apply_only').checked,
+      allow_external_applications: $('sw_allow_external_applications').checked,
+      auto_submit: $('sw_auto_submit').checked,
+    };
+    await postJSON('/api/config/search', payload, 'PUT');
+    setMsg('msgSearch', '✓ Saved (backup created). Applies from next run.', true);
+    refreshSummary();
+  } catch (err) { setMsg('msgSearch', err.message, false); }
+}
+
+/* ---------- ATS config ---------- */
+let atsLocEditor = null, atsIncEditor = null, atsExcEditor = null;
+async function loadAtsConfig() {
+  const d = await fetchJSON('/api/config/ats');
+  const cfg = d.config;
+  $('providerChecks').innerHTML = d.valid_providers.map(p =>
+    `<label class="check-item"><input type="checkbox" value="${p}" class="provider-check" ${(cfg.enabled_providers || []).includes(p) ? 'checked' : ''}> ${p}</label>`
+  ).join('');
+  $('atsMinBoardJobs').value = cfg.min_board_jobs ?? 5;
+  $('atsMaxJobsPerBoard').value = cfg.max_jobs_per_board ?? 40;
+  $('atsGlobalRemote').checked = !!cfg.location_filter?.allow_global_remote;
+  atsLocEditor = makeChipsEditor('atsLocations', cfg.location_filter?.allowed || []);
+  atsIncEditor = makeChipsEditor('atsInclude', cfg.title_include_keywords || []);
+  atsExcEditor = makeChipsEditor('atsExclude', cfg.title_exclude_keywords || []);
+}
+
+async function saveAtsConfig() {
+  try {
+    await postJSON('/api/config/ats', {
+      enabled_providers: [...document.querySelectorAll('.provider-check:checked')].map(c => c.value),
+      min_board_jobs: parseInt($('atsMinBoardJobs').value, 10) || 0,
+      max_jobs_per_board: parseInt($('atsMaxJobsPerBoard').value, 10) || 40,
+      location_filter: {
+        allowed: atsLocEditor.get(),
+        allow_global_remote: $('atsGlobalRemote').checked,
+      },
+      title_include_keywords: atsIncEditor.get(),
+      title_exclude_keywords: atsExcEditor.get(),
+    }, 'PUT');
+    setMsg('msgAts', '✓ Saved (backup created). Applies from next run.', true);
+  } catch (err) { setMsg('msgAts', err.message, false); }
+}
+
+/* ---------- career pages ---------- */
+async function loadCareerPages() {
+  const d = await fetchJSON('/api/config/career_pages');
+  $('pagesCount').textContent = `${d.count} pages configured`;
+  if (!d.pages.length) {
+    $('pagesBody').innerHTML = `<tr><td colspan="3"><div class="empty-state">No career pages yet — add one above.</div></td></tr>`;
+    return;
+  }
+  $('pagesBody').innerHTML = d.pages.map(p => `
+    <tr>
+      <td><a href="${p.url}" target="_blank">${p.url.replace(/^https?:\/\//,'')}</a></td>
+      <td style="color:var(--muted)">${p.comment || '—'}</td>
+      <td>
+        <button class="btn small success" onclick="applyOneCareerPage('${p.url}')">▶ Apply</button>
+        <button class="btn small danger" onclick="deleteCareerPage('${p.url}')">✕ Remove</button>
+      </td>
+    </tr>`).join('');
+}
+
+async function addCareerPage() {
+  const url = $('newPageUrl').value.trim();
+  if (!url) return toast('Enter a URL first.', true);
+  try {
+    await postJSON('/api/config/career_pages', { url, comment: $('newPageComment').value.trim() || null });
+    $('newPageUrl').value = ''; $('newPageComment').value = '';
+    toast('Career page added.');
+    loadCareerPages();
+  } catch (err) { toast(err.message, true); }
+}
+
+async function deleteCareerPage(url) {
+  if (!confirm(`Remove this career page?\n${url}`)) return;
+  try {
+    await postJSON(`/api/config/career_pages?url=${encodeURIComponent(url)}`, undefined, 'DELETE');
+    toast('Removed.');
+    loadCareerPages();
+  } catch (err) { toast(err.message, true); }
+}
+
+async function applyOneCareerPage(url) {
+  document.querySelectorAll('.board-check').forEach(c => c.checked = false);
+  document.querySelector('#tab-run').style.display = '';
+  document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === 'run'));
+  activeTab = 'run';
+  ['apps','errors','logs','settings'].forEach(t => $(`tab-${t}`).style.display = 'none');
+  $('runCareerUrl').value = url;
+  $('optCareerPages').checked = false;
+  await startRun();
+}
+
+async function applyAllCareerPages() {
+  document.querySelectorAll('.board-check').forEach(c => c.checked = false);
+  $('optCareerPages').checked = true;
+  $('runCareerUrl').value = '';
+  await startRun();
+}
+
+/* ---------- knowledge base ---------- */
+let kbEditingKey = null;
+async function loadKnowledge() {
+  const q = encodeURIComponent($('kbSearch').value.trim());
+  const d = await fetchJSON(`/api/config/knowledge?q=${q}`);
+  if (!d.entries.length) {
+    $('kbBody').innerHTML = `<tr><td colspan="4"><div class="empty-state">No matching knowledge entries.</div></td></tr>`;
+    return;
+  }
+  $('kbBody').innerHTML = d.entries.map(e => `
+    <tr>
+      <td style="color:var(--blue);font-family:ui-monospace,Menlo,monospace;font-size:12px;">${e.key}</td>
+      <td>${(e.question || '—').replace(/</g,'&lt;')}</td>
+      <td style="color:var(--green)">${(e.answer || '—').toString().replace(/</g,'&lt;')}</td>
+      <td>
+        <button class="btn small" onclick='editKnowledge(${JSON.stringify(JSON.stringify(e))})'>✎ Edit</button>
+        <button class="btn small danger" onclick="deleteKnowledge('${e.key}')">✕</button>
+      </td>
+    </tr>`).join('');
+}
+
+function editKnowledge(jsonStr) {
+  const e = JSON.parse(jsonStr);
+  kbEditingKey = e.key;
+  $('kbKey').value = e.key;
+  $('kbQuestion').value = e.question || '';
+  $('kbAnswer').value = e.answer || '';
+  $('kbSaveBtn').textContent = '💾 Update entry';
+  $('kbKey').scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+async function saveKnowledgeEntry() {
+  const key = $('kbKey').value.trim(), question = $('kbQuestion').value.trim(), answer = $('kbAnswer').value.trim();
+  if (!key || !question || !answer) return toast('Key, question and answer are all required.', true);
+  try {
+    await postJSON('/api/config/knowledge', { key, question, answer }, 'PUT');
+    kbEditingKey = null;
+    $('kbKey').value = ''; $('kbQuestion').value = ''; $('kbAnswer').value = '';
+    $('kbSaveBtn').textContent = '+ Add / update';
+    toast('Knowledge entry saved.');
+    loadKnowledge();
+  } catch (err) { toast(err.message, true); }
+}
+
+async function deleteKnowledge(key) {
+  if (!confirm(`Delete knowledge entry "${key}"?`)) return;
+  try {
+    await postJSON(`/api/config/knowledge?key=${encodeURIComponent(key)}`, undefined, 'DELETE');
+    toast('Deleted.');
+    loadKnowledge();
+  } catch (err) { toast(err.message, true); }
+}
+$('kbSearch').addEventListener('input', () => { clearTimeout(window._kbs); window._kbs = setTimeout(loadKnowledge, 300); });
+
+/* ---------- data page: question bank CRUD ---------- */
+let questionsCache = [];
+let editingQuestionId = null;
+
+function esc(s) {
+  return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+}
+
+async function loadQuestionMeta() {
+  try {
+    const m = await fetchJSON('/api/questions/meta');
+    $('badgeData').textContent = m.total;
+    $('qCountLabel').textContent = `${m.total} total · ${m.status_counts.answered || 0} answered · ${m.status_counts.unanswered || 0} unanswered`;
+    const sel = $('qCategoryFilter');
+    const current = sel.value;
+    const cats = m.categories || [];
+    sel.innerHTML = '<option value="">All categories</option>' + cats.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+    if (cats.includes(current)) sel.value = current;
+  } catch (err) { /* ignore */ }
+}
+
+async function refreshQuestions() {
+  const params = new URLSearchParams();
+  const q = $('qSearch').value.trim();
+  if (q) params.set('q', q);
+  if ($('qStatusFilter').value) params.set('status', $('qStatusFilter').value);
+  if ($('qCategoryFilter').value) params.set('category', $('qCategoryFilter').value);
+  params.set('sort', $('qSort').value);
+  params.set('limit', '300');
+  const d = await fetchJSON(`/api/questions?${params}`);
+  questionsCache = d.questions;
+  $('qCountLabel').textContent = `${d.count} shown of ${d.total}`;
+  if (!d.questions.length) {
+    $('qBody').innerHTML = `<tr><td colspan="7"><div class="empty-state">No questions match. Add one with the form above.</div></td></tr>`;
+    return;
+  }
+  $('qBody').innerHTML = d.questions.map(q => `
+    <tr>
+      <td style="color:var(--muted)">${q.id}</td>
+      <td>
+        <div>${esc(q.question.length > 90 ? q.question.slice(0, 90) + '…' : q.question)}</div>
+        <div style="color:var(--blue);font-family:ui-monospace,Menlo,monospace;font-size:11px;">${esc(q.semantic_key)}${q.aliases.length ? ` <span style="color:var(--muted)">· ${q.aliases.length} aliases</span>` : ''}${q.keywords.length ? ` <span style="color:var(--muted)">· ${q.keywords.length} keywords</span>` : ''}</div>
+      </td>
+      <td class="note-cell" title="${esc(q.answer)}">${q.answer ? esc(q.answer.length > 60 ? q.answer.slice(0, 60) + '…' : q.answer) : '—'}</td>
+      <td>${pill(q.answer_status)}</td>
+      <td style="color:var(--muted)">${esc(q.category || '—')}</td>
+      <td style="color:var(--muted)">${q.frequency}</td>
+      <td style="white-space:nowrap;">
+        <button class="btn small" onclick="editQuestion(${q.id})">✎ Edit</button>
+        <button class="btn small danger" onclick="deleteQuestion(${q.id})">✕</button>
+      </td>
+    </tr>`).join('');
+}
+
+function resetQuestionForm() {
+  editingQuestionId = null;
+  ['qKey','qCanonical','qCategory','qTechnology','qText','qAnswer','qAliases','qKeywords'].forEach(id => $(id).value = '');
+  $('qFormTitle').textContent = 'Add question';
+  $('qSaveBtn').textContent = '+ Add question';
+  $('qCancelBtn').style.display = 'none';
+}
+
+function editQuestion(id) {
+  const q = questionsCache.find(x => x.id === id);
+  if (!q) return toast('Question not found in loaded list — reload and retry.', true);
+  editingQuestionId = id;
+  $('qKey').value = q.semantic_key || '';
+  $('qCanonical').value = q.canonical || '';
+  $('qCategory').value = q.category || '';
+  $('qTechnology').value = q.technology || '';
+  $('qText').value = q.question || '';
+  $('qAnswer').value = q.answer || '';
+  $('qAliases').value = (q.aliases || []).join(', ');
+  $('qKeywords').value = (q.keywords || []).join(', ');
+  $('qFormTitle').textContent = `Edit question #${id}`;
+  $('qSaveBtn').textContent = '💾 Save changes';
+  $('qCancelBtn').style.display = '';
+  $('qFormTitle').scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+async function saveQuestion() {
+  const payload = {
+    semantic_key: $('qKey').value.trim(),
+    question: $('qText').value.trim(),
+    answer: $('qAnswer').value.trim(),
+    canonical: $('qCanonical').value.trim() || null,
+    category: $('qCategory').value.trim() || null,
+    technology: $('qTechnology').value.trim() || null,
+    aliases: $('qAliases').value.split(',').map(s => s.trim()).filter(Boolean),
+    keywords: $('qKeywords').value.split(',').map(s => s.trim()).filter(Boolean),
+  };
+  if (!payload.semantic_key || !payload.question) return toast('Semantic key and question text are required.', true);
+  try {
+    if (editingQuestionId) {
+      await postJSON(`/api/questions/${editingQuestionId}`, payload, 'PUT');
+      toast(`Question #${editingQuestionId} updated.`);
+    } else {
+      await postJSON('/api/questions', payload);
+      toast('Question added.');
+    }
+    resetQuestionForm();
+    loadQuestionMeta();
+    refreshQuestions();
+  } catch (err) { toast(err.message, true); }
+}
+
+async function deleteQuestion(id) {
+  const q = questionsCache.find(x => x.id === id);
+  if (!confirm(`Delete question #${id}?\n${q ? q.question : ''}\n\nIts aliases and keywords are deleted too.`)) return;
+  try {
+    await postJSON(`/api/questions/${id}`, undefined, 'DELETE');
+    if (editingQuestionId === id) resetQuestionForm();
+    toast('Question deleted.');
+    loadQuestionMeta();
+    refreshQuestions();
+  } catch (err) { toast(err.message, true); }
+}
+$('qSearch').addEventListener('input', () => { clearTimeout(window._qs); window._qs = setTimeout(refreshQuestions, 300); });
+$('qStatusFilter').addEventListener('change', refreshQuestions);
+$('qCategoryFilter').addEventListener('change', refreshQuestions);
+$('qSort').addEventListener('change', refreshQuestions);
+
+/* ---------- profile ---------- */
+async function loadProfile() {
+  const d = await fetchJSON('/api/config/profile');
+  $('profileJson').value = JSON.stringify(d.config, null, 2);
+  setMsg('msgProfile', '', true);
+}
+
+async function saveProfile() {
+  try {
+    const parsed = JSON.parse($('profileJson').value);
+    await postJSON('/api/config/profile', parsed, 'PUT');
+    setMsg('msgProfile', '✓ Profile saved (backup created).', true);
+    toast('Profile saved.');
+  } catch (err) {
+    setMsg('msgProfile', err instanceof SyntaxError ? `Invalid JSON: ${err.message}` : err.message, false);
+  }
+}
+
+$('appSearch').addEventListener('input', () => { clearTimeout(window._sq); window._sq = setTimeout(refreshApps, 300); });
+$('statusFilter').addEventListener('change', refreshApps);
+$('outSearch').addEventListener('input', () => { clearTimeout(window._oq); window._oq = setTimeout(refreshOutreach, 300); });
+$('outStatusFilter').addEventListener('change', refreshOutreach);
+$('logSelect').addEventListener('change', refreshLogs);
+$('errorsOnly').addEventListener('change', refreshLogs);
+
+async function tick() {
+  try {
+    await Promise.all([
+      refreshRunStatus(),
+      refreshSummary(),
+      refreshErrors(),
+      activeTab === 'apps' ? refreshApps() : Promise.resolve(),
+      activeTab === 'outreach' ? refreshOutreach() : Promise.resolve(),
+      activeTab === 'data' ? refreshQuestions() : Promise.resolve(),
+      activeTab === 'logs' ? refreshLogs() : Promise.resolve(),
+    ]);
+    $('liveDot').classList.remove('err');
+    $('lastUpdate').textContent = `live · updated ${new Date().toLocaleTimeString()}`;
+  } catch (err) {
+    $('liveDot').classList.add('err');
+    $('lastUpdate').textContent = `connection error — retrying`;
+  }
+}
+
+initLogs().then(tick);
+setInterval(tick, 3000);
+</script>
+</body>
+</html>
