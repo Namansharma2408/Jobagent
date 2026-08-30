@@ -1,109 +1,45 @@
 # Python
 __pycache__/
-*.py[cod]
-*$py.class
+*.pyc
 *.pyo
 *.pyd
 .Python
 *.egg-info/
 .eggs/
 .dist-info/
-*.egg
-MANIFEST
 
-# Virtual Environments
+# Virtual environments
 venv/
 .venv/
 env/
-.env.venv
+.env
 
-# IDE / Editor
+# IDE
 .idea/
 .vscode/
 *.swp
 *.swo
 *~
-.*.swp
-.*.swo
 
 # OS
 .DS_Store
 Thumbs.db
-.#*
+.#+*
 
-# Data & Runtime
+# Data/runtime
 data/
+logs/
 *.db
 *.sqlite3
-*.sqlite
 *.log
-*.pid
-*.lock
-*.tmp
-*.temp
 
-# Browser profiles & runtime
+# Browser profiles
 data/browser_profile/
-data/browser_context.json
-data/profiles/
-data/cache/
-data/Code Cache/
-data/IndexedDB/
-data/Local Storage/
-data/Session Storage/
-data/Cookies
-data/Cookies-journal
+*.browser-context.json
 
-# Cache & Testing
+# Cache
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
 .coverage
 htmlcov/
-.tox/
-.cache
-
-# Django / FastAPI
-db.sqlite3
-db.sqlite3-journal
-media/
-staticfiles/
-
-# Build artifacts
-build/
-dist/
-*.whl
-*.tar.gz
-*.zip
-
-# Secrets & Config
-.env
-config/profile.json
-config/search_config.json
-config/ats_config.json
-config/knowledge.json
-config/semantic_index.json
-config/answer_cache.json
-
-# Keep example configs
-!config/profile.example.json
-!config/search_config.example.json
-
-# Logs
-logs/
-*.log
-debug_dom/
-
-# Screenshots
-screenshots/
-*.png
-*.jpg
-*.jpeg
-*.gif
-*.bmp
-*.webp
-
-# Misc
-*.bak
-*.orig
-*.rej
