@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Dynamic conditional form</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 30px;
+        max-width: 900px;
+    }
+
+    .form-page {
+        display: none;
+    }
+
+    .form-page.active {
+        display: block;
+    }
+
+    .field {
+        margin-bottom: 18px;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 6px;
+        font-weight: 600;
+    }
+
+    input,
+    select,
+    textarea,
+    button {
+        font-size: 16px;
+        padding: 8px;
+    }
+
+    input,
+    select,
+    textarea {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .radio-group,
+    .checkbox-group {
+        margin-top: 8px;
+    }
+
+    .radio-group label,
+    .checkbox-group label {
+        font-weight: normal;
+        display: block;
+        margin: 6px 0;
+    }
+
+    .actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 25px;
+    }
+
+    .error {
+        color: #b00020;
+        margin-top: 6px;
+    }
+
+    .hidden {
+        display: none;
+    }
+</style>
+</head>
+
+<body>
+
+<h1>Dynamic conditional form</h1>
+
+<form id="application-form">
+
+
+<div class="form-page active">
+
+    
+<div class="field">
+    <fieldset>
+        <legend>
+            Are you legally authorized to work in India?
+            *
+        </legend>
+
+        <div
+            class="radio-group"
+            data-group="authorized"
+        >
+            
+<label for="authorized_0">
+    <input
+        id="authorized_0"
+        name="authorized"
+        value="yes"
+        type="radio"
+        required
+    >
+    Yes
+</label>
+
+<label for="authorized_1">
+    <input
+        id="authorized_1"
+        name="authorized"
+        value="no"
+        type="radio"
+        required
+    >
+    No
+</label>
+
+        </div>
+    </fieldset>
+
+    <div
+        class="error"
+        data-error-for="authorized"
+    ></div>
+</div>
+
+
+    <div
+        id="sponsorship-container"
+        class="hidden"
+    >
+
+        
+<div class="field">
+    <fieldset>
+        <legend>
+            Will you require visa sponsorship?
+            *
+        </legend>
+
+        <div
+            class="radio-group"
+            data-group="visa_sponsorship"
+        >
+            
+<label for="visa_sponsorship_0">
+    <input
+        id="visa_sponsorship_0"
+        name="visa_sponsorship"
+        value="yes"
+        type="radio"
+        required
+    >
+    Yes
+</label>
+
+<label for="visa_sponsorship_1">
+    <input
+        id="visa_sponsorship_1"
+        name="visa_sponsorship"
+        value="no"
+        type="radio"
+        required
+    >
+    No
+</label>
+
+        </div>
+    </fieldset>
+
+    <div
+        class="error"
+        data-error-for="visa_sponsorship"
+    ></div>
+</div>
+
+
+    </div>
+
+    <div
+        id="relocation-container"
+        class="hidden"
+    >
+
+        
+<div class="field">
+    <label for="relocation_location">
+        Preferred relocation location
+        
+    </label>
+
+    <select
+        id="relocation_location"
+        name="relocation_location"
+        
+    >
+        <option value="">Select...</option><option value="bangalore">Bengaluru</option><option value="delhi">Delhi</option><option value="mumbai">Mumbai</option><option value="hyderabad">Hyderabad</option>
+    </select>
+
+    <div
+        class="error"
+        data-error-for="relocation_location"
+    ></div>
+</div>
+
+
+    </div>
+
+    
+<div class="actions">
+    <button
+        type="button"
+        id="back-button"
+    >
+        Back
+    </button>
+
+    <button
+        type="button"
+        id="next-button"
+    >
+        Next
+    </button>
+
+    <button
+        type="button"
+        id="review-button"
+    >
+        Review
+    </button>
+
+    <button
+        type="button"
+        id="submit-button"
+    >
+        Submit application
+    </button>
+</div>
+
+<div id="status"></div>
+
+
+</div>
+
+
+</form>
+
+<script>
+
+let currentPage = 0;
+
+const pages = Array.from(
+    document.querySelectorAll(".form-page")
+);
+
+const nextButton = document.getElementById(
+    "next-button"
+);
+
+const backButton = document.getElementById(
+    "back-button"
+);
+
+const reviewButton = document.getElementById(
+    "review-button"
+);
+
+const submitButton = document.getElementById(
+    "submit-button"
+);
+
+const status = document.getElementById(
+    "status"
+);
+
+
+function visiblePage() {
+    return pages[currentPage];
+}
+
+
+function requiredFieldsComplete(page) {
+
+    const controls = Array.from(
+        page.querySelectorAll(
+            "input, select, textarea"
+        )
+    );
+
+    for (const control of controls) {
+
+        if (
+            !control.required ||
+            control.disabled
+        ) {
+            continue;
+        }
+
+        if (
+            control.type === "radio"
+        ) {
+
+            const group = page.querySelectorAll(
+                `input[type="radio"][name="${CSS.escape(control.name)}"]`
+            );
+
+            if (
+                !Array.from(group)
+                    .some(item => item.checked)
+            ) {
+                return false;
+            }
+
+            continue;
+        }
+
+        if (
+            control.type === "checkbox"
+        ) {
+
+            if (!control.checked) {
+                return false;
+            }
+
+            continue;
+        }
+
+        if (!control.value.trim()) {
+            return false;
+        }
+    }
+
+    return true;
+}
+
+
+function showPage(index) {
+
+    currentPage = index;
+
+    pages.forEach(
+        (page, pageIndex) => {
+            page.classList.toggle(
+                "active",
+                pageIndex === currentPage
+            );
+        }
+    );
+
+    backButton.style.display =
+        currentPage === 0
+            ? "none"
+            : "inline-block";
+
+    nextButton.style.display =
+        currentPage < pages.length - 1
+            ? "inline-block"
+            : "none";
+
+    reviewButton.style.display =
+        currentPage === pages.length - 1
+            ? "inline-block"
+            : "none";
+
+    submitButton.style.display =
+        "none";
+
+    status.textContent = "";
+}
+
+
+nextButton?.addEventListener(
+    "click",
+    (event) => {
+
+        event.preventDefault();
+
+        const page = visiblePage();
+
+        if (!requiredFieldsComplete(page)) {
+            status.textContent =
+                "Required fields are incomplete.";
+            return;
+        }
+
+        showPage(
+            currentPage + 1
+        );
+    }
+);
+
+
+backButton?.addEventListener(
+    "click",
+    (event) => {
+
+        event.preventDefault();
+
+        if (currentPage > 0) {
+            showPage(
+                currentPage - 1
+            );
+        }
+    }
+);
+
+
+reviewButton?.addEventListener(
+    "click",
+    (event) => {
+
+        event.preventDefault();
+
+        if (
+            !requiredFieldsComplete(
+                visiblePage()
+            )
+        ) {
+            status.textContent =
+                "Required fields are incomplete.";
+            return;
+        }
+
+        reviewButton.style.display =
+            "none";
+
+        submitButton.style.display =
+            "inline-block";
+
+        status.textContent =
+            "Review page ready.";
+    }
+);
+
+
+submitButton?.addEventListener(
+    "click",
+    (event) => {
+
+        event.preventDefault();
+
+        if (
+            !requiredFieldsComplete(
+                visiblePage()
+            )
+        ) {
+            status.textContent =
+                "Required fields are incomplete.";
+            return;
+        }
+
+        status.textContent =
+            "Application submitted successfully.";
+
+        document.body.dataset.submitted =
+            "true";
+    }
+);
+
+
+showPage(0);
+
+
+document
+    .querySelectorAll(
+        'input[name="authorized"]'
+    )
+    .forEach(
+        input => {
+
+            input.addEventListener(
+                "change",
+                () => {
+
+                    const container =
+                        document.getElementById(
+                            "sponsorship-container"
+                        );
+
+                    if (
+                        input.checked
+                        && input.value === "yes"
+                    ) {
+
+                        container.classList.remove(
+                            "hidden"
+                        );
+
+                        container
+                            .querySelectorAll(
+                                "input"
+                            )
+                            .forEach(
+                                item => {
+                                    item.required = true;
+                                }
+                            );
+
+                    } else {
+
+                        container.classList.add(
+                            "hidden"
+                        );
+
+                        container
+                            .querySelectorAll(
+                                "input"
+                            )
+                            .forEach(
+                                item => {
+                                    item.required = false;
+                                }
+                            );
+                    }
+                }
+            );
+
+        }
+    );
+
+
+document
+    .querySelectorAll(
+        'input[name="visa_sponsorship"]'
+    )
+    .forEach(
+        input => {
+
+            input.addEventListener(
+                "change",
+                () => {
+
+                    const relocation =
+                        document.getElementById(
+                            "relocation-container"
+                        );
+
+                    if (
+                        input.checked
+                        && input.value === "no"
+                    ) {
+
+                        relocation.classList.remove(
+                            "hidden"
+                        );
+
+                    }
+
+                }
+            );
+
+        }
+    );
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}JobAgent{% endblock %}</title>
+  <style>
+    :root {
+      --bg: #0f1420; --panel: #171e2e; --border: #2a3450;
+      --text: #e6ebf5; --muted: #8b96b3; --accent: #4f8cff;
+      --ok: #34c98e; --warn: #f0b429; --err: #ef5b69;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+           background: var(--bg); color: var(--text); }
+    a { color: var(--accent); text-decoration: none; }
+    header { display: flex; align-items: center; gap: 1.25rem; padding: 0.75rem 1.25rem;
+             background: var(--panel); border-bottom: 1px solid var(--border); }
+    header .brand { font-weight: 700; letter-spacing: 0.02em; }
+    header nav { display: flex; gap: 0.9rem; flex-wrap: wrap; }
+    header nav a { color: var(--muted); padding: 0.2rem 0.45rem; border-radius: 6px; }
+    header nav a.active, header nav a:hover { color: var(--text); background: var(--border); }
+    main { max-width: 1180px; margin: 1.25rem auto; padding: 0 1rem; }
+    section.panel { background: var(--panel); border: 1px solid var(--border);
+                    border-radius: 10px; padding: 1rem 1.15rem; margin-bottom: 1rem; }
+    h2 { margin: 0 0 0.75rem; font-size: 1.05rem; }
+    h3 { margin: 0.75rem 0 0.5rem; font-size: 0.92rem; color: var(--muted); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { text-align: left; padding: 0.42rem 0.55rem; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; }
+    tr:hover td { background: rgba(79, 140, 255, 0.06); }
+    .grid { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+    .stat { background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+            padding: 0.7rem 0.85rem; }
+    .stat .label { color: var(--muted); font-size: 0.74rem; text-transform: uppercase;
+                   letter-spacing: 0.06em; }
+    .stat .value { font-size: 1.35rem; font-weight: 700; margin-top: 0.15rem; }
+    button { background: var(--accent); color: #fff; border: 0; border-radius: 7px;
+             padding: 0.45rem 0.95rem; font-size: 0.86rem; cursor: pointer; }
+    button.secondary { background: var(--border); }
+    button.danger { background: var(--err); }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    input, select, textarea { background: var(--bg); color: var(--text); border: 1px solid var(--border);
+                              border-radius: 7px; padding: 0.42rem 0.6rem; font-size: 0.86rem; }
+    textarea { width: 100%; min-height: 90px; resize: vertical; font-family: ui-monospace, monospace; }
+    .row { display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap; margin-bottom: 0.6rem; }
+    .badge { display: inline-block; padding: 0.08rem 0.5rem; border-radius: 999px;
+             font-size: 0.72rem; border: 1px solid var(--border); }
+    .badge.applied, .badge.sent_note, .badge.sent_message, .badge.answered { color: var(--ok); border-color: var(--ok); }
+    .badge.failed, .badge.error { color: var(--err); border-color: var(--err); }
+    .badge.skipped, .badge.warning { color: var(--warn); border-color: var(--warn); }
+    pre.log { background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+              padding: 0.7rem; max-height: 420px; overflow: auto; font-size: 0.76rem;
+              line-height: 1.45; white-space: pre-wrap; word-break: break-all; }
+    .muted { color: var(--muted); }
+    .flash { position: fixed; bottom: 1rem; right: 1rem; background: var(--panel);
+             border: 1px solid var(--border); border-left: 4px solid var(--accent);
+             padding: 0.6rem 0.9rem; border-radius: 8px; display: none; z-index: 50; }
+    .bar { fill: var(--accent); }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+<header>
+  <span class="brand">JobAgent</span>
+  <nav>
+    <a href="{{ url('home') }}" class="{{ 'active' if page == 'home' }}">Overview</a>
+    <a href="/admin/" >Admin</a>
+  </nav>
+</header>
+<main>
+  {% block content %}{% endblock %}
+</main>
+<div class="flash" id="flash"></div>
+<script>
+  function flash(message) {
+    const el = document.getElementById("flash");
+    el.textContent = message;
+    el.style.display = "block";
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.style.display = "none"; }, 3500);
+  }
+  async function api(path, options = {}) {
+    const opts = { headers: { "Content-Type": "application/json" }, ...options };
+    if (opts.body && typeof opts.body !== "string") opts.body = JSON.stringify(opts.body);
+    const response = await fetch(path, opts);
+    let data = null;
+    try { data = await response.json(); } catch (_) {}
+    if (!response.ok) {
+      throw new Error((data && data.detail) || `HTTP ${response.status}`);
+    }
+    return data;
+  }
+  function esc(value) {
+    const div = document.createElement("div");
+    div.textContent = value == null ? "" : String(value);
+    return div.innerHTML;
+  }
+</script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

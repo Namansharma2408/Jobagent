@@ -1,0 +1,20 @@
+{
+  "remote_only": true,
+  "keywords": [
+    "software developer intern",
+    "frontend developer",
+    "mern developer",
+    "react developer"
+  ],
+  "location": "India",
+  "job_type": ["Full-time", "Internship"],
+  "min_salary": 1000000,
+  "easy_apply_only": false,
+  "max_pages_per_keyword": 3,
+  "max_applications_per_run": 5,
+  "auto_submit": true,
+  "allow_external_applications": true,
+  "max_agent_steps_per_job": 30,
+  "delay_min_seconds": 2,
+  "delay_max_seconds": 4
+}

@@ -214,6 +214,38 @@
   .save-msg { font-size: 12px; }
   .save-msg.ok { color: var(--green); } .save-msg.err { color: var(--red); }
 
+  /* questions (pending knowledge answers) */
+  .stale-banner {
+    background: rgba(210,153,34,.08); border: 1px solid rgba(210,153,34,.4); border-left: 3px solid var(--yellow);
+    border-radius: 8px; padding: 12px 16px; margin-bottom: 14px;
+  }
+  .stale-banner b { color: var(--yellow); font-size: 13px; }
+  .stale-banner small { display: block; color: var(--muted); font-size: 11px; margin-top: 6px; }
+  .stale-banner code {
+    background: #010409; border: 1px solid var(--border); border-radius: 4px;
+    padding: 2px 6px; font-size: 11px; opacity: .75;
+  }
+  .pending-chip-row { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+  .q-card {
+    background: #10151c; border: 1px solid var(--border); border-left: 3px solid var(--blue);
+    border-radius: 8px; padding: 14px 16px; margin-bottom: 12px;
+  }
+  .q-card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+  .q-text { font-weight: 600; font-size: 13px; word-break: break-word; }
+  .q-meta { display: flex; gap: 8px; align-items: center; white-space: nowrap; color: var(--muted); font-size: 11px; }
+  .q-reason {
+    color: var(--muted); font-size: 11px; margin-bottom: 8px;
+    max-width: 900px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .q-options { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .q-option {
+    background: #21262d; border: 1px solid var(--border); border-radius: 16px; color: var(--text);
+    padding: 5px 14px; font-size: 12px; cursor: pointer;
+  }
+  .q-option:hover { border-color: #8b949e; }
+  .q-option.selected { background: rgba(88,166,255,.18); border-color: var(--blue); color: var(--blue); font-weight: 600; }
+  .q-actions { display: flex; gap: 8px; margin-top: 10px; align-items: center; }
+
   /* toast */
   #toast {
     position: fixed; bottom: 24px; right: 24px; z-index: 100;
@@ -263,6 +295,7 @@
       <button class="tab" data-tab="settings">⚙ Settings</button>
       <button class="tab" data-tab="apps">Applications <span class="badge" id="badgeApps">0</span></button>
       <button class="tab" data-tab="outreach">Outreach <span class="badge" id="badgeOutreach">0</span></button>
+      <button class="tab" data-tab="questions">❓ Questions <span class="badge red" id="badgeQuestions">0</span></button>
       <button class="tab" data-tab="errors">Errors &amp; Issues <span class="badge red" id="badgeErrors">0</span></button>
       <button class="tab" data-tab="logs">Live Logs</button>
     </div>
@@ -510,6 +543,21 @@
       </div>
     </div>
 
+    <!-- ============ QUESTIONS (pending knowledge answers) ============ -->
+    <div id="tab-questions" style="display:none;">
+      <div class="stale-banner" id="indexStaleBanner" style="display:none;">
+        <b>Knowledge changed — rebuild semantic index recommended</b>
+        <small>Answers saved here won't be matched semantically until the index is rebuilt. Run manually when ready:
+          <code>python scripts/build_semantic_index.py</code> (never run automatically).</small>
+        <small id="indexBuiltAt"></small>
+      </div>
+      <div class="pending-chip-row">
+        <span class="chip">❓ <b id="pendingCountNum">0</b> pending</span>
+        <span id="pendingCountLabel" style="color:var(--muted);font-size:12px;"></span>
+      </div>
+      <div id="questionsList"><div class="empty-state">No pending questions.</div></div>
+    </div>
+
     <div id="tab-errors" style="display:none;">
       <div class="toolbar" id="errorSevBar"></div>
       <div id="errorsList"></div>
@@ -680,6 +728,91 @@ async function refreshOutreach() {
   } catch (err) { /* server restarting etc */ }
 }
 
+/* ---------- pending questions (knowledge unknowns) ---------- */
+let pendingQuestionsCache = [];
+let lastQuestionsSig = null;
+
+async function refreshQuestionsTab(force = false) {
+  try {
+    const [d, idx] = await Promise.all([
+      fetchJSON('/api/questions/pending?limit=300'),
+      fetchJSON('/api/questions/index/status'),
+    ]);
+    $('badgeQuestions').textContent = d.count;
+    $('pendingCountNum').textContent = d.count;
+    $('pendingCountLabel').textContent = d.count
+      ? 'most-asked first — answers are saved to config/knowledge.json for future runs'
+      : 'the bot will ask again if a form needs something new';
+
+    // semantic index freshness banner
+    $('indexStaleBanner').style.display = idx.index_stale ? '' : 'none';
+    if (idx.index_stale && idx.last_built_at) {
+      $('indexBuiltAt').textContent = `index built ${fmtTime(idx.last_built_at)} · knowledge updated ${fmtTime(idx.knowledge_updated_at)}`;
+    }
+
+    pendingQuestionsCache = d.questions;
+    const sig = JSON.stringify(d.questions.map(q => [q.key, q.asked_count, q.last_asked_at]));
+    if (!force && sig === lastQuestionsSig) return;
+    lastQuestionsSig = sig;
+
+    const box = $('questionsList');
+    // never clobber an answer the user is typing
+    if (document.activeElement && box.contains(document.activeElement)) return;
+
+    if (!d.questions.length) {
+      box.innerHTML = `<div class="empty-state">No pending questions.</div>`;
+      return;
+    }
+    box.innerHTML = d.questions.map(q => `
+      <div class="q-card" id="pq-${q.key}">
+        <div class="q-card-head">
+          <span class="q-text">${esc(q.question)}</span>
+          <span class="q-meta">
+            ${q.kind ? `<span class="chip">${esc(q.kind)}</span>` : ''}
+            <span title="last asked ${fmtTime(q.last_asked_at)}">asked ×${q.asked_count}</span>
+          </span>
+        </div>
+        ${q.reason ? `<div class="q-reason" title="${esc(q.reason)}">why unresolved: ${esc(q.reason)}</div>` : ''}
+        ${q.options && q.options.length ? `<div class="q-options">${q.options.map(o => `
+          <button type="button" class="q-option" data-value="${esc(o)}" onclick="pickOption('${q.key}', this.dataset.value)">${esc(o)}</button>`).join('')}</div>` : ''}
+        <textarea class="form-input" id="pq-answer-${q.key}" rows="2"
+          placeholder="Your answer…${q.suggested_answer ? ` (suggested: ${esc(q.suggested_answer)})` : ''}">${esc(q.suggested_answer || '')}</textarea>
+        <div class="q-actions">
+          <button class="btn primary small" onclick="savePendingAnswer('${q.key}')">💾 Save answer</button>
+          <button class="btn danger small" onclick="dismissPendingQuestion('${q.key}')">Skip</button>
+        </div>
+      </div>`).join('');
+  } catch (err) { /* server restarting etc */ }
+}
+
+function pickOption(key, value) {
+  const ta = $(`pq-answer-${key}`);
+  if (ta) ta.value = value;
+  document.querySelectorAll(`#pq-${key} .q-option`).forEach(b =>
+    b.classList.toggle('selected', b.dataset.value === value));
+}
+
+async function savePendingAnswer(key) {
+  const q = pendingQuestionsCache.find(x => x.key === key);
+  const answer = ($(`pq-answer-${key}`)?.value || '').trim();
+  if (!answer) return toast('Enter an answer first.', true);
+  try {
+    await postJSON('/api/questions/answer', { key, question: q ? q.question : null, answer });
+    toast('Answer saved — future runs will fill this automatically.');
+    await refreshQuestionsTab(true);
+  } catch (err) { toast(err.message, true); }
+}
+
+async function dismissPendingQuestion(key) {
+  const q = pendingQuestionsCache.find(x => x.key === key);
+  if (!confirm(`Skip this question?\n${q ? q.question : key}\n\nIt will be marked dismissed (its history is kept).`)) return;
+  try {
+    await postJSON(`/api/questions/pending/${encodeURIComponent(key)}`, undefined, 'DELETE');
+    toast('Question skipped.');
+    await refreshQuestionsTab(true);
+  } catch (err) { toast(err.message, true); }
+}
+
 /* ---------- errors ---------- */
 async function refreshErrors() {
   const d = await fetchJSON('/api/errors?limit=100');
@@ -738,12 +871,13 @@ document.querySelectorAll('.tab').forEach(btn => {
     document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
     activeTab = btn.dataset.tab;
-    ['apps','errors','logs','run','settings','data','outreach'].forEach(t => $(`tab-${t}`).style.display = t === activeTab ? '' : 'none');
+    ['apps','errors','logs','run','settings','data','outreach','questions'].forEach(t => $(`tab-${t}`).style.display = t === activeTab ? '' : 'none');
     if (activeTab === 'logs') refreshLogs();
     if (activeTab === 'run') refreshRunStatus();
     if (activeTab === 'data') { loadQuestionMeta(); refreshQuestions(); }
     if (activeTab === 'settings') loadSettingsSection(document.querySelector('.subtab.active').dataset.subtab);
     if (activeTab === 'outreach') refreshOutreach();
+    if (activeTab === 'questions') refreshQuestionsTab(true);
   });
 });
 let toastTimer = null;
@@ -1276,6 +1410,7 @@ async function tick() {
       activeTab === 'outreach' ? refreshOutreach() : Promise.resolve(),
       activeTab === 'data' ? refreshQuestions() : Promise.resolve(),
       activeTab === 'logs' ? refreshLogs() : Promise.resolve(),
+      activeTab === 'questions' ? refreshQuestionsTab() : Promise.resolve(),
     ]);
     $('liveDot').classList.remove('err');
     $('lastUpdate').textContent = `live · updated ${new Date().toLocaleTimeString()}`;
@@ -1285,7 +1420,7 @@ async function tick() {
   }
 }
 
-initLogs().then(tick);
+initLogs().then(() => { tick(); refreshQuestionsTab(); });
 setInterval(tick, 3000);
 </script>
 </body>

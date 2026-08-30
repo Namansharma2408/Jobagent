@@ -12,6 +12,8 @@ from collections import Counter, defaultdict
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
@@ -23,15 +25,44 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from core.database import Question, QuestionAlias, QuestionKeyword, get_session
+from apps.knowledge.db import (
+    Question,
+    QuestionAlias,
+    QuestionKeyword,
+    engine,
+    ensure_fts,
+    get_session,
+)
+from apps.knowledge.store import KnowledgeStore
 
 APPLIED_LOG = ROOT / "data" / "applied_jobs.json"
 OUTREACH_LOG = ROOT / "data" / "outreach_log.json"
 LOGS_DIR = ROOT / "logs"
 CONFIG_DIR = ROOT / "config"
+KNOWLEDGE_PATH = CONFIG_DIR / "knowledge.json"
+SEMANTIC_INDEX_PATH = CONFIG_DIR / "semantic_index.json"
 BACKUP_DIR = CONFIG_DIR / "backups"
 
-app = FastAPI(title="Jobagent Dashboard", version="1.0.0")
+
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    # Rebuild the external-content FTS5 question index so retrieval is
+    # in sync with the questions table. Never fatal: a failure here must
+    # not take the whole dashboard down.
+    try:
+        created = ensure_fts(engine)
+        print(
+            f"[dashboard] fts index {'created' if created else 'refreshed'}"
+        )
+    except Exception as exc:
+        print(
+            f"[dashboard] fts bootstrap skipped: "
+            f"{type(exc).__name__}: {exc}"
+        )
+    yield
+
+
+app = FastAPI(title="Jobagent Dashboard", version="1.0.0", lifespan=lifespan)
 
 AVAILABLE_BOARDS = ["linkedin", "glassdoor", "indeed", "wellfound", "ats"]
 
@@ -92,6 +123,14 @@ class KnowledgeEntry(BaseModel):
     key: str
     question: str
     answer: str
+
+
+class PendingQuestionAnswer(BaseModel):
+    key: str | None = None
+    question: str | None = None
+    answer: str
+    kind: str | None = None
+    options: list[str] = []
 
 
 class QuestionUpsert(BaseModel):
@@ -472,6 +511,278 @@ def delete_knowledge(key: str = Query(...)):
     del answers[key]
     data["updated_at"] = datetime.now(timezone.utc).isoformat()
     return _write_json_config("knowledge.json", data)
+
+
+# ============================================================
+# Pending questions (knowledge.json unknowns / placeholder answers)
+# ============================================================
+
+
+def _load_knowledge_document() -> dict:
+    """Tolerant loader — unlike _read_json_config it tolerates a missing file."""
+    if not KNOWLEDGE_PATH.exists():
+        return {}
+    try:
+        return json.loads(KNOWLEDGE_PATH.read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        return {}
+
+
+def _atomic_write_knowledge(data: dict) -> None:
+    # mirrors the tmp+replace pattern used by KnowledgeStore._save()
+    tmp = KNOWLEDGE_PATH.with_suffix(KNOWLEDGE_PATH.suffix + ".tmp")
+    tmp.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    tmp.replace(KNOWLEDGE_PATH)
+
+
+def _normalized_question(text: str) -> str:
+    return " ".join(str(text or "").lower().split())
+
+
+def _resolved_answer_keys(data: dict) -> tuple[set[str], set[str]]:
+    """Canonical keys + normalized question texts that already have usable answers."""
+    keys: set[str] = set()
+    texts: set[str] = set()
+    for key, entry in data.get("answers", {}).items():
+        if not isinstance(entry, dict):
+            continue
+        status = str(entry.get("answer_status") or "").lower()
+        if status == "dismissed":
+            continue
+        if not str(entry.get("answer") or "").strip() or status == "unanswered":
+            continue
+        keys.add(key)
+        text = _normalized_question(entry.get("question") or key)
+        if text:
+            texts.add(text)
+    return keys, texts
+
+
+def _pending_question_items(data: dict) -> list[dict]:
+    """
+    Aggregate unresolved questions from knowledge.json.
+
+    Sources merged under their canonical key:
+      - unknown_questions[] recorded by the form engine at runtime
+        (authoritative for ask counts / options / kind)
+      - answers[] placeholder entries (empty answer or answer_status
+        == 'unanswered') that have no unknown record
+
+    Items whose question already resolves against a real answer
+    (by key or normalized question text) are excluded.
+    """
+    resolved_keys, resolved_texts = _resolved_answer_keys(data)
+
+    def _metadata_of(entry: dict) -> dict:
+        metadata = entry.get("metadata")
+        return metadata if isinstance(metadata, dict) else {}
+
+    items: dict[str, dict] = {}
+
+    # runtime-recorded unknown questions first (they carry counters)
+    for key, entry in data.get("unknown_questions", {}).items():
+        if not isinstance(entry, dict):
+            continue
+        if str(entry.get("status") or "needs_resolution").lower() == "dismissed":
+            continue
+        question = str(entry.get("question") or key).strip()
+        normalized = _normalized_question(question)
+        if key in resolved_keys or (normalized and normalized in resolved_texts):
+            continue
+        try:
+            times_seen = int(float(entry.get("times_seen", 0) or 0))
+        except (TypeError, ValueError):
+            times_seen = 0
+        metadata = _metadata_of(entry)
+        items[key] = {
+            "key": key,
+            "question": question.split("|")[0].strip() or key,
+            "kind": metadata.get("kind"),
+            "options": [str(o) for o in metadata.get("options") or []],
+            "asked_count": times_seen,
+            "last_asked_at": entry.get("last_seen"),
+            "suggested_answer": str(entry.get("suggested_answer") or "").strip(),
+            "reason": str(metadata.get("reason") or "").strip() or None,
+            "sources": ["unknown_question"],
+        }
+
+    # placeholder answers without an unknown record
+    for key, entry in data.get("answers", {}).items():
+        if not isinstance(entry, dict) or key in items:
+            continue
+        status = str(entry.get("answer_status") or "").lower()
+        if status == "dismissed" or key in resolved_keys:
+            continue
+        question = str(entry.get("question") or key).strip()
+        normalized = _normalized_question(question)
+        if normalized and normalized in resolved_texts:
+            continue
+        metadata = _metadata_of(entry)
+        items[key] = {
+            "key": key,
+            "question": question.split("|")[0].strip() or key,
+            "kind": metadata.get("kind"),
+            "options": [str(o) for o in metadata.get("options") or []],
+            "asked_count": 0,
+            "last_asked_at": entry.get("updated_at"),
+            "suggested_answer": "",
+            "reason": None,
+            "sources": ["knowledge_answer"],
+        }
+
+    return sorted(
+        list(items.values()),
+        key=lambda i: (-i["asked_count"], str(i.get("last_asked_at") or ""), i["key"]),
+    )
+
+
+@app.get("/api/questions/pending")
+def pending_questions(limit: int = Query(200, ge=1, le=1000)):
+    data = _load_knowledge_document()
+    items = _pending_question_items(data)
+    return {
+        "count": len(items),
+        "questions": items[:limit],
+        "knowledge_updated_at": data.get("updated_at"),
+    }
+
+
+def _finalize_answered_entry(canonical: str, preserved: dict) -> dict | None:
+    """
+    KnowledgeStore.save() owns the on-disk format; this only stamps the
+    dashboard bookkeeping fields (answer_status + preserved semantic
+    enrichment from any prior entry) onto the freshly saved entry.
+    """
+    data = _load_knowledge_document()
+    entry = data.get("answers", {}).get(canonical)
+    if not isinstance(entry, dict):
+        return None
+    entry["answer_status"] = "answered"
+    entry.setdefault("semantic_key", canonical)
+    for field, value in preserved.items():
+        entry.setdefault(field, value)
+    data["updated_at"] = datetime.now(timezone.utc).isoformat()
+    _atomic_write_knowledge(data)
+    return entry
+
+
+@app.post("/api/questions/answer")
+def answer_pending_question(item: PendingQuestionAnswer):
+    answer = item.answer.strip()
+    if not answer:
+        raise HTTPException(status_code=400, detail="answer must not be empty")
+    key = (item.key or "").strip()
+    question = (item.question or "").strip()
+    if not key and not question:
+        raise HTTPException(status_code=400, detail="provide either 'key' or 'question'")
+
+    data = _load_knowledge_document()
+    answers = data.get("answers", {}) if isinstance(data.get("answers"), dict) else {}
+    unknowns = data.get("unknown_questions", {}) if isinstance(data.get("unknown_questions"), dict) else {}
+
+    entry = answers.get(key) if key else None
+    if not isinstance(entry, dict):
+        entry = None
+    if entry is None and question:
+        needle = _normalized_question(question)
+        entry = next(
+            (c for c in answers.values() if isinstance(c, dict) and _normalized_question(c.get("question") or "") == needle),
+            None,
+        )
+
+    unknown_entry = unknowns.get(key) if key else None
+    if not isinstance(unknown_entry, dict):
+        unknown_entry = None
+    if unknown_entry is None and question:
+        needle = _normalized_question(question)
+        unknown_entry = next(
+            (c for c in unknowns.values() if isinstance(c, dict) and _normalized_question(c.get("question") or "") == needle),
+            None,
+        )
+
+    if entry is not None:
+        question = str(entry.get("question") or question or key).strip()
+    elif unknown_entry is not None:
+        question = str(unknown_entry.get("question") or question or key).strip()
+    if not question:
+        raise HTTPException(status_code=404, detail="pending question not found; provide 'key' or 'question'")
+
+    metadata: dict = {}
+    if isinstance(unknown_entry, dict) and isinstance(unknown_entry.get("metadata"), dict):
+        metadata.update(unknown_entry["metadata"])
+    metadata.pop("reason", None)
+    if item.kind:
+        metadata["kind"] = item.kind
+    if item.options:
+        metadata["options"] = item.options
+
+    # save() rewrites the entry wholesale — keep semantic enrichment
+    preserved = {f: entry[f] for f in ("semantic_key", "semantic_terms") if isinstance(entry, dict) and entry.get(f)}
+
+    store = KnowledgeStore(KNOWLEDGE_PATH)
+    store.save(question, answer, source="user", confidence=1.0, metadata=metadata)
+
+    canonical = store.canonical(question)
+    final = _finalize_answered_entry(canonical, preserved)
+    if final is None:
+        raise HTTPException(status_code=500, detail=f"knowledge entry missing after save: {canonical}")
+    return {"saved": True, "key": canonical, "entry": final}
+
+
+@app.delete("/api/questions/pending/{key}")
+def dismiss_pending_question(key: str):
+    """Dismiss without deleting history: mark status 'dismissed' in place."""
+    data = _load_knowledge_document()
+    changed = False
+
+    unknowns = data.get("unknown_questions")
+    if not isinstance(unknowns, dict):
+        unknowns = {}
+        data["unknown_questions"] = unknowns
+    unknown_entry = unknowns.get(key)
+    if isinstance(unknown_entry, dict) and str(unknown_entry.get("status") or "").lower() != "dismissed":
+        unknown_entry["status"] = "dismissed"
+        unknown_entry["dismissed_at"] = datetime.now(timezone.utc).isoformat()
+        changed = True
+
+    answers = data.get("answers")
+    if not isinstance(answers, dict):
+        answers = {}
+        data["answers"] = answers
+    answer_entry = answers.get(key)
+    if isinstance(answer_entry, dict) and not str(answer_entry.get("answer") or "").strip():
+        answer_entry["answer_status"] = "dismissed"
+        changed = True
+
+    if not changed:
+        raise HTTPException(status_code=404, detail=f"pending question not found: {key}")
+    data["updated_at"] = datetime.now(timezone.utc).isoformat()
+    _atomic_write_knowledge(data)
+    return {"dismissed": True, "key": key}
+
+
+@app.get("/api/questions/index/status")
+def questions_index_status():
+    """Compare config/knowledge.json freshness against the semantic index artifact."""
+    knowledge_mtime = KNOWLEDGE_PATH.stat().st_mtime if KNOWLEDGE_PATH.exists() else None
+    index_mtime = SEMANTIC_INDEX_PATH.stat().st_mtime if SEMANTIC_INDEX_PATH.exists() else None
+
+    def _iso(ts: float | None) -> str | None:
+        return datetime.fromtimestamp(ts, tz=timezone.utc).isoformat() if ts else None
+
+    if knowledge_mtime is None:
+        index_stale = False
+    elif index_mtime is None:
+        index_stale = True
+    else:
+        index_stale = knowledge_mtime > index_mtime
+
+    return {
+        "index_exists": index_mtime is not None,
+        "index_stale": index_stale,
+        "last_built_at": _iso(index_mtime),
+        "knowledge_updated_at": _iso(knowledge_mtime),
+    }
 
 
 # ============================================================

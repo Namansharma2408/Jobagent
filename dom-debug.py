@@ -4,8 +4,8 @@ import argparse
 import json
 from pathlib import Path
 
-from core.auth import LinkedInAuth
-from core.dom import compact_snapshot, observe
+from apps.authagent.auth import LinkedInAuth
+from apps.browser.dom import compact_snapshot, observe
 
 
 OUT = Path("debug_dom")

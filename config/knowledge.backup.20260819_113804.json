@@ -1,0 +1,3775 @@
+{
+  "version": "2.0",
+  "updated_at": "2026-08-18T00:00:00+05:30",
+  "answers": {
+    "full_name": {
+      "canonical": "full_name",
+      "question": "What is your full name?",
+      "answer": "Naman Sharma",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "full_name",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "full_name",
+        "full name",
+        "What is your full name?",
+        "complete name",
+        "legal name",
+        "applicant name",
+        "candidate name"
+      ]
+    },
+    "first_name": {
+      "canonical": "first_name",
+      "question": "What is your first name? | Related wording: first name; first-name; given name; given-name; firstname; first; forename; fore name; personal name; candidate first name",
+      "answer": "Naman",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "first_name",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "first_name",
+        "first name",
+        "What is your first name?",
+        "first-name",
+        "given name",
+        "given-name",
+        "firstname",
+        "first",
+        "forename",
+        "fore name",
+        "personal name",
+        "candidate first name"
+      ]
+    },
+    "last_name": {
+      "canonical": "last_name",
+      "question": "What is your last name? | Related wording: last name; last-name; family name; family-name; surname; lastname; last; family; candidate last name; applicant last name",
+      "answer": "Sharma",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "last_name",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "last_name",
+        "last name",
+        "What is your last name?",
+        "last-name",
+        "family name",
+        "family-name",
+        "surname",
+        "lastname",
+        "last",
+        "family",
+        "candidate last name",
+        "applicant last name"
+      ]
+    },
+    "preferred_name": {
+      "canonical": "preferred_name",
+      "question": "What name do you go by?",
+      "answer": "Naman",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "preferred_name",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "preferred_name",
+        "preferred name",
+        "What name do you go by?",
+        "name you go by",
+        "nickname"
+      ]
+    },
+    "email": {
+      "canonical": "email",
+      "question": "What is your email address? | Related wording: email; e-mail; email address; e-mail address; email id; e-mail id; mail id; mail address; electronic mail; contact email",
+      "answer": "namansharma.techwork@gmail.com",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "email",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "email",
+        "What is your email address?",
+        "e-mail",
+        "email address",
+        "e-mail address",
+        "email id",
+        "e-mail id",
+        "mail id",
+        "mail address",
+        "electronic mail",
+        "contact email"
+      ]
+    },
+    "phone_country_code": {
+      "canonical": "phone_country_code",
+      "question": "What is your phone country code? | Related wording: phone country code; country code; phone country; mobile country code; mobile phone country code; telephone country code; telephone code; country calling code; calling code; international dialing code",
+      "answer": "+91",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "phone_country_code",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "phone_country_code",
+        "phone country code",
+        "What is your phone country code?",
+        "country code",
+        "phone country",
+        "mobile country code",
+        "mobile phone country code",
+        "telephone country code",
+        "telephone code",
+        "country calling code",
+        "calling code",
+        "international dialing code"
+      ]
+    },
+    "phone": {
+      "canonical": "phone",
+      "question": "What is your phone number? | Related wording: phone; phone number; phone no; phone no.; telephone; telephone number; telephone no; telephone no.; mobile; mobile number",
+      "answer": "8708450013",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "phone",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "phone",
+        "What is your phone number?",
+        "phone number",
+        "phone no",
+        "phone no.",
+        "telephone",
+        "telephone number",
+        "telephone no",
+        "telephone no.",
+        "mobile",
+        "mobile number"
+      ]
+    },
+    "country": {
+      "canonical": "country",
+      "question": "What country do you live in? | Related wording: country; country/region; country or region; country of residence; current country; present country; residing country; country of citizenship; citizenship country; country of domicile",
+      "answer": "India",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "country",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "country",
+        "What country do you live in?",
+        "country/region",
+        "country or region",
+        "country of residence",
+        "current country",
+        "present country",
+        "residing country",
+        "country of citizenship",
+        "citizenship country",
+        "country of domicile"
+      ]
+    },
+    "nationality": {
+      "canonical": "nationality",
+      "question": "What is your nationality?",
+      "answer": "Indian",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "nationality",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "nationality",
+        "What is your nationality?",
+        "citizenship nationality"
+      ]
+    },
+    "city": {
+      "canonical": "city",
+      "question": "What city are you currently located in? | Related wording: city; current city; present city; residing city; resident city; city of residence; current location city; present location city; home city; native city",
+      "answer": "Bhilai",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "city",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "city",
+        "What city are you currently located in?",
+        "current city",
+        "present city",
+        "residing city",
+        "resident city",
+        "city of residence",
+        "current location city",
+        "present location city",
+        "home city",
+        "native city"
+      ]
+    },
+    "state": {
+      "canonical": "state",
+      "question": "What state are you currently located in? | Related wording: state; state/province; state or province; province; region; state of residence; current state; present state; residential state",
+      "answer": "Chhattisgarh",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "state",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "state",
+        "What state are you currently located in?",
+        "state/province",
+        "state or province",
+        "province",
+        "region",
+        "state of residence",
+        "current state",
+        "present state",
+        "residential state"
+      ]
+    },
+    "location": {
+      "canonical": "location",
+      "question": "Where are you currently located?",
+      "answer": "Bhilai, Chhattisgarh, India",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "location",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "location",
+        "Where are you currently located?",
+        "current location",
+        "where are you located",
+        "place of residence"
+      ]
+    },
+    "permanent_address": {
+      "canonical": "permanent_address",
+      "question": "What is your permanent address?",
+      "answer": "54/3 Chotta Bazar, Thanesar, Kurukshetra, Haryana, India",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "permanent_address",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "permanent_address",
+        "permanent address",
+        "What is your permanent address?"
+      ]
+    },
+    "current_address_full": {
+      "canonical": "current_address_full",
+      "question": "What is your current full residential address?",
+      "answer": "54/3 Chotta Bazar, Thanesar, Kurukshetra, Haryana, India",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "current_address_full",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "current_address_full",
+        "current address full",
+        "What is your current full residential address?"
+      ]
+    },
+    "pin_code": {
+      "canonical": "pin_code",
+      "question": "What is your PIN/ZIP code?",
+      "answer": "136118",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "pin_code",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "pin_code",
+        "pin code",
+        "What is your PIN/ZIP code?"
+      ]
+    },
+    "linkedin": {
+      "canonical": "linkedin",
+      "question": "What is your LinkedIn URL? | Related wording: linkedin; linkedin profile; linkedin url; linkedin profile url; linkedin link; linkedin address; linkedin profile link; linkedin username; linkedin handle; professional profile",
+      "answer": "https://www.linkedin.com/in/naman-sharma-3b40b83a7/",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "linkedin",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "linkedin",
+        "What is your LinkedIn URL?",
+        "linkedin profile",
+        "linkedin url",
+        "linkedin profile url",
+        "linkedin link",
+        "linkedin address",
+        "linkedin profile link",
+        "linkedin username",
+        "linkedin handle",
+        "professional profile"
+      ]
+    },
+    "github": {
+      "canonical": "github",
+      "question": "What is your GitHub URL? | Related wording: github; github profile; github url; github profile url; github link; github address; github profile link; github username; github handle; github account",
+      "answer": "https://github.com/Namansharma2408",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "github",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "github",
+        "What is your GitHub URL?",
+        "github profile",
+        "github url",
+        "github profile url",
+        "github link",
+        "github address",
+        "github profile link",
+        "github username",
+        "github handle",
+        "github account"
+      ]
+    },
+    "portfolio_url": {
+      "canonical": "portfolio_url",
+      "question": "What is your portfolio website URL?",
+      "answer": "https://namansharma2408.github.io/my-portfolio/",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "portfolio_url",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "portfolio_url",
+        "portfolio url",
+        "What is your portfolio website URL?",
+        "portfolio",
+        "portfolio website",
+        "personal portfolio"
+      ]
+    },
+    "leetcode_profile": {
+      "canonical": "leetcode_profile",
+      "question": "What is your LeetCode profile URL?",
+      "answer": "https://leetcode.com/u/sharmanaman4002/",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "leetcode_profile",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "leetcode_profile",
+        "leetcode profile",
+        "What is your LeetCode profile URL?"
+      ]
+    },
+    "codeforces_profile": {
+      "canonical": "codeforces_profile",
+      "question": "What is your Codeforces profile URL?",
+      "answer": "nil",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "codeforces_profile",
+      "answer_status": "unanswered",
+      "semantic_terms": [
+        "codeforces_profile",
+        "codeforces profile",
+        "What is your Codeforces profile URL?"
+      ]
+    },
+    "codechef_profile": {
+      "canonical": "codechef_profile",
+      "question": "What is your CodeChef profile URL?",
+      "answer": "nil",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "codechef_profile",
+      "answer_status": "unanswered",
+      "semantic_terms": [
+        "codechef_profile",
+        "codechef profile",
+        "What is your CodeChef profile URL?"
+      ]
+    },
+    "hackerrank_profile": {
+      "canonical": "hackerrank_profile",
+      "question": "What is your HackerRank profile URL?",
+      "answer": "nil",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "hackerrank_profile",
+      "answer_status": "unanswered",
+      "semantic_terms": [
+        "hackerrank_profile",
+        "hackerrank profile",
+        "What is your HackerRank profile URL?"
+      ]
+    },
+    "stackoverflow_profile": {
+      "canonical": "stackoverflow_profile",
+      "question": "What is your Stack Overflow profile URL?",
+      "answer": "nil",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "stackoverflow_profile",
+      "answer_status": "unanswered",
+      "semantic_terms": [
+        "stackoverflow_profile",
+        "stackoverflow profile",
+        "What is your Stack Overflow profile URL?"
+      ]
+    },
+    "twitter_handle": {
+      "canonical": "twitter_handle",
+      "question": "What is your Twitter/X handle?",
+      "answer": "nil",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "twitter_handle",
+      "answer_status": "unanswered",
+      "semantic_terms": [
+        "twitter_handle",
+        "twitter handle",
+        "What is your Twitter/X handle?"
+      ]
+    },
+    "resume_path": {
+      "canonical": "resume_path",
+      "question": "Upload your resume | Related wording: resume; resume/cv; cv; curriculum vitae; upload resume; upload cv; attach resume; attach cv; resume document; cv document",
+      "answer": "config/resume.pdf",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "resume_path",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "resume_path",
+        "resume path",
+        "Upload your resume",
+        "resume",
+        "resume/cv",
+        "cv",
+        "curriculum vitae",
+        "upload resume",
+        "upload cv",
+        "attach resume",
+        "attach cv",
+        "resume document",
+        "cv document"
+      ]
+    },
+    "resume_link": {
+      "canonical": "resume_link",
+      "question": "What is your resume URL?",
+      "answer": "https://drive.google.com/drive/folders/1q663OHx6imARpnkwkcoPnXqXfGx74ab2?usp=drive_link",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "resume_link",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "resume_link",
+        "resume link",
+        "What is your resume URL?",
+        "resume url",
+        "cv link",
+        "cv url"
+      ]
+    },
+    "university": {
+      "canonical": "university",
+      "question": "What university do you attend? | Related wording: university; university name; college; college name; institution; institution name; educational institution; school; school name; college/university",
+      "answer": "Indian Institute of Technology (IIT), Bhilai",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "university",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "university",
+        "What university do you attend?",
+        "university name",
+        "college",
+        "college name",
+        "institution",
+        "institution name",
+        "educational institution",
+        "school",
+        "school name",
+        "college/university"
+      ]
+    },
+    "degree": {
+      "canonical": "degree",
+      "question": "What degree are you pursuing? | Related wording: degree; degree name; qualification; educational qualification; highest qualification; highest educational qualification; academic qualification; qualification type; education level; level of education",
+      "answer": "Bachelor of Technology",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "degree",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "degree",
+        "What degree are you pursuing?",
+        "degree name",
+        "qualification",
+        "educational qualification",
+        "highest qualification",
+        "highest educational qualification",
+        "academic qualification",
+        "qualification type",
+        "education level",
+        "level of education",
+        "degree type"
+      ]
+    },
+    "field_of_study": {
+      "canonical": "field_of_study",
+      "question": "What is your field of study?",
+      "answer": "Computer Science and Engineering",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "field_of_study",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "field_of_study",
+        "field of study",
+        "What is your field of study?",
+        "major",
+        "specialization",
+        "academic discipline",
+        "subject"
+      ]
+    },
+    "education": {
+      "canonical": "education",
+      "question": "What is your education?",
+      "answer": "B.Tech in Computer Science and Engineering",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "education",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "education",
+        "What is your education?"
+      ]
+    },
+    "university_location": {
+      "canonical": "university_location",
+      "question": "Where is your university located?",
+      "answer": "Bhilai, Chhattisgarh, India",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "university_location",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "university_location",
+        "university location",
+        "Where is your university located?"
+      ]
+    },
+    "degree_start": {
+      "canonical": "degree_start",
+      "question": "When did you start your degree?",
+      "answer": "August 2023",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "degree_start",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "degree_start",
+        "degree start",
+        "When did you start your degree?"
+      ]
+    },
+    "graduation_date": {
+      "canonical": "graduation_date",
+      "question": "When do you expect to graduate? | Related wording: graduation date; expected graduation date; when will you graduate; when do you graduate; degree completion date",
+      "answer": "May 2027",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "graduation_date",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "graduation_date",
+        "graduation date",
+        "When do you expect to graduate?",
+        "expected graduation date",
+        "when will you graduate",
+        "when do you graduate",
+        "degree completion date"
+      ]
+    },
+    "graduation_year": {
+      "canonical": "graduation_year",
+      "question": "What is your expected graduation year? | Related wording: graduation year; graduating year; expected graduation; expected graduation year; graduation date; expected graduation date; completion year; expected completion year; degree completion date; degree completion year",
+      "answer": "2027",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "graduation_year",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "graduation_year",
+        "graduation year",
+        "What is your expected graduation year?",
+        "graduating year",
+        "expected graduation",
+        "expected graduation year",
+        "graduation date",
+        "expected graduation date",
+        "completion year",
+        "expected completion year",
+        "degree completion date",
+        "degree completion year",
+        "batch year"
+      ]
+    },
+    "cgpa": {
+      "canonical": "cgpa",
+      "question": "What is your current CGPA? | Related wording: cgpa; cgpa score; cumulative gpa; cumulative grade point average; grade point average; gpa; academic score; academic percentage; overall gpa; overall cgpa",
+      "answer": "7.46",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "cgpa",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "cgpa",
+        "What is your current CGPA?",
+        "cgpa score",
+        "cumulative gpa",
+        "cumulative grade point average",
+        "grade point average",
+        "gpa",
+        "academic score",
+        "academic percentage",
+        "overall gpa",
+        "overall cgpa"
+      ]
+    },
+    "tenth_percentage": {
+      "canonical": "tenth_percentage",
+      "question": "What was your 10th grade percentage/CGPA?",
+      "answer": "89%",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "tenth_percentage",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "tenth_percentage",
+        "tenth percentage",
+        "What was your 10th grade percentage/CGPA?"
+      ]
+    },
+    "tenth_board": {
+      "canonical": "tenth_board",
+      "question": "What was your 10th grade board?",
+      "answer": "Haryana Board of School Education (HBSE)",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "tenth_board",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "tenth_board",
+        "tenth board",
+        "What was your 10th grade board?"
+      ]
+    },
+    "tenth_school": {
+      "canonical": "tenth_school",
+      "question": "Which school did you attend for 10th grade?",
+      "answer": "Guru Nanak senior secondary school, Thanesar, Kurukshetra, Haryana, India",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "tenth_school",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "tenth_school",
+        "tenth school",
+        "Which school did you attend for 10th grade?"
+      ]
+    },
+    "twelfth_percentage": {
+      "canonical": "twelfth_percentage",
+      "question": "What was your 12th grade percentage/CGPA?",
+      "answer": "91.4%",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "twelfth_percentage",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "twelfth_percentage",
+        "twelfth percentage",
+        "What was your 12th grade percentage/CGPA?"
+      ]
+    },
+    "twelfth_board": {
+      "canonical": "twelfth_board",
+      "question": "What was your 12th grade board?",
+      "answer": "Central board of secondary education (CBSE)",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "twelfth_board",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "twelfth_board",
+        "twelfth board",
+        "What was your 12th grade board?"
+      ]
+    },
+    "twelfth_school": {
+      "canonical": "twelfth_school",
+      "question": "Which school did you attend for 12th grade?",
+      "answer": "University senior secondary school, Kurukshetra University, Kurukshetra, Haryana, India",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "twelfth_school",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "twelfth_school",
+        "twelfth school",
+        "Which school did you attend for 12th grade?"
+      ]
+    },
+    "academic_backlogs": {
+      "canonical": "academic_backlogs",
+      "question": "Do you have any active academic backlogs?",
+      "answer": "No",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "academic_backlogs",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "academic_backlogs",
+        "academic backlogs",
+        "Do you have any active academic backlogs?"
+      ]
+    },
+    "academic_gap_years": {
+      "canonical": "academic_gap_years",
+      "question": "Do you have any gap years in your education?",
+      "answer": "Yes, 1 year",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "academic_gap_years",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "academic_gap_years",
+        "academic gap years",
+        "Do you have any gap years in your education?"
+      ]
+    },
+    "certifications": {
+      "canonical": "certifications",
+      "question": "What certifications do you hold?",
+      "answer": "No",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "certifications",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "certifications",
+        "What certifications do you hold?"
+      ]
+    },
+    "minor_specialization": {
+      "canonical": "minor_specialization",
+      "question": "Do you have a minor or specialization?",
+      "answer": "No",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "minor_specialization",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "minor_specialization",
+        "minor specialization",
+        "Do you have a minor or specialization?"
+      ]
+    },
+    "current_role": {
+      "canonical": "current_role",
+      "question": "What is your current job title? | Related wording: current job title; current role; present role; current position; job title",
+      "answer": "None",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "current_role",
+      "answer_status": "unanswered",
+      "semantic_terms": [
+        "current_role",
+        "current role",
+        "What is your current job title?",
+        "current job title",
+        "present role",
+        "current position",
+        "job title",
+        "current job",
+        "current title"
+      ]
+    },
+    "current_job_title_exact": {
+      "canonical": "current_job_title_exact",
+      "question": "What is your exact current job title? | Related wording: exact current job title; current job title; current designation; current position",
+      "answer": "None",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "current_job_title_exact",
+      "answer_status": "unanswered",
+      "semantic_terms": [
+        "current_job_title_exact",
+        "current job title exact",
+        "What is your exact current job title?",
+        "exact current job title",
+        "current job title",
+        "current designation",
+        "current position"
+      ]
+    },
+    "current_company": {
+      "canonical": "current_company",
+      "question": "What company do you currently work for? | Related wording: current company; current employer; present company; present employer; current organization; current organisation; present organization; present organisation; employer; organization",
+      "answer": "None",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "current_company",
+      "answer_status": "unanswered",
+      "semantic_terms": [
+        "current_company",
+        "current company",
+        "What company do you currently work for?",
+        "current employer",
+        "present company",
+        "present employer",
+        "current organization",
+        "current organisation",
+        "present organization",
+        "present organisation",
+        "employer",
+        "organization"
+      ]
+    },
+    "current_role_start": {
+      "canonical": "current_role_start",
+      "question": "When did you start your current role?",
+      "answer": "None",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "current_role_start",
+      "answer_status": "unanswered",
+      "semantic_terms": [
+        "current_role_start",
+        "current role start",
+        "When did you start your current role?"
+      ]
+    },
+    "employment_type_current": {
+      "canonical": "employment_type_current",
+      "question": "What is your current employment type?",
+      "answer": "None",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "employment_type_current",
+      "answer_status": "unanswered",
+      "semantic_terms": [
+        "employment_type_current",
+        "employment type current",
+        "What is your current employment type?"
+      ]
+    },
+    "current_work_arrangement": {
+      "canonical": "current_work_arrangement",
+      "question": "What is your current work arrangement?",
+      "answer": "None",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "current_work_arrangement",
+      "answer_status": "unanswered",
+      "semantic_terms": [
+        "current_work_arrangement",
+        "current work arrangement",
+        "What is your current work arrangement?"
+      ]
+    },
+    "currently_employed": {
+      "canonical": "currently_employed",
+      "question": "Are you currently employed?",
+      "answer": "No",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "currently_employed",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "currently_employed",
+        "currently employed",
+        "Are you currently employed?",
+        "employed now",
+        "current employment",
+        "working currently"
+      ]
+    },
+    "experience_years": {
+      "canonical": "experience_years",
+      "question": "How many years of professional experience do you have? | Related wording: years of experience; years experience; experience in years; total experience; total years experience; total years of experience; overall experience; overall years of experience; professional experience; professional experience in years",
+      "answer": "1",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "experience_years",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "experience_years",
+        "experience years",
+        "How many years of professional experience do you have?",
+        "years of experience",
+        "years experience",
+        "experience in years",
+        "total experience",
+        "total years experience",
+        "total years of experience",
+        "overall experience",
+        "overall years of experience",
+        "professional experience",
+        "professional experience in years",
+        "years of professional experience"
+      ]
+    },
+    "software_development_intern_experience": {
+      "canonical": "software_development_intern_experience",
+      "question": "Do you have software development internship experience?",
+      "answer": "Yes",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "software_development_intern_experience",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "software_development_intern_experience",
+        "software development intern experience",
+        "Do you have software development internship experience?",
+        "experience with software development intern",
+        "experience in software development intern",
+        "years of software development intern experience",
+        "years using software development intern",
+        "how long have you used software development intern",
+        "how many years software development intern"
+      ]
+    },
+    "intern_company": {
+      "canonical": "intern_company",
+      "question": "Where did you complete your software development internship?",
+      "answer": "IBITF IIT Bhilai",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "intern_company",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "intern_company",
+        "intern company",
+        "Where did you complete your software development internship?",
+        "internship company",
+        "internship organization",
+        "where did you intern",
+        "intern employer"
+      ]
+    },
+    "intern_dates": {
+      "canonical": "intern_dates",
+      "question": "What were the dates of your internship?",
+      "answer": "June 2025 to October 2025",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "intern_dates",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "intern_dates",
+        "intern dates",
+        "What were the dates of your internship?",
+        "internship dates",
+        "internship duration",
+        "internship period",
+        "when was your internship"
+      ]
+    },
+    "intern_focus": {
+      "canonical": "intern_focus",
+      "question": "What was the focus of your internship?",
+      "answer": "Our project was to develop a college management system for IIT Bhilai, which included features like student and faculty management, course management,attendance management, health functionality, mess system and administrative functionalities, all integrated into a web application.",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "intern_focus",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "intern_focus",
+        "intern focus",
+        "What was the focus of your internship?",
+        "internship work",
+        "internship project",
+        "internship responsibilities",
+        "internship focus"
+      ]
+    },
+    "freelance_experience": {
+      "canonical": "freelance_experience",
+      "question": "Do you have freelance experience?",
+      "answer": "Yes",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "freelance_experience",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "freelance_experience",
+        "freelance experience",
+        "Do you have freelance experience?",
+        "experience with freelance",
+        "experience in freelance",
+        "years of freelance experience",
+        "years using freelance",
+        "how long have you used freelance",
+        "how many years freelance"
+      ]
+    },
+    "freelance_start": {
+      "canonical": "freelance_start",
+      "question": "When did you start freelancing?",
+      "answer": "August 2025",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "freelance_start",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "freelance_start",
+        "freelance start",
+        "When did you start freelancing?"
+      ]
+    },
+    "freelance_status": {
+      "canonical": "freelance_status",
+      "question": "What is your current freelance status?",
+      "answer": "Not doing now",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "freelance_status",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "freelance_status",
+        "freelance status",
+        "What is your current freelance status?"
+      ]
+    },
+    "work_history_entries": {
+      "canonical": "work_history_entries",
+      "question": "List your complete work history.",
+      "answer": "Software Developer — Ecera Systems — July 2026 – August 2026: Architecting and delivering a production-ready Learning Management System (LMS) and job-seeking platform serving real-world users; engineering scalable application features, REST APIs, and robust backend workflows focused on high availability, security, and low latency. Software Development Intern — Indian Institute of Technology Bhilai — May 2025–October 2025: Built a microservices-based campus platform automating attendance, mess operations, payments, and assignments for 2,000+ internal users; developed scalable frontend interfaces using React.js and Tailwind CSS alongside secure backend services with FastAPI and PostgreSQL. Freelance Full-Stack Developer — Self-Employed — August 2025–Present: Engineered and deployed high-performance, responsive production web applications using Next.js and Tailwind CSS. Live deployments include rngsolutions.ca, ganapathygroup.org, floorvana-flooring, swami-vivekanand-lib, and Garg Optics.",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "work_history_entries",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "work_history_entries",
+        "work history entries",
+        "List your complete work history."
+      ]
+    },
+    "programming_languages": {
+      "canonical": "programming_languages",
+      "question": "What programming languages do you know?",
+      "answer": "C++, Python, JavaScript, TypeScript, SQL",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "programming_languages",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "programming_languages",
+        "programming languages",
+        "What programming languages do you know?",
+        "coding languages",
+        "languages known",
+        "languages you use"
+      ]
+    },
+    "c++_experience": {
+      "canonical": "c++_experience",
+      "question": "Describe your C++ experience. | Related wording: c++ experience; c++ experience; experience with c++; years of c++ experience; years using c++",
+      "answer": "I have 3 years of experience with C++. I started programming in C++ during my first year of college and have since solved more than 1,000 algorithmic and competitive programming problems using it. C++ has been one of my primary languages for developing strong foundations in data structures, algorithms, and problem solving.",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "c++_experience",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "c++_experience",
+        "c++ experience",
+        "Describe your C++ experience.",
+        "experience with c++",
+        "years of c++ experience",
+        "years using c++",
+        "experience in c++",
+        "how long have you used c++",
+        "how many years c++"
+      ]
+    },
+    "python_experience": {
+      "canonical": "python_experience",
+      "question": "Describe your Python experience.",
+      "answer": "I have used Python extensively to build multiple projects, including projects during my software development internship, my Inter IIT problem statement, and several other personal and technical projects. I have used Python for backend development, automation, AI/ML-related work, RAG systems, and other application development tasks.",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_terms": [
+        "python_experience",
+        "python experience",
+        "Describe your Python experience.",
+        "experience with python",
+        "experience in python",
+        "years of python experience",
+        "years using python",
+        "how long have you used python",
+        "how many years python"
+      ]
+    },
+    "javascript_experience": {
+      "canonical": "javascript_experience",
+      "question": "Describe your JavaScript experience. | Related wording: javascript experience; JavaScript experience; JS experience; experience with JavaScript; years of JavaScript experience; years using JavaScript; how long have you used JavaScript",
+      "answer": "I have 2 years of experience with JavaScript and have built dozens of projects using JavaScript and its various frameworks and ecosystems, including React, Express, Next.js, and others.",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "javascript_experience",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "javascript_experience",
+        "javascript experience",
+        "Describe your JavaScript experience.",
+        "JS experience",
+        "experience with JavaScript",
+        "years of JavaScript experience",
+        "years using JavaScript",
+        "how long have you used JavaScript",
+        "experience in javascript",
+        "how many years javascript"
+      ]
+    },
+    "typescript_experience": {
+      "canonical": "typescript_experience",
+      "question": "Describe your TypeScript experience. | Related wording: TypeScript experience; TS experience; experience with TypeScript; years of TypeScript experience; years using TypeScript; how long have you used TypeScript",
+      "answer": "I have around 2 years of experience with TypeScript, at a similar level to my JavaScript experience. I have built projects using both languages, and I particularly value TypeScript for the additional type safety and functionality it provides on top of JavaScript.",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "typescript_experience",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "typescript_experience",
+        "typescript experience",
+        "Describe your TypeScript experience.",
+        "TS experience",
+        "experience with TypeScript",
+        "years of TypeScript experience",
+        "years using TypeScript",
+        "how long have you used TypeScript",
+        "experience in typescript",
+        "how many years typescript"
+      ]
+    },
+    "sql_experience": {
+      "canonical": "sql_experience",
+      "question": "Describe your SQL experience. | Related wording: SQL experience; experience with SQL; years of SQL experience; years using SQL; how long have you used SQL; database query experience",
+      "answer": "I have over 1 year of experience using SQL across multiple projects. I have used SQL for database design, querying, data management, and application development.",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "sql_experience",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "sql_experience",
+        "sql experience",
+        "Describe your SQL experience.",
+        "experience with SQL",
+        "years of SQL experience",
+        "years using SQL",
+        "how long have you used SQL",
+        "database query experience",
+        "experience in sql",
+        "how many years sql"
+      ]
+    },
+    "frontend_backend_technologies": {
+      "canonical": "frontend_backend_technologies",
+      "question": "What frontend and backend technologies do you use? | Related wording: frontend technologies; backend technologies; full-stack technologies; technology stack; tech stack",
+      "answer": "React, Next.js, Node.js, Django, FastAPI, and REST APIs.",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "frontend_backend_technologies",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "frontend_backend_technologies",
+        "frontend backend technologies",
+        "What frontend and backend technologies do you use?",
+        "frontend technologies",
+        "backend technologies",
+        "full-stack technologies",
+        "technology stack",
+        "tech stack"
+      ]
+    },
+    "react_experience": {
+      "canonical": "react_experience",
+      "question": "Describe your React experience. | Related wording: React experience; experience with React; years of React experience; years using React; how long have you used React",
+      "answer": "I have around 1.5 years of experience with React and have built dozens of projects using it. Working with React has given me strong experience in building component-based, responsive, and interactive web applications.",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "react_experience",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "react_experience",
+        "react experience",
+        "Describe your React experience.",
+        "experience with React",
+        "years of React experience",
+        "years using React",
+        "how long have you used React",
+        "experience in react",
+        "how many years react"
+      ]
+    },
+    "nextjs_experience": {
+      "canonical": "nextjs_experience",
+      "question": "Describe your Next.js experience. | Related wording: Next.js experience; NextJS experience; experience with Next.js; years of Next.js experience; years using Next.js; how long have you used Next.js",
+      "answer": "I have 1 year of experience with Next.js and have used it to build modern, production-oriented web applications.",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "nextjs_experience",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "nextjs_experience",
+        "nextjs experience",
+        "Describe your Next.js experience.",
+        "Next.js experience",
+        "experience with Next.js",
+        "years of Next.js experience",
+        "years using Next.js",
+        "how long have you used Next.js",
+        "experience with nextjs",
+        "experience in nextjs",
+        "years of nextjs experience",
+        "years using nextjs",
+        "how long have you used nextjs",
+        "how many years nextjs"
+      ]
+    },
+    "mern_experience": {
+      "canonical": "mern_experience",
+      "question": "Describe your MERN experience. | Related wording: MERN experience; MERN stack experience; experience with MERN; years of MERN experience; MongoDB Express React Node experience",
+      "answer": "I have 1 year of experience working with the MERN stack and have used MongoDB, Express, React, and Node.js to build full-stack web applications.",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "mern_experience",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "mern_experience",
+        "mern experience",
+        "Describe your MERN experience.",
+        "MERN stack experience",
+        "experience with MERN",
+        "years of MERN experience",
+        "MongoDB Express React Node experience",
+        "experience in mern",
+        "years using mern",
+        "how long have you used mern",
+        "how many years mern"
+      ]
+    },
+    "fastapi_experience": {
+      "canonical": "fastapi_experience",
+      "question": "Describe your FastAPI experience. | Related wording: FastAPI experience; experience with FastAPI; years of FastAPI experience; years using FastAPI; how long have you used FastAPI",
+      "answer": "I have around 1 year of experience with FastAPI and have used it to build backend services and REST APIs.",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "fastapi_experience",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "fastapi_experience",
+        "fastapi experience",
+        "Describe your FastAPI experience.",
+        "experience with FastAPI",
+        "years of FastAPI experience",
+        "years using FastAPI",
+        "how long have you used FastAPI",
+        "experience in fastapi",
+        "how many years fastapi"
+      ]
+    },
+    "django_experience": {
+      "canonical": "django_experience",
+      "question": "Describe your Django experience. | Related wording: Django experience; experience with Django; years of Django experience; years using Django; how long have you used Django",
+      "answer": "I have around 6 months of experience with Django and have used it for backend development and building web application APIs.",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "django_experience",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "django_experience",
+        "django experience",
+        "Describe your Django experience.",
+        "experience with Django",
+        "years of Django experience",
+        "years using Django",
+        "how long have you used Django",
+        "experience in django",
+        "how many years django"
+      ]
+    },
+    "rest_api_experience": {
+      "canonical": "rest_api_experience",
+      "question": "Describe your REST API experience. | Related wording: REST API experience; RESTful API experience; API development experience; experience building REST APIs; years of REST API experience",
+      "answer": "I have around 2 years of experience developing and working with REST APIs across multiple full-stack and backend projects.",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "rest_api_experience",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "rest_api_experience",
+        "rest api experience",
+        "Describe your REST API experience.",
+        "RESTful API experience",
+        "API development experience",
+        "experience building REST APIs",
+        "years of REST API experience",
+        "experience with rest api",
+        "experience in rest api",
+        "years using rest api",
+        "how long have you used rest api",
+        "how many years rest api"
+      ]
+    },
+    "tailwind_css_experience": {
+      "canonical": "tailwind_css_experience",
+      "question": "Describe your Tailwind CSS experience. | Related wording: Tailwind experience; Tailwind CSS experience; experience with Tailwind CSS; years of Tailwind experience; years using Tailwind CSS",
+      "answer": "I have around 2 years of experience with Tailwind CSS and have used it extensively to build responsive and modern user interfaces.",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "tailwind_css_experience",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "tailwind_css_experience",
+        "tailwind css experience",
+        "Describe your Tailwind CSS experience.",
+        "Tailwind experience",
+        "experience with Tailwind CSS",
+        "years of Tailwind experience",
+        "years using Tailwind CSS",
+        "experience in tailwind css",
+        "years of tailwind css experience",
+        "how long have you used tailwind css",
+        "how many years tailwind css"
+      ]
+    },
+    "framer_motion_experience": {
+      "canonical": "framer_motion_experience",
+      "question": "Describe your Framer Motion experience. | Related wording: Framer Motion experience; experience with Framer Motion; years of Framer Motion experience; years using Framer Motion",
+      "answer": "I have around 1 year of experience with Framer Motion and have used it to create animations and interactive user interfaces.",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "framer_motion_experience",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "framer_motion_experience",
+        "framer motion experience",
+        "Describe your Framer Motion experience.",
+        "experience with Framer Motion",
+        "years of Framer Motion experience",
+        "years using Framer Motion",
+        "experience in framer motion",
+        "how long have you used framer motion",
+        "how many years framer motion"
+      ]
+    },
+    "gsap_experience": {
+      "canonical": "gsap_experience",
+      "question": "Describe your GSAP experience. | Related wording: GSAP experience; experience with GSAP; years of GSAP experience; years using GSAP; GreenSock experience",
+      "answer": "I have around 1 year of experience with GSAP and have used it for animations and interactive web experiences.",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "gsap_experience",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "gsap_experience",
+        "gsap experience",
+        "Describe your GSAP experience.",
+        "experience with GSAP",
+        "years of GSAP experience",
+        "years using GSAP",
+        "GreenSock experience",
+        "experience in gsap",
+        "how long have you used gsap",
+        "how many years gsap"
+      ]
+    },
+    "ai_ml_technologies": {
+      "canonical": "ai_ml_technologies",
+      "question": "What AI/ML technologies do you use? | Related wording: AI technologies; machine learning technologies; AI stack; ML stack; artificial intelligence experience",
+      "answer": "Python, LangChain, Ollama, RAG, vector embeddings, hybrid retrieval, and multi-agent systems.",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "ai_ml_technologies",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "ai_ml_technologies",
+        "ai ml technologies",
+        "What AI/ML technologies do you use?",
+        "AI technologies",
+        "machine learning technologies",
+        "AI stack",
+        "ML stack",
+        "artificial intelligence experience"
+      ]
+    },
+    "rag_experience": {
+      "canonical": "rag_experience",
+      "question": "Describe your RAG experience. | Related wording: RAG experience; retrieval augmented generation experience; retrieval-augmented generation; experience building RAG systems; years of RAG experience",
+      "answer": "I have around 6 months of experience working with Retrieval-Augmented Generation (RAG) systems, including retrieval pipelines, vector embeddings, and hybrid retrieval.",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "rag_experience",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "rag_experience",
+        "rag experience",
+        "Describe your RAG experience.",
+        "retrieval augmented generation experience",
+        "retrieval-augmented generation",
+        "experience building RAG systems",
+        "years of RAG experience",
+        "experience with rag",
+        "experience in rag",
+        "years using rag",
+        "how long have you used rag",
+        "how many years rag"
+      ]
+    },
+    "multi_agent_experience": {
+      "canonical": "multi_agent_experience",
+      "question": "Describe your multi-agent experience. | Related wording: multi-agent experience; multi agent systems; multi-agent systems experience; AI agents experience; agentic AI experience",
+      "answer": "I have around 6 months of experience working with multi-agent systems and agent-based AI workflows.",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "multi_agent_experience",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "multi_agent_experience",
+        "multi agent experience",
+        "Describe your multi-agent experience.",
+        "multi-agent experience",
+        "multi agent systems",
+        "multi-agent systems experience",
+        "AI agents experience",
+        "agentic AI experience",
+        "experience with multi agent",
+        "experience in multi agent",
+        "years of multi agent experience",
+        "years using multi agent",
+        "how long have you used multi agent",
+        "how many years multi agent"
+      ]
+    },
+    "langchain_experience": {
+      "canonical": "langchain_experience",
+      "question": "Describe your LangChain experience. | Related wording: LangChain experience; experience with LangChain; years of LangChain experience; years using LangChain",
+      "answer": "I have around 6 months of experience working with LangChain and have used it for building AI and RAG-based applications.",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "langchain_experience",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "langchain_experience",
+        "langchain experience",
+        "Describe your LangChain experience.",
+        "experience with LangChain",
+        "years of LangChain experience",
+        "years using LangChain",
+        "experience in langchain",
+        "how long have you used langchain",
+        "how many years langchain"
+      ]
+    },
+    "applied_ml_experience": {
+      "canonical": "applied_ml_experience",
+      "question": "Describe your applied machine learning experience. | Related wording: applied ML experience; machine learning experience; practical machine learning experience; ML project experience; applied AI experience",
+      "answer": "I have around 6 months of experience working on applied machine learning and AI-related projects.",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "applied_ml_experience",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "applied_ml_experience",
+        "applied ml experience",
+        "Describe your applied machine learning experience.",
+        "machine learning experience",
+        "practical machine learning experience",
+        "ML project experience",
+        "applied AI experience",
+        "experience with applied ml",
+        "experience in applied ml",
+        "years of applied ml experience",
+        "years using applied ml",
+        "how long have you used applied ml",
+        "how many years applied ml"
+      ]
+    },
+    "ollama_experience": {
+      "canonical": "ollama_experience",
+      "question": "Describe your Ollama experience. | Related wording: Ollama experience; experience with Ollama; local LLM experience; local model serving; running LLMs locally",
+      "answer": "I have around 2 years of experience working with Ollama and local LLM deployments.",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "ollama_experience",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "ollama_experience",
+        "ollama experience",
+        "Describe your Ollama experience.",
+        "experience with Ollama",
+        "local LLM experience",
+        "local model serving",
+        "running LLMs locally",
+        "experience in ollama",
+        "years of ollama experience",
+        "years using ollama",
+        "how long have you used ollama",
+        "how many years ollama"
+      ]
+    },
+    "databases_infrastructure": {
+      "canonical": "databases_infrastructure",
+      "question": "What databases and infrastructure technologies do you use? | Related wording: databases; infrastructure technologies; database stack; infrastructure stack; backend infrastructure",
+      "answer": "PostgreSQL, MongoDB, Redis, Neo4j, Docker, and Linux.",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "databases_infrastructure",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "databases_infrastructure",
+        "databases infrastructure",
+        "What databases and infrastructure technologies do you use?",
+        "databases",
+        "infrastructure technologies",
+        "database stack",
+        "infrastructure stack",
+        "backend infrastructure"
+      ]
+    },
+    "postgresql_experience": {
+      "canonical": "postgresql_experience",
+      "question": "Describe your PostgreSQL experience. | Related wording: PostgreSQL experience; Postgres experience; experience with PostgreSQL; years of PostgreSQL experience; years using PostgreSQL",
+      "answer": "I have around 1 year of experience with PostgreSQL and have used it across multiple backend and full-stack projects.",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "postgresql_experience",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "postgresql_experience",
+        "postgresql experience",
+        "Describe your PostgreSQL experience.",
+        "Postgres experience",
+        "experience with PostgreSQL",
+        "years of PostgreSQL experience",
+        "years using PostgreSQL",
+        "experience in postgresql",
+        "how long have you used postgresql",
+        "how many years postgresql"
+      ]
+    },
+    "mongodb_experience": {
+      "canonical": "mongodb_experience",
+      "question": "Describe your MongoDB experience. | Related wording: MongoDB experience; Mongo experience; experience with MongoDB; years of MongoDB experience; years using MongoDB",
+      "answer": "I have around 2 years of experience with MongoDB and have used it across multiple full-stack and backend projects.",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "mongodb_experience",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "mongodb_experience",
+        "mongodb experience",
+        "Describe your MongoDB experience.",
+        "Mongo experience",
+        "experience with MongoDB",
+        "years of MongoDB experience",
+        "years using MongoDB",
+        "experience in mongodb",
+        "how long have you used mongodb",
+        "how many years mongodb"
+      ]
+    },
+    "redis_experience": {
+      "canonical": "redis_experience",
+      "question": "Describe your Redis experience. | Related wording: Redis experience; experience with Redis; years of Redis experience; years using Redis; caching experience",
+      "answer": "I have around 1 year of experience with Redis and have used it for caching and backend application infrastructure.",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "redis_experience",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "redis_experience",
+        "redis experience",
+        "Describe your Redis experience.",
+        "experience with Redis",
+        "years of Redis experience",
+        "years using Redis",
+        "caching experience",
+        "experience in redis",
+        "how long have you used redis",
+        "how many years redis"
+      ]
+    },
+    "neo4j_experience": {
+      "canonical": "neo4j_experience",
+      "question": "Describe your Neo4j experience. | Related wording: Neo4j experience; graph database experience; experience with Neo4j; years of Neo4j experience; graph database",
+      "answer": "I have around 6 months of experience with Neo4j and graph database technologies.",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "neo4j_experience",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "neo4j_experience",
+        "neo4j experience",
+        "Describe your Neo4j experience.",
+        "graph database experience",
+        "experience with Neo4j",
+        "years of Neo4j experience",
+        "graph database",
+        "experience in neo4j",
+        "years using neo4j",
+        "how long have you used neo4j",
+        "how many years neo4j"
+      ]
+    },
+    "docker_experience": {
+      "canonical": "docker_experience",
+      "question": "Describe your Docker experience. | Related wording: Docker experience; containerization experience; experience with Docker; years of Docker experience; years using Docker",
+      "answer": "I have around 1 year of experience with Docker and have used it for containerizing and deploying applications.",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "docker_experience",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "docker_experience",
+        "docker experience",
+        "Describe your Docker experience.",
+        "containerization experience",
+        "experience with Docker",
+        "years of Docker experience",
+        "years using Docker",
+        "experience in docker",
+        "how long have you used docker",
+        "how many years docker"
+      ]
+    },
+    "linux_experience": {
+      "canonical": "linux_experience",
+      "question": "Describe your Linux experience. | Related wording: Linux experience; Linux development experience; experience with Linux; years of Linux experience; years using Linux",
+      "answer": "I have around 3 years of experience working with Linux and use it extensively for software development, development environments, system administration, and deployment workflows.",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "linux_experience",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "linux_experience",
+        "linux experience",
+        "Describe your Linux experience.",
+        "Linux development experience",
+        "experience with Linux",
+        "years of Linux experience",
+        "years using Linux",
+        "experience in linux",
+        "how long have you used linux",
+        "how many years linux"
+      ]
+    },
+    "computer_science_concepts": {
+      "canonical": "computer_science_concepts",
+      "question": "What computer science concepts are you comfortable with?",
+      "answer": "Data Structures and Algorithms, Object-Oriented Programming, Functional Programming, System Design, Distributed Systems, Database Systems, Networking, Operating Systems",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "computer_science_concepts",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "computer_science_concepts",
+        "computer science concepts",
+        "What computer science concepts are you comfortable with?"
+      ]
+    },
+    "dsa_experience": {
+      "canonical": "dsa_experience",
+      "question": "Describe your Data Structures and Algorithms experience.",
+      "answer": "Solved 600+ algorithmic problems.",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "dsa_experience",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "dsa_experience",
+        "dsa experience",
+        "Describe your Data Structures and Algorithms experience.",
+        "experience with dsa",
+        "experience in dsa",
+        "years of dsa experience",
+        "years using dsa",
+        "how long have you used dsa",
+        "how many years dsa"
+      ]
+    },
+    "algorithmic_problems_solved": {
+      "canonical": "algorithmic_problems_solved",
+      "question": "How many algorithmic problems have you solved?",
+      "answer": "600+",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "algorithmic_problems_solved",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "algorithmic_problems_solved",
+        "algorithmic problems solved",
+        "How many algorithmic problems have you solved?",
+        "algorithmic problems",
+        "coding problems solved",
+        "problems solved",
+        "competitive programming problems"
+      ]
+    },
+    "leetcode_streak": {
+      "canonical": "leetcode_streak",
+      "question": "What is your longest LeetCode streak?",
+      "answer": "31 days",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "leetcode_streak",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "leetcode_streak",
+        "leetcode streak",
+        "What is your longest LeetCode streak?"
+      ]
+    },
+    "system_design_experience": {
+      "canonical": "system_design_experience",
+      "question": "Describe your system design experience.",
+      "answer": "",
+      "source": "profile",
+      "confidence": 0.0,
+      "semantic_key": "system_design_experience",
+      "answer_status": "unanswered",
+      "semantic_terms": [
+        "system_design_experience",
+        "system design experience",
+        "Describe your system design experience.",
+        "experience with system design",
+        "experience in system design",
+        "years of system design experience",
+        "years using system design",
+        "how long have you used system design",
+        "how many years system design"
+      ]
+    },
+    "distributed_systems_experience": {
+      "canonical": "distributed_systems_experience",
+      "question": "Describe your distributed systems experience.",
+      "answer": "",
+      "source": "profile",
+      "confidence": 0.0,
+      "semantic_key": "distributed_systems_experience",
+      "answer_status": "unanswered",
+      "semantic_terms": [
+        "distributed_systems_experience",
+        "distributed systems experience",
+        "Describe your distributed systems experience.",
+        "experience with distributed systems",
+        "experience in distributed systems",
+        "years of distributed systems experience",
+        "years using distributed systems",
+        "how long have you used distributed systems",
+        "how many years distributed systems"
+      ]
+    },
+    "cuda_hpc_experience": {
+      "canonical": "cuda_hpc_experience",
+      "question": "Describe your CUDA/HPC experience.",
+      "answer": "",
+      "source": "profile",
+      "confidence": 0.0,
+      "semantic_key": "cuda_hpc_experience",
+      "answer_status": "unanswered",
+      "semantic_terms": [
+        "cuda_hpc_experience",
+        "cuda hpc experience",
+        "Describe your CUDA/HPC experience.",
+        "experience with cuda hpc",
+        "experience in cuda hpc",
+        "years of cuda hpc experience",
+        "years using cuda hpc",
+        "how long have you used cuda hpc",
+        "how many years cuda hpc"
+      ]
+    },
+    "cryptography_achievement": {
+      "canonical": "cryptography_achievement",
+      "question": "Describe your cryptography achievement.",
+      "answer": "Bronze Medal in the Trustathon Cryptography Hackathon at IIT Bhilai in 2025.",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "cryptography_achievement",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "cryptography_achievement",
+        "cryptography achievement",
+        "Describe your cryptography achievement."
+      ]
+    },
+    "inter_iit_representation": {
+      "canonical": "inter_iit_representation",
+      "question": "Have you represented your institute at Inter IIT?",
+      "answer": "Yes. Represented IIT Bhilai at the Inter IIT Tech Meet in mathematics.",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "inter_iit_representation",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "inter_iit_representation",
+        "inter iit representation",
+        "Have you represented your institute at Inter IIT?"
+      ]
+    },
+    "current_lms_project": {
+      "canonical": "current_lms_project",
+      "question": "Describe your LMS project.",
+      "answer": "",
+      "source": "profile",
+      "confidence": 0.0,
+      "semantic_key": "current_lms_project",
+      "answer_status": "unanswered",
+      "semantic_terms": [
+        "current_lms_project",
+        "current lms project",
+        "Describe your LMS project."
+      ]
+    },
+    "campus_platform": {
+      "canonical": "campus_platform",
+      "question": "Describe your campus platform project.",
+      "answer": "",
+      "source": "profile",
+      "confidence": 0.0,
+      "semantic_key": "campus_platform",
+      "answer_status": "unanswered",
+      "semantic_terms": [
+        "campus_platform",
+        "campus platform",
+        "Describe your campus platform project."
+      ]
+    },
+    "causal_ai_project": {
+      "canonical": "causal_ai_project",
+      "question": "Describe your Causal AI project.",
+      "answer": "A Causal AI multi-agent RAG system focused on evidence-grounded retrieval and multi-step verification.",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "causal_ai_project",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "causal_ai_project",
+        "causal ai project",
+        "Describe your Causal AI project."
+      ]
+    },
+    "causal_ai_stack": {
+      "canonical": "causal_ai_stack",
+      "question": "What technologies did you use for your Causal AI project?",
+      "answer": "Python, LangChain, Neo4j, MongoDB, Ollama, BM25, vector embeddings and hybrid retrieval.",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "causal_ai_stack",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "causal_ai_stack",
+        "causal ai stack",
+        "What technologies did you use for your Causal AI project?"
+      ]
+    },
+    "causal_ai_retrieval": {
+      "canonical": "causal_ai_retrieval",
+      "question": "How does your Causal AI retrieval system work?",
+      "answer": "This is a multiagent RAG system that uses a combination of BM25 and vector embeddings for hybrid retrieval. It retrieves evidence from multiple sources, verifies it through multi-step reasoning, and constructs a causal graph to ensure the information is accurate and relevant.",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "causal_ai_retrieval",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "causal_ai_retrieval",
+        "causal ai retrieval",
+        "How does your Causal AI retrieval system work?"
+      ]
+    },
+    "brom_project": {
+      "canonical": "brom_project",
+      "question": "Describe the Brom project.",
+      "answer": "Brom is a management mobile application for tasks, expenses, financial statements, notes and related personal management workflows.",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "brom_project",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "brom_project",
+        "brom project",
+        "Describe the Brom project."
+      ]
+    },
+    "brom_stack": {
+      "canonical": "brom_stack",
+      "question": "What technologies did you use for Brom?",
+      "answer": "Expo React Native, TypeScript, Django, Django REST Framework, PostgreSQL, Zustand and SQLite.",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "brom_stack",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "brom_stack",
+        "brom stack",
+        "What technologies did you use for Brom?"
+      ]
+    },
+    "brom_payments": {
+      "canonical": "brom_payments",
+      "question": "Does Brom include payment functionality?",
+      "answer": "No",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "brom_payments",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "brom_payments",
+        "brom payments",
+        "Does Brom include payment functionality?"
+      ]
+    },
+    "leadership_roles": {
+      "canonical": "leadership_roles",
+      "question": "Describe your leadership experience.",
+      "answer": "Cultural Council administration, Decor Executive Lead, Student Mentor, and Technical Head of Drishya.",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "leadership_roles",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "leadership_roles",
+        "leadership roles",
+        "Describe your leadership experience."
+      ]
+    },
+    "cultural_council_admin": {
+      "canonical": "cultural_council_admin",
+      "question": "Have you worked in cultural council administration?",
+      "answer": "Yes",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "cultural_council_admin",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "cultural_council_admin",
+        "cultural council admin",
+        "Have you worked in cultural council administration?"
+      ]
+    },
+    "decor_lead": {
+      "canonical": "decor_lead",
+      "question": "Have you led decor activities?",
+      "answer": "Yes",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "decor_lead",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "decor_lead",
+        "decor lead",
+        "Have you led decor activities?"
+      ]
+    },
+    "student_mentor": {
+      "canonical": "student_mentor",
+      "question": "Have you worked as a student mentor?",
+      "answer": "Yes",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "student_mentor",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "student_mentor",
+        "student mentor",
+        "Have you worked as a student mentor?"
+      ]
+    },
+    "drishya_technical_head": {
+      "canonical": "drishya_technical_head",
+      "question": "Have you been Technical Head of Drishya?",
+      "answer": "Yes",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "drishya_technical_head",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "drishya_technical_head",
+        "drishya technical head",
+        "Have you been Technical Head of Drishya?"
+      ]
+    },
+    "preferred_job_titles": {
+      "canonical": "preferred_job_titles",
+      "question": "What job titles are you interested in?",
+      "answer": "Software Developer",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "preferred_job_titles",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "preferred_job_titles",
+        "preferred job titles",
+        "What job titles are you interested in?"
+      ]
+    },
+    "desired_job_title": {
+      "canonical": "desired_job_title",
+      "question": "What job title are you applying for?",
+      "answer": "Software Developer",
+      "source": "dynamic",
+      "confidence": 1.0,
+      "semantic_key": "desired_job_title",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "desired_job_title",
+        "desired job title",
+        "What job title are you applying for?"
+      ]
+    },
+    "preferred_industry": {
+      "canonical": "preferred_industry",
+      "question": "What industry do you prefer to work in?",
+      "answer": "IT",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "preferred_industry",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "preferred_industry",
+        "preferred industry",
+        "What industry do you prefer to work in?"
+      ]
+    },
+    "company_size_preference": {
+      "canonical": "company_size_preference",
+      "question": "Do you prefer startups, mid-size, or large companies?",
+      "answer": "any",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "company_size_preference",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "company_size_preference",
+        "company size preference",
+        "Do you prefer startups, mid-size, or large companies?"
+      ]
+    },
+    "preferred_team_department": {
+      "canonical": "preferred_team_department",
+      "question": "What team or department would you prefer to work in?",
+      "answer": "Software Engineering",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "preferred_team_department",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "preferred_team_department",
+        "preferred team department",
+        "What team or department would you prefer to work in?"
+      ]
+    },
+    "remote_work": {
+      "canonical": "remote_work",
+      "question": "Are you willing to work remotely? | Related wording: remote work; work remotely; remote position; remote role; work from home; working remotely; remote opportunity; remote job; remote employment; hybrid work",
+      "answer": "Yes",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "remote_work",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "remote_work",
+        "remote work",
+        "Are you willing to work remotely?",
+        "work remotely",
+        "remote position",
+        "remote role",
+        "work from home",
+        "working remotely",
+        "remote opportunity",
+        "remote job",
+        "remote employment",
+        "hybrid work"
+      ]
+    },
+    "onsite_work": {
+      "canonical": "onsite_work",
+      "question": "Are you willing to work onsite? | Related wording: onsite work; on-site work; work onsite; work on site; office based work",
+      "answer": "No",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "onsite_work",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "onsite_work",
+        "onsite work",
+        "Are you willing to work onsite?",
+        "on-site work",
+        "work onsite",
+        "work on site",
+        "office based work",
+        "office based",
+        "work in office"
+      ]
+    },
+    "hybrid_work": {
+      "canonical": "hybrid_work",
+      "question": "Are you willing to work in a hybrid arrangement? | Related wording: hybrid work; hybrid arrangement; hybrid role; office and remote",
+      "answer": "No",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "hybrid_work",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "hybrid_work",
+        "hybrid work",
+        "Are you willing to work in a hybrid arrangement?",
+        "hybrid arrangement",
+        "hybrid role",
+        "office and remote"
+      ]
+    },
+    "remote_interviews": {
+      "canonical": "remote_interviews",
+      "question": "Are you available for remote interviews?",
+      "answer": "Yes",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "remote_interviews",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "remote_interviews",
+        "remote interviews",
+        "Are you available for remote interviews?",
+        "remote interview",
+        "virtual interview",
+        "online interview"
+      ]
+    },
+    "onsite_interviews": {
+      "canonical": "onsite_interviews",
+      "question": "Are you available for onsite interviews?",
+      "answer": "No",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "onsite_interviews",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "onsite_interviews",
+        "onsite interviews",
+        "Are you available for onsite interviews?",
+        "onsite interview",
+        "in-person interview",
+        "office interview"
+      ]
+    },
+    "commute_to_office_location": {
+      "canonical": "commute_to_office_location",
+      "question": "Are you able to reliably commute to the office?",
+      "answer": "No",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "commute_to_office_location",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "commute_to_office_location",
+        "commute to office location",
+        "Are you able to reliably commute to the office?"
+      ]
+    },
+    "willing_to_relocate": {
+      "canonical": "willing_to_relocate",
+      "question": "Are you willing to relocate? | Related wording: willing to relocate; willingness to relocate; relocate; relocation; open to relocation; available for relocation; willing to move; open to moving; relocation preference; relocation flexibility",
+      "answer": "Yes",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "willing_to_relocate",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "willing_to_relocate",
+        "willing to relocate",
+        "Are you willing to relocate?",
+        "willingness to relocate",
+        "relocate",
+        "relocation",
+        "open to relocation",
+        "available for relocation",
+        "willing to move",
+        "open to moving",
+        "relocation preference",
+        "relocation flexibility"
+      ]
+    },
+    "willing_to_relocate_specific_city": {
+      "canonical": "willing_to_relocate_specific_city",
+      "question": "Are you willing to relocate to the specified city?",
+      "answer": "Yes",
+      "source": "dynamic",
+      "confidence": 1.0,
+      "semantic_key": "willing_to_relocate_specific_city",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "willing_to_relocate_specific_city",
+        "willing to relocate specific city",
+        "Are you willing to relocate to the specified city?"
+      ]
+    },
+    "relocation_cities": {
+      "canonical": "relocation_cities",
+      "question": "Which cities are you willing to relocate to?",
+      "answer": "Any city in India",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "relocation_cities",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "relocation_cities",
+        "relocation cities",
+        "Which cities are you willing to relocate to?"
+      ]
+    },
+    "willing_to_travel": {
+      "canonical": "willing_to_travel",
+      "question": "Are you willing to travel for work? | Related wording: willing to travel; travel; travel requirement; open to travel; available to travel; can you travel; travel frequently; frequent travel; business travel; travel percentage",
+      "answer": "No",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "willing_to_travel",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "willing_to_travel",
+        "willing to travel",
+        "Are you willing to travel for work?",
+        "travel",
+        "travel requirement",
+        "open to travel",
+        "available to travel",
+        "can you travel",
+        "travel frequently",
+        "frequent travel",
+        "business travel",
+        "travel percentage",
+        "travel for work"
+      ]
+    },
+    "willing_percentage_travel": {
+      "canonical": "willing_percentage_travel",
+      "question": "What percentage of time are you willing to travel?",
+      "answer": "0-10%",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "willing_percentage_travel",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "willing_percentage_travel",
+        "willing percentage travel",
+        "What percentage of time are you willing to travel?"
+      ]
+    },
+    "comfortable_any_timezone": {
+      "canonical": "comfortable_any_timezone",
+      "question": "Are you comfortable working across different time zones? | Related wording: comfortable with any timezone; comfortable across time zones; any timezone; time zone flexibility",
+      "answer": "Yes",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "comfortable_any_timezone",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "comfortable_any_timezone",
+        "comfortable any timezone",
+        "Are you comfortable working across different time zones?",
+        "comfortable with any timezone",
+        "comfortable across time zones",
+        "any timezone",
+        "time zone flexibility",
+        "different time zones",
+        "timezone flexibility"
+      ]
+    },
+    "willing_to_work_specific_timezone": {
+      "canonical": "willing_to_work_specific_timezone",
+      "question": "Are you willing to work in the specified timezone?",
+      "answer": "Yes",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "willing_to_work_specific_timezone",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "willing_to_work_specific_timezone",
+        "willing to work specific timezone",
+        "Are you willing to work in the specified timezone?"
+      ]
+    },
+    "willing_to_work_us_hours": {
+      "canonical": "willing_to_work_us_hours",
+      "question": "Are you willing to work US/overlapping time-zone hours?",
+      "answer": "Yes",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "willing_to_work_us_hours",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "willing_to_work_us_hours",
+        "willing to work us hours",
+        "Are you willing to work US/overlapping time-zone hours?"
+      ]
+    },
+    "shift_availability": {
+      "canonical": "shift_availability",
+      "question": "What shifts/work hours are you available for?",
+      "answer": "Flexible; comfortable working across time zones.",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "shift_availability",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "shift_availability",
+        "shift availability",
+        "What shifts/work hours are you available for?"
+      ]
+    },
+    "willing_night_shift": {
+      "canonical": "willing_night_shift",
+      "question": "Are you willing to work night shifts?",
+      "answer": "Yes",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "willing_night_shift",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "willing_night_shift",
+        "willing night shift",
+        "Are you willing to work night shifts?",
+        "night shift",
+        "night shifts",
+        "overnight shift",
+        "work nights"
+      ]
+    },
+    "willingness_to_work_weekends": {
+      "canonical": "willingness_to_work_weekends",
+      "question": "Are you willing to work weekends/on-call if required?",
+      "answer": "Yes",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "willingness_to_work_weekends",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "willingness_to_work_weekends",
+        "willingness to work weekends",
+        "Are you willing to work weekends/on-call if required?",
+        "weekend work",
+        "work weekends",
+        "weekends",
+        "on-call"
+      ]
+    },
+    "notice_period_days": {
+      "canonical": "notice_period_days",
+      "question": "What is your notice period? | Related wording: notice period; notice period in days; days of notice; notice duration; notice period duration; number of days notice; notice required; notice requirement; joining notice; employment notice period",
+      "answer": "0",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "notice_period_days",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "notice_period_days",
+        "notice period days",
+        "What is your notice period?",
+        "notice period",
+        "notice period in days",
+        "days of notice",
+        "notice duration",
+        "notice period duration",
+        "number of days notice",
+        "notice required",
+        "notice requirement",
+        "joining notice",
+        "employment notice period"
+      ]
+    },
+    "serving_notice_period": {
+      "canonical": "serving_notice_period",
+      "question": "Are you currently serving your notice period? | Related wording: are you currently serving your notice period; are you serving your notice period; currently serving notice period; currently serving your notice; serving notice period; serving your notice period; on notice period; currently on notice; are you on notice; is your notice period active",
+      "answer": "No",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "serving_notice_period",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "serving_notice_period",
+        "serving notice period",
+        "Are you currently serving your notice period?",
+        "are you currently serving your notice period",
+        "are you serving your notice period",
+        "currently serving notice period",
+        "currently serving your notice",
+        "serving your notice period",
+        "on notice period",
+        "currently on notice",
+        "are you on notice",
+        "is your notice period active",
+        "serving notice",
+        "currently serving notice",
+        "notice period currently"
+      ]
+    },
+    "notice_period_np": {
+      "canonical": "notice_period_days",
+      "question": "What is your np?",
+      "answer": "0",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "notice_period_np",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "notice_period_np",
+        "notice period np",
+        "What is your np?"
+      ]
+    },
+    "expected_joining_date": {
+      "canonical": "expected_joining_date",
+      "question": "What is your expected joining date?",
+      "answer": "Immediately",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "expected_joining_date",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "expected_joining_date",
+        "expected joining date",
+        "What is your expected joining date?"
+      ]
+    },
+    "how_soon_can_you_join_after_offer": {
+      "canonical": "how_soon_can_you_join_after_offer",
+      "question": "How soon can you join after receiving an offer?",
+      "answer": "Immediately",
+      "source": "dynamic",
+      "confidence": 1.0,
+      "semantic_key": "how_soon_can_you_join_after_offer",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "how_soon_can_you_join_after_offer",
+        "how soon can you join after offer",
+        "How soon can you join after receiving an offer?"
+      ]
+    },
+    "current_ctc": {
+      "canonical": "current_ctc",
+      "question": "What is your current CTC? | Related wording: current ctc; current salary; current compensation; current annual compensation; current annual salary; present ctc; present salary; current package; current annual package",
+      "answer": "0",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "current_ctc",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "current_ctc",
+        "current ctc",
+        "What is your current CTC?",
+        "current salary",
+        "current compensation",
+        "current annual compensation",
+        "current annual salary",
+        "present ctc",
+        "present salary",
+        "current package",
+        "current annual package"
+      ]
+    },
+    "expected_ctc_annual": {
+      "canonical": "expected_ctc_annual",
+      "question": "What is your expected annual CTC? | Related wording: expected ctc; expected annual ctc; expected compensation; expected salary; desired ctc",
+      "answer": "0",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "expected_ctc_annual",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "expected_ctc_annual",
+        "expected ctc annual",
+        "What is your expected annual CTC?",
+        "expected ctc",
+        "expected annual ctc",
+        "expected compensation",
+        "expected salary",
+        "desired ctc",
+        "salary expectation"
+      ]
+    },
+    "salary_expectation": {
+      "canonical": "salary_expectation",
+      "question": "What are your salary expectations? | Related wording: salary expectation; expected salary; desired salary; compensation expectation",
+      "answer": "0",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "salary_expectation",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "salary_expectation",
+        "salary expectation",
+        "What are your salary expectations?",
+        "expected salary",
+        "desired salary",
+        "compensation expectation"
+      ]
+    },
+    "minimum_salary_acceptable": {
+      "canonical": "minimum_salary_acceptable",
+      "question": "What is the minimum salary you would accept?",
+      "answer": "0",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "minimum_salary_acceptable",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "minimum_salary_acceptable",
+        "minimum salary acceptable",
+        "What is the minimum salary you would accept?"
+      ]
+    },
+    "negotiable_salary": {
+      "canonical": "negotiable_salary",
+      "question": "Is your salary expectation negotiable?",
+      "answer": "Yes",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "negotiable_salary",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "negotiable_salary",
+        "negotiable salary",
+        "Is your salary expectation negotiable?"
+      ]
+    },
+    "expected_hourly_rate": {
+      "canonical": "expected_hourly_rate",
+      "question": "What is your expected hourly rate?",
+      "answer": "0",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "expected_hourly_rate",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "expected_hourly_rate",
+        "expected hourly rate",
+        "What is your expected hourly rate?"
+      ]
+    },
+    "work_authorization_status": {
+      "canonical": "work_authorization_status",
+      "question": "Are you legally authorized to work in the specified country?",
+      "answer": "Yes, in India. For other countries, authorization/sponsorship requirements depend on the country.",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "work_authorization_status",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "work_authorization_status",
+        "work authorization status",
+        "Are you legally authorized to work in the specified country?",
+        "work authorization",
+        "authorized to work",
+        "employment authorization",
+        "right to work"
+      ]
+    },
+    "sponsorship_required": {
+      "canonical": "sponsorship_required",
+      "question": "Will you require sponsorship? | Related wording: sponsorship; visa sponsorship; visa sponsor; require sponsorship; requires sponsorship; need sponsorship; need visa sponsorship; require visa sponsorship; requires visa sponsorship; employer sponsorship",
+      "answer": "No for roles in India; sponsorship may be required for employment in other countries.",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "sponsorship_required",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "sponsorship_required",
+        "sponsorship required",
+        "Will you require sponsorship?",
+        "sponsorship",
+        "visa sponsorship",
+        "visa sponsor",
+        "require sponsorship",
+        "requires sponsorship",
+        "need sponsorship",
+        "need visa sponsorship",
+        "require visa sponsorship",
+        "requires visa sponsorship",
+        "employer sponsorship",
+        "work visa sponsorship"
+      ]
+    },
+    "confirm_information_accuracy": {
+      "canonical": "confirm_information_accuracy",
+      "question": "Do you confirm that the information provided is accurate?",
+      "answer": "true",
+      "source": "profile",
+      "confidence": 1.0,
+      "metadata": {
+        "boolean": true
+      },
+      "semantic_key": "confirm_information_accuracy",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "confirm_information_accuracy",
+        "confirm information accuracy",
+        "Do you confirm that the information provided is accurate?",
+        "confirm information",
+        "information is accurate",
+        "accuracy confirmation",
+        "certify information"
+      ]
+    },
+    "marketing_communications": {
+      "canonical": "marketing_communications",
+      "question": "Would you like to receive marketing communications?",
+      "answer": "false",
+      "source": "profile",
+      "confidence": 1.0,
+      "metadata": {
+        "boolean": true
+      },
+      "semantic_key": "marketing_communications",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "marketing_communications",
+        "marketing communications",
+        "Would you like to receive marketing communications?",
+        "marketing emails",
+        "promotional communications",
+        "contact for marketing"
+      ]
+    },
+    "gdpr_consent": {
+      "canonical": "gdpr_consent",
+      "question": "Do you consent to processing of your personal data?",
+      "answer": "true",
+      "source": "profile",
+      "confidence": 1.0,
+      "metadata": {
+        "boolean": true
+      },
+      "semantic_key": "gdpr_consent",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "gdpr_consent",
+        "gdpr consent",
+        "Do you consent to processing of your personal data?"
+      ]
+    },
+    "data_retention_consent": {
+      "canonical": "data_retention_consent",
+      "question": "Do you consent to your data being retained for future opportunities?",
+      "answer": "true",
+      "source": "profile",
+      "confidence": 1.0,
+      "metadata": {
+        "boolean": true
+      },
+      "semantic_key": "data_retention_consent",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "data_retention_consent",
+        "data retention consent",
+        "Do you consent to your data being retained for future opportunities?"
+      ]
+    },
+    "terms_and_privacy_agreement": {
+      "canonical": "terms_and_privacy_agreement",
+      "question": "I have read and agree to the Terms of Service and Privacy Policy.",
+      "answer": "true",
+      "source": "profile",
+      "confidence": 1.0,
+      "metadata": {
+        "boolean": true
+      },
+      "semantic_key": "terms_and_privacy_agreement",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "terms_and_privacy_agreement",
+        "terms and privacy agreement",
+        "I have read and agree to the Terms of Service and Privacy Policy."
+      ]
+    },
+    "willing_to_take_assessment": {
+      "canonical": "willing_to_take_assessment",
+      "question": "Are you willing to take an online assessment or coding test?",
+      "answer": "true",
+      "source": "profile",
+      "confidence": 1.0,
+      "metadata": {
+        "boolean": true
+      },
+      "semantic_key": "willing_to_take_assessment",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "willing_to_take_assessment",
+        "willing to take assessment",
+        "Are you willing to take an online assessment or coding test?"
+      ]
+    },
+    "willing_to_take_take_home_assignment": {
+      "canonical": "willing_to_take_take_home_assignment",
+      "question": "Are you willing to complete a take-home assignment?",
+      "answer": "true",
+      "source": "profile",
+      "confidence": 1.0,
+      "metadata": {
+        "boolean": true
+      },
+      "semantic_key": "willing_to_take_take_home_assignment",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "willing_to_take_take_home_assignment",
+        "willing to take take home assignment",
+        "Are you willing to complete a take-home assignment?"
+      ]
+    },
+    "willing_background_verification_docs": {
+      "canonical": "willing_background_verification_docs",
+      "question": "Are you willing to submit documents for background verification?",
+      "answer": "true",
+      "source": "profile",
+      "confidence": 1.0,
+      "metadata": {
+        "boolean": true
+      },
+      "semantic_key": "willing_background_verification_docs",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "willing_background_verification_docs",
+        "willing background verification docs",
+        "Are you willing to submit documents for background verification?"
+      ]
+    },
+    "willing_individual_contributor": {
+      "canonical": "willing_individual_contributor",
+      "question": "Are you open to an individual contributor role?",
+      "answer": "Yes",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "willing_individual_contributor",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "willing_individual_contributor",
+        "willing individual contributor",
+        "Are you open to an individual contributor role?"
+      ]
+    },
+    "management_experience_years": {
+      "canonical": "management_experience_years",
+      "question": "How many years of people-management experience do you have?",
+      "answer": "0",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "management_experience_years",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "management_experience_years",
+        "management experience years",
+        "How many years of people-management experience do you have?"
+      ]
+    },
+    "team_size_managed": {
+      "canonical": "team_size_managed",
+      "question": "What is the largest team you have managed or led?",
+      "answer": "35",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "team_size_managed",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "team_size_managed",
+        "team size managed",
+        "What is the largest team you have managed or led?"
+      ]
+    },
+    "security_clearance": {
+      "canonical": "security_clearance",
+      "question": "Do you hold any active security clearance?",
+      "answer": "No",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "security_clearance",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "security_clearance",
+        "security clearance",
+        "Do you hold any active security clearance?"
+      ]
+    },
+    "non_compete_agreement": {
+      "canonical": "non_compete_agreement",
+      "question": "Are you currently bound by a non-compete agreement?",
+      "answer": "No",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "non_compete_agreement",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "non_compete_agreement",
+        "non compete agreement",
+        "Are you currently bound by a non-compete agreement?"
+      ]
+    },
+    "confidentiality_agreement_current_employer": {
+      "canonical": "confidentiality_agreement_current_employer",
+      "question": "Are you bound by an NDA that affects this role?",
+      "answer": "No",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "confidentiality_agreement_current_employer",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "confidentiality_agreement_current_employer",
+        "confidentiality agreement current employer",
+        "Are you bound by an NDA that affects this role?"
+      ]
+    },
+    "preferred_internship_duration": {
+      "canonical": "preferred_internship_duration",
+      "question": "What internship duration are you available for?",
+      "answer": "2-3 months",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "preferred_internship_duration",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "preferred_internship_duration",
+        "preferred internship duration",
+        "What internship duration are you available for?"
+      ]
+    },
+    "hours_per_week_commitment": {
+      "canonical": "hours_per_week_commitment",
+      "question": "How many hours per week can you commit?",
+      "answer": "40 hours per week",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "hours_per_week_commitment",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "hours_per_week_commitment",
+        "hours per week commitment",
+        "How many hours per week can you commit?"
+      ]
+    },
+    "stipend_expectation": {
+      "canonical": "stipend_expectation",
+      "question": "What is your internship stipend expectation?",
+      "answer": "100,000 INR per month",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "stipend_expectation",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "stipend_expectation",
+        "stipend expectation",
+        "What is your internship stipend expectation?"
+      ]
+    },
+    "looking_for_ppo": {
+      "canonical": "looking_for_ppo",
+      "question": "Are you looking for a PPO after an internship?",
+      "answer": "Yes",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "looking_for_ppo",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "looking_for_ppo",
+        "looking for ppo",
+        "Are you looking for a PPO after an internship?"
+      ]
+    },
+    "preferred_internship_start_date": {
+      "canonical": "preferred_internship_start_date",
+      "question": "What is your preferred internship start date?",
+      "answer": "Immediately",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "preferred_internship_start_date",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "preferred_internship_start_date",
+        "preferred internship start date",
+        "What is your preferred internship start date?"
+      ]
+    },
+    "own_laptop": {
+      "canonical": "own_laptop",
+      "question": "Do you have your own laptop/system?",
+      "answer": "Yes",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "own_laptop",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "own_laptop",
+        "own laptop",
+        "Do you have your own laptop/system?"
+      ]
+    },
+    "stable_internet": {
+      "canonical": "stable_internet",
+      "question": "Do you have a stable internet connection for remote work?",
+      "answer": "Yes",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "stable_internet",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "stable_internet",
+        "stable internet",
+        "Do you have a stable internet connection for remote work?"
+      ]
+    },
+    "previously_applied": {
+      "canonical": "previously_applied",
+      "question": "Have you previously applied to this company?",
+      "answer": "No",
+      "source": "dynamic",
+      "confidence": 1.0,
+      "semantic_key": "previously_applied",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "previously_applied",
+        "previously applied",
+        "Have you previously applied to this company?"
+      ]
+    },
+    "previously_employed_here": {
+      "canonical": "previously_employed_here",
+      "question": "Have you previously worked at this company?",
+      "answer": "No",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "previously_employed_here",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "previously_employed_here",
+        "previously employed here",
+        "Have you previously worked at this company?"
+      ]
+    },
+    "other_offers_in_hand": {
+      "canonical": "other_offers_in_hand",
+      "question": "Do you currently have any other job offers?",
+      "answer": "NO",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "other_offers_in_hand",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "other_offers_in_hand",
+        "other offers in hand",
+        "Do you currently have any other job offers?"
+      ]
+    },
+    "how_many_interviews_completed_stage": {
+      "canonical": "how_many_interviews_completed_stage",
+      "question": "Have you completed any prior interview rounds for this role?",
+      "answer": "No",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "how_many_interviews_completed_stage",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "how_many_interviews_completed_stage",
+        "how many interviews completed stage",
+        "Have you completed any prior interview rounds for this role?"
+      ]
+    },
+    "reason_for_seeking_new_role": {
+      "canonical": "reason_for_seeking_new_role",
+      "question": "What is your reason for seeking a new opportunity?",
+      "answer": "I am a fresher and want to start my career in software engineering. I am looking for opportunities where I can apply my skills, learn from experienced engineers, and contribute to building impactful software systems.",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "reason_for_seeking_new_role",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "reason_for_seeking_new_role",
+        "reason for seeking new role",
+        "What is your reason for seeking a new opportunity?"
+      ]
+    },
+    "why_interested_in_role": {
+      "canonical": "why_interested_in_role",
+      "question": "Why are you interested in this role?",
+      "answer": "I am interested in this role because it gives me an opportunity to work on real-world software engineering problems and apply my experience building production applications, backend services, APIs, and scalable workflows. I am particularly interested in opportunities where I can contribute to the team while continuing to deepen my skills in software engineering and system design.",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "why_interested_in_role",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "why_interested_in_role",
+        "why interested in role",
+        "Why are you interested in this role?"
+      ]
+    },
+    "why_company": {
+      "canonical": "why_company",
+      "question": "Why do you want to work for this company?",
+      "answer": "I want to join this company because it is known for its innovative approach to software engineering and its focus on building reliable, scalable systems. I am excited about the opportunity to contribute to impactful projects, collaborate with talented engineers, and grow my skills in a dynamic environment.",
+      "source": "dynamic",
+      "confidence": 1.0,
+      "semantic_key": "why_company",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "why_company",
+        "why company",
+        "Why do you want to work for this company?"
+      ]
+    },
+    "why_good_fit": {
+      "canonical": "why_good_fit",
+      "question": "Why are you a good fit for this role?",
+      "answer": "I bring hands-on experience building full-stack and backend applications, APIs, databases, and AI-powered systems, along with a strong foundation in computer science and problem solving. I enjoy working on real engineering problems, learning quickly, and taking ownership of reliable software.",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "why_good_fit",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "why_good_fit",
+        "why good fit",
+        "Why are you a good fit for this role?"
+      ]
+    },
+    "why_hire_you": {
+      "canonical": "why_hire_you",
+      "question": "Why should we hire you?",
+      "answer": "I combine practical software development experience with strong problem-solving skills and a willingness to learn quickly. I have built production-oriented applications across frontend, backend, databases, infrastructure, and AI systems, and I focus on delivering reliable solutions rather than only completing isolated tasks.",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "why_hire_you",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "why_hire_you",
+        "why hire you",
+        "Why should we hire you?"
+      ]
+    },
+    "tell_me_about_yourself": {
+      "canonical": "tell_me_about_yourself",
+      "question": "Tell me about yourself.",
+      "answer": "I am a Computer Science and Engineering student at IIT Bhilai and a Software Developer with hands-on experience building full-stack, backend, and AI-powered systems. My work spans technologies such as TypeScript, Python, React, Django, FastAPI, PostgreSQL, MongoDB, Docker, and modern AI/RAG tooling. I enjoy solving engineering problems, building practical systems, and continuously improving my software engineering skills.",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "tell_me_about_yourself",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "tell_me_about_yourself",
+        "tell me about yourself",
+        "Tell me about yourself."
+      ]
+    },
+    "career_goals": {
+      "canonical": "career_goals",
+      "question": "What are your career goals?",
+      "answer": "I want to build some crazy products which can shape the future of technology. I want to work on challenging problems, learn from experienced engineers, and contribute to building impactful software systems. I am particularly interested in opportunities where I can grow my skills in software engineering, system design, and distributed systems while delivering meaningful contributions to the team.",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "career_goals",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "career_goals",
+        "career goals",
+        "What are your career goals?"
+      ]
+    },
+    "five_year_goals": {
+      "canonical": "five_year_goals",
+      "question": "Where do you see yourself in five years?",
+      "answer": "",
+      "source": "profile",
+      "confidence": 0.0,
+      "semantic_key": "five_year_goals",
+      "answer_status": "unanswered",
+      "semantic_terms": [
+        "five_year_goals",
+        "five year goals",
+        "Where do you see yourself in five years?"
+      ]
+    },
+    "strengths": {
+      "canonical": "strengths",
+      "question": "What are your strengths?",
+      "answer": "Problem solving, software engineering, learning quickly, taking ownership, and working across frontend, backend, databases, and infrastructure.",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "strengths",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "strengths",
+        "What are your strengths?"
+      ]
+    },
+    "weaknesses": {
+      "canonical": "weaknesses",
+      "question": "What are your weaknesses?",
+      "answer": "",
+      "source": "profile",
+      "confidence": 0.0,
+      "semantic_key": "weaknesses",
+      "answer_status": "unanswered",
+      "semantic_terms": [
+        "weaknesses",
+        "What are your weaknesses?"
+      ]
+    },
+    "motivation": {
+      "canonical": "motivation",
+      "question": "What motivates you?",
+      "answer": "",
+      "source": "profile",
+      "confidence": 0.0,
+      "semantic_key": "motivation",
+      "answer_status": "unanswered",
+      "semantic_terms": [
+        "motivation",
+        "What motivates you?"
+      ]
+    },
+    "relevant_experience": {
+      "canonical": "relevant_experience",
+      "question": "Describe your relevant experience.",
+      "answer": "",
+      "source": "dynamic",
+      "confidence": 0.0,
+      "semantic_key": "relevant_experience",
+      "answer_status": "unanswered",
+      "semantic_terms": [
+        "relevant_experience",
+        "relevant experience",
+        "Describe your relevant experience.",
+        "experience with relevant",
+        "experience in relevant",
+        "years of relevant experience",
+        "years using relevant",
+        "how long have you used relevant",
+        "how many years relevant"
+      ]
+    },
+    "relevant_project": {
+      "canonical": "relevant_project",
+      "question": "Describe your most relevant project.",
+      "answer": "",
+      "source": "dynamic",
+      "confidence": 0.0,
+      "semantic_key": "relevant_project",
+      "answer_status": "unanswered",
+      "semantic_terms": [
+        "relevant_project",
+        "relevant project",
+        "Describe your most relevant project."
+      ]
+    },
+    "challenging_project": {
+      "canonical": "challenging_project",
+      "question": "Describe a challenging project you worked on.",
+      "answer": "",
+      "source": "profile",
+      "confidence": 0.0,
+      "semantic_key": "challenging_project",
+      "answer_status": "unanswered",
+      "semantic_terms": [
+        "challenging_project",
+        "challenging project",
+        "Describe a challenging project you worked on."
+      ]
+    },
+    "biggest_technical_challenge": {
+      "canonical": "biggest_technical_challenge",
+      "question": "Describe the biggest technical challenge you have solved.",
+      "answer": "",
+      "source": "profile",
+      "confidence": 0.0,
+      "semantic_key": "biggest_technical_challenge",
+      "answer_status": "unanswered",
+      "semantic_terms": [
+        "biggest_technical_challenge",
+        "biggest technical challenge",
+        "Describe the biggest technical challenge you have solved."
+      ]
+    },
+    "failure_example": {
+      "canonical": "failure_example",
+      "question": "Describe a time you failed and what you learned.",
+      "answer": "I started a development agency with a friend based overseas, where we focused on finding and delivering projects for clients. While we actively worked to acquire clients, we realized that the market was changing rapidly and that we needed to continuously strengthen our technical skills and better understand the evolving needs of clients. This experience motivated me to shift my focus toward improving my technical expertise and building a stronger portfolio of real-world projects. Since then, I have invested significant time in developing my skills, working on practical projects, and gaining a deeper understanding of modern technologies and software development practices. As a result, I am now much more confident in my abilities and better prepared to understand client requirements, deliver solutions, and successfully acquire and work with clients.",
+      "source": "profile",
+      "confidence": 0.0,
+      "semantic_key": "failure_example",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "failure_example",
+        "failure example",
+        "Describe a time you failed and what you learned."
+      ]
+    },
+    "conflict_resolution_example": {
+      "canonical": "conflict_resolution_example",
+      "question": "Describe a conflict with a teammate and how you resolved it.",
+      "answer": "No",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "conflict_resolution_example",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "conflict_resolution_example",
+        "conflict resolution example",
+        "Describe a conflict with a teammate and how you resolved it."
+      ]
+    },
+    "leadership_example": {
+      "canonical": "leadership_example",
+      "question": "Describe a time you demonstrated leadership.",
+      "answer": "I have held several leadership roles at IIT Bhilai, including Technical Head of Drishya, Vice Captain of the Anveshan team, Student Mentor, and Decor Executive Lead. As Technical Head, I led 10+ technical volunteers and managed the technical execution of the cultural fest, while as Vice Captain of Anveshan, I worked with a team of 35+ students to organize and manage cultural events. Through these experiences, I developed strong skills in team leadership, delegation, coordination, mentoring, problem-solving, and project execution.",
+      "source": "profile",
+      "confidence": 0.0,
+      "semantic_key": "leadership_example",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "leadership_example",
+        "leadership example",
+        "Describe a time you demonstrated leadership."
+      ]
+    },
+    "contribution": {
+      "canonical": "contribution",
+      "question": "What can you contribute to this company?",
+      "answer": "I can contribute strong hands-on software engineering skills, a practical problem-solving mindset, and the ability to work across different parts of a software system. I have experience building full-stack applications, backend services, APIs, database-driven systems, and automation workflows using technologies such as TypeScript, Python, React, Django, FastAPI, PostgreSQL, MongoDB, and Docker. I can contribute by taking ownership of technical problems, building reliable and maintainable solutions, debugging issues systematically, and learning new technologies quickly when the project requires them. I also bring a strong interest in algorithms, system design, distributed systems, and building practical software that solves real problems. Most importantly, I am eager to learn from the team while delivering meaningful contributions from the beginning.",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "contribution",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "contribution",
+        "What can you contribute to this company?"
+      ]
+    },
+    "cover_letter_short": {
+      "canonical": "cover_letter_short",
+      "question": "Why are you a good fit for this specific role?",
+      "answer": "I am a strong fit for this role because I combine hands-on software development experience with a solid foundation in Computer Science and Engineering. I have built full-stack applications, backend services, APIs, database-driven systems, and AI-powered applications using technologies such as TypeScript, Python, React, Django, FastAPI, PostgreSQL, MongoDB, Docker, and modern AI tooling. I enjoy solving practical engineering problems, learning new technologies quickly, and taking ownership of building reliable software. I believe this combination of technical breadth, problem-solving ability, and willingness to learn would allow me to contribute effectively to the team.",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "cover_letter_short",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "cover_letter_short",
+        "cover letter short",
+        "Why are you a good fit for this specific role?"
+      ]
+    },
+    "cover_letter": {
+      "canonical": "cover_letter",
+      "question": "Please provide a cover letter. | Related wording: cover letter; coverletter; motivation letter; letter of motivation; application letter; personal statement; statement of interest",
+      "answer": "Dear Hiring Team,\n\nI am writing to express my interest in this opportunity. I am a Computer Science and Engineering student at IIT Bhilai and currently work as a Software Developer, where I have gained hands-on experience building practical software systems and solving real-world engineering problems.\n\nMy experience spans full-stack and backend development, APIs, databases, cloud and infrastructure tooling, and AI-powered applications. I have worked with technologies including TypeScript, Python, React, Django, FastAPI, PostgreSQL, MongoDB, Docker, and modern AI and retrieval-based systems. Through academic, professional, and personal projects, I have developed a strong interest in designing reliable systems, debugging complex problems, and turning ideas into usable software.\n\nBeyond development, I have built a strong foundation in data structures and algorithms and have worked on projects involving backend architecture, automation, distributed systems concepts, and AI-assisted workflows. I also value ownership, continuous learning, and the ability to work effectively across different parts of a software system.\n\nI am particularly interested in opportunities where I can work on meaningful engineering problems, contribute to a strong technical team, and continue growing as a software engineer. I would be excited to bring my technical skills, problem-solving mindset, and willingness to learn to your organization.\n\nThank you for considering my application. I would welcome the opportunity to discuss how my background and interests could contribute to your team.\n\nSincerely,\nNaman Sharma",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "cover_letter",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "cover_letter",
+        "cover letter",
+        "Please provide a cover letter.",
+        "coverletter",
+        "motivation letter",
+        "letter of motivation",
+        "application letter",
+        "personal statement",
+        "statement of interest"
+      ]
+    },
+    "additional_information": {
+      "canonical": "additional_information",
+      "question": "Is there anything else you would like us to know?",
+      "answer": "I am a Computer Science and Engineering student at IIT Bhilai and a Software Developer with hands-on experience building full-stack, backend, and AI-powered systems. My work spans technologies such as TypeScript, Python, React, Django, FastAPI, PostgreSQL, MongoDB, Docker, and modern AI/RAG tooling. I enjoy solving engineering problems, building practical systems, and continuously improving my software engineering skills.",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "additional_information",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "additional_information",
+        "additional information",
+        "Is there anything else you would like us to know?"
+      ]
+    },
+    "references_available": {
+      "canonical": "references_available",
+      "question": "Can you provide professional references?",
+      "answer": "",
+      "source": "profile",
+      "confidence": 0.0,
+      "semantic_key": "references_available",
+      "answer_status": "unanswered",
+      "semantic_terms": [
+        "references_available",
+        "references available",
+        "Can you provide professional references?",
+        "references",
+        "professional references",
+        "provide references"
+      ]
+    },
+    "reference_1_name": {
+      "canonical": "reference_1_name",
+      "question": "Reference 1 name",
+      "answer": "",
+      "source": "profile",
+      "confidence": 0.0,
+      "semantic_key": "reference_1_name",
+      "answer_status": "unanswered",
+      "semantic_terms": [
+        "reference_1_name",
+        "reference 1 name"
+      ]
+    },
+    "reference_1_relationship": {
+      "canonical": "reference_1_relationship",
+      "question": "Reference 1 relationship",
+      "answer": "",
+      "source": "profile",
+      "confidence": 0.0,
+      "semantic_key": "reference_1_relationship",
+      "answer_status": "unanswered",
+      "semantic_terms": [
+        "reference_1_relationship",
+        "reference 1 relationship"
+      ]
+    },
+    "reference_1_contact": {
+      "canonical": "reference_1_contact",
+      "question": "Reference 1 email or phone",
+      "answer": "",
+      "source": "profile",
+      "confidence": 0.0,
+      "semantic_key": "reference_1_contact",
+      "answer_status": "unanswered",
+      "semantic_terms": [
+        "reference_1_contact",
+        "reference 1 contact",
+        "Reference 1 email or phone"
+      ]
+    },
+    "reference_2_name": {
+      "canonical": "reference_2_name",
+      "question": "Reference 2 name",
+      "answer": "",
+      "source": "profile",
+      "confidence": 0.0,
+      "semantic_key": "reference_2_name",
+      "answer_status": "unanswered",
+      "semantic_terms": [
+        "reference_2_name",
+        "reference 2 name"
+      ]
+    },
+    "reference_2_relationship": {
+      "canonical": "reference_2_relationship",
+      "question": "Reference 2 relationship",
+      "answer": "",
+      "source": "profile",
+      "confidence": 0.0,
+      "semantic_key": "reference_2_relationship",
+      "answer_status": "unanswered",
+      "semantic_terms": [
+        "reference_2_relationship",
+        "reference 2 relationship"
+      ]
+    },
+    "reference_2_contact": {
+      "canonical": "reference_2_contact",
+      "question": "Reference 2 email or phone",
+      "answer": "",
+      "source": "profile",
+      "confidence": 0.0,
+      "semantic_key": "reference_2_contact",
+      "answer_status": "unanswered",
+      "semantic_terms": [
+        "reference_2_contact",
+        "reference 2 contact",
+        "Reference 2 email or phone"
+      ]
+    },
+    "publications": {
+      "canonical": "publications",
+      "question": "Do you have any publications?",
+      "answer": "No",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "publications",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "publications",
+        "Do you have any publications?"
+      ]
+    },
+    "patents": {
+      "canonical": "patents",
+      "question": "Do you have any patents?",
+      "answer": "No",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "patents",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "patents",
+        "Do you have any patents?"
+      ]
+    },
+    "open_source_contributions": {
+      "canonical": "open_source_contributions",
+      "question": "Describe your open-source contributions.",
+      "answer": "No",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "open_source_contributions",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "open_source_contributions",
+        "open source contributions",
+        "Describe your open-source contributions."
+      ]
+    },
+    "extracurricular_activities": {
+      "canonical": "extracurricular_activities",
+      "question": "What extracurricular activities or hobbies do you have?",
+      "answer": "",
+      "source": "profile",
+      "confidence": 0.0,
+      "semantic_key": "extracurricular_activities",
+      "answer_status": "unanswered",
+      "semantic_terms": [
+        "extracurricular_activities",
+        "extracurricular activities",
+        "What extracurricular activities or hobbies do you have?"
+      ]
+    },
+    "other_awards": {
+      "canonical": "other_awards",
+      "question": "What other awards or honors do you have?",
+      "answer": "No",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "other_awards",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "other_awards",
+        "other awards",
+        "What other awards or honors do you have?"
+      ]
+    },
+    "social_media_professional_summary": {
+      "canonical": "social_media_professional_summary",
+      "question": "Provide a one-line professional summary.",
+      "answer": "CS student and software developer building full-stack, backend, and AI-powered systems.",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "social_media_professional_summary",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "social_media_professional_summary",
+        "social media professional summary",
+        "Provide a one-line professional summary."
+      ]
+    },
+    "related_to_employee": {
+      "canonical": "related_to_employee",
+      "question": "Are you related to any current employee of this company?",
+      "answer": "No",
+      "source": "dynamic",
+      "confidence": 1.0,
+      "semantic_key": "related_to_employee",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "related_to_employee",
+        "related to employee",
+        "Are you related to any current employee of this company?",
+        "relative at company",
+        "family member employee",
+        "employee relationship"
+      ]
+    },
+    "recruiter_agency_name": {
+      "canonical": "recruiter_agency_name",
+      "question": "Were you referred by a recruiting agency?",
+      "answer": "No",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "recruiter_agency_name",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "recruiter_agency_name",
+        "recruiter agency name",
+        "Were you referred by a recruiting agency?"
+      ]
+    },
+    "how_did_you_hear_about_us": {
+      "canonical": "how_did_you_hear_about_us",
+      "question": "How did you hear about this opportunity?",
+      "answer": "Linkedin",
+      "source": "dynamic",
+      "confidence": 1.0,
+      "semantic_key": "how_did_you_hear_about_us",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "how_did_you_hear_about_us",
+        "how did you hear about us",
+        "How did you hear about this opportunity?",
+        "source",
+        "referral source",
+        "job source"
+      ]
+    },
+    "how_did_you_hear_other": {
+      "canonical": "how_did_you_hear_other",
+      "question": "If other, how did you hear about us?",
+      "answer": "Linkedin",
+      "source": "dynamic",
+      "confidence": 1.0,
+      "semantic_key": "how_did_you_hear_other",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "how_did_you_hear_other",
+        "how did you hear other",
+        "If other, how did you hear about us?"
+      ]
+    },
+    "preferred_contact_method": {
+      "canonical": "preferred_contact_method",
+      "question": "What is your preferred method of contact?",
+      "answer": "Email",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "preferred_contact_method",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "preferred_contact_method",
+        "preferred contact method",
+        "What is your preferred method of contact?"
+      ]
+    },
+    "interview_availability_dates": {
+      "canonical": "interview_availability_dates",
+      "question": "Please list dates/times you are available for an interview.",
+      "answer": "",
+      "source": "dynamic",
+      "confidence": 0.0,
+      "semantic_key": "interview_availability_dates",
+      "answer_status": "unanswered",
+      "semantic_terms": [
+        "interview_availability_dates",
+        "interview availability dates",
+        "Please list dates/times you are available for an interview."
+      ]
+    },
+    "preferred_interview_time": {
+      "canonical": "preferred_interview_time",
+      "question": "What time of day works best for interviews?",
+      "answer": "Flexible; comfortable with any time zone.",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "preferred_interview_time",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "preferred_interview_time",
+        "preferred interview time",
+        "What time of day works best for interviews?"
+      ]
+    },
+    "valid_drivers_license": {
+      "canonical": "valid_drivers_license",
+      "question": "Do you have a valid driver's license?",
+      "answer": "No",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "valid_drivers_license",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "valid_drivers_license",
+        "valid drivers license",
+        "Do you have a valid driver's license?"
+      ]
+    },
+    "willing_bond_agreement": {
+      "canonical": "willing_bond_agreement",
+      "question": "Are you willing to sign a service bond if required?",
+      "answer": "No",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "willing_bond_agreement",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "willing_bond_agreement",
+        "willing bond agreement",
+        "Are you willing to sign a service bond if required?"
+      ]
+    },
+    "drug_test_consent": {
+      "canonical": "drug_test_consent",
+      "question": "Are you willing to undergo a drug test if required?",
+      "answer": "Yes",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "drug_test_consent",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "drug_test_consent",
+        "drug test consent",
+        "Are you willing to undergo a drug test if required?"
+      ]
+    },
+    "signature_typed_name": {
+      "canonical": "signature_typed_name",
+      "question": "Type your full legal name as your e-signature.",
+      "answer": "Naman Sharma",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "signature_typed_name",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "signature_typed_name",
+        "signature typed name",
+        "Type your full legal name as your e-signature."
+      ]
+    },
+    "campus_placement_roll_number": {
+      "canonical": "campus_placement_roll_number",
+      "question": "College roll number / registration number",
+      "answer": "12341460",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "campus_placement_roll_number",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "campus_placement_roll_number",
+        "campus placement roll number",
+        "College roll number / registration number"
+      ]
+    },
+    "campus_placement_branch": {
+      "canonical": "campus_placement_branch",
+      "question": "What is your branch/department?",
+      "answer": "Computer Science and Engineering",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "campus_placement_branch",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "campus_placement_branch",
+        "campus placement branch",
+        "What is your branch/department?"
+      ]
+    },
+    "campus_placement_batch_year": {
+      "canonical": "campus_placement_batch_year",
+      "question": "What is your graduating batch year?",
+      "answer": "2027",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "campus_placement_batch_year",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "campus_placement_batch_year",
+        "campus placement batch year",
+        "What is your graduating batch year?"
+      ]
+    },
+    "campus_placement_placement_status": {
+      "canonical": "campus_placement_placement_status",
+      "question": "Are you already placed through campus placements?",
+      "answer": "No",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "campus_placement_placement_status",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "campus_placement_placement_status",
+        "campus placement placement status",
+        "Are you already placed through campus placements?"
+      ]
+    },
+    "campus_placement_pre_offer_ctc": {
+      "canonical": "campus_placement_pre_offer_ctc",
+      "question": "If already placed, what is the CTC of your current offer?",
+      "answer": "No",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "campus_placement_pre_offer_ctc",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "campus_placement_pre_offer_ctc",
+        "campus placement pre offer ctc",
+        "If already placed, what is the CTC of your current offer?"
+      ]
+    },
+    "domicile_state": {
+      "canonical": "domicile_state",
+      "question": "What is your domicile state?",
+      "answer": "Haryana",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "domicile_state",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "domicile_state",
+        "domicile state",
+        "What is your domicile state?"
+      ]
+    },
+    "have_secondary_certificate": {
+      "canonical": "have_secondary_certificate",
+      "question": "Do you have a secondary school certificate/diploma?",
+      "answer": "Yes",
+      "source": "profile",
+      "confidence": 1.0,
+      "semantic_key": "have_secondary_certificate",
+      "answer_status": "answered",
+      "semantic_terms": [
+        "have_secondary_certificate",
+        "have secondary certificate",
+        "Do you have a secondary school certificate/diploma?"
+      ]
+    },
+    "unknown_questions": {
+      "canonical": "unknown_questions",
+      "question": "Questions that require a future answer",
+      "answer": "",
+      "source": "system",
+      "confidence": 0.0,
+      "semantic_key": "unknown_questions",
+      "answer_status": "unanswered",
+      "semantic_terms": [
+        "unknown_questions",
+        "unknown questions",
+        "Questions that require a future answer"
+      ]
+    }
+  },
+  "unknown_questions": [],
+  "application_preferences": {
+    "remote_work": true,
+    "onsite_work": false,
+    "hybrid_work": false,
+    "onsite_interviews": false,
+    "remote_interviews": true,
+    "comfortable_any_timezone": true,
+    "willing_to_relocate": true,
+    "confirm_information_accuracy": true,
+    "marketing_communications": false
+  },
+  "default_answers": {
+    "notice_period_days": "0",
+    "sponsorship_required": "No"
+  }
+}

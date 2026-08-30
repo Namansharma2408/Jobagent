@@ -1,3 +1,11 @@
 playwright>=1.52
 ollama>=0.5.0
 pydantic>=2.8
+sqlalchemy>=2.0
+python-dotenv
+fastapi>=0.115
+uvicorn>=0.30
+mistralai>=1.0
+requests>=2.31
+django>=5.2
+pytest-django>=4.14

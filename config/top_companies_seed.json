@@ -1,0 +1,2162 @@
+{
+  "_description": "Curated seed list of top global software companies. ATS board tokens are candidates and get verified against public APIs by scripts/build_top_companies_dataset.py. Only verified boards survive into the cleaned dataset.",
+  "companies": [
+    {
+      "name": "Google",
+      "website": "https://about.google/",
+      "careers_url": "https://www.google.com/about/careers/applications/jobs/results/",
+      "ats_candidates": [],
+      "regions": [
+        "india",
+        "global"
+      ],
+      "remote": false
+    },
+    {
+      "name": "Microsoft",
+      "website": "https://www.microsoft.com",
+      "careers_url": "https://jobs.careers.microsoft.com/global/en/search",
+      "ats_candidates": [],
+      "regions": [
+        "india",
+        "global"
+      ],
+      "remote": false
+    },
+    {
+      "name": "Amazon",
+      "website": "https://www.amazon.com",
+      "careers_url": "https://www.amazon.jobs/en/search",
+      "ats_candidates": [],
+      "regions": [
+        "india",
+        "global"
+      ],
+      "remote": false
+    },
+    {
+      "name": "Apple",
+      "website": "https://www.apple.com",
+      "careers_url": "https://jobs.apple.com/en-us/search",
+      "ats_candidates": [],
+      "regions": [
+        "global"
+      ],
+      "remote": false
+    },
+    {
+      "name": "Meta",
+      "website": "https://www.meta.com",
+      "careers_url": "https://www.metacareers.com/jobs",
+      "ats_candidates": [],
+      "regions": [
+        "global"
+      ],
+      "remote": false
+    },
+    {
+      "name": "Netflix",
+      "website": "https://www.netflix.com",
+      "careers_url": "https://explore.jobs.netflix.net/careers",
+      "ats_candidates": [],
+      "regions": [
+        "global"
+      ],
+      "remote": true
+    },
+    {
+      "name": "NVIDIA",
+      "website": "https://www.nvidia.com",
+      "careers_url": "https://nvidia.wd1.myworkdayjobs.com/NVIDIAExternalCareerSite",
+      "ats_candidates": [
+        {
+          "provider": "greenhouse",
+          "token": "nvidia"
+        }
+      ],
+      "regions": [
+        "india",
+        "global"
+      ],
+      "remote": false
+    },
+    {
+      "name": "Adobe",
+      "website": "https://www.adobe.com",
+      "careers_url": "https://careers.adobe.com/us/en/search-results",
+      "ats_candidates": [],
+      "regions": [
+        "india",
+        "global"
+      ],
+      "remote": false
+    },
+    {
+      "name": "Salesforce",
+      "website": "https://www.salesforce.com",
+      "careers_url": "https://careers.salesforce.com/en/jobs/",
+      "ats_candidates": [],
+      "regions": [
+        "india",
+        "global"
+      ],
+      "remote": true
+    },
+    {
+      "name": "Oracle",
+      "website": "https://www.oracle.com",
+      "careers_url": "https://careers.oracle.com/jobs/",
+      "ats_candidates": [],
+      "regions": [
+        "india",
+        "global"
+      ],
+      "remote": false
+    },
+    {
+      "name": "IBM",
+      "website": "https://www.ibm.com",
+      "careers_url": "https://www.ibm.com/careers/search",
+      "ats_candidates": [],
+      "regions": [
+        "india",
+        "global"
+      ],
+      "remote": false
+    },
+    {
+      "name": "Intel",
+      "website": "https://www.intel.com",
+      "careers_url": "https://jobs.intel.com/search-jobs",
+      "ats_candidates": [],
+      "regions": [
+        "india",
+        "global"
+      ],
+      "remote": false
+    },
+    {
+      "name": "AMD",
+      "website": "https://www.amd.com",
+      "careers_url": "https://careers.amd.com/careers-home/jobs",
+      "ats_candidates": [],
+      "regions": [
+        "india",
+        "global"
+      ],
+      "remote": false
+    },
+    {
+      "name": "Qualcomm",
+      "website": "https://www.qualcomm.com",
+      "careers_url": "https://careers.qualcomm.com/careers",
+      "ats_candidates": [],
+      "regions": [
+        "india",
+        "global"
+      ],
+      "remote": false
+    },
+    {
+      "name": "Cisco",
+      "website": "https://www.cisco.com",
+      "careers_url": "https://jobs.cisco.com/jobs/SearchJobs",
+      "ats_candidates": [],
+      "regions": [
+        "india",
+        "global"
+      ],
+      "remote": false
+    },
+    {
+      "name": "Uber",
+      "website": "https://www.uber.com",
+      "careers_url": "https://www.uber.com/us/en/careers/list/",
+      "ats_candidates": [],
+      "regions": [
+        "india",
+        "global"
+      ],
+      "remote": false
+    },
+    {
+      "name": "Airbnb",
+      "website": "https://www.airbnb.com",
+      "careers_url": "https://careers.airbnb.com/",
+      "ats_candidates": [
+        {
+          "provider": "greenhouse",
+          "token": "airbnb"
+        }
+      ],
+      "regions": [
+        "global"
+      ],
+      "remote": true
+    },
+    {
+      "name": "Stripe",
+      "website": "https://stripe.com",
+      "careers_url": "https://stripe.com/jobs/search",
+      "ats_candidates": [
+        {
+          "provider": "greenhouse",
+          "token": "stripe"
+        }
+      ],
+      "regions": [
+        "india",
+        "global"
+      ],
+      "remote": true
+    },
+    {
+      "name": "Spotify",
+      "website": "https://www.spotify.com",
+      "careers_url": "https://www.lifeatspotify.com/jobs",
+      "ats_candidates": [
+        {
+          "provider": "greenhouse",
+          "token": "spotify"
+        }
+      ],
+      "regions": [
+        "global"
+      ],
+      "remote": true
+    },
+    {
+      "name": "Shopify",
+      "website": "https://www.shopify.com",
+      "careers_url": "https://www.shopify.com/careers/search",
+      "ats_candidates": [
+        {
+          "provider": "greenhouse",
+          "token": "shopify"
+        }
+      ],
+      "regions": [
+        "global"
+      ],
+      "remote": true
+    },
+    {
+      "name": "Atlassian",
+      "website": "https://www.atlassian.com",
+      "careers_url": "https://www.atlassian.com/company/careers/all-jobs",
+      "ats_candidates": [
+        {
+          "provider": "lever",
+          "token": "atlassian"
+        },
+        {
+          "provider": "greenhouse",
+          "token": "atlassian"
+        }
+      ],
+      "regions": [
+        "india",
+        "global"
+      ],
+      "remote": true
+    },
+    {
+      "name": "Cloudflare",
+      "website": "https://www.cloudflare.com",
+      "careers_url": "https://www.cloudflare.com/careers/jobs/",
+      "ats_candidates": [
+        {
+          "provider": "greenhouse",
+          "token": "cloudflare"
+        }
+      ],
+      "regions": [
+        "global"
+      ],
+      "remote": true
+    },
+    {
+      "name": "GitLab",
+      "website": "https://about.gitlab.com",
+      "careers_url": "https://about.gitlab.com/jobs/all-jobs/",
+      "ats_candidates": [
+        {
+          "provider": "greenhouse",
+          "token": "gitlab"
+        }
+      ],
+      "regions": [
+        "global"
+      ],
+      "remote": true
+    },
+    {
+      "name": "Dropbox",
+      "website": "https://www.dropbox.com",
+      "careers_url": "https://www.dropbox.com/jobs/all-jobs",
+      "ats_candidates": [
+        {
+          "provider": "greenhouse",
+          "token": "dropbox"
+        }
+      ],
+      "regions": [
+        "global"
+      ],
+      "remote": true
+    },
+    {
+      "name": "Twilio",
+      "website": "https://www.twilio.com",
+      "careers_url": "https://www.twilio.com/en-us/company/jobs",
+      "ats_candidates": [
+        {
+          "provider": "greenhouse",
+          "token": "twilio"
+        }
+      ],
+      "regions": [
+        "india",
+        "global"
+      ],
+      "remote": true
+    },
+    {
+      "name": "Databricks",
+      "website": "https://www.databricks.com",
+      "careers_url": "https://www.databricks.com/company/careers/open-positions",
+      "ats_candidates": [
+        {
+          "provider": "greenhouse",
+          "token": "databricks"
+        }
+      ],
+      "regions": [
+        "india",
+        "global"
+      ],
+      "remote": true
+    },
+    {
+      "name": "Snowflake",
+      "website": "https://www.snowflake.com",
+      "careers_url": "https://careers.snowflake.com/us/en/search-results",
+      "ats_candidates": [
+        {
+          "provider": "greenhouse",
+          "token": "snowflake"
+        },
+        {
+          "provider": "ashby",
+          "token": "snowflake"
+        }
+      ],
+      "regions": [
+        "india",
+        "global"
+      ],
+      "remote": false
+    },
+    {
+      "name": "MongoDB",
+      "website": "https://www.mongodb.com",
+      "careers_url": "https://www.mongodb.com/company/careers/positions",
+      "ats_candidates": [
+        {
+          "provider": "greenhouse",
+          "token": "mongodb"
+        }
+      ],
+      "regions": [
+        "india",
+        "global"
+      ],
+      "remote": true
+    },
+    {
+      "name": "Elastic",
+      "website": "https://www.elastic.co",
+      "careers_url": "https://jobs.elastic.co/join",
+      "ats_candidates": [
+        {
+          "provider": "greenhouse",
+          "token": "elastic"
+        }
+      ],
+      "regions": [
+        "india",
+        "global"
+      ],
+      "remote": true
+    },
+    {
+      "name": "Confluent",
+      "website": "https://www.confluent.io",
+      "careers_url": "https://careers.confluent.io/jobs",
+      "ats_candidates": [
+        {
+          "provider": "greenhouse",
+          "token": "confluent"
+        }
+      ],
+      "regions": [
+        "global"
+      ],
+      "remote": true
+    },
+    {
+      "name": "HashiCorp",
+      "website": "https://www.hashicorp.com",
+      "careers_url": "https://www.hashicorp.com/careers/open-positions",
+      "ats_candidates": [
+        {
+          "provider": "greenhouse",
+          "token": "hashicorp"
+        }
+      ],
+      "regions": [
+        "global"
+      ],
+      "remote": true
+    },
+    {
+      "name": "Okta",
+      "website": "https://www.okta.com",
+      "careers_url": "https://www.okta.com/company/careers/jobs/",
+      "ats_candidates": [
+        {
+          "provider": "greenhouse",
+          "token": "okta"
+        }
+      ],
+      "regions": [
+        "global"
+      ],
+      "remote": true
+    },
+    {
+      "name": "Splunk",
+      "website": "https://www.splunk.com",
+      "careers_url": "https://careers.splunk.com/search-jobs",
+      "ats_candidates": [
+        {
+          "provider": "greenhouse",
+          "token": "splunk"
+        }
+      ],
+      "regions": [
+        "india",
+        "global"
+      ],
+      "remote": false
+    },
+    {
+      "name": "Nutanix",
+      "website": "https://www.nutanix.com",
+      "careers_url": "https://nutanix.wd1.myworkdayjobs.com/Nutanix",
+      "ats_candidates": [
+        {
+          "provider": "greenhouse",
+          "token": "nutanix"
+        }
+      ],
+      "regions": [
+        "india",
+        "global"
+      ],
+      "remote": false
+    },
+    {
+      "name": "Palantir Technologies",
+      "website": "https://www.palantir.com",
+      "careers_url": "https://www.palantir.com/careers/",
+      "ats_candidates": [
+        {
+          "provider": "greenhouse",
+          "token": "palantir"
+        },
+        {
+          "provider": "lever",
+          "token": "palantir"
+        }
+      ],
+      "regions": [
+        "global"
+      ],
+      "remote": false
+    },
+    {
+      "name": "OpenAI",
+      "website": "https://openai.com",
+      "careers_url": "https://openai.com/careers/search/",
+      "ats_candidates": [
+        {
+          "provider": "greenhouse",
+          "token": "openai"
+        },
+        {
+          "provider": "ashby",
+          "token": "openai"
+        }
+      ],
+      "regions": [
+        "global"
+      ],
+      "remote": true
+    },
+    {
+      "name": "Anthropic",
+      "website": "https://www.anthropic.com",
+      "careers_url": "https://www.anthropic.com/careers",
+      "ats_candidates": [
+        {
+          "provider": "greenhouse",
+          "token": "anthropic"
+        }
+      ],
+      "regions": [
+        "global"
+      ],
+      "remote": true
+    },
+    {
+      "name": "Perplexity AI",
+      "website": "https://www.perplexity.ai",
+      "careers_url": "https://www.perplexity.ai/hub/careers",
+      "ats_candidates": [
+        {
+          "provider": "ashby",
+          "token": "perplexity-ai"
+        },
+        {
+          "provider": "ashby",
+          "token": "perplexityai"
+        },
+        {
+          "provider": "ashby",
+          "token": "perplexity"
+        }
+      ],
+      "regions": [
+        "global"
+      ],
+      "remote": true
+    },
+    {
+      "name": "Hugging Face",
+      "website": "https://huggingface.co",
+      "careers_url": "https://apply.workable.com/huggingface/",
+      "ats_candidates": [
+        {
+          "provider": "greenhouse",
+          "token": "huggingface"
+        },
+        {
+          "provider": "workable",
+          "token": "huggingface"
+        }
+      ],
+      "regions": [
+        "global"
+      ],
+      "remote": true
+    },
+    {
+      "name": "Scale AI",
+      "website": "https://scale.com",
+      "careers_url": "https://scale.com/careers",
+      "ats_candidates": [
+        {
+          "provider": "greenhouse",
+          "token": "scaleai"
+        },
+        {
+          "provider": "greenhouse",
+          "token": "scale"
+        }
+      ],
+      "regions": [
+        "global"
+      ],
+      "remote": true
+    },
+    {
+      "name": "Figma",
+      "website": "https://www.figma.com",
+      "careers_url": "https://www.figma.com/careers/",
+      "ats_candidates": [
+        {
+          "provider": "greenhouse",
+          "token": "figma"
+        }
+      ],
+      "regions": [
+        "global"
+      ],
+      "remote": true
+    },
+    {
+      "name": "Canva",
+      "website": "https://www.canva.com",
+      "careers_url": "https://www.canva.com/careers/jobs/",
+      "ats_candidates": [
+        {
+          "provider": "greenhouse",
+          "token": "canva"
+        }
+      ],
+      "regions": [
+        "global"
+      ],
+      "remote": true
+    },
+    {
+      "name": "Notion",
+      "website": "https://www.notion.com",
+      "careers_url": "https://www.notion.com/careers",
+      "ats_candidates": [
+        {
+          "provider": "greenhouse",
+          "token": "notion"
+        },
+        {
+          "provider": "ashby",
+          "token": "notion"
+        }
+      ],
+      "regions": [
+        "global"
+      ],
+      "remote": true
+    },
+    {
+      "name": "Linear",
+      "website": "https://linear.app",
+      "careers_url": "https://linear.app/careers",
+      "ats_candidates": [
+        {
+          "provider": "ashby",
+          "token": "linear"
+        },
+        {
+          "provider": "ashby",
+          "token": "Linear"
+        }
+      ],
+      "regions": [
+        "global"
+      ],
+      "remote": true
+    },
+    {
+      "name": "Vercel",
+      "website": "https://vercel.com",
+      "careers_url": "https://vercel.com/careers",
+      "ats_candidates": [
+        {
+          "provider": "greenhouse",
+          "token": "vercel"
+        },
+        {
+          "provider": "ashby",
+          "token": "vercel"
+        }
+      ],
+      "regions": [
+        "global"
+      ],
+      "remote": true
+    },
+    {
+      "name": "Supabase",
+      "website": "https://supabase.com",
+      "careers_url": "https://supabase.com/careers",
+      "ats_candidates": [
+        {
+          "provider": "ashby",
+          "token": "supabase"
+        }
+      ],
+      "regions": [
+        "global"
+      ],
+      "remote": true
+    },
+    {
+      "name": "ElevenLabs",
+      "website": "https://elevenlabs.io",
+      "careers_url": "https://elevenlabs.io/careers",
+      "ats_candidates": [
+        {
+          "provider": "ashby",
+          "token": "elevenlabs"
+        }
+      ],
+      "regions": [
+        "global"
+      ],
+      "remote": true
+    },
+    {
+      "name": "Anysphere (Cursor)",
+      "website": "https://cursor.com",
+      "careers_url": "https://cursor.com/careers",
+      "ats_candidates": [
+        {
+          "provider": "ashby",
+          "token": "anysphere"
+        },
+        {
+          "provider": "ashby",
+          "token": "cursor"
+        }
+      ],
+      "regions": [
+        "global"
+      ],
+      "remote": true
+    },
+    {
+      "name": "Replit",
+      "website": "https://replit.com",
+      "careers_url": "https://replit.com/careers",
+      "ats_candidates": [
+        {
+          "provider": "ashby",
+          "token": "replit"
+        },
+        {
+          "provider": "greenhouse",
+          "token": "replit"
+        }
+      ],
+      "regions": [
+        "global"
+      ],
+      "remote": true
+    },
+    {
+      "name": "Automattic",
+      "website": "https://automattic.com",
+      "careers_url": "https://automattic.com/work-with-us/",
+      "ats_candidates": [
+        {
+          "provider": "greenhouse",
+          "token": "automattic"
+        }
+      ],
+      "regions": [
+        "global"
+      ],
+      "remote": true
+    },
+    {
+      "name": "Zapier",
+      "website": "https://zapier.com",
+      "careers_url": "https://zapier.com/jobs",
+      "ats_candidates": [
+        {
+          "provider": "greenhouse",
+          "token": "zapier"
+        },
+        {
+          "provider": "ashby",
+          "token": "zapier"
+        }
+      ],
+      "regions": [
+        "global"
+      ],
+      "remote": true
+    },
+    {
+      "name": "Doist",
+      "website": "https://doist.com",
+      "careers_url": "https://doist.com/careers/",
+      "ats_candidates": [
+        {
+          "provider": "greenhouse",
+          "token": "doist"
+        }
+      ],
+      "regions": [
+        "global"
+      ],
+      "remote": true
+    },
+    {
+      "name": "Discord",
+      "website": "https://discord.com",
+      "careers_url": "https://discord.com/careers",
+      "ats_candidates": [
+        {
+          "provider": "greenhouse",
+          "token": "discord"
+        }
+      ],
+      "regions": [
+        "global"
+      ],
+      "remote": true
+    },
+    {
+      "name": "Reddit",
+      "website": "https://www.reddit.com",
+      "careers_url": "https://www.redditinc.com/careers",
+      "ats_candidates": [
+        {
+          "provider": "greenhouse",
+          "token": "reddit"
+        }
+      ],
+      "regions": [
+        "global"
+      ],
+      "remote": true
+    },
+    {
+      "name": "Pinterest",
+      "website": "https://www.pinterest.com",
+      "careers_url": "https://www.pinterestcareers.com/",
+      "ats_candidates": [
+        {
+          "provider": "greenhouse",
+          "token": "pinterest"
+        }
+      ],
+      "regions": [
+        "global"
+      ],
+      "remote": true
+    },
+    {
+      "name": "Lyft",
+      "website": "https://www.lyft.com",
+      "careers_url": "https://www.lyft.com/careers",
+      "ats_candidates": [
+        {
+          "provider": "greenhouse",
+          "token": "lyft"
+        }
+      ],
+      "regions": [
+        "global"
+      ],
+      "remote": false
+    },
+    {
+      "name": "DoorDash",
+      "website": "https://www.doordash.com",
+      "careers_url": "https://careers.doordash.com/jobs",
+      "ats_candidates": [
+        {
+          "provider": "greenhouse",
+          "token": "doordash"
+        }
+      ],
+      "regions": [
+        "global"
+      ],
+      "remote": false
+    },
+    {
+      "name": "Instacart",
+      "website": "https://www.instacart.com",
+      "careers_url": "https://careers.instacart.com/",
+      "ats_candidates": [
+        {
+          "provider": "greenhouse",
+          "token": "instacart"
+        }
+      ],
+      "regions": [
+        "global"
+      ],
+      "remote": true
+    },
+    {
+      "name": "Coinbase",
+      "website": "https://www.coinbase.com",
+      "careers_url": "https://www.coinbase.com/careers",
+      "ats_candidates": [
+        {
+          "provider": "greenhouse",
+          "token": "coinbase"
+        }
+      ],
+      "regions": [
+        "global"
+      ],
+      "remote": true
+    },
+    {
+      "name": "Robinhood",
+      "website": "https://robinhood.com",
+      "careers_url": "https://careers.robinhood.com/",
+      "ats_candidates": [
+        {
+          "provider": "greenhouse",
+          "token": "robinhood"
+        }
+      ],
+      "regions": [
+        "global"
+      ],
+      "remote": true
+    },
+    {
+      "name": "Revolut",
+      "website": "https://www.revolut.com",
+      "careers_url": "https://www.revolut.com/careers/",
+      "ats_candidates": [
+        {
+          "provider": "greenhouse",
+          "token": "revolut"
+        }
+      ],
+      "regions": [
+        "global"
+      ],
+      "remote": true
+    },
+    {
+      "name": "Wise",
+      "website": "https://wise.com",
+      "careers_url": "https://wise.com/careers/",
+      "ats_candidates": [
+        {
+          "provider": "greenhouse",
+          "token": "wise"
+        }
+      ],
+      "regions": [
+        "global"
+      ],
+      "remote": true
+    },
+    {
+      "name": "Klarna",
+      "website": "https://www.klarna.com",
+      "careers_url": "https://www.klarna.com/careers/",
+      "ats_candidates": [
+        {
+          "provider": "greenhouse",
+          "token": "klarna"
+        }
+      ],
+      "regions": [
+        "global"
+      ],
+      "remote": true
+    },
+    {
+      "name": "Nubank",
+      "website": "https://nubank.com.br",
+      "careers_url": "https://international.nubank.com.br/careers/",
+      "ats_candidates": [
+        {
+          "provider": "greenhouse",
+          "token": "nubank"
+        }
+      ],
+      "regions": [
+        "global"
+      ],
+      "remote": true
+    },
+    {
+      "name": "Plaid",
+      "website": "https://plaid.com",
+      "careers_url": "https://plaid.com/careers/",
+      "ats_candidates": [
+        {
+          "provider": "greenhouse",
+          "token": "plaid"
+        }
+      ],
+      "regions": [
+        "global"
+      ],
+      "remote": true
+    },
+    {
+      "name": "Brex",
+      "website": "https://www.brex.com",
+      "careers_url": "https://www.brex.com/careers",
+      "ats_candidates": [
+        {
+          "provider": "greenhouse",
+          "token": "brex"
+        }
+      ],
+      "regions": [
+        "global"
+      ],
+      "remote": true
+    },
+    {
+      "name": "Ramp",
+      "website": "https://ramp.com",
+      "careers_url": "https://ramp.com/careers",
+      "ats_candidates": [
+        {
+          "provider": "ashby",
+          "token": "ramp"
+        },
+        {
+          "provider": "greenhouse",
+          "token": "ramp"
+        }
+      ],
+      "regions": [
+        "global"
+      ],
+      "remote": true
+    },
+    {
+      "name": "Mercury",
+      "website": "https://mercury.com",
+      "careers_url": "https://mercury.com/careers",
+      "ats_candidates": [
+        {
+          "provider": "ashby",
+          "token": "mercury"
+        },
+        {
+          "provider": "greenhouse",
+          "token": "mercury"
+        }
+      ],
+      "regions": [
+        "global"
+      ],
+      "remote": true
+    },
+    {
+      "name": "Deel",
+      "website": "https://www.deel.com",
+      "careers_url": "https://www.deel.com/careers/",
+      "ats_candidates": [
+        {
+          "provider": "ashby",
+          "token": "deel"
+        },
+        {
+          "provider": "greenhouse",
+          "token": "deel"
+        }
+      ],
+      "regions": [
+        "global"
+      ],
+      "remote": true
+    },
+    {
+      "name": "Remote",
+      "website": "https://remote.com",
+      "careers_url": "https://remote.com/careers",
+      "ats_candidates": [
+        {
+          "provider": "ashby",
+          "token": "remotecom"
+        },
+        {
+          "provider": "greenhouse",
+          "token": "remote"
+        }
+      ],
+      "regions": [
+        "global"
+      ],
+      "remote": true
+    },
+    {
+      "name": "Flexport",
+      "website": "https://www.flexport.com",
+      "careers_url": "https://www.flexport.com/careers/",
+      "ats_candidates": [
+        {
+          "provider": "greenhouse",
+          "token": "flexport"
+        }
+      ],
+      "regions": [
+        "global"
+      ],
+      "remote": true
+    },
+    {
+      "name": "Anduril Industries",
+      "website": "https://www.anduril.com",
+      "careers_url": "https://anduril.com/careers/",
+      "ats_candidates": [
+        {
+          "provider": "greenhouse",
+          "token": "anduril"
+        }
+      ],
+      "regions": [
+        "global"
+      ],
+      "remote": false
+    },
+    {
+      "name": "SpaceX",
+      "website": "https://www.spacex.com",
+      "careers_url": "https://www.spacex.com/careers/",
+      "ats_candidates": [],
+      "regions": [
+        "global"
+      ],
+      "remote": false
+    },
+    {
+      "name": "Tesla",
+      "website": "https://www.tesla.com",
+      "careers_url": "https://www.tesla.com/careers/search",
+      "ats_candidates": [],
+      "regions": [
+        "global"
+      ],
+      "remote": false
+    },
+    {
+      "name": "Flipkart",
+      "website": "https://www.flipkart.com",
+      "careers_url": "https://www.flipkartcareers.com/",
+      "ats_candidates": [],
+      "regions": [
+        "india"
+      ],
+      "remote": false
+    },
+    {
+      "name": "Swiggy",
+      "website": "https://www.swiggy.com",
+      "careers_url": "https://careers.swiggy.com/",
+      "ats_candidates": [
+        {
+          "provider": "lever",
+          "token": "swiggy"
+        }
+      ],
+      "regions": [
+        "india"
+      ],
+      "remote": false
+    },
+    {
+      "name": "Zomato",
+      "website": "https://www.zomato.com",
+      "careers_url": "https://www.zomato.com/careers",
+      "ats_candidates": [
+        {
+          "provider": "lever",
+          "token": "zomato"
+        }
+      ],
+      "regions": [
+        "india"
+      ],
+      "remote": false
+    },
+    {
+      "name": "Paytm",
+      "website": "https://paytm.com",
+      "careers_url": "https://paytm.com/careers",
+      "ats_candidates": [
+        {
+          "provider": "lever",
+          "token": "paytm"
+        }
+      ],
+      "regions": [
+        "india"
+      ],
+      "remote": false
+    },
+    {
+      "name": "PhonePe",
+      "website": "https://www.phonepe.com",
+      "careers_url": "https://www.phonepe.com/careers/job-openings/",
+      "ats_candidates": [
+        {
+          "provider": "greenhouse",
+          "token": "phonepe"
+        }
+      ],
+      "regions": [
+        "india"
+      ],
+      "remote": false
+    },
+    {
+      "name": "CRED",
+      "website": "https://cred.club",
+      "careers_url": "https://careers.cred.club/",
+      "ats_candidates": [
+        {
+          "provider": "lever",
+          "token": "cred"
+        }
+      ],
+      "regions": [
+        "india"
+      ],
+      "remote": false
+    },
+    {
+      "name": "Meesho",
+      "website": "https://www.meesho.com",
+      "careers_url": "https://www.meesho.io/jobs",
+      "ats_candidates": [
+        {
+          "provider": "lever",
+          "token": "meesho"
+        }
+      ],
+      "regions": [
+        "india"
+      ],
+      "remote": false
+    },
+    {
+      "name": "Groww",
+      "website": "https://groww.in",
+      "careers_url": "https://groww.in/careers",
+      "ats_candidates": [
+        {
+          "provider": "lever",
+          "token": "groww"
+        },
+        {
+          "provider": "greenhouse",
+          "token": "groww"
+        }
+      ],
+      "regions": [
+        "india"
+      ],
+      "remote": false
+    },
+    {
+      "name": "Zepto",
+      "website": "https://www.zepto.co.in",
+      "careers_url": "https://www.zepto.co.in/careers",
+      "ats_candidates": [
+        {
+          "provider": "lever",
+          "token": "zepto"
+        }
+      ],
+      "regions": [
+        "india"
+      ],
+      "remote": false
+    },
+    {
+      "name": "Dream11",
+      "website": "https://www.dream11.com",
+      "careers_url": "https://www.dream11.com/careers",
+      "ats_candidates": [
+        {
+          "provider": "lever",
+          "token": "dream11"
+        }
+      ],
+      "regions": [
+        "india"
+      ],
+      "remote": false
+    },
+    {
+      "name": "Razorpay",
+      "website": "https://razorpay.com",
+      "careers_url": "https://razorpay.com/jobs/",
+      "ats_candidates": [
+        {
+          "provider": "greenhouse",
+          "token": "razorpay"
+        },
+        {
+          "provider": "greenhouse",
+          "token": "razorpaysoftwareprivatelimited"
+        }
+      ],
+      "regions": [
+        "india"
+      ],
+      "remote": false
+    },
+    {
+      "name": "Freshworks",
+      "website": "https://www.freshworks.com",
+      "careers_url": "https://www.freshworks.com/company/careers/",
+      "ats_candidates": [
+        {
+          "provider": "greenhouse",
+          "token": "freshworks"
+        }
+      ],
+      "regions": [
+        "india"
+      ],
+      "remote": false
+    },
+    {
+      "name": "Postman",
+      "website": "https://www.postman.com",
+      "careers_url": "https://www.postman.com/company/careers/",
+      "ats_candidates": [
+        {
+          "provider": "greenhouse",
+          "token": "postman"
+        }
+      ],
+      "regions": [
+        "india"
+      ],
+      "remote": true
+    },
+    {
+      "name": "Zoho",
+      "website": "https://www.zoho.com",
+      "careers_url": "https://www.zoho.com/career/",
+      "ats_candidates": [],
+      "regions": [
+        "india"
+      ],
+      "remote": false
+    },
+    {
+      "name": "InMobi",
+      "website": "https://www.inmobi.com",
+      "careers_url": "https://www.inmobi.com/company/careers",
+      "ats_candidates": [
+        {
+          "provider": "greenhouse",
+          "token": "inmobi"
+        }
+      ],
+      "regions": [
+        "india"
+      ],
+      "remote": false
+    },
+    {
+      "name": "Sprinklr",
+      "website": "https://www.sprinklr.com",
+      "careers_url": "https://careers.sprinklr.com/",
+      "ats_candidates": [],
+      "regions": [
+        "india"
+      ],
+      "remote": false
+    },
+    {
+      "name": "Zeta",
+      "website": "https://www.zeta.tech",
+      "careers_url": "https://www.zeta.tech/careers/",
+      "ats_candidates": [],
+      "regions": [
+        "india"
+      ],
+      "remote": false
+    },
+    {
+      "name": "Navi",
+      "website": "https://navi.com",
+      "careers_url": "https://navi.com/careers/",
+      "ats_candidates": [],
+      "regions": [
+        "india"
+      ],
+      "remote": false
+    },
+    {
+      "name": "Coupang",
+      "website": "https://www.coupang.com",
+      "careers_url": "https://www.coupang.jobs/en/jobs/",
+      "ats_candidates": [],
+      "regions": [
+        "global"
+      ],
+      "remote": false
+    },
+    {
+      "name": "Grab",
+      "website": "https://www.grab.com",
+      "careers_url": "https://grab.careers/jobs/",
+      "ats_candidates": [],
+      "regions": [
+        "global"
+      ],
+      "remote": false
+    },
+    {
+      "name": "Gojek",
+      "website": "https://www.gojek.com",
+      "careers_url": "https://www.gojek.com/en-io/careers/",
+      "ats_candidates": [],
+      "regions": [
+        "global"
+      ],
+      "remote": false
+    },
+    {
+      "name": "Sea Group",
+      "website": "https://www.sea.com",
+      "careers_url": "https://careers.sea.com/jobs",
+      "ats_candidates": [],
+      "regions": [
+        "global"
+      ],
+      "remote": false
+    },
+    {
+      "name": "ByteDance",
+      "website": "https://www.bytedance.com",
+      "careers_url": "https://jobs.bytedance.com/experienced/position",
+      "ats_candidates": [],
+      "regions": [
+        "global"
+      ],
+      "remote": false
+    },
+    {
+      "name": "Samsung R&D Institute India",
+      "website": "https://research.samsung.com",
+      "careers_url": "https://www.samsung.com/in/aboutsamsung/careers/",
+      "ats_candidates": [],
+      "regions": [
+        "india"
+      ],
+      "remote": false
+    },
+    {
+      "name": "Goldman Sachs Engineering",
+      "website": "https://www.goldmansachs.com",
+      "careers_url": "https://www.goldmansachs.com/careers/",
+      "ats_candidates": [],
+      "regions": [
+        "india",
+        "global"
+      ],
+      "remote": false
+    },
+    {
+      "name": "JPMorgan Chase Tech",
+      "website": "https://www.jpmorganchase.com",
+      "careers_url": "https://careers.jpmorgan.com/global/en/students/programs",
+      "ats_candidates": [],
+      "regions": [
+        "india",
+        "global"
+      ],
+      "remote": false
+    },
+    {
+      "name": "Morgan Stanley Tech",
+      "website": "https://www.morganstanley.com",
+      "careers_url": "https://www.morganstanley.com/careers",
+      "ats_candidates": [],
+      "regions": [
+        "india",
+        "global"
+      ],
+      "remote": false
+    },
+    {
+      "name": "DE Shaw",
+      "website": "https://www.deshawindia.com",
+      "careers_url": "https://www.deshawindia.com/careers",
+      "ats_candidates": [],
+      "regions": [
+        "india"
+      ],
+      "remote": false
+    },
+    {
+      "name": "Tower Research Capital",
+      "website": "https://www.tower-research.com",
+      "careers_url": "https://www.tower-research.com/careers/",
+      "ats_candidates": [],
+      "regions": [
+        "india"
+      ],
+      "remote": false
+    },
+    {
+      "name": "Graviton",
+      "website": "https://gravitontrading.com",
+      "careers_url": "https://gravitontrading.com/careers/",
+      "ats_candidates": [],
+      "regions": [
+        "india"
+      ],
+      "remote": false
+    },
+    {
+      "name": "Intuit",
+      "website": "https://www.intuit.com",
+      "careers_url": "https://jobs.intuit.com/search-jobs",
+      "ats_candidates": [],
+      "regions": [
+        "india",
+        "global"
+      ],
+      "remote": false
+    },
+    {
+      "name": "ServiceNow",
+      "website": "https://www.servicenow.com",
+      "careers_url": "https://careers.servicenow.com/jobs",
+      "ats_candidates": [],
+      "regions": [
+        "india",
+        "global"
+      ],
+      "remote": true
+    },
+    {
+      "name": "Visa",
+      "website": "https://www.visa.com",
+      "careers_url": "https://corporate.visa.com/en-us/jobs/",
+      "ats_candidates": [],
+      "regions": [
+        "india",
+        "global"
+      ],
+      "remote": false
+    },
+    {
+      "name": "Mastercard",
+      "website": "https://www.mastercard.com",
+      "careers_url": "https://careers.mastercard.com/us/en/search-results",
+      "ats_candidates": [],
+      "regions": [
+        "india",
+        "global"
+      ],
+      "remote": false,
+      "extra_board_urls": [
+        "https://mastercard.wd1.myworkdayjobs.com/CorporateCareers"
+      ]
+    },
+    {
+      "name": "Walmart Global Tech India",
+      "website": "https://tech.walmart.com",
+      "careers_url": "https://careers.walmart.com/technology",
+      "ats_candidates": [],
+      "regions": [
+        "india"
+      ],
+      "remote": false
+    },
+    {
+      "name": "LinkedIn",
+      "website": "https://www.linkedin.com",
+      "careers_url": "https://www.linkedin.com/jobs/",
+      "ats_candidates": [],
+      "regions": [
+        "india",
+        "global"
+      ],
+      "remote": false
+    },
+    {
+      "name": "Salesforce India",
+      "website": "https://www.salesforce.com/in/",
+      "careers_url": "https://careers.salesforce.com/en/jobs/",
+      "ats_candidates": [],
+      "regions": [
+        "india"
+      ],
+      "remote": false
+    },
+    {
+      "name": "Datadog",
+      "website": "https://www.datadoghq.com",
+      "careers_url": "https://www.datadoghq.com/careers/",
+      "ats_candidates": [
+        {
+          "provider": "greenhouse",
+          "token": "datadog"
+        }
+      ],
+      "regions": [
+        "global"
+      ],
+      "remote": true
+    },
+    {
+      "name": "Grafana Labs",
+      "website": "https://grafana.com",
+      "careers_url": "https://grafana.com/about/careers/open-positions/",
+      "ats_candidates": [
+        {
+          "provider": "greenhouse",
+          "token": "grafanalabs"
+        }
+      ],
+      "regions": [
+        "india",
+        "global"
+      ],
+      "remote": true
+    },
+    {
+      "name": "Docker",
+      "website": "https://www.docker.com",
+      "careers_url": "https://www.docker.com/company/careers/",
+      "ats_candidates": [
+        {
+          "provider": "greenhouse",
+          "token": "docker"
+        }
+      ],
+      "regions": [
+        "global"
+      ],
+      "remote": true
+    },
+    {
+      "name": "Sentry",
+      "website": "https://sentry.io",
+      "careers_url": "https://sentry.io/careers/",
+      "ats_candidates": [
+        {
+          "provider": "ashby",
+          "token": "sentry"
+        }
+      ],
+      "regions": [
+        "global"
+      ],
+      "remote": true
+    },
+    {
+      "name": "PostHog",
+      "website": "https://posthog.com",
+      "careers_url": "https://posthog.com/careers",
+      "ats_candidates": [
+        {
+          "provider": "ashby",
+          "token": "posthog"
+        },
+        {
+          "provider": "greenhouse",
+          "token": "posthog"
+        }
+      ],
+      "regions": [
+        "global"
+      ],
+      "remote": true
+    },
+    {
+      "name": "Sourcegraph",
+      "website": "https://sourcegraph.com",
+      "careers_url": "https://sourcegraph.com/careers",
+      "ats_candidates": [
+        {
+          "provider": "greenhouse",
+          "token": "sourcegraph"
+        },
+        {
+          "provider": "greenhouse",
+          "token": "sourcegraph91"
+        }
+      ],
+      "regions": [
+        "global"
+      ],
+      "remote": true
+    },
+    {
+      "name": "Temporal Technologies",
+      "website": "https://temporal.io",
+      "careers_url": "https://temporal.io/careers",
+      "ats_candidates": [
+        {
+          "provider": "greenhouse",
+          "token": "temporaltechnologies"
+        },
+        {
+          "provider": "greenhouse",
+          "token": "temporal"
+        }
+      ],
+      "regions": [
+        "global"
+      ],
+      "remote": true
+    },
+    {
+      "name": "dbt Labs",
+      "website": "https://www.getdbt.com",
+      "careers_url": "https://www.getdbt.com/careers",
+      "ats_candidates": [
+        {
+          "provider": "greenhouse",
+          "token": "dbtlabs"
+        }
+      ],
+      "regions": [
+        "global"
+      ],
+      "remote": true
+    },
+    {
+      "name": "Airbyte",
+      "website": "https://airbyte.com",
+      "careers_url": "https://airbyte.com/careers",
+      "ats_candidates": [
+        {
+          "provider": "greenhouse",
+          "token": "airbyte"
+        },
+        {
+          "provider": "ashby",
+          "token": "airbyte"
+        }
+      ],
+      "regions": [
+        "global"
+      ],
+      "remote": true
+    },
+    {
+      "name": "Mistral AI",
+      "website": "https://mistral.ai",
+      "careers_url": "https://mistral.ai/careers",
+      "ats_candidates": [
+        {
+          "provider": "ashby",
+          "token": "mistral"
+        },
+        {
+          "provider": "ashby",
+          "token": "mistral.ai"
+        }
+      ],
+      "regions": [
+        "global"
+      ],
+      "remote": false
+    },
+    {
+      "name": "Groq",
+      "website": "https://groq.com",
+      "careers_url": "https://groq.com/careers/",
+      "ats_candidates": [
+        {
+          "provider": "greenhouse",
+          "token": "groq"
+        }
+      ],
+      "regions": [
+        "global"
+      ],
+      "remote": false
+    },
+    {
+      "name": "Modal Labs",
+      "website": "https://modal.com",
+      "careers_url": "https://modal.com/careers",
+      "ats_candidates": [
+        {
+          "provider": "ashby",
+          "token": "modal"
+        }
+      ],
+      "regions": [
+        "global"
+      ],
+      "remote": true
+    },
+    {
+      "name": "Render",
+      "website": "https://render.com",
+      "careers_url": "https://render.com/careers",
+      "ats_candidates": [
+        {
+          "provider": "ashby",
+          "token": "render"
+        },
+        {
+          "provider": "greenhouse",
+          "token": "render"
+        }
+      ],
+      "regions": [
+        "global"
+      ],
+      "remote": true
+    },
+    {
+      "name": "Netlify",
+      "website": "https://www.netlify.com",
+      "careers_url": "https://www.netlify.com/careers/",
+      "ats_candidates": [
+        {
+          "provider": "greenhouse",
+          "token": "netlify"
+        }
+      ],
+      "regions": [
+        "global"
+      ],
+      "remote": true
+    },
+    {
+      "name": "DigitalOcean",
+      "website": "https://www.digitalocean.com",
+      "careers_url": "https://www.digitalocean.com/careers",
+      "ats_candidates": [
+        {
+          "provider": "greenhouse",
+          "token": "digitalocean"
+        }
+      ],
+      "regions": [
+        "india",
+        "global"
+      ],
+      "remote": true
+    },
+    {
+      "name": "Fastly",
+      "website": "https://www.fastly.com",
+      "careers_url": "https://www.fastly.com/company/careers/",
+      "ats_candidates": [
+        {
+          "provider": "greenhouse",
+          "token": "fastly"
+        }
+      ],
+      "regions": [
+        "global"
+      ],
+      "remote": true
+    },
+    {
+      "name": "Pure Storage",
+      "website": "https://www.purestorage.com",
+      "careers_url": "https://www.purestorage.com/company/careers.html",
+      "ats_candidates": [
+        {
+          "provider": "greenhouse",
+          "token": "purestorage"
+        }
+      ],
+      "regions": [
+        "india",
+        "global"
+      ],
+      "remote": false
+    },
+    {
+      "name": "CrowdStrike",
+      "website": "https://www.crowdstrike.com",
+      "careers_url": "https://www.crowdstrike.com/careers/",
+      "ats_candidates": [
+        {
+          "provider": "greenhouse",
+          "token": "crowdstrike"
+        }
+      ],
+      "regions": [
+        "india",
+        "global"
+      ],
+      "remote": true,
+      "extra_board_urls": [
+        "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers"
+      ]
+    },
+    {
+      "name": "Zscaler",
+      "website": "https://www.zscaler.com",
+      "careers_url": "https://www.zscaler.com/careers",
+      "ats_candidates": [],
+      "regions": [
+        "india",
+        "global"
+      ],
+      "remote": false
+    },
+    {
+      "name": "Palo Alto Networks",
+      "website": "https://www.paloaltonetworks.com",
+      "careers_url": "https://jobs.paloaltonetworks.com/en/",
+      "ats_candidates": [],
+      "regions": [
+        "india",
+        "global"
+      ],
+      "remote": false,
+      "extra_board_urls": [
+        "https://paloaltonetworks.wd5.myworkdayjobs.com/en-US"
+      ]
+    },
+    {
+      "name": "DocuSign",
+      "website": "https://www.docusign.com",
+      "careers_url": "https://www.docusign.com/company/careers",
+      "ats_candidates": [
+        {
+          "provider": "greenhouse",
+          "token": "docusign"
+        }
+      ],
+      "regions": [
+        "global"
+      ],
+      "remote": true
+    },
+    {
+      "name": "Zoom",
+      "website": "https://www.zoom.com",
+      "careers_url": "https://careers.zoom.us/jobs",
+      "ats_candidates": [],
+      "regions": [
+        "india",
+        "global"
+      ],
+      "remote": true
+    },
+    {
+      "name": "Box",
+      "website": "https://www.box.com",
+      "careers_url": "https://www.box.com/careers",
+      "ats_candidates": [
+        {
+          "provider": "greenhouse",
+          "token": "box"
+        }
+      ],
+      "regions": [
+        "global"
+      ],
+      "remote": true
+    },
+    {
+      "name": "HubSpot",
+      "website": "https://www.hubspot.com",
+      "careers_url": "https://www.hubspot.com/careers",
+      "ats_candidates": [
+        {
+          "provider": "greenhouse",
+          "token": "hubspot"
+        }
+      ],
+      "regions": [
+        "global"
+      ],
+      "remote": true
+    },
+    {
+      "name": "Chargebee",
+      "website": "https://www.chargebee.com",
+      "careers_url": "https://www.chargebee.com/careers/",
+      "ats_candidates": [
+        {
+          "provider": "greenhouse",
+          "token": "chargebee"
+        }
+      ],
+      "regions": [
+        "india"
+      ],
+      "remote": true
+    },
+    {
+      "name": "Whatfix",
+      "website": "https://whatfix.com",
+      "careers_url": "https://whatfix.com/careers/",
+      "ats_candidates": [],
+      "regions": [
+        "india"
+      ],
+      "remote": false
+    },
+    {
+      "name": "Mindtickle",
+      "website": "https://www.mindtickle.com",
+      "careers_url": "https://www.mindtickle.com/careers/",
+      "ats_candidates": [
+        {
+          "provider": "lever",
+          "token": "mindtickle"
+        }
+      ],
+      "regions": [
+        "india"
+      ],
+      "remote": false
+    },
+    {
+      "name": "Urban Company",
+      "website": "https://www.urbancompany.com",
+      "careers_url": "https://www.urbancompany.com/careers",
+      "ats_candidates": [
+        {
+          "provider": "lever",
+          "token": "urbancompany"
+        }
+      ],
+      "regions": [
+        "india"
+      ],
+      "remote": false
+    },
+    {
+      "name": "NoBroker",
+      "website": "https://www.nobroker.in",
+      "careers_url": "https://www.nobroker.in/careers",
+      "ats_candidates": [],
+      "regions": [
+        "india"
+      ],
+      "remote": false
+    },
+    {
+      "name": "CARS24",
+      "website": "https://www.cars24.com",
+      "careers_url": "https://www.cars24.com/careers/",
+      "ats_candidates": [],
+      "regions": [
+        "india"
+      ],
+      "remote": false
+    },
+    {
+      "name": "Lenskart",
+      "website": "https://www.lenskart.com",
+      "careers_url": "https://www.lenskart.com/careers",
+      "ats_candidates": [],
+      "regions": [
+        "india"
+      ],
+      "remote": false
+    },
+    {
+      "name": "Nykaa",
+      "website": "https://www.nykaa.com",
+      "careers_url": "https://www.nykaa.com/careers",
+      "ats_candidates": [],
+      "regions": [
+        "india"
+      ],
+      "remote": false
+    },
+    {
+      "name": "BharatPe",
+      "website": "https://bharatpe.com",
+      "careers_url": "https://bharatpe.com/careers/",
+      "ats_candidates": [],
+      "regions": [
+        "india"
+      ],
+      "remote": false
+    },
+    {
+      "name": "Jupiter",
+      "website": "https://jupiter.money",
+      "careers_url": "https://jupiter.money/careers/",
+      "ats_candidates": [],
+      "regions": [
+        "india"
+      ],
+      "remote": false
+    },
+    {
+      "name": "Fi Money",
+      "website": "https://fi.money",
+      "careers_url": "https://fi.money/careers",
+      "ats_candidates": [
+        {
+          "provider": "lever",
+          "token": "epifi"
+        }
+      ],
+      "regions": [
+        "india"
+      ],
+      "remote": false
+    },
+    {
+      "name": "Ola",
+      "website": "https://olacabs.com",
+      "careers_url": "https://olacabs.com/careers",
+      "ats_candidates": [],
+      "regions": [
+        "india"
+      ],
+      "remote": false
+    },
+    {
+      "name": "Rapido",
+      "website": "https://www.rapido.bike",
+      "careers_url": "https://www.rapido.bike/careers",
+      "ats_candidates": [],
+      "regions": [
+        "india"
+      ],
+      "remote": false
+    },
+    {
+      "name": "Quadeye",
+      "website": "https://quadeye.com",
+      "careers_url": "https://quadeye.com/careers/",
+      "ats_candidates": [],
+      "regions": [
+        "india"
+      ],
+      "remote": false
+    },
+    {
+      "name": "AlphaGrep",
+      "website": "https://alphagrep.com",
+      "careers_url": "https://alphagrep.com/careers/",
+      "ats_candidates": [],
+      "regions": [
+        "india"
+      ],
+      "remote": false
+    },
+    {
+      "name": "SAP Labs India",
+      "website": "https://www.sap.com",
+      "careers_url": "https://jobs.sap.com/search/",
+      "ats_candidates": [],
+      "regions": [
+        "india"
+      ],
+      "remote": false
+    },
+    {
+      "name": "Ericsson",
+      "website": "https://www.ericsson.com",
+      "careers_url": "https://www.ericsson.com/en/careers/job-opportunities",
+      "ats_candidates": [],
+      "regions": [
+        "india",
+        "global"
+      ],
+      "remote": false
+    },
+    {
+      "name": "Nokia",
+      "website": "https://www.nokia.com",
+      "careers_url": "https://www.nokia.com/about-us/careers/",
+      "ats_candidates": [],
+      "regions": [
+        "india",
+        "global"
+      ],
+      "remote": false
+    }
+  ]
+}

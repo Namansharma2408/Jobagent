@@ -1,0 +1,19 @@
+{
+  "remote_only": true,
+  "keywords": [
+    "software developer",
+    "frontend developer"
+  ],
+  "location": "India",
+  "job_type": [
+    "Full-time",
+    "Internship"
+  ],
+  "min_salary": 0,
+  "easy_apply_only": true,
+  "allow_external_applications": false,
+  "auto_submit": false,
+  "max_applications_per_run": 1,
+  "max_pages_per_keyword": 2,
+  "max_agent_steps_per_job": 10
+}

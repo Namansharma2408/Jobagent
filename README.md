@@ -179,6 +179,53 @@ visible_text.txt
 page.png
 ```
 
+## Daily career page monitoring
+
+The agent can watch every company career page listed in
+`config/career_pages.txt`, remember which postings it has already
+seen (SQLite database `data/pages.db`), and automatically apply only
+to openings that appeared since the last run:
+
+```bash
+# Detect AND apply to new openings (caps from search_config.json apply)
+python main.py --monitor --headless
+
+# Detect only - never apply (safe first run)
+python main.py --monitor --scan-only --headless
+```
+
+Each run writes a JSON report under `data/reports/` and records page
+health (ok / empty / broken) plus per-page job counts in `data/pages.db`.
+
+Check that every configured page still works:
+
+```bash
+python scripts/health_check_career_pages.py --fast      # HTTP reachability
+python scripts/health_check_career_pages.py --browser   # real extraction test
+python scripts/health_check_career_pages.py             # same as --browser
+```
+
+The browser mode uses the same extractors as the application agent,
+so "OK" means postings are really discoverable, not just reachable.
+The script exits 1 when any page is broken.
+
+### Run it automatically once a day (systemd user timer)
+
+```bash
+mkdir -p ~/.config/systemd/user
+cp deploy/jobagent-monitor.service deploy/jobagent-monitor.timer \
+   ~/.config/systemd/user/
+systemctl --user daemon-reload
+systemctl --user enable --now jobagent-monitor.timer
+loginctl enable-linger $USER   # keep the timer alive when logged out
+
+systemctl --user list-timers jobagent-monitor.timer
+journalctl --user -u jobagent-monitor.service -f
+```
+
+Default schedule is 09:00 local time; edit `OnCalendar=` in the timer
+unit to change it. A cron alternative: `0 9 * * * cd /home/naman/CodeFiles/Jobagent && venv/bin/python main.py --monitor --headless >> logs/monitor.log 2>&1`.
+
 ## Application modes
 
 ### LinkedIn Easy Apply

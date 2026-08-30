@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Phone country code</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 30px;
+        max-width: 900px;
+    }
+
+    .form-page {
+        display: none;
+    }
+
+    .form-page.active {
+        display: block;
+    }
+
+    .field {
+        margin-bottom: 18px;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 6px;
+        font-weight: 600;
+    }
+
+    input,
+    select,
+    textarea,
+    button {
+        font-size: 16px;
+        padding: 8px;
+    }
+
+    input,
+    select,
+    textarea {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .radio-group,
+    .checkbox-group {
+        margin-top: 8px;
+    }
+
+    .radio-group label,
+    .checkbox-group label {
+        font-weight: normal;
+        display: block;
+        margin: 6px 0;
+    }
+
+    .actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 25px;
+    }
+
+    .error {
+        color: #b00020;
+        margin-top: 6px;
+    }
+
+    .hidden {
+        display: none;
+    }
+</style>
+</head>
+
+<body>
+
+<h1>Phone country code</h1>
+
+<form id="application-form">
+
+
+<div class="form-page active">
+
+    
+<div class="field">
+    <label for="phone_country_code">
+        Phone country code
+        *
+    </label>
+
+    <select
+        id="phone_country_code"
+        name="phone_country_code"
+        required
+    >
+        <option value="">Select...</option><option value="+1">United States (+1)</option><option value="+44">United Kingdom (+44)</option><option value="+91">India (+91)</option><option value="+61">Australia (+61)</option><option value="+81">Japan (+81)</option><option value="+49">Germany (+49)</option>
+    </select>
+
+    <div
+        class="error"
+        data-error-for="phone_country_code"
+    ></div>
+</div>
+
+
+    
+<div class="field">
+    <label for="phone">
+        Mobile phone number
+        *
+    </label>
+
+    <input
+        id="phone"
+        name="phone"
+        type="tel"
+        placeholder=""
+        required
+    >
+
+    <div
+        class="error"
+        data-error-for="phone"
+    ></div>
+</div>
+
+
+    
+<div class="field">
+    <label for="email">
+        Email address
+        *
+    </label>
+
+    <input
+        id="email"
+        name="email"
+        type="email"
+        placeholder=""
+        required
+    >
+
+    <div
+        class="error"
+        data-error-for="email"
+    ></div>
+</div>
+
+
+    
+<div class="actions">
+    <button
+        type="button"
+        id="back-button"
+    >
+        Back
+    </button>
+
+    <button
+        type="button"
+        id="next-button"
+    >
+        Next
+    </button>
+
+    <button
+        type="button"
+        id="review-button"
+    >
+        Review
+    </button>
+
+    <button
+        type="button"
+        id="submit-button"
+    >
+        Submit application
+    </button>
+</div>
+
+<div id="status"></div>
+
+
+</div>
+
+
+</form>
+
+<script>
+
+let currentPage = 0;
+
+const pages = Array.from(
+    document.querySelectorAll(".form-page")
+);
+
+const nextButton = document.getElementById(
+    "next-button"
+);
+
+const backButton = document.getElementById(
+    "back-button"
+);
+
+const reviewButton = document.getElementById(
+    "review-button"
+);
+
+const submitButton = document.getElementById(
+    "submit-button"
+);
+
+const status = document.getElementById(
+    "status"
+);
+
+
+function visiblePage() {
+    return pages[currentPage];
+}
+
+
+function requiredFieldsComplete(page) {
+
+    const controls = Array.from(
+        page.querySelectorAll(
+            "input, select, textarea"
+        )
+    );
+
+    for (const control of controls) {
+
+        if (
+            !control.required ||
+            control.disabled
+        ) {
+            continue;
+        }
+
+        if (
+            control.type === "radio"
+        ) {
+
+            const group = page.querySelectorAll(
+                `input[type="radio"][name="${CSS.escape(control.name)}"]`
+            );
+
+            if (
+                !Array.from(group)
+                    .some(item => item.checked)
+            ) {
+                return false;
+            }
+
+            continue;
+        }
+
+        if (
+            control.type === "checkbox"
+        ) {
+
+            if (!control.checked) {
+                return false;
+            }
+
+            continue;
+        }
+
+        if (!control.value.trim()) {
+            return false;
+        }
+    }
+
+    return true;
+}
+
+
+function showPage(index) {
+
+    currentPage = index;
+
+    pages.forEach(
+        (page, pageIndex) => {
+            page.classList.toggle(
+                "active",
+                pageIndex === currentPage
+            );
+        }
+    );
+
+    backButton.style.display =
+        currentPage === 0
+            ? "none"
+            : "inline-block";
+
+    nextButton.style.display =
+        currentPage < pages.length - 1
+            ? "inline-block"
+            : "none";
+
+    reviewButton.style.display =
+        currentPage === pages.length - 1
+            ? "inline-block"
+            : "none";
+
+    submitButton.style.display =
+        "none";
+
+    status.textContent = "";
+}
+
+
+nextButton?.addEventListener(
+    "click",
+    (event) => {
+
+        event.preventDefault();
+
+        const page = visiblePage();
+
+        if (!requiredFieldsComplete(page)) {
+            status.textContent =
+                "Required fields are incomplete.";
+            return;
+        }
+
+        showPage(
+            currentPage + 1
+        );
+    }
+);
+
+
+backButton?.addEventListener(
+    "click",
+    (event) => {
+
+        event.preventDefault();
+
+        if (currentPage > 0) {
+            showPage(
+                currentPage - 1
+            );
+        }
+    }
+);
+
+
+reviewButton?.addEventListener(
+    "click",
+    (event) => {
+
+        event.preventDefault();
+
+        if (
+            !requiredFieldsComplete(
+                visiblePage()
+            )
+        ) {
+            status.textContent =
+                "Required fields are incomplete.";
+            return;
+        }
+
+        reviewButton.style.display =
+            "none";
+
+        submitButton.style.display =
+            "inline-block";
+
+        status.textContent =
+            "Review page ready.";
+    }
+);
+
+
+submitButton?.addEventListener(
+    "click",
+    (event) => {
+
+        event.preventDefault();
+
+        if (
+            !requiredFieldsComplete(
+                visiblePage()
+            )
+        ) {
+            status.textContent =
+                "Required fields are incomplete.";
+            return;
+        }
+
+        status.textContent =
+            "Application submitted successfully.";
+
+        document.body.dataset.submitted =
+            "true";
+    }
+);
+
+
+showPage(0);
+
+</script>
+
+</body>
+</html>

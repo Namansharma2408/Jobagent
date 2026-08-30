@@ -1,0 +1,23 @@
+{
+  "0f0fd1f2f574f4fdeba9aeb84ccc94e22cb7d3240b28aee1417ec3e7e8d76e57": {
+    "question": "What is your current CTC?",
+    "canonical": "current_ctc",
+    "answer": 0,
+    "confidence": 1.0,
+    "provider": "mistral"
+  },
+  "7601c6e8f936898e2d8961697d32c7567236025f362db86b3eb3c8448eb197d6": {
+    "question": "What is your graduation year?",
+    "canonical": "graduation_year",
+    "answer": "2027",
+    "confidence": 1.0,
+    "provider": "mistral"
+  },
+  "d9ca80a9c57cd5f1315fca9b6570bcb7f9b2ef16c20626ed0080e134572208e6": {
+    "question": "Why do you think you are a good fit for this role?",
+    "canonical": "cover_letter_short",
+    "answer": "I am a strong fit for this role because I combine hands‑on software development experience with a solid foundation in Computer Science and Engineering. I have built full‑stack applications, backend services, APIs, database‑driven systems, and AI‑powered applications using technologies such as TypeScript, Python, React, Django, FastAPI, PostgreSQL, MongoDB, Docker, and modern AI tooling. I enjoy solving practical engineering problems, learning new technologies quickly, and taking ownership of building reliable software. I believe this combination of technical breadth, problem‑solving ability, and willingness to learn would allow me to contribute effectively to the team.",
+    "confidence": 1.0,
+    "provider": "ollama"
+  }
+}

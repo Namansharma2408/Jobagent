@@ -1,0 +1,98 @@
+from __future__ import annotations
+
+from abc import ABC, abstractmethod
+from dataclasses import dataclass, field
+from typing import Any, Iterator
+
+from playwright.sync_api import Page
+
+from apps.jobboards.search import JobCard
+
+
+@dataclass
+class BoardContext:
+    """
+    Everything a job board needs to operate.
+
+    A single persistent browser context is shared across boards.
+    Each board may open its own page/tab from it.
+    """
+
+    context: Any
+    profile: dict[str, Any]
+    headless: bool = False
+    auto_submit: bool = False
+    max_agent_steps: int = 15
+
+
+@dataclass
+class ApplyResult:
+    status: str
+    note: str = ""
+    application_url: str = ""
+
+
+class JobBoard(ABC):
+    """
+    Contract every job board adapter must fulfil.
+
+    Lifecycle:
+
+        board = GlassdoorBoard(ctx)
+        board.login()
+        for job in board.stream_jobs(keywords=..., location=...):
+            result = board.apply_to_job(job)
+
+    Boards that do not require authentication should make login()
+    a no-op that still returns a usable page.
+    """
+
+    name: str = "base"
+
+    def __init__(self, ctx: BoardContext) -> None:
+        self.ctx = ctx
+        self.page: Page | None = None
+
+    @abstractmethod
+    def login(self) -> Page:
+        """Ensure we are authenticated (if needed) and return a ready Page."""
+
+    @abstractmethod
+    def stream_jobs(
+        self,
+        keywords: list[str],
+        location: str,
+        job_types: list[str] | None = None,
+        min_salary: float = 0,
+        max_pages_per_keyword: int = 3,
+    ) -> Iterator[JobCard]:
+        """Yield JobCard objects as they are discovered."""
+
+    @abstractmethod
+    def apply_to_job(self, job: JobCard) -> ApplyResult:
+        """Attempt to apply to a single job and report the outcome."""
+
+    def stop(self) -> None:
+        if self.page:
+            try:
+                self.page.close()
+            except Exception:
+                pass
+            self.page = None
+
+
+BOARD_REGISTRY: dict[str, type[JobBoard]] = {}
+
+
+def register_board(cls: type[JobBoard]) -> type[JobBoard]:
+    BOARD_REGISTRY[cls.name] = cls
+    return cls
+
+
+def get_board(name: str) -> type[JobBoard]:
+    if name not in BOARD_REGISTRY:
+        raise KeyError(
+            f"Unknown board '{name}'. "
+            f"Available: {sorted(BOARD_REGISTRY)}"
+        )
+    return BOARD_REGISTRY[name]

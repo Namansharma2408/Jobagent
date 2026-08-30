@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Full-stack Explorer application 96</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 30px;
+        max-width: 960px;
+    }
+    .form-page { display: none; }
+    .form-page.active { display: block; }
+    .field { margin-bottom: 18px; }
+    label { display: block; margin-bottom: 6px; font-weight: 600; }
+    input, select, textarea, button { font-size: 16px; padding: 8px; }
+    input[type=text], input[type=email], input[type=tel], input[type=url],
+    input[type=password], input[type=date], input[type=number],
+    select, textarea { width: 100%; box-sizing: border-box; }
+    .radio-group label, .checkbox-group label {
+        font-weight: normal; display: block; margin: 6px 0;
+    }
+    fieldset { border: 1px solid #bbb; margin-bottom: 18px; }
+    legend { font-weight: 600; padding: 0 6px; }
+    .actions { display: flex; gap: 10px; margin-top: 25px; }
+    .error { color: #b00020; margin-top: 6px; min-height: 1em; }
+    .hint { color: #555; font-size: 13px; margin-top: 4px; }
+
+    /* calendar */
+    .cal { border: 1px solid #999; width: 320px; user-select: none; }
+    .cal-head { display: flex; justify-content: space-between;
+        align-items: center; padding: 8px; background: #eee; }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); }
+    .cal-grid .dow { background: #f4f4f4; font-weight: 600;
+        text-align: center; padding: 4px 0; font-size: 12px; }
+    .cal-day { text-align: center; padding: 8px 0; cursor: pointer;
+        border: 1px solid #fff; }
+    .cal-day.empty { cursor: default; visibility: hidden; }
+    .cal-day:hover { background: #d0e4ff; }
+    .cal-day.selected { background: #1565c0; color: #fff; }
+    .cal-day.disabled { color: #bbb; cursor: not-allowed; }
+
+    /* timeslots */
+    .slot-row { margin: 8px 0; }
+    .chip {
+        display: inline-block; border: 1px solid #888; border-radius: 16px;
+        padding: 6px 14px; margin: 4px; cursor: pointer;
+    }
+    .chip.selected { background: #1565c0; color: #fff;
+        border-color: #1565c0; }
+
+    /* chips input */
+    .chip-box { border: 1px solid #999; padding: 8px; min-height: 42px; }
+    .chip-box .tag { display: inline-block; background: #e3f2fd;
+        border: 1px solid #90caf9; border-radius: 12px; padding: 4px 10px;
+        margin: 3px; }
+    .chip-box .tag button { border: none; background: none; cursor:
+        pointer; font-weight: 700; padding: 0 4px; }
+
+    /* stars */
+    .star { font-size: 28px; cursor: pointer; background: none;
+        border: none; color: #ccc; padding: 0 4px; }
+    .star.on { color: #f5a623; }
+
+    /* ranking */
+    .rank-item { display: flex; align-items: center; gap: 10px;
+        border: 1px solid #aaa; padding: 8px; margin: 6px 0; }
+    .rank-item .rank-no { font-weight: 700; width: 24px; }
+    .rank-item .rank-label { flex: 1; }
+    .rank-item button { padding: 2px 10px; cursor: pointer; }
+
+    /* switch */
+    .switch { position: relative; width: 52px; height: 28px; }
+    .switch input { opacity: 0; width: 52px; height: 28px; margin: 0; }
+    .switch .track { position: absolute; inset: 0; background: #999;
+        border-radius: 14px; pointer-events: none; }
+    .switch .track::after { content: ""; position: absolute; top: 3px;
+        left: 3px; width: 22px; height: 22px; background: #fff;
+        border-radius: 50%; transition: 0.2s; }
+    .switch input:checked + .track { background: #2e7d32; }
+    .switch input:checked + .track::after { left: 27px; }
+
+    /* autocomplete */
+    .ac-wrap { position: relative; }
+    .ac-list { position: absolute; top: 100%; left: 0; right: 0;
+        background: #fff; border: 1px solid #888; z-index: 10;
+        max-height: 180px; overflow: auto; display: none; }
+    .ac-list div { padding: 8px; cursor: pointer; }
+    .ac-list div:hover { background: #e3f2fd; }
+
+    /* likert grid */
+    table.grid { border-collapse: collapse; width: 100%; }
+    table.grid th, table.grid td { border: 1px solid #aaa;
+        padding: 8px; text-align: center; }
+    table.grid th { background: #f0f0f0; }
+    table.grid td:first-child { text-align: left; font-weight: 600; }
+
+    .delayed { display: none; }
+</style>
+</head>
+<body>
+<h1>Full-stack Explorer application 96</h1>
+<form id="application-form">
+<div class="form-page">
+<div class="field " data-required="true">
+    <div class="q">Full name</div>
+    <input id="full_name" name="full_name" type="text" placeholder="">
+    
+    <div class="error"></div>
+</div>
+<div class="field " data-required="true" data-rule="email">
+    <div class="q">Email address</div>
+    <input id="email" name="email" type="email" placeholder="">
+    
+    <div class="error"></div>
+</div>
+<div class="field " data-required="true" data-rule="email;match:email">
+    <div class="q">Confirm email address</div>
+    <input id="confirm_email" name="confirm_email" type="email" placeholder="">
+    
+    <div class="error"></div>
+</div>
+<div class="field " data-required="true" data-rule="digits:10">
+    <div class="q">Mobile phone number (exactly 10 digits)</div>
+    <input id="phone" name="phone" type="tel" placeholder="">
+    
+    <div class="error"></div>
+</div></div>
+<div class="form-page">
+<div class="field " data-required="true" data-rule="exact:31">
+    <div class="q">Access check: what is 34 - 3?</div>
+    <input id="math_answer" name="math_answer" type="text" aria-label="Math answer" placeholder="Numeric answer">
+    
+    <div class="error"></div>
+</div>
+<div class="field " data-required="true" data-rule="minlen:10">
+    <div class="q">Choose a passphrase (min 10 chars)</div>
+    <input id="new_password" name="new_password" type="password" placeholder="">
+    
+    <div class="error"></div>
+</div>
+<div class="field " data-required="true" data-rule="match:new_password">
+    <div class="q">Repeat passphrase</div>
+    <input id="repeat_passphrase" name="repeat_passphrase" type="password" placeholder="">
+    
+    <div class="error"></div>
+</div>
+<div class="field " data-required="true">
+    <div class="q">Upload your resume (PDF)</div>
+    <input id="resume" name="resume" type="file" accept="application/pdf">
+    
+    <div class="error"></div>
+</div>
+<div class="field " data-required="true">
+    <div class="q">Are you willing to relocate?</div>
+    <fieldset><legend>Relocation</legend><label><input type="radio" name="relocate" value="Yes"> Yes</label><label><input type="radio" name="relocate" value="No"> No</label></fieldset>
+    
+    <div class="error"></div>
+</div>
+<div class="field " data-required="true">
+    <div class="q">Preferred work mode</div>
+    <div class="radio-group"><label><input type="radio" name="work_mode" value="Fully remote"> Fully remote</label><label><input type="radio" name="work_mode" value="Hybrid"> Hybrid</label><label><input type="radio" name="work_mode" value="On-site"> On-site</label></div>
+    
+    <div class="error"></div>
+</div>
+<div class="field " data-required="true">
+    <div class="q">Notice period</div>
+    <select id="notice_period" name="notice_period"><option value="">Select...</option><option value="Immediate">Immediate</option><option value="2 weeks">2 weeks</option><option value="1 month">1 month</option><option value="3 months">3 months</option></select>
+    
+    <div class="error"></div>
+</div>
+<div class="field " data-required="true">
+    <div class="q">Are you legally authorized to work in India?</div>
+    <fieldset><legend>Work authorization</legend><label><input type="radio" name="work_authorized" value="Yes"> Yes</label><label><input type="radio" name="work_authorized" value="No"> No</label></fieldset>
+    
+    <div class="error"></div>
+</div>
+<div class="field " data-required="true">
+    <div class="q">Will you now or in the future require work sponsorship?</div>
+    <div class="radio-group"><label><input type="radio" name="needs_sponsorship" value="Yes"> Yes</label><label><input type="radio" name="needs_sponsorship" value="No"> No</label></div>
+    
+    <div class="error"></div>
+</div>
+<div class="field " data-required="true">
+    <div class="q">Upload your resume (PDF)</div>
+    <input id="resume_upload" name="resume_upload" type="file" accept="application/pdf">
+    
+    <div class="error"></div>
+</div>
+<div class="field " data-required="true" data-rule="checked">
+    <div class="q">I confirm that the information provided is accurate.</div>
+    <div class="checkbox-group"><label><input type="checkbox" id="confirm_information" name="confirm_information"> Yes, I confirm.</label></div>
+    
+    <div class="error"></div>
+</div></div>
+<div class="actions">
+    <button type="button" id="back-button">Back</button>
+    <button type="button" id="next-button">Next</button>
+    <button type="button" id="review-button">Review</button>
+    <button type="button" id="submit-button">Submit application</button>
+</div>
+<div id="status"></div>
+</form>
+<script>
+
+let currentPage = 0;
+const pages = Array.from(document.querySelectorAll(".form-page"));
+const nextButton = document.getElementById("next-button");
+const backButton = document.getElementById("back-button");
+const reviewButton = document.getElementById("review-button");
+const submitButton = document.getElementById("submit-button");
+const status = document.getElementById("status");
+
+function visiblePage() { return pages[currentPage]; }
+
+function applyRule(rule, value, field) {
+    if (!rule) return value.trim().length > 0;
+    return rule.split(";").every(function (part) {
+        const bits = part.split(":");
+        const key = bits[0];
+        const arg = bits.slice(1).join(":");
+        if (key === "digits") {
+            return new RegExp("^\\d{" + arg + "}$").test(value.trim());
+        }
+        if (key === "minlen") { return value.length >= Number(arg); }
+        if (key === "email") {
+            return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(value.trim());
+        }
+        if (key === "exact") { return value.trim() === arg; }
+        if (key === "match") {
+            const other = document.getElementById(arg);
+            return !!other && other.value === value;
+        }
+        if (key === "checked") {
+            const box = field.querySelector("input[type=checkbox]");
+            return !!box && box.checked;
+        }
+        if (key === "moved") {
+            const s = field.querySelector("input[type=range]");
+            return !!s && s.value !== s.dataset.default;
+        }
+        if (key === "mincount") {
+            const box = field.querySelector(".chip-box");
+            return !!box && box.querySelectorAll(".tag").length >= Number(arg);
+        }
+        if (key === "exactcount") {
+            const box = field.querySelector(".chip-box");
+            return !!box && box.querySelectorAll(".tag").length === Number(arg);
+        }
+        return true;
+    });
+}
+
+function fieldComplete(field) {
+    if (field.offsetParent === null) { return true; }
+    const wv = field.querySelector(".wv");
+    if (wv) { return applyRule(field.dataset.rule || "", wv.value, field); }
+    const ctrls = Array.from(
+        field.querySelectorAll("input,select,textarea")
+    ).filter(function (c) { return c.type !== "hidden"; });
+    if (!ctrls.length) { return true; }
+    const groups = {};
+    let firstText = "";
+    for (const c of ctrls) {
+        if (c.type === "radio") {
+            groups[c.name] = groups[c.name] || [];
+            groups[c.name].push(c);
+            continue;
+        }
+        if (c.type === "checkbox") { continue; }
+        if (!c.value.trim()) { return false; }
+        if (!firstText) { firstText = c.value; }
+    }
+    const hasRadios = Object.keys(groups).length > 0;
+    for (const name in groups) {
+        if (!groups[name].some(function (r) { return r.checked; })) {
+            return false;
+        }
+    }
+    if (hasRadios && !firstText) { return true; }
+    return applyRule(field.dataset.rule || "", firstText, field);
+}
+
+function requiredFieldsComplete(page) {
+    let ok = true;
+    page.querySelectorAll("[data-required]").forEach(function (field) {
+        const good = fieldComplete(field);
+        const err = field.querySelector(".error");
+        if (err) { err.textContent = good ? "" : "This field is required."; }
+        if (!good) { ok = false; }
+    });
+    return ok;
+}
+
+function showPage(index) {
+    currentPage = index;
+    pages.forEach(function (page, i) {
+        page.classList.toggle("active", i === currentPage);
+    });
+    backButton.style.display = currentPage === 0 ? "none" : "inline-block";
+    nextButton.style.display =
+        currentPage < pages.length - 1 ? "inline-block" : "none";
+    reviewButton.style.display =
+        currentPage === pages.length - 1 ? "inline-block" : "none";
+    submitButton.style.display = "none";
+    status.textContent = "";
+}
+
+nextButton.addEventListener("click", function (event) {
+    event.preventDefault();
+    if (!requiredFieldsComplete(visiblePage())) {
+        status.textContent = "Required fields are incomplete.";
+        return;
+    }
+    showPage(currentPage + 1);
+});
+
+backButton.addEventListener("click", function (event) {
+    event.preventDefault();
+    if (currentPage > 0) { showPage(currentPage - 1); }
+});
+
+reviewButton.addEventListener("click", function (event) {
+    event.preventDefault();
+    if (!requiredFieldsComplete(visiblePage())) {
+        status.textContent = "Required fields are incomplete.";
+        return;
+    }
+    reviewButton.style.display = "none";
+    submitButton.style.display = "inline-block";
+    status.textContent = "Review page ready.";
+});
+
+submitButton.addEventListener("click", function (event) {
+    event.preventDefault();
+    if (!requiredFieldsComplete(visiblePage())) {
+        status.textContent = "Required fields are incomplete.";
+        return;
+    }
+    status.textContent = "Application submitted successfully.";
+    document.body.dataset.submitted = "true";
+});
+
+/* ============================================================ */
+/* Widgets                                                       */
+/* ============================================================ */
+
+function initCalendar(root) {
+    const grid = root.querySelector(".cal-grid");
+    const title = root.querySelector(".cal-title");
+    let year = Number(root.dataset.year);
+    let month = Number(root.dataset.month);
+    let selected = null;
+    const dows = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"];
+    const monthNames = ["January", "February", "March", "April", "May",
+        "June", "July", "August", "September", "October", "November",
+        "December"];
+
+    function render() {
+        title.textContent = monthNames[month] + " " + year;
+        grid.innerHTML = "";
+        dows.forEach(function (d) {
+            const cell = document.createElement("div");
+            cell.className = "dow";
+            cell.textContent = d;
+            grid.appendChild(cell);
+        });
+        const first = new Date(year, month, 1);
+        let lead = (first.getDay() + 6) % 7;
+        const total = new Date(year, month + 1, 0).getDate();
+        for (let i = 0; i < lead; i++) {
+            const cell = document.createElement("div");
+            cell.className = "cal-day empty";
+            grid.appendChild(cell);
+        }
+        for (let day = 1; day <= total; day++) {
+            const cell = document.createElement("div");
+            cell.className = "cal-day";
+            cell.textContent = String(day);
+            cell.dataset.day = String(day);
+            if (selected && selected.y === year && selected.m === month
+                    && selected.d === day) {
+                cell.classList.add("selected");
+            }
+            cell.addEventListener("click", function () {
+                selected = { y: year, m: month, d: day };
+                const mm = String(month + 1).padStart(2, "0");
+                const dd = String(day).padStart(2, "0");
+                root.querySelector(".wv").value =
+                    year + "-" + mm + "-" + dd;
+                render();
+            });
+            grid.appendChild(cell);
+        }
+    }
+
+    root.querySelector(".cal-prev").addEventListener("click", function () {
+        month -= 1;
+        if (month < 0) { month = 11; year -= 1; }
+        render();
+    });
+    root.querySelector(".cal-next").addEventListener("click", function () {
+        month += 1;
+        if (month > 11) { month = 0; year += 1; }
+        render();
+    });
+    render();
+}
+
+function initTimeslots(root) {
+    const days = root.dataset.days.split("|");
+    const slots = root.dataset.slots.split("|");
+    const dayRow = root.querySelector(".slot-days");
+    const slotRow = root.querySelector(".slot-times");
+    let day = null;
+    let time = null;
+
+    function update() {
+        if (day !== null && time !== null) {
+            root.querySelector(".wv").value = day + " " + time;
+        }
+    }
+
+    days.forEach(function (d) {
+        const chip = document.createElement("span");
+        chip.className = "chip";
+        chip.textContent = d;
+        chip.addEventListener("click", function () {
+            day = d;
+            dayRow.querySelectorAll(".chip").forEach(function (c) {
+                c.classList.remove("selected");
+            });
+            chip.classList.add("selected");
+            update();
+        });
+        dayRow.appendChild(chip);
+    });
+    slots.forEach(function (s) {
+        const chip = document.createElement("span");
+        chip.className = "chip";
+        chip.textContent = s;
+        chip.addEventListener("click", function () {
+            time = s;
+            slotRow.querySelectorAll(".chip").forEach(function (c) {
+                c.classList.remove("selected");
+            });
+            chip.classList.add("selected");
+            update();
+        });
+        slotRow.appendChild(chip);
+    });
+}
+
+function initChips(root) {
+    const box = root.querySelector(".chip-box");
+    const input = root.querySelector(".chip-input");
+    const add = root.querySelector(".chip-add");
+
+    function addTag(value) {
+        const tag = document.createElement("span");
+        tag.className = "tag";
+        tag.textContent = value + " ";
+        const x = document.createElement("button");
+        x.type = "button";
+        x.textContent = "\u00d7";
+        x.setAttribute("aria-label", "Remove " + value);
+        x.addEventListener("click", function () { tag.remove(); });
+        tag.appendChild(x);
+        box.appendChild(tag);
+    }
+
+    function commit() {
+        const value = input.value.trim();
+        if (!value) { return; }
+        const existing = Array.from(box.querySelectorAll(".tag"))
+            .map(function (t) {
+                return t.textContent.replace("\u00d7", "").trim();
+            });
+        if (existing.indexOf(value) === -1) { addTag(value); }
+        input.value = "";
+    }
+
+    add.addEventListener("click", function (event) {
+        event.preventDefault();
+        commit();
+    });
+    input.addEventListener("keydown", function (event) {
+        if (event.key === "Enter") {
+            event.preventDefault();
+            commit();
+        }
+    });
+}
+
+function initStars(root) {
+    const stars = Array.from(root.querySelectorAll(".star"));
+    stars.forEach(function (star, index) {
+        star.addEventListener("click", function () {
+            root.querySelector(".wv").value = String(index + 1);
+            stars.forEach(function (s, i) {
+                s.classList.toggle("on", i <= index);
+            });
+        });
+    });
+}
+
+function initStepper(root) {
+    const out = root.querySelector(".step-value");
+    const min = Number(root.dataset.min);
+    const max = Number(root.dataset.max);
+    const step = Number(root.dataset.step || 1);
+    let value = Number(root.dataset.start || min);
+    root.querySelector(".step-dec").addEventListener("click", function () {
+        value = Math.max(min, value - step);
+        out.textContent = String(value);
+        root.querySelector(".wv").value = String(value);
+    });
+    root.querySelector(".step-inc").addEventListener("click", function () {
+        value = Math.min(max, value + step);
+        out.textContent = String(value);
+        root.querySelector(".wv").value = String(value);
+    });
+}
+
+function initRanking(root) {
+    const list = root.querySelector(".rank-list");
+
+    function render() {
+        Array.from(list.children).forEach(function (item, index) {
+            item.querySelector(".rank-no").textContent =
+                String(index + 1) + ".";
+        });
+        const order = Array.from(list.children).map(function (item) {
+            return item.dataset.value;
+        });
+        root.querySelector(".wv").value = order.join("|");
+    }
+
+    Array.from(list.children).forEach(function (item) {
+        item.querySelector(".rank-up").addEventListener("click",
+            function () {
+                if (item.previousElementSibling) {
+                    list.insertBefore(item, item.previousElementSibling);
+                    render();
+                }
+            });
+        item.querySelector(".rank-down").addEventListener("click",
+            function () {
+                if (item.nextElementSibling) {
+                    list.insertBefore(item.nextElementSibling, item);
+                    render();
+                }
+            });
+    });
+    render();
+}
+
+function initDependent(root) {
+    const data = JSON.parse(root.dataset.source);
+    const country = root.querySelector(".dep-country");
+    const state = root.querySelector(".dep-state");
+    const city = root.querySelector(".dep-city");
+
+    function fill(select, values, label) {
+        select.innerHTML = "";
+        const placeholder = document.createElement("option");
+        placeholder.value = "";
+        placeholder.textContent = label;
+        select.appendChild(placeholder);
+        values.forEach(function (v) {
+            const option = document.createElement("option");
+            option.value = v;
+            option.textContent = v;
+            select.appendChild(option);
+        });
+    }
+
+    fill(country, Object.keys(data), "Select country");
+    fill(state, [], "Select state");
+    fill(city, [], "Select city");
+    country.addEventListener("change", function () {
+        const states = data[country.value] || {};
+        fill(state, Object.keys(states), "Select state");
+        fill(city, [], "Select city");
+    });
+    state.addEventListener("change", function () {
+        const states = data[country.value] || {};
+        fill(city, states[state.value] || [], "Select city");
+    });
+    function sync() {
+        root.querySelector(".wv").value =
+            country.value + "/" + state.value + "/" + city.value;
+    }
+    country.addEventListener("change", sync);
+    state.addEventListener("change", sync);
+    city.addEventListener("change", sync);
+}
+
+function initAutocomplete(root) {
+    const options = JSON.parse(root.dataset.options);
+    const input = root.querySelector(".ac-input");
+    const list = root.querySelector(".ac-list");
+    const hidden = root.querySelector(".wv");
+
+    function render(filter) {
+        list.innerHTML = "";
+        const needle = filter.trim().toLowerCase();
+        const matches = options.filter(function (option) {
+            return !needle || option.toLowerCase().indexOf(needle) !== -1;
+        });
+        matches.slice(0, 8).forEach(function (option) {
+            const row = document.createElement("div");
+            row.setAttribute("role", "option");
+            row.textContent = option;
+            row.addEventListener("click", function () {
+                input.value = option;
+                hidden.value = option;
+                list.style.display = "none";
+            });
+            list.appendChild(row);
+        });
+        list.style.display = matches.length ? "block" : "none";
+    }
+
+    input.addEventListener("focus", function () { render(input.value); });
+    input.addEventListener("input", function () {
+        hidden.value = "";
+        render(input.value);
+    });
+    input.addEventListener("blur", function () {
+        setTimeout(function () { list.style.display = "none"; }, 200);
+    });
+    input.setAttribute("role", "combobox");
+    input.setAttribute("aria-expanded", "true");
+    list.setAttribute("role", "listbox");
+}
+
+function initConditional(root) {
+    const triggerName = root.dataset.trigger;
+    const triggerValue = root.dataset.value;
+    document.querySelectorAll(
+        'input[type=radio][name="' + triggerName + '"]'
+    ).forEach(function (radio) {
+        radio.addEventListener("change", function () {
+            const show = radio.checked && radio.value === triggerValue;
+            root.classList.toggle("delayed", !show);
+            root.dataset.hidden = show ? "false" : "true";
+        });
+    });
+}
+
+function initIframeForm(root) {
+    window.addEventListener("message", function (event) {
+        if (event.data && event.data.type === "section-complete") {
+            root.querySelector(".wv").value = event.data.value || "done";
+        }
+    });
+}
+
+const INITIALIZERS = {
+    calendar: initCalendar,
+    timeslots: initTimeslots,
+    chips: initChips,
+    stars: initStars,
+    stepper: initStepper,
+    ranking: initRanking,
+    dependent: initDependent,
+    autocomplete: initAutocomplete,
+    conditional: initConditional,
+    iframe: initIframeForm
+};
+
+document.querySelectorAll("[data-widget]").forEach(function (root) {
+    const init = INITIALIZERS[root.dataset.widget];
+    if (init) { init(root); }
+});
+
+document.querySelectorAll("[data-delay-ms]").forEach(function (el) {
+    setTimeout(function () {
+        el.classList.remove("delayed");
+        el.dataset.hidden = "false";
+    }, Number(el.dataset.delayMs));
+});
+
+showPage(0);
+
+
+// live character counters
+document.querySelectorAll("textarea[maxlength]").forEach(function (ta) {
+    var counter = document.getElementById(ta.id + "_count");
+    if (counter) {
+        var update = function () { counter.textContent = String(ta.value.length); };
+        ta.addEventListener("input", update);
+        update();
+    }
+});
+</script>
+</body>
+</html>

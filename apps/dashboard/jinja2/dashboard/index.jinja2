@@ -1,0 +1,556 @@
+{% extends "dashboard/base.jinja2" %}
+{% block title %}JobAgent Dashboard{% endblock %}
+{% block content %}
+<section class="panel">
+  <div class="row">
+    <button id="tab-btn-overview" onclick="showTab('overview')">Overview</button>
+    <button id="tab-btn-run" class="secondary" onclick="showTab('run')">Run</button>
+    <button id="tab-btn-hitl" class="secondary" onclick="showTab('hitl')">Pending Questions</button>
+    <button id="tab-btn-questions" class="secondary" onclick="showTab('questions')">Question Bank</button>
+    <button id="tab-btn-applications" class="secondary" onclick="showTab('applications')">Applications</button>
+    <button id="tab-btn-outreach" class="secondary" onclick="showTab('outreach')">Outreach</button>
+    <button id="tab-btn-errors" class="secondary" onclick="showTab('errors')">Errors</button>
+    <button id="tab-btn-logs" class="secondary" onclick="showTab('logs')">Logs</button>
+    <button id="tab-btn-config" class="secondary" onclick="showTab('config')">Config</button>
+  </div>
+
+  <!-- ================= Overview ================= -->
+  <div id="tab-overview">
+    <div class="grid" id="summary-stats"></div>
+    <h3>Outreach</h3>
+    <div class="grid" id="outreach-stats"></div>
+    <h3>Last 14 days (applied / skipped / failed)</h3>
+    <table id="trend-table"><thead><tr><th>Date</th><th>Applied</th><th>Skipped</th><th>Failed</th></tr></thead><tbody></tbody></table>
+  </div>
+
+  <!-- ================= Run control ================= -->
+  <div id="tab-run" class="hidden">
+    <div class="row">
+      <label><input type="checkbox" id="run-linkedin" checked> linkedin</label>
+      <label><input type="checkbox" id="run-glassdoor"> glassdoor</label>
+      <label><input type="checkbox" id="run-indeed"> indeed</label>
+      <label><input type="checkbox" id="run-wellfound"> wellfound</label>
+      <label><input type="checkbox" id="run-career-pages"> career pages</label>
+      <label><input type="checkbox" id="run-outreach"> outreach</label>
+      <label><input type="checkbox" id="run-headless"> headless</label>
+      <label><input type="checkbox" id="run-auto-submit" checked> auto-submit</label>
+    </div>
+    <div class="row">
+      <button id="btn-start" onclick="startRun()">Start</button>
+      <button id="btn-stop" class="danger" onclick="stopRun()">Stop</button>
+      <span class="muted" id="run-state"></span>
+    </div>
+    <pre class="log" id="run-log">No active run.</pre>
+  </div>
+
+  <!-- ================= HITL pending questions ================= -->
+  <div id="tab-hitl" class="hidden">
+    <div class="row">
+      <span class="muted" id="hitl-meta"></span>
+      <button class="secondary" onclick="loadPending()">Refresh</button>
+      <span class="muted" id="index-status"></span>
+    </div>
+    <table id="pending-table"><thead><tr><th>Question</th><th>Kind</th><th>Asked</th><th>Suggested</th><th></th></tr></thead><tbody></tbody></table>
+    <div id="answer-form" class="hidden">
+      <h3>Answer: <span id="answer-question-label" class="muted"></span></h3>
+      <input type="hidden" id="answer-key">
+      <div class="row"><textarea id="answer-text" placeholder="Your answer"></textarea></div>
+      <div class="row">
+        <button onclick="submitAnswer()">Save answer</button>
+        <button class="secondary" onclick="closeAnswerForm()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= Question bank ================= -->
+  <div id="tab-questions" class="hidden">
+    <div class="row">
+      <input id="q-search" placeholder="Search…" oninput="loadQuestionsDebounced()">
+      <select id="q-status" onchange="loadQuestions()">
+        <option value="">any status</option>
+        <option value="answered">answered</option>
+        <option value="unanswered">unanswered</option>
+      </select>
+      <select id="q-category" onchange="loadQuestions()"><option value="">any category</option></select>
+      <select id="q-sort" onchange="loadQuestions()">
+        <option value="frequency">frequency</option>
+        <option value="recent">recent</option>
+        <option value="alpha">alpha</option>
+      </select>
+      <button class="secondary" onclick="openQuestionForm()">New question</button>
+    </div>
+    <table id="questions-table"><thead><tr><th>Key</th><th>Question</th><th>Status</th><th>Freq</th><th></th></tr></thead><tbody></tbody></table>
+    <div id="question-form" class="hidden">
+      <h3 id="question-form-title">New question</h3>
+      <input type="hidden" id="qf-id">
+      <div class="row"><input id="qf-key" placeholder="semantic_key" style="min-width:260px"></div>
+      <div class="row"><input id="qf-question" placeholder="Question text" style="min-width:420px"></div>
+      <div class="row"><input id="qf-answer" placeholder="Answer" style="min-width:420px"></div>
+      <div class="row">
+        <input id="qf-category" placeholder="category">
+        <input id="qf-technology" placeholder="technology">
+      </div>
+      <div class="row"><input id="qf-aliases" placeholder="aliases, comma separated" style="min-width:420px"></div>
+      <div class="row"><input id="qf-keywords" placeholder="keywords, comma separated" style="min-width:420px"></div>
+      <div class="row">
+        <button onclick="saveQuestion()">Save</button>
+        <button class="secondary" onclick="closeQuestionForm()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= Applications ================= -->
+  <div id="tab-applications" class="hidden">
+    <div class="row">
+      <input id="app-q" placeholder="Search title / company / note" oninput="loadApplicationsDebounced()">
+      <select id="app-status" onchange="loadApplications()">
+        <option value="">any status</option>
+        <option value="applied">applied</option>
+        <option value="skipped">skipped</option>
+        <option value="failed">failed</option>
+      </select>
+    </div>
+    <table id="apps-table"><thead><tr><th>Date</th><th>Title</th><th>Company</th><th>Status</th><th>Note</th></tr></thead><tbody></tbody></table>
+  </div>
+
+  <!-- ================= Outreach ================= -->
+  <div id="tab-outreach" class="hidden">
+    <div class="grid" id="outreach-summary-stats"></div>
+    <h3>Top companies</h3>
+    <table id="top-companies"><thead><tr><th>Company</th><th>Contacted</th></tr></thead><tbody></tbody></table>
+    <h3>Contacts</h3>
+    <div class="row">
+      <input id="o-q" placeholder="Search name / company" oninput="loadContactsDebounced()">
+      <select id="o-status" onchange="loadContacts()">
+        <option value="">any status</option>
+        <option value="sent_note">sent_note</option>
+        <option value="sent_message">sent_message</option>
+        <option value="pending">pending</option>
+      </select>
+    </div>
+    <table id="contacts-table"><thead><tr><th>Date</th><th>Name</th><th>Company</th><th>Status</th></tr></thead><tbody></tbody></table>
+  </div>
+
+  <!-- ================= Errors ================= -->
+  <div id="tab-errors" class="hidden">
+    <div class="row"><span class="muted" id="errors-severity"></span>
+      <button class="secondary" onclick="loadErrors()">Refresh</button></div>
+    <table id="errors-table"><thead><tr><th>Date</th><th>Company</th><th>Title</th><th>Severity</th><th>Note</th><th>Suggestion</th></tr></thead><tbody></tbody></table>
+  </div>
+
+  <!-- ================= Logs ================= -->
+  <div id="tab-logs" class="hidden">
+    <div class="row">
+      <select id="log-select" onchange="tailSelectedLog()"><option value="">(latest)</option></select>
+      <button class="secondary" onclick="refreshLogs()">Refresh</button>
+    </div>
+    <pre class="log" id="log-view">Select a log file.</pre>
+  </div>
+
+  <!-- ================= Config ================= -->
+  <div id="tab-config" class="hidden">
+    <h3>Search config</h3>
+    <div class="row"><input id="cfg-keywords" placeholder="keywords, comma separated" style="min-width:420px"></div>
+    <div class="row">
+      <input id="cfg-location" placeholder="location">
+      <label><input type="checkbox" id="cfg-easy-apply"> easy apply only</label>
+      <label><input type="checkbox" id="cfg-auto-submit"> auto submit</label>
+    </div>
+    <div class="row">
+      <button onclick="saveSearchConfig()">Save search config</button>
+      <span class="muted" id="cfg-msg"></span>
+    </div>
+    <h3>Career pages</h3>
+    <table id="career-table"><thead><tr><th>URL</th><th>Comment</th><th></th></tr></thead><tbody></tbody></table>
+    <div class="row">
+      <input id="cp-url" placeholder="https://… careers URL" style="min-width:340px">
+      <input id="cp-comment" placeholder="comment (optional)">
+      <button onclick="addCareerPage()">Add</button>
+    </div>
+    <h3>Knowledge base</h3>
+    <div class="row">
+      <input id="kb-q" placeholder="Search knowledge answers" oninput="loadKnowledgeDebounced()">
+    </div>
+    <table id="knowledge-table"><thead><tr><th>Key</th><th>Question</th><th>Answer</th><th>Status</th><th></th></tr></thead><tbody></tbody></table>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const TABS = ["overview", "run", "hitl", "questions", "applications", "outreach", "errors", "logs", "config"];
+function showTab(name) {
+  for (const tab of TABS) {
+    document.getElementById(`tab-${tab}`).classList.toggle("hidden", tab !== name);
+    document.getElementById(`tab-btn-${tab}`).className = tab === name ? "" : "secondary";
+  }
+  const loaders = {
+    overview: loadOverview, run: pollRunStatus, hitl: loadPending,
+    questions: initQuestions, applications: loadApplications,
+    outreach: loadOutreach, errors: loadErrors, logs: refreshLogs,
+    config: initConfig,
+  };
+  if (loaders[name]) loaders[name]();
+}
+
+// ---------- Overview ----------
+async function loadOverview() {
+  try {
+    const data = await api("/api/summary");
+    document.getElementById("summary-stats").innerHTML = [
+      stat("Processed", data.total_processed),
+      stat("Applied today", data.applied_today),
+      stat("Success rate", `${data.success_rate}%`),
+      stat("Config keywords", esc((data.config.keywords || []).join(", ")) || "—"),
+      stat("Location", esc(data.config.location) || "—"),
+    ].join("");
+    document.getElementById("outreach-stats").innerHTML = [
+      stat("Contacted", data.outreach.total_contacted),
+      stat("Texted today", data.outreach.texted_today),
+    ].join("");
+    document.querySelector("#trend-table tbody").innerHTML = data.trend.map(
+      row => `<tr><td>${row.date}</td><td>${row.applied}</td><td>${row.skipped}</td><td>${row.failed}</td></tr>`
+    ).join("");
+  } catch (e) { flash(e.message); }
+}
+function stat(label, value) {
+  return `<div class="stat"><div class="label">${label}</div><div class="value">${value}</div></div>`;
+}
+
+// ---------- Run control ----------
+let runPollTimer = null;
+function collectRunPayload() {
+  const boards = ["linkedin", "glassdoor", "indeed", "wellfound"].filter(
+    b => document.getElementById(`run-${b}`).checked
+  );
+  return {
+    boards,
+    career_pages: document.getElementById("run-career-pages").checked,
+    outreach: document.getElementById("run-outreach").checked,
+    headless: document.getElementById("run-headless").checked,
+    auto_submit: document.getElementById("run-auto-submit").checked,
+  };
+}
+async function startRun() {
+  try {
+    await api("/api/run/start", { method: "POST", body: collectRunPayload() });
+    flash("Run started"); pollRunStatus();
+  } catch (e) { flash(e.message); }
+}
+async function stopRun() {
+  try { await api("/api/run/stop", { method: "POST" }); flash("Stop requested"); }
+  catch (e) { flash(e.message); }
+}
+async function pollRunStatus() {
+  if (!document.getElementById("tab-run") || document.getElementById("tab-run").classList.contains("hidden")) return;
+  try {
+    const data = await api("/api/run/status?lines=120");
+    document.getElementById("run-state").textContent = data.running
+      ? `Running (started ${data.started_at})` : `Idle${data.last_exit_code != null ? ` — last exit ${data.last_exit_code}` : ""}`;
+    if (data.lines && data.lines.length) {
+      document.getElementById("run-log").textContent = data.lines.join("\n");
+    }
+    document.getElementById("btn-start").disabled = !!data.running;
+    clearTimeout(runPollTimer);
+    runPollTimer = setTimeout(pollRunStatus, 4000);
+  } catch (_) {}
+}
+
+// ---------- HITL ----------
+async function loadPending() {
+  try {
+    const [pendingData, indexData] = await Promise.all([
+      api("/api/questions/pending"), api("/api/questions/index/status"),
+    ]);
+    document.getElementById("hitl-meta").textContent =
+      `${pendingData.count} pending`;
+    document.getElementById("index-status").textContent = indexData.index_exists
+      ? (indexData.index_stale ? "semantic index stale — rebuild suggested"
+                               : "semantic index up to date")
+      : "no semantic index built yet";
+    document.querySelector("#pending-table tbody").innerHTML = pendingData.questions.map(item => `
+      <tr>
+        <td>${esc(item.question)}</td>
+        <td class="muted">${esc(item.kind || "—")}${item.options.length ? ` (${item.options.join(" | ")})` : ""}</td>
+        <td>${item.asked_count}</td>
+        <td class="muted">${esc(item.suggested_answer || "—")}</td>
+        <td>
+          <button onclick="openAnswerForm('${esc(item.key)}', '${esc(item.question).replace(/'/g, "\\'")}')">Answer</button>
+          <button class="danger" onclick="dismissPending('${esc(item.key)}')">Dismiss</button>
+        </td>
+      </tr>`).join("") || '<tr><td colspan="5" class="muted">Nothing pending 🎉</td></tr>';
+  } catch (e) { flash(e.message); }
+}
+function openAnswerForm(key, question) {
+  document.getElementById("answer-form").classList.remove("hidden");
+  document.getElementById("answer-key").value = key;
+  document.getElementById("answer-question-label").textContent = question;
+  document.getElementById("answer-text").value = "";
+}
+function closeAnswerForm() { document.getElementById("answer-form").classList.add("hidden"); }
+async function submitAnswer() {
+  const key = document.getElementById("answer-key").value;
+  const payload = { key, answer: document.getElementById("answer-text").value.trim() };
+  if (!payload.answer) { flash("answer must not be empty"); return; }
+  try {
+    await api("/api/questions/answer", { method: "POST", body: payload });
+    flash("Answer saved"); closeAnswerForm(); loadPending();
+  } catch (e) { flash(e.message); }
+}
+async function dismissPending(key) {
+  try { await api(`/api/questions/pending/${encodeURIComponent(key)}`, { method: "DELETE" }); loadPending(); }
+  catch (e) { flash(e.message); }
+}
+
+// ---------- Question bank ----------
+let qSearchTimer;
+function loadQuestionsDebounced() {
+  clearTimeout(qSearchTimer);
+  qSearchTimer = setTimeout(loadQuestions, 250);
+}
+async function initQuestions() {
+  const meta = await api("/api/questions/meta");
+  const select = document.getElementById("q-category");
+  const current = select.value;
+  select.innerHTML = '<option value="">any category</option>' +
+    meta.categories.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+  select.value = current;
+  loadQuestions();
+}
+async function loadQuestions() {
+  try {
+    const params = new URLSearchParams({
+      sort: document.getElementById("q-sort").value,
+    });
+    const search = document.getElementById("q-search").value.trim();
+    const status = document.getElementById("q-status").value;
+    const category = document.getElementById("q-category").value;
+    if (search) params.set("q", search);
+    if (status) params.set("status", status);
+    if (category) params.set("category", category);
+    const data = await api(`/api/questions?${params}`);
+    document.querySelector("#questions-table tbody").innerHTML = data.questions.map(q => `
+      <tr>
+        <td class="muted">${esc(q.semantic_key)}</td>
+        <td>${esc(q.question)}</td>
+        <td><span class="badge ${q.answer_status}">${q.answer_status}</span></td>
+        <td>${q.frequency}</td>
+        <td>
+          <button class="secondary" onclick='openQuestionForm(${JSON.stringify(q).replace(/'/g, "&#39;")})'>Edit</button>
+          <button class="danger" onclick="deleteQuestion(${q.id})">Delete</button>
+        </td>
+      </tr>`).join("");
+  } catch (e) { flash(e.message); }
+}
+function openQuestionForm(question) {
+  const form = document.getElementById("question-form");
+  form.classList.remove("hidden");
+  document.getElementById("question-form-title").textContent =
+    question && question.id ? `Edit #${question.id}` : "New question";
+  document.getElementById("qf-id").value = question?.id || "";
+  document.getElementById("qf-key").value = question?.semantic_key || "";
+  document.getElementById("qf-question").value = question?.question || "";
+  document.getElementById("qf-answer").value = question?.answer || "";
+  document.getElementById("qf-category").value = question?.category || "";
+  document.getElementById("qf-technology").value = question?.technology || "";
+  document.getElementById("qf-aliases").value = (question?.aliases || []).join(", ");
+  document.getElementById("qf-keywords").value = (question?.keywords || []).join(", ");
+}
+function closeQuestionForm() { document.getElementById("question-form").classList.add("hidden"); }
+async function saveQuestion() {
+  const id = document.getElementById("qf-id").value;
+  const splitList = value => value.split(",").map(s => s.trim()).filter(Boolean);
+  const payload = {
+    semantic_key: document.getElementById("qf-key").value.trim(),
+    question: document.getElementById("qf-question").value.trim(),
+    answer: document.getElementById("qf-answer").value.trim(),
+    category: document.getElementById("qf-category").value.trim(),
+    technology: document.getElementById("qf-technology").value.trim(),
+    aliases: splitList(document.getElementById("qf-aliases").value),
+    keywords: splitList(document.getElementById("qf-keywords").value),
+  };
+  try {
+    if (id) await api(`/api/questions/${id}`, { method: "PUT", body: payload });
+    else await api("/api/questions", { method: "POST", body: payload });
+    flash("Saved"); closeQuestionForm(); loadQuestions();
+  } catch (e) { flash(e.message); }
+}
+async function deleteQuestion(id) {
+  if (!confirm(`Delete question #${id}?`)) return;
+  try { await api(`/api/questions/${id}`, { method: "DELETE" }); loadQuestions(); }
+  catch (e) { flash(e.message); }
+}
+
+// ---------- Applications ----------
+let appTimer;
+function loadApplicationsDebounced() { clearTimeout(appTimer); appTimer = setTimeout(loadApplications, 250); }
+async function loadApplications() {
+  try {
+    const params = new URLSearchParams();
+    const status = document.getElementById("app-status").value;
+    const search = document.getElementById("app-q").value.trim();
+    if (status) params.set("status", status);
+    if (search) params.set("q", search);
+    const data = await api(`/api/applications?${params}`);
+    document.querySelector("#apps-table tbody").innerHTML = data.applications.map(a => `
+      <tr>
+        <td class="muted">${esc(a.timestamp)}</td>
+        <td>${esc(a.title)}</td>
+        <td>${esc(a.company)}</td>
+        <td><span class="badge ${a.status}">${a.status}</span></td>
+        <td class="muted">${esc(a.note || "")}</td>
+      </tr>`).join("") || '<tr><td colspan="5" class="muted">No applications recorded.</td></tr>';
+  } catch (e) { flash(e.message); }
+}
+
+// ---------- Outreach ----------
+let oTimer;
+function loadContactsDebounced() { clearTimeout(oTimer); oTimer = setTimeout(loadContacts, 250); }
+async function loadOutreach() {
+  try {
+    const summary = await api("/api/outreach/summary");
+    document.getElementById("outreach-summary-stats").innerHTML = [
+      stat("Contacted", summary.total_contacted),
+      stat("Attempts", summary.total_attempts),
+      stat("Texted today", summary.texted_today),
+    ].join("");
+    document.querySelector("#top-companies tbody").innerHTML = summary.top_companies.map(row => `
+      <tr><td>${esc(row.company)}</td><td>${row.count}</td></tr>`).join("");
+    await loadContacts();
+  } catch (e) { flash(e.message); }
+}
+async function loadContacts() {
+  try {
+    const params = new URLSearchParams();
+    const status = document.getElementById("o-status").value;
+    const search = document.getElementById("o-q").value.trim();
+    if (status) params.set("status", status);
+    if (search) params.set("q", search);
+    const data = await api(`/api/outreach/contacts?${params}`);
+    document.querySelector("#contacts-table tbody").innerHTML = data.contacts.map(c => `
+      <tr>
+        <td class="muted">${esc(c.timestamp)}</td>
+        <td>${esc(c.name)}</td>
+        <td>${esc(c.company)}</td>
+        <td><span class="badge ${c.status}">${c.status}</span></td>
+      </tr>`).join("") || '<tr><td colspan="4" class="muted">No outreach contacts recorded.</td></tr>';
+  } catch (e) { flash(e.message); }
+}
+
+// ---------- Errors ----------
+async function loadErrors() {
+  try {
+    const data = await api("/api/errors");
+    document.getElementById("errors-severity").textContent =
+      Object.entries(data.severity_counts).map(([k, v]) => `${k}: ${v}`).join(" · ") || "none";
+    document.querySelector("#errors-table tbody").innerHTML = data.errors.map(err => `
+      <tr>
+        <td class="muted">${esc(err.timestamp)}</td>
+        <td>${esc(err.company)}</td>
+        <td>${esc(err.title)}</td>
+        <td><span class="badge ${err.severity}">${err.severity}</span></td>
+        <td class="muted">${esc(err.note)}</td>
+        <td class="muted">${esc(err.suggestion)}</td>
+      </tr>`).join("") || '<tr><td colspan="6" class="muted">No failures or notable skips. 🎉</td></tr>';
+  } catch (e) { flash(e.message); }
+}
+
+// ---------- Logs ----------
+async function refreshLogs() {
+  try {
+    const data = await api("/api/logs");
+    const select = document.getElementById("log-select");
+    const current = select.value;
+    select.innerHTML = '<option value="">(latest)</option>' +
+      data.logs.map(l => `<option value="${esc(l.name)}">${esc(l.name)}</option>`).join("");
+    select.value = current;
+    tailSelectedLog();
+  } catch (e) { flash(e.message); }
+}
+async function tailSelectedLog() {
+  const name = document.getElementById("log-select").value;
+  try {
+    const data = await api(`/api/logs/tail?lines=300${name ? `&name=${encodeURIComponent(name)}` : ""}`);
+    document.getElementById("log-view").textContent = data.file
+      ? data.lines.join("\n") : "No log files found.";
+  } catch (e) { flash(e.message); }
+}
+
+// ---------- Config ----------
+let kbTimer;
+function loadKnowledgeDebounced() { clearTimeout(kbTimer); kbTimer = setTimeout(loadKnowledge, 250); }
+async function initConfig() {
+  try {
+    const data = await api("/api/config/search");
+    document.getElementById("cfg-keywords").value = (data.config.keywords || []).join(", ");
+    document.getElementById("cfg-location").value = data.config.location || "";
+    document.getElementById("cfg-easy-apply").checked = !!data.config.easy_apply_only;
+    document.getElementById("cfg-auto-submit").checked = !!data.config.auto_submit;
+    await refreshCareerPages();
+    await loadKnowledge();
+  } catch (e) { flash(e.message); }
+}
+async function saveSearchConfig() {
+  try {
+    await api("/api/config/search", {
+      method: "PUT",
+      body: {
+        keywords: document.getElementById("cfg-keywords").value.split(",").map(s => s.trim()).filter(Boolean),
+        location: document.getElementById("cfg-location").value.trim(),
+        easy_apply_only: document.getElementById("cfg-easy-apply").checked,
+        auto_submit: document.getElementById("cfg-auto-submit").checked,
+      },
+    });
+    document.getElementById("cfg-msg").textContent = "saved ✓";
+    setTimeout(() => { document.getElementById("cfg-msg").textContent = ""; }, 2500);
+  } catch (e) { flash(e.message); }
+}
+async function refreshCareerPages() {
+  const data = await api("/api/config/career_pages");
+  document.querySelector("#career-table tbody").innerHTML = data.pages.map(p => `
+    <tr>
+      <td>${esc(p.url)}</td>
+      <td class="muted">${esc(p.comment || "")}</td>
+      <td><button class="danger" onclick="removeCareerPage('${esc(p.url).replace(/'/g, "\\'")}')">Remove</button></td>
+    </tr>`).join("") || '<tr><td colspan="3" class="muted">No career pages configured.</td></tr>';
+}
+async function addCareerPage() {
+  const url = document.getElementById("cp-url").value.trim();
+  const comment = document.getElementById("cp-comment").value.trim();
+  try {
+    await api("/api/config/career_pages", { method: "POST", body: { url, comment: comment || null } });
+    document.getElementById("cp-url").value = ""; document.getElementById("cp-comment").value = "";
+    flash("Career page added"); refreshCareerPages();
+  } catch (e) { flash(e.message); }
+}
+async function removeCareerPage(url) {
+  try {
+    await api(`/api/config/career_pages?url=${encodeURIComponent(url)}`, { method: "DELETE" });
+    refreshCareerPages();
+  } catch (e) { flash(e.message); }
+}
+async function loadKnowledge() {
+  const q = document.getElementById("kb-q").value.trim();
+  try {
+    const data = await api(`/api/config/knowledge${q ? `?q=${encodeURIComponent(q)}` : ""}`);
+    document.querySelector("#knowledge-table tbody").innerHTML = data.entries.map(entry => `
+      <tr>
+        <td class="muted">${esc(entry.key)}</td>
+        <td>${esc(entry.question)}</td>
+        <td>${esc(entry.answer)}</td>
+        <td><span class="badge ${entry.answer_status || ""}">${entry.answer_status || "—"}</span></td>
+        <td><button class="danger" onclick="deleteKnowledge('${esc(entry.key).replace(/'/g, "\\'")}')">Delete</button></td>
+      </tr>`).join("");
+  } catch (e) { flash(e.message); }
+}
+async function deleteKnowledge(key) {
+  if (!confirm(`Delete knowledge entry '${key}'?`)) return;
+  try {
+    await api(`/api/config/knowledge?key=${encodeURIComponent(key)}`, { method: "DELETE" });
+    loadKnowledge();
+  } catch (e) { flash(e.message); }
+}
+
+showTab("overview");
+</script>
+{% endblock %}

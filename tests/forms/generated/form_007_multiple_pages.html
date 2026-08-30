@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Multi-page application</title>
+
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 30px;
+        max-width: 900px;
+      }
+
+      .form-page {
+        display: none;
+      }
+
+      .form-page.active {
+        display: block;
+      }
+
+      .field {
+        margin-bottom: 18px;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 6px;
+        font-weight: 600;
+      }
+
+      input,
+      select,
+      textarea,
+      button {
+        font-size: 16px;
+        padding: 8px;
+      }
+
+      input,
+      select,
+      textarea {
+        width: 100%;
+        box-sizing: border-box;
+      }
+
+      .radio-group,
+      .checkbox-group {
+        margin-top: 8px;
+      }
+
+      .radio-group label,
+      .checkbox-group label {
+        font-weight: normal;
+        display: block;
+        margin: 6px 0;
+      }
+
+      .actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 25px;
+      }
+
+      .error {
+        color: #b00020;
+        margin-top: 6px;
+      }
+
+      .status {
+        margin-top: 15px;
+        font-weight: 600;
+      }
+
+      .hidden {
+        display: none;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>Multi-page application</h1>
+
+    <form id="application-form">
+      <!-- ========================================================= -->
+      <!-- PAGE 1 -->
+      <!-- ========================================================= -->
+
+      <div class="form-page active">
+        <h2>Personal details</h2>
+
+        <div class="field">
+          <label for="first_name"> First name * </label>
+
+          <input
+            id="first_name"
+            name="first_name"
+            type="text"
+            placeholder=""
+            required
+          />
+
+          <div class="error" data-error-for="first_name"></div>
+        </div>
+
+        <div class="field">
+          <label for="last_name"> Last name * </label>
+
+          <input
+            id="last_name"
+            name="last_name"
+            type="text"
+            placeholder=""
+            required
+          />
+
+          <div class="error" data-error-for="last_name"></div>
+        </div>
+
+        <div class="field">
+          <label for="email"> Email address * </label>
+
+          <input id="email" name="email" type="email" placeholder="" required />
+
+          <div class="error" data-error-for="email"></div>
+        </div>
+
+        <div class="field">
+          <label for="phone"> Mobile phone number * </label>
+
+          <input id="phone" name="phone" type="tel" placeholder="" required />
+
+          <div class="error" data-error-for="phone"></div>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="back-button">Back</button>
+
+          <button type="button" class="next-button">Next</button>
+
+          <button type="button" class="review-button">Review</button>
+
+          <button type="button" class="submit-button">
+            Submit application
+          </button>
+        </div>
+
+        <div class="status"></div>
+      </div>
+
+      <!-- ========================================================= -->
+      <!-- PAGE 2 -->
+      <!-- ========================================================= -->
+
+      <div class="form-page">
+        <h2>Professional details</h2>
+
+        <div class="field">
+          <label for="experience_years"> Years of experience * </label>
+
+          <input
+            id="experience_years"
+            name="experience_years"
+            type="number"
+            placeholder=""
+            required
+          />
+
+          <div class="error" data-error-for="experience_years"></div>
+        </div>
+
+        <div class="field">
+          <label for="degree"> Highest qualification * </label>
+
+          <select id="degree" name="degree" required>
+            <option value="">Select...</option>
+
+            <option value="btech">Bachelor of Technology</option>
+
+            <option value="bsc">Bachelor of Science</option>
+
+            <option value="mtech">Master of Technology</option>
+
+            <option value="msc">Master of Science</option>
+          </select>
+
+          <div class="error" data-error-for="degree"></div>
+        </div>
+
+        <div class="field">
+          <fieldset>
+            <legend>Are you willing to relocate? *</legend>
+
+            <div class="radio-group" data-group="relocate">
+              <label for="relocate_yes">
+                <input
+                  id="relocate_yes"
+                  name="relocate"
+                  value="yes"
+                  type="radio"
+                  required
+                />
+
+                Yes
+              </label>
+
+              <label for="relocate_no">
+                <input
+                  id="relocate_no"
+                  name="relocate"
+                  value="no"
+                  type="radio"
+                  required
+                />
+
+                No
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="error" data-error-for="relocate"></div>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="back-button">Back</button>
+
+          <button type="button" class="next-button">Next</button>
+
+          <button type="button" class="review-button">Review</button>
+
+          <button type="button" class="submit-button">
+            Submit application
+          </button>
+        </div>
+
+        <div class="status"></div>
+      </div>
+
+      <!-- ========================================================= -->
+      <!-- PAGE 3 -->
+      <!-- ========================================================= -->
+
+      <div class="form-page">
+        <h2>Additional details</h2>
+
+        <div class="field">
+          <label for="linkedin_url"> LinkedIn profile </label>
+
+          <input
+            id="linkedin_url"
+            name="linkedin_url"
+            type="url"
+            placeholder=""
+          />
+
+          <div class="error" data-error-for="linkedin_url"></div>
+        </div>
+
+        <div class="field">
+          <label for="github"> GitHub profile </label>
+
+          <input id="github" name="github" type="url" placeholder="" />
+
+          <div class="error" data-error-for="github"></div>
+        </div>
+
+        <div class="field">
+          <label for="fit"> Why are you a good fit? * </label>
+
+          <textarea id="fit" name="fit" required rows="5"></textarea>
+
+          <div class="error" data-error-for="fit"></div>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="back-button">Back</button>
+
+          <button type="button" class="next-button">Next</button>
+
+          <button type="button" class="review-button">Review</button>
+
+          <button type="button" class="submit-button">
+            Submit application
+          </button>
+        </div>
+
+        <div class="status"></div>
+      </div>
+    </form>
+
+    <script>
+      // =============================================================
+      // Application state
+      // =============================================================
+
+      let currentPage = 0
+
+      const pages = Array.from(document.querySelectorAll(".form-page"))
+
+      // =============================================================
+      // Helpers
+      // =============================================================
+
+      function visiblePage() {
+        return pages[currentPage]
+      }
+
+      function currentButton(selector) {
+        const page = visiblePage()
+
+        if (!page) {
+          return null
+        }
+
+        return page.querySelector(selector)
+      }
+
+      function currentStatus() {
+        const page = visiblePage()
+
+        if (!page) {
+          return null
+        }
+
+        return page.querySelector(".status")
+      }
+
+      function setStatus(message) {
+        const status = currentStatus()
+
+        if (status) {
+          status.textContent = message
+        }
+      }
+
+      // =============================================================
+      // Required field validation
+      // =============================================================
+
+      function requiredFieldsComplete(page) {
+        if (!page) {
+          return false
+        }
+
+        const controls = Array.from(
+          page.querySelectorAll("input, select, textarea"),
+        )
+
+        for (const control of controls) {
+          if (!control.required || control.disabled) {
+            continue
+          }
+
+          // -----------------------------------------------------
+          // Radio groups
+          // -----------------------------------------------------
+
+          if (control.type === "radio") {
+            const group = page.querySelectorAll(
+              `input[type="radio"][name="${CSS.escape(control.name)}"]`,
+            )
+
+            if (!Array.from(group).some((item) => item.checked)) {
+              return false
+            }
+
+            continue
+          }
+
+          // -----------------------------------------------------
+          // Checkbox
+          // -----------------------------------------------------
+
+          if (control.type === "checkbox") {
+            if (!control.checked) {
+              return false
+            }
+
+            continue
+          }
+
+          // -----------------------------------------------------
+          // Normal controls
+          // -----------------------------------------------------
+
+          if (!String(control.value || "").trim()) {
+            return false
+          }
+        }
+
+        return true
+      }
+
+      // =============================================================
+      // Show page
+      // =============================================================
+
+      function showPage(index) {
+        if (index < 0 || index >= pages.length) {
+          return
+        }
+
+        currentPage = index
+
+        pages.forEach((page, pageIndex) => {
+          page.classList.toggle("active", pageIndex === currentPage)
+        })
+
+        const backButton = currentButton(".back-button")
+
+        const nextButton = currentButton(".next-button")
+
+        const reviewButton = currentButton(".review-button")
+
+        const submitButton = currentButton(".submit-button")
+
+        if (backButton) {
+          backButton.style.display = currentPage === 0 ? "none" : "inline-block"
+        }
+
+        if (nextButton) {
+          nextButton.style.display =
+            currentPage < pages.length - 1 ? "inline-block" : "none"
+        }
+
+        if (reviewButton) {
+          reviewButton.style.display =
+            currentPage === pages.length - 1 ? "inline-block" : "none"
+        }
+
+        if (submitButton) {
+          submitButton.style.display = "none"
+        }
+
+        setStatus("")
+      }
+
+      // =============================================================
+      // Event delegation
+      //
+      // IMPORTANT:
+      //
+      // We deliberately use one document-level click handler.
+      //
+      // This means dynamically generated pages and duplicated
+      // navigation controls are handled correctly.
+      // =============================================================
+
+      document.addEventListener("click", (event) => {
+        const target = event.target
+
+        if (!(target instanceof HTMLElement)) {
+          return
+        }
+
+        // =====================================================
+        // NEXT
+        // =====================================================
+
+        if (target.matches(".next-button")) {
+          event.preventDefault()
+
+          const page = visiblePage()
+
+          if (!requiredFieldsComplete(page)) {
+            setStatus("Required fields are incomplete.")
+
+            return
+          }
+
+          if (currentPage < pages.length - 1) {
+            showPage(currentPage + 1)
+          }
+
+          return
+        }
+
+        // =====================================================
+        // BACK
+        // =====================================================
+
+        if (target.matches(".back-button")) {
+          event.preventDefault()
+
+          if (currentPage > 0) {
+            showPage(currentPage - 1)
+          }
+
+          return
+        }
+
+        // =====================================================
+        // REVIEW
+        // =====================================================
+
+        if (target.matches(".review-button")) {
+          event.preventDefault()
+
+          const page = visiblePage()
+
+          if (!requiredFieldsComplete(page)) {
+            setStatus("Required fields are incomplete.")
+
+            return
+          }
+
+          const reviewButton = currentButton(".review-button")
+
+          const submitButton = currentButton(".submit-button")
+
+          if (reviewButton) {
+            reviewButton.style.display = "none"
+          }
+
+          if (submitButton) {
+            submitButton.style.display = "inline-block"
+          }
+
+          setStatus("Review page ready.")
+
+          return
+        }
+
+        // =====================================================
+        // SUBMIT
+        // =====================================================
+
+        if (target.matches(".submit-button")) {
+          event.preventDefault()
+
+          const page = visiblePage()
+
+          if (!requiredFieldsComplete(page)) {
+            setStatus("Required fields are incomplete.")
+
+            return
+          }
+
+          setStatus("Application submitted successfully.")
+
+          document.body.dataset.submitted = "true"
+
+          // Useful for debugging and automated
+          // fixture verification.
+          document.body.dataset.submissionTime = new Date().toISOString()
+
+          return
+        }
+      })
+
+      // =============================================================
+      // Initial state
+      // =============================================================
+
+      showPage(0)
+    </script>
+  </body>
+</html>

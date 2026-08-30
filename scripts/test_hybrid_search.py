@@ -10,7 +10,7 @@ sys.path.insert(
 
 import json
 
-from core.forms.hybrid_search import HybridSearch
+from apps.knowledge.resolution.hybrid_search import HybridSearch
 
 KNOWLEDGE_PATH = Path(
     "config/knowledge.json"
@@ -55,7 +55,7 @@ def semantic_search(
 ):
     from pathlib import Path
 
-    from core.forms.semantic import (
+    from apps.knowledge.resolution.semantic import (
         SemanticRetriever,
     )
 

@@ -1,0 +1,324 @@
+# Top software companies - verified career sources
+# One URL per line. ATS board URLs are consumed by
+# core/career_pages.py (CareerPageAgent) which supports
+# greenhouse, lever, ashby and workday platforms.
+
+# --- Verified ATS boards ---
+
+# Airbnb (greenhouse)
+https://boards.greenhouse.io/airbnb
+# Airbyte (ashby)
+https://jobs.ashbyhq.com/airbyte
+# Anthropic (greenhouse)
+https://boards.greenhouse.io/anthropic
+# Anysphere (Cursor) (ashby)
+https://jobs.ashbyhq.com/cursor
+# Brex (greenhouse)
+https://boards.greenhouse.io/brex
+# Cloudflare (greenhouse)
+https://boards.greenhouse.io/cloudflare
+# Coinbase (greenhouse)
+https://boards.greenhouse.io/coinbase
+# CRED (lever)
+https://jobs.lever.co/cred
+# Databricks (greenhouse)
+https://boards.greenhouse.io/databricks
+# Datadog (greenhouse)
+https://boards.greenhouse.io/datadog
+# Deel (ashby)
+https://jobs.ashbyhq.com/deel
+# Discord (greenhouse)
+https://boards.greenhouse.io/discord
+# Dropbox (greenhouse)
+https://boards.greenhouse.io/dropbox
+# Elastic (greenhouse)
+https://boards.greenhouse.io/elastic
+# ElevenLabs (ashby)
+https://jobs.ashbyhq.com/elevenlabs
+# Fastly (greenhouse)
+https://boards.greenhouse.io/fastly
+# Fi Money (lever)
+https://jobs.lever.co/epifi
+# Figma (greenhouse)
+https://boards.greenhouse.io/figma
+# Flexport (greenhouse)
+https://boards.greenhouse.io/flexport
+# GitLab (greenhouse)
+https://boards.greenhouse.io/gitlab
+# Grafana Labs (greenhouse)
+https://boards.greenhouse.io/grafanalabs
+# Groww (greenhouse)
+https://boards.greenhouse.io/groww
+# HubSpot (greenhouse)
+https://boards.greenhouse.io/hubspot
+# Hugging Face (workable)
+https://apply.workable.com/huggingface
+# InMobi (greenhouse)
+https://boards.greenhouse.io/inmobi
+# Instacart (greenhouse)
+https://boards.greenhouse.io/instacart
+# Linear (ashby)
+https://jobs.ashbyhq.com/linear
+# Lyft (greenhouse)
+https://boards.greenhouse.io/lyft
+# Meesho (lever)
+https://jobs.lever.co/meesho
+# Mercury (greenhouse)
+https://boards.greenhouse.io/mercury
+# Mercury (ashby)
+https://jobs.ashbyhq.com/mercury
+# Mindtickle (lever)
+https://jobs.lever.co/mindtickle
+# Mistral AI (ashby)
+https://jobs.ashbyhq.com/mistral.ai
+# Modal Labs (ashby)
+https://jobs.ashbyhq.com/modal
+# MongoDB (greenhouse)
+https://boards.greenhouse.io/mongodb
+# Netlify (greenhouse)
+https://boards.greenhouse.io/netlify
+# Notion (ashby)
+https://jobs.ashbyhq.com/notion
+# Nubank (greenhouse)
+https://boards.greenhouse.io/nubank
+# Okta (greenhouse)
+https://boards.greenhouse.io/okta
+# OpenAI (ashby)
+https://jobs.ashbyhq.com/openai
+# Palantir Technologies (lever)
+https://jobs.lever.co/palantir
+# Paytm (lever)
+https://jobs.lever.co/paytm
+# Perplexity AI (ashby)
+https://jobs.ashbyhq.com/perplexity
+# PhonePe (greenhouse)
+https://boards.greenhouse.io/phonepe
+# Pinterest (greenhouse)
+https://boards.greenhouse.io/pinterest
+# PostHog (ashby)
+https://jobs.ashbyhq.com/posthog
+# Postman (greenhouse)
+https://boards.greenhouse.io/postman
+# Pure Storage (greenhouse)
+https://boards.greenhouse.io/purestorage
+# Ramp (ashby)
+https://jobs.ashbyhq.com/ramp
+# Razorpay (greenhouse)
+https://boards.greenhouse.io/razorpaysoftwareprivatelimited
+# Reddit (greenhouse)
+https://boards.greenhouse.io/reddit
+# Remote (greenhouse)
+https://boards.greenhouse.io/remote
+# Render (ashby)
+https://jobs.ashbyhq.com/render
+# Replit (ashby)
+https://jobs.ashbyhq.com/replit
+# Robinhood (greenhouse)
+https://boards.greenhouse.io/robinhood
+# Scale AI (greenhouse)
+https://boards.greenhouse.io/scaleai
+# Sentry (ashby)
+https://jobs.ashbyhq.com/sentry
+# Snowflake (ashby)
+https://jobs.ashbyhq.com/snowflake
+# Sourcegraph (greenhouse)
+https://boards.greenhouse.io/sourcegraph91
+# Supabase (ashby)
+https://jobs.ashbyhq.com/supabase
+# Temporal Technologies (greenhouse)
+https://boards.greenhouse.io/temporaltechnologies
+# Twilio (greenhouse)
+https://boards.greenhouse.io/twilio
+# Vercel (greenhouse)
+https://boards.greenhouse.io/vercel
+# Vercel (ashby)
+https://jobs.ashbyhq.com/vercel
+# Wise (greenhouse)
+https://boards.greenhouse.io/wise
+# Zapier (ashby)
+https://jobs.ashbyhq.com/zapier
+
+# --- Career pages without public ATS ---
+
+# Adobe
+https://careers.adobe.com/us/en/search-results
+# AlphaGrep
+https://alphagrep.com/careers/
+# Amazon
+https://www.amazon.jobs/en/search
+# AMD
+https://careers.amd.com/careers-home/jobs
+# Anduril Industries
+https://anduril.com/careers/
+# Apple
+https://jobs.apple.com/en-us/search
+# Atlassian
+https://www.atlassian.com/company/careers/all-jobs
+# Automattic
+https://automattic.com/work-with-us/
+# BharatPe
+https://bharatpe.com/careers/
+# Box
+https://www.box.com/careers
+# ByteDance
+https://jobs.bytedance.com/experienced/position
+# Canva
+https://www.canva.com/careers/jobs/
+# CARS24
+https://www.cars24.com/careers/
+# Chargebee
+https://www.chargebee.com/careers/
+# Cisco
+https://jobs.cisco.com/jobs/SearchJobs
+# Confluent
+https://careers.confluent.io/jobs
+# Coupang
+https://www.coupang.jobs/en/jobs/
+# CrowdStrike
+https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers
+https://www.crowdstrike.com/careers/
+# dbt Labs
+https://www.getdbt.com/careers
+# DE Shaw
+https://www.deshawindia.com/careers
+# DigitalOcean
+https://www.digitalocean.com/careers
+# Docker
+https://www.docker.com/company/careers/
+# DocuSign
+https://www.docusign.com/company/careers
+# Doist
+https://doist.com/careers/
+# DoorDash
+https://careers.doordash.com/jobs
+# Dream11
+https://www.dream11.com/careers
+# Ericsson
+https://www.ericsson.com/en/careers/job-opportunities
+# Flipkart
+https://www.flipkartcareers.com/
+# Freshworks
+https://www.freshworks.com/company/careers/
+# Gojek
+https://www.gojek.com/en-io/careers/
+# Goldman Sachs Engineering
+https://www.goldmansachs.com/careers/
+# Google
+https://www.google.com/about/careers/applications/jobs/results/
+# Grab
+https://grab.careers/jobs/
+# Graviton
+https://gravitontrading.com/careers/
+# Groq
+https://groq.com/careers/
+# HashiCorp
+https://www.hashicorp.com/careers/open-positions
+# IBM
+https://www.ibm.com/careers/search
+# Intel
+https://jobs.intel.com/search-jobs
+# Intuit
+https://jobs.intuit.com/search-jobs
+# JPMorgan Chase Tech
+https://careers.jpmorgan.com/global/en/students/programs
+# Jupiter
+https://jupiter.money/careers/
+# Klarna
+https://www.klarna.com/careers/
+# Lenskart
+https://www.lenskart.com/careers
+# LinkedIn
+https://www.linkedin.com/jobs/
+# Mastercard
+https://mastercard.wd1.myworkdayjobs.com/CorporateCareers
+https://careers.mastercard.com/us/en/search-results
+# Meta
+https://www.metacareers.com/jobs
+# Microsoft
+https://jobs.careers.microsoft.com/global/en/search
+# Morgan Stanley Tech
+https://www.morganstanley.com/careers
+# Navi
+https://navi.com/careers/
+# Netflix
+https://explore.jobs.netflix.net/careers
+# NoBroker
+https://www.nobroker.in/careers
+# Nokia
+https://www.nokia.com/about-us/careers/
+# Nutanix
+https://nutanix.wd1.myworkdayjobs.com/Nutanix
+# NVIDIA
+https://nvidia.wd1.myworkdayjobs.com/NVIDIAExternalCareerSite
+# Nykaa
+https://www.nykaa.com/careers
+# Ola
+https://olacabs.com/careers
+# Oracle
+https://careers.oracle.com/jobs/
+# Palo Alto Networks
+https://paloaltonetworks.wd5.myworkdayjobs.com/en-US
+https://jobs.paloaltonetworks.com/en/
+# Plaid
+https://plaid.com/careers/
+# Quadeye
+https://quadeye.com/careers/
+# Qualcomm
+https://careers.qualcomm.com/careers
+# Rapido
+https://www.rapido.bike/careers
+# Revolut
+https://www.revolut.com/careers/
+# Salesforce
+https://careers.salesforce.com/en/jobs/
+# Salesforce India
+https://careers.salesforce.com/en/jobs/
+# Samsung R&D Institute India
+https://www.samsung.com/in/aboutsamsung/careers/
+# SAP Labs India
+https://jobs.sap.com/search/
+# Sea Group
+https://careers.sea.com/jobs
+# ServiceNow
+https://careers.servicenow.com/jobs
+# Shopify
+https://www.shopify.com/careers/search
+# SpaceX
+https://www.spacex.com/careers/
+# Splunk
+https://careers.splunk.com/search-jobs
+# Spotify
+https://www.lifeatspotify.com/jobs
+# Sprinklr
+https://careers.sprinklr.com/
+# Stripe
+https://stripe.com/jobs/search
+# Swiggy
+https://careers.swiggy.com/
+# Tesla
+https://www.tesla.com/careers/search
+# Tower Research Capital
+https://www.tower-research.com/careers/
+# Uber
+https://www.uber.com/us/en/careers/list/
+# Urban Company
+https://www.urbancompany.com/careers
+# Visa
+https://corporate.visa.com/en-us/jobs/
+# Walmart Global Tech India
+https://careers.walmart.com/technology
+# Whatfix
+https://whatfix.com/careers/
+# Zepto
+https://www.zepto.co.in/careers
+# Zeta
+https://www.zeta.tech/careers/
+# Zoho
+https://www.zoho.com/career/
+# Zomato
+https://www.zomato.com/careers
+# Zoom
+https://careers.zoom.us/jobs
+# Zscaler
+https://www.zscaler.com/careers
+

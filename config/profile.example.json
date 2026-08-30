@@ -1,0 +1,19 @@
+{
+  "name": "Naman Sharma",
+  "email": "namansharma.techwork@gmail.com",
+  "phone": "+91 8708450013",
+  "location": "India",
+  "experience_years": 1,
+  "education": "B.Tech in Computer Science and Engineering",
+  "skills": ["Python", "TypeScript", "React", "Node.js", "Django", "PostgreSQL"],
+  "resume_path": "config/resume.pdf",
+  "default_answers": {
+    "notice_period_days": "0",
+    "sponsorship_required": "No"
+  },
+  "application_preferences": {
+    "work_authorization": "",
+    "willing_to_relocate": "",
+    "salary_expectation": ""
+  }
+}

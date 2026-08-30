@@ -1,0 +1,1538 @@
+{
+  "total": 100,
+  "passed": 25,
+  "failed": 72,
+  "needs_review": 3,
+  "skipped": [],
+  "total_elapsed": 3000.630792428983,
+  "results": [
+    {
+      "form": "form_004_checkbox",
+      "status": "passed",
+      "passes": 2,
+      "filled": 3,
+      "fields": 2,
+      "unresolved": [],
+      "actions": [
+        "Review",
+        "Submit"
+      ],
+      "error": "",
+      "elapsed": 5.986863464997441,
+      "screenshot": "",
+      "reason": "Submitted after review step."
+    },
+    {
+      "form": "form_003_radio",
+      "status": "passed",
+      "passes": 1,
+      "filled": 2,
+      "fields": 2,
+      "unresolved": [],
+      "actions": [
+        "Review",
+        "Submit"
+      ],
+      "error": "",
+      "elapsed": 6.25307420199897,
+      "screenshot": "",
+      "reason": "Submitted after review step."
+    },
+    {
+      "form": "form_005_select",
+      "status": "passed",
+      "passes": 1,
+      "filled": 2,
+      "fields": 2,
+      "unresolved": [],
+      "actions": [
+        "Review",
+        "Submit"
+      ],
+      "error": "",
+      "elapsed": 6.29551341700062,
+      "screenshot": "",
+      "reason": "Submitted after review step."
+    },
+    {
+      "form": "form_002_phone_country_code",
+      "status": "passed",
+      "passes": 1,
+      "filled": 3,
+      "fields": 3,
+      "unresolved": [],
+      "actions": [
+        "Review",
+        "Submit"
+      ],
+      "error": "",
+      "elapsed": 6.429060274000221,
+      "screenshot": "",
+      "reason": "Submitted after review step."
+    },
+    {
+      "form": "form_001_basic",
+      "status": "passed",
+      "passes": 1,
+      "filled": 4,
+      "fields": 4,
+      "unresolved": [],
+      "actions": [
+        "Review",
+        "Submit"
+      ],
+      "error": "",
+      "elapsed": 7.143847794999601,
+      "screenshot": "",
+      "reason": "Submitted after review step."
+    },
+    {
+      "form": "form_006_textarea",
+      "status": "passed",
+      "passes": 1,
+      "filled": 2,
+      "fields": 2,
+      "unresolved": [],
+      "actions": [
+        "Review",
+        "Submit"
+      ],
+      "error": "",
+      "elapsed": 5.767579160001333,
+      "screenshot": "",
+      "reason": "Submitted after review step."
+    },
+    {
+      "form": "form_010_file_upload",
+      "status": "passed",
+      "passes": 1,
+      "filled": 2,
+      "fields": 2,
+      "unresolved": [],
+      "actions": [
+        "Review",
+        "Submit"
+      ],
+      "error": "",
+      "elapsed": 5.396840069002792,
+      "screenshot": "",
+      "reason": "Submitted after review step."
+    },
+    {
+      "form": "form_009_combobox",
+      "status": "passed",
+      "passes": 5,
+      "filled": 1,
+      "fields": 1,
+      "unresolved": [],
+      "actions": [
+        "Review",
+        "Submit"
+      ],
+      "error": "",
+      "elapsed": 8.398051870997733,
+      "screenshot": "",
+      "reason": "Submitted after review step."
+    },
+    {
+      "form": "form_008_dynamic",
+      "status": "passed",
+      "passes": 3,
+      "filled": 2,
+      "fields": 3,
+      "unresolved": [],
+      "actions": [
+        "Review",
+        "Submit"
+      ],
+      "error": "",
+      "elapsed": 9.173294991000148,
+      "screenshot": "",
+      "reason": "Submitted after review step."
+    },
+    {
+      "form": "form_013_slider_stepper_stars",
+      "status": "needs_review",
+      "passes": 2,
+      "filled": 2,
+      "fields": 4,
+      "unresolved": [
+        "How many references are you providing?"
+      ],
+      "actions": [],
+      "error": "Required fields remained unresolved.",
+      "elapsed": 6.584001479001017,
+      "screenshot": "/home/naman/CodeFiles/Jobagent/tests/form_results/screenshots/form_013_slider_stepper_stars_page_1_unresolved.png",
+      "reason": ""
+    },
+    {
+      "form": "form_012_chips_multiselect",
+      "status": "failed",
+      "passes": 1,
+      "filled": 3,
+      "fields": 3,
+      "unresolved": [],
+      "actions": [
+        "Next"
+      ],
+      "error": "Next clicked but the form state could not be verified.",
+      "elapsed": 37.54867030300011,
+      "screenshot": "/home/naman/CodeFiles/Jobagent/tests/form_results/screenshots/form_012_chips_multiselect_page_1_next_unscannable.png",
+      "reason": ""
+    },
+    {
+      "form": "form_014_ranking_dependent",
+      "status": "failed",
+      "passes": 1,
+      "filled": 2,
+      "fields": 3,
+      "unresolved": [],
+      "actions": [
+        "Next"
+      ],
+      "error": "Next clicked but the form state could not be verified.",
+      "elapsed": 37.37791118200039,
+      "screenshot": "/home/naman/CodeFiles/Jobagent/tests/form_results/screenshots/form_014_ranking_dependent_page_1_next_unscannable.png",
+      "reason": ""
+    },
+    {
+      "form": "form_011_calendar_datepicker",
+      "status": "failed",
+      "passes": 1,
+      "filled": 4,
+      "fields": 5,
+      "unresolved": [],
+      "actions": [
+        "Next"
+      ],
+      "error": "Next clicked but the form state could not be verified.",
+      "elapsed": 42.92820978099917,
+      "screenshot": "/home/naman/CodeFiles/Jobagent/tests/form_results/screenshots/form_011_calendar_datepicker_page_1_next_unscannable.png",
+      "reason": ""
+    },
+    {
+      "form": "form_016_iframe_embedded",
+      "status": "needs_review",
+      "passes": 2,
+      "filled": 2,
+      "fields": 3,
+      "unresolved": [
+        "Additional details (embedded section)"
+      ],
+      "actions": [],
+      "error": "Required fields remained unresolved.",
+      "elapsed": 5.209830456999043,
+      "screenshot": "/home/naman/CodeFiles/Jobagent/tests/form_results/screenshots/form_016_iframe_embedded_page_1_unresolved.png",
+      "reason": ""
+    },
+    {
+      "form": "form_015_autocomplete_math",
+      "status": "failed",
+      "passes": 1,
+      "filled": 4,
+      "fields": 4,
+      "unresolved": [],
+      "actions": [
+        "Next"
+      ],
+      "error": "Next clicked but the form state could not be verified.",
+      "elapsed": 38.0851726510009,
+      "screenshot": "/home/naman/CodeFiles/Jobagent/tests/form_results/screenshots/form_015_autocomplete_math_page_1_next_unscannable.png",
+      "reason": ""
+    },
+    {
+      "form": "form_019_likert_grid",
+      "status": "needs_review",
+      "passes": 2,
+      "filled": 1,
+      "fields": 5,
+      "unresolved": [
+        "likert 0",
+        "likert 1",
+        "likert 2",
+        "likert 3"
+      ],
+      "actions": [],
+      "error": "Required fields remained unresolved.",
+      "elapsed": 11.120587498997338,
+      "screenshot": "/home/naman/CodeFiles/Jobagent/tests/form_results/screenshots/form_019_likert_grid_page_1_unresolved.png",
+      "reason": ""
+    },
+    {
+      "form": "form_021_closing",
+      "status": "passed",
+      "passes": 1,
+      "filled": 5,
+      "fields": 5,
+      "unresolved": [],
+      "actions": [
+        "Review",
+        "Submit"
+      ],
+      "error": "",
+      "elapsed": 6.186993620001886,
+      "screenshot": "",
+      "reason": "Submitted after review step."
+    },
+    {
+      "form": "form_007_multiple_pages",
+      "status": "failed",
+      "passes": 1,
+      "filled": 4,
+      "fields": 4,
+      "unresolved": [],
+      "actions": [
+        "Next"
+      ],
+      "error": "Next clicked but the form state could not be verified.",
+      "elapsed": 69.38803423699937,
+      "screenshot": "/home/naman/CodeFiles/Jobagent/tests/form_results/screenshots/form_007_multiple_pages_page_1_next_unscannable.png",
+      "reason": ""
+    },
+    {
+      "form": "form_017_delayed_conditional",
+      "status": "failed",
+      "passes": 2,
+      "filled": 2,
+      "fields": 3,
+      "unresolved": [],
+      "actions": [
+        "Next"
+      ],
+      "error": "Next clicked but the form state could not be verified.",
+      "elapsed": 38.95156104600028,
+      "screenshot": "/home/naman/CodeFiles/Jobagent/tests/form_results/screenshots/form_017_delayed_conditional_page_1_next_unscannable.png",
+      "reason": ""
+    },
+    {
+      "form": "form_018_validation_gauntlet",
+      "status": "failed",
+      "passes": 1,
+      "filled": 4,
+      "fields": 4,
+      "unresolved": [],
+      "actions": [
+        "Next"
+      ],
+      "error": "Next clicked but the form state could not be verified.",
+      "elapsed": 39.09633278399997,
+      "screenshot": "/home/naman/CodeFiles/Jobagent/tests/form_results/screenshots/form_018_validation_gauntlet_page_1_next_unscannable.png",
+      "reason": ""
+    },
+    {
+      "form": "form_020_mega_widget_mix",
+      "status": "failed",
+      "passes": 1,
+      "filled": 4,
+      "fields": 4,
+      "unresolved": [],
+      "actions": [
+        "Next"
+      ],
+      "error": "Next clicked but the form state could not be verified.",
+      "elapsed": 39.048494452999876,
+      "screenshot": "/home/naman/CodeFiles/Jobagent/tests/form_results/screenshots/form_020_mega_widget_mix_page_1_next_unscannable.png",
+      "reason": ""
+    },
+    {
+      "form": "form_026_closing_a",
+      "status": "passed",
+      "passes": 1,
+      "filled": 5,
+      "fields": 5,
+      "unresolved": [],
+      "actions": [
+        "Review",
+        "Submit"
+      ],
+      "error": "",
+      "elapsed": 6.114354350000212,
+      "screenshot": "",
+      "reason": "Submitted after review step."
+    },
+    {
+      "form": "form_022_misc_preferences_address_closing",
+      "status": "failed",
+      "passes": 1,
+      "filled": 3,
+      "fields": 3,
+      "unresolved": [],
+      "actions": [
+        "Next"
+      ],
+      "error": "Next clicked but the form state could not be verified.",
+      "elapsed": 38.03200841000216,
+      "screenshot": "/home/naman/CodeFiles/Jobagent/tests/form_results/screenshots/form_022_misc_preferences_address_closing_page_1_next_unscannable.png",
+      "reason": ""
+    },
+    {
+      "form": "form_023_misc_education_skills_work_auth_assessment_prefe",
+      "status": "failed",
+      "passes": 1,
+      "filled": 5,
+      "fields": 5,
+      "unresolved": [],
+      "actions": [
+        "Next"
+      ],
+      "error": "Next clicked but the form state could not be verified.",
+      "elapsed": 39.229564624001796,
+      "screenshot": "/home/naman/CodeFiles/Jobagent/tests/form_results/screenshots/form_023_misc_education_skills_work_auth_assessment_prefe_page_1_next_unscannable.png",
+      "reason": ""
+    },
+    {
+      "form": "form_024_address_skills_misc_closing",
+      "status": "failed",
+      "passes": 1,
+      "filled": 3,
+      "fields": 3,
+      "unresolved": [],
+      "actions": [
+        "Next"
+      ],
+      "error": "Next clicked but the form state could not be verified.",
+      "elapsed": 37.730382773999736,
+      "screenshot": "/home/naman/CodeFiles/Jobagent/tests/form_results/screenshots/form_024_address_skills_misc_closing_page_1_next_unscannable.png",
+      "reason": ""
+    },
+    {
+      "form": "form_025_gauntlet_misc_skills_scheduling_preferences_clos",
+      "status": "failed",
+      "passes": 1,
+      "filled": 3,
+      "fields": 3,
+      "unresolved": [],
+      "actions": [
+        "Next"
+      ],
+      "error": "Next clicked but the form state could not be verified.",
+      "elapsed": 37.84434567199787,
+      "screenshot": "/home/naman/CodeFiles/Jobagent/tests/form_results/screenshots/form_025_gauntlet_misc_skills_scheduling_preferences_clos_page_1_next_unscannable.png",
+      "reason": ""
+    },
+    {
+      "form": "form_027_scheduling_address_education_assessment_misc_ess",
+      "status": "failed",
+      "passes": 1,
+      "filled": 4,
+      "fields": 4,
+      "unresolved": [],
+      "actions": [
+        "Next"
+      ],
+      "error": "Next clicked but the form state could not be verified.",
+      "elapsed": 38.43129621600019,
+      "screenshot": "/home/naman/CodeFiles/Jobagent/tests/form_results/screenshots/form_027_scheduling_address_education_assessment_misc_ess_page_1_next_unscannable.png",
+      "reason": ""
+    },
+    {
+      "form": "form_032_closing_b",
+      "status": "passed",
+      "passes": 1,
+      "filled": 7,
+      "fields": 7,
+      "unresolved": [],
+      "actions": [
+        "Review",
+        "Submit"
+      ],
+      "error": "",
+      "elapsed": 6.602888361998339,
+      "screenshot": "",
+      "reason": "Submitted after review step."
+    },
+    {
+      "form": "form_028_address_work_auth_scheduling_essay_misc_closing",
+      "status": "failed",
+      "passes": 1,
+      "filled": 5,
+      "fields": 5,
+      "unresolved": [],
+      "actions": [
+        "Next"
+      ],
+      "error": "Next clicked but the form state could not be verified.",
+      "elapsed": 39.35064242199951,
+      "screenshot": "/home/naman/CodeFiles/Jobagent/tests/form_results/screenshots/form_028_address_work_auth_scheduling_essay_misc_closing_page_1_next_unscannable.png",
+      "reason": ""
+    },
+    {
+      "form": "form_029_address_essay_misc_closing",
+      "status": "failed",
+      "passes": 1,
+      "filled": 3,
+      "fields": 3,
+      "unresolved": [],
+      "actions": [
+        "Next"
+      ],
+      "error": "Next clicked but the form state could not be verified.",
+      "elapsed": 37.62281877100031,
+      "screenshot": "/home/naman/CodeFiles/Jobagent/tests/form_results/screenshots/form_029_address_essay_misc_closing_page_1_next_unscannable.png",
+      "reason": ""
+    },
+    {
+      "form": "form_030_gauntlet_preferences_address_misc_work_auth_skil",
+      "status": "failed",
+      "passes": 1,
+      "filled": 3,
+      "fields": 3,
+      "unresolved": [],
+      "actions": [
+        "Next"
+      ],
+      "error": "Next clicked but the form state could not be verified.",
+      "elapsed": 38.09794583800249,
+      "screenshot": "/home/naman/CodeFiles/Jobagent/tests/form_results/screenshots/form_030_gauntlet_preferences_address_misc_work_auth_skil_page_1_next_unscannable.png",
+      "reason": ""
+    },
+    {
+      "form": "form_031_work_auth_assessment_misc_preferences_essay_sche",
+      "status": "failed",
+      "passes": 1,
+      "filled": 5,
+      "fields": 5,
+      "unresolved": [],
+      "actions": [
+        "Next"
+      ],
+      "error": "Next clicked but the form state could not be verified.",
+      "elapsed": 39.12166792199787,
+      "screenshot": "/home/naman/CodeFiles/Jobagent/tests/form_results/screenshots/form_031_work_auth_assessment_misc_preferences_essay_sche_page_1_next_unscannable.png",
+      "reason": ""
+    },
+    {
+      "form": "form_037_closing_c",
+      "status": "passed",
+      "passes": 1,
+      "filled": 6,
+      "fields": 6,
+      "unresolved": [],
+      "actions": [
+        "Review",
+        "Submit"
+      ],
+      "error": "",
+      "elapsed": 6.9515535259997705,
+      "screenshot": "",
+      "reason": "Submitted after review step."
+    },
+    {
+      "form": "form_034_scheduling_preferences_closing",
+      "status": "failed",
+      "passes": 1,
+      "filled": 2,
+      "fields": 2,
+      "unresolved": [],
+      "actions": [
+        "Next"
+      ],
+      "error": "Next clicked but the form state could not be verified.",
+      "elapsed": 37.1828595779989,
+      "screenshot": "/home/naman/CodeFiles/Jobagent/tests/form_results/screenshots/form_034_scheduling_preferences_closing_page_1_next_unscannable.png",
+      "reason": ""
+    },
+    {
+      "form": "form_033_assessment_essay_misc_closing",
+      "status": "failed",
+      "passes": 1,
+      "filled": 3,
+      "fields": 3,
+      "unresolved": [],
+      "actions": [
+        "Next"
+      ],
+      "error": "Next clicked but the form state could not be verified.",
+      "elapsed": 37.99739496300026,
+      "screenshot": "/home/naman/CodeFiles/Jobagent/tests/form_results/screenshots/form_033_assessment_essay_misc_closing_page_1_next_unscannable.png",
+      "reason": ""
+    },
+    {
+      "form": "form_035_skills_essay_gauntlet_closing",
+      "status": "failed",
+      "passes": 1,
+      "filled": 4,
+      "fields": 4,
+      "unresolved": [],
+      "actions": [
+        "Next"
+      ],
+      "error": "Next clicked but the form state could not be verified.",
+      "elapsed": 38.916945429002226,
+      "screenshot": "/home/naman/CodeFiles/Jobagent/tests/form_results/screenshots/form_035_skills_essay_gauntlet_closing_page_1_next_unscannable.png",
+      "reason": ""
+    },
+    {
+      "form": "form_041_closing_d",
+      "status": "passed",
+      "passes": 1,
+      "filled": 3,
+      "fields": 3,
+      "unresolved": [],
+      "actions": [
+        "Review",
+        "Submit"
+      ],
+      "error": "",
+      "elapsed": 5.26838039300128,
+      "screenshot": "",
+      "reason": "Submitted after review step."
+    },
+    {
+      "form": "form_036_skills_misc_closing",
+      "status": "failed",
+      "passes": 1,
+      "filled": 4,
+      "fields": 4,
+      "unresolved": [],
+      "actions": [
+        "Next"
+      ],
+      "error": "Next clicked but the form state could not be verified.",
+      "elapsed": 38.40155622599923,
+      "screenshot": "/home/naman/CodeFiles/Jobagent/tests/form_results/screenshots/form_036_skills_misc_closing_page_1_next_unscannable.png",
+      "reason": ""
+    },
+    {
+      "form": "form_038_work_auth_preferences_assessment_scheduling_skil",
+      "status": "failed",
+      "passes": 1,
+      "filled": 2,
+      "fields": 2,
+      "unresolved": [],
+      "actions": [
+        "Next"
+      ],
+      "error": "Next clicked but the form state could not be verified.",
+      "elapsed": 37.15233485399949,
+      "screenshot": "/home/naman/CodeFiles/Jobagent/tests/form_results/screenshots/form_038_work_auth_preferences_assessment_scheduling_skil_page_1_next_unscannable.png",
+      "reason": ""
+    },
+    {
+      "form": "form_040_assessment_gauntlet_education_misc_preferences_s",
+      "status": "failed",
+      "passes": 1,
+      "filled": 3,
+      "fields": 3,
+      "unresolved": [],
+      "actions": [
+        "Next"
+      ],
+      "error": "Next clicked but the form state could not be verified.",
+      "elapsed": 38.62037757700091,
+      "screenshot": "/home/naman/CodeFiles/Jobagent/tests/form_results/screenshots/form_040_assessment_gauntlet_education_misc_preferences_s_page_1_next_unscannable.png",
+      "reason": ""
+    },
+    {
+      "form": "form_039_assessment_address_misc_closing",
+      "status": "failed",
+      "passes": 1,
+      "filled": 5,
+      "fields": 5,
+      "unresolved": [],
+      "actions": [
+        "Next"
+      ],
+      "error": "Next clicked but the form state could not be verified.",
+      "elapsed": 39.262572453997564,
+      "screenshot": "/home/naman/CodeFiles/Jobagent/tests/form_results/screenshots/form_039_assessment_address_misc_closing_page_1_next_unscannable.png",
+      "reason": ""
+    },
+    {
+      "form": "form_042_preferences_gauntlet_essay_work_auth_scheduling",
+      "status": "failed",
+      "passes": 1,
+      "filled": 5,
+      "fields": 5,
+      "unresolved": [],
+      "actions": [
+        "Next"
+      ],
+      "error": "Next clicked but the form state could not be verified.",
+      "elapsed": 38.96928629899776,
+      "screenshot": "/home/naman/CodeFiles/Jobagent/tests/form_results/screenshots/form_042_preferences_gauntlet_essay_work_auth_scheduling_page_1_next_unscannable.png",
+      "reason": ""
+    },
+    {
+      "form": "form_043_skills_essay_work_auth_address_assessment_educat",
+      "status": "failed",
+      "passes": 1,
+      "filled": 2,
+      "fields": 2,
+      "unresolved": [],
+      "actions": [
+        "Next"
+      ],
+      "error": "Next clicked but the form state could not be verified.",
+      "elapsed": 37.303825137001695,
+      "screenshot": "/home/naman/CodeFiles/Jobagent/tests/form_results/screenshots/form_043_skills_essay_work_auth_address_assessment_educat_page_1_next_unscannable.png",
+      "reason": ""
+    },
+    {
+      "form": "form_044_address_skills_closing",
+      "status": "failed",
+      "passes": 1,
+      "filled": 4,
+      "fields": 4,
+      "unresolved": [],
+      "actions": [
+        "Next"
+      ],
+      "error": "Next clicked but the form state could not be verified.",
+      "elapsed": 38.12063662599758,
+      "screenshot": "/home/naman/CodeFiles/Jobagent/tests/form_results/screenshots/form_044_address_skills_closing_page_1_next_unscannable.png",
+      "reason": ""
+    },
+    {
+      "form": "form_049_closing_e",
+      "status": "passed",
+      "passes": 1,
+      "filled": 6,
+      "fields": 6,
+      "unresolved": [],
+      "actions": [
+        "Review",
+        "Submit"
+      ],
+      "error": "",
+      "elapsed": 6.787070224996569,
+      "screenshot": "",
+      "reason": "Submitted after review step."
+    },
+    {
+      "form": "form_045_assessment_scheduling_skills_misc_essay_preferen",
+      "status": "failed",
+      "passes": 1,
+      "filled": 3,
+      "fields": 3,
+      "unresolved": [],
+      "actions": [
+        "Next"
+      ],
+      "error": "Next clicked but the form state could not be verified.",
+      "elapsed": 38.053338739002356,
+      "screenshot": "/home/naman/CodeFiles/Jobagent/tests/form_results/screenshots/form_045_assessment_scheduling_skills_misc_essay_preferen_page_1_next_unscannable.png",
+      "reason": ""
+    },
+    {
+      "form": "form_046_assessment_essay_education_address_misc_preferen",
+      "status": "failed",
+      "passes": 1,
+      "filled": 4,
+      "fields": 4,
+      "unresolved": [],
+      "actions": [
+        "Next"
+      ],
+      "error": "Next clicked but the form state could not be verified.",
+      "elapsed": 38.95685993999723,
+      "screenshot": "/home/naman/CodeFiles/Jobagent/tests/form_results/screenshots/form_046_assessment_essay_education_address_misc_preferen_page_1_next_unscannable.png",
+      "reason": ""
+    },
+    {
+      "form": "form_051_closing_f",
+      "status": "passed",
+      "passes": 1,
+      "filled": 7,
+      "fields": 7,
+      "unresolved": [],
+      "actions": [
+        "Review",
+        "Submit"
+      ],
+      "error": "",
+      "elapsed": 7.070027189998655,
+      "screenshot": "",
+      "reason": "Submitted after review step."
+    },
+    {
+      "form": "form_047_essay_work_auth_skills_preferences_assessment_sc",
+      "status": "failed",
+      "passes": 1,
+      "filled": 4,
+      "fields": 4,
+      "unresolved": [],
+      "actions": [
+        "Next"
+      ],
+      "error": "Next clicked but the form state could not be verified.",
+      "elapsed": 38.828274498999235,
+      "screenshot": "/home/naman/CodeFiles/Jobagent/tests/form_results/screenshots/form_047_essay_work_auth_skills_preferences_assessment_sc_page_1_next_unscannable.png",
+      "reason": ""
+    },
+    {
+      "form": "form_048_education_preferences_skills_assessment_scheduli",
+      "status": "failed",
+      "passes": 1,
+      "filled": 3,
+      "fields": 3,
+      "unresolved": [],
+      "actions": [
+        "Next"
+      ],
+      "error": "Next clicked but the form state could not be verified.",
+      "elapsed": 37.86070783700052,
+      "screenshot": "/home/naman/CodeFiles/Jobagent/tests/form_results/screenshots/form_048_education_preferences_skills_assessment_scheduli_page_1_next_unscannable.png",
+      "reason": ""
+    },
+    {
+      "form": "form_050_essay_address_closing",
+      "status": "failed",
+      "passes": 1,
+      "filled": 2,
+      "fields": 2,
+      "unresolved": [],
+      "actions": [
+        "Next"
+      ],
+      "error": "Next clicked but the form state could not be verified.",
+      "elapsed": 36.76449078099904,
+      "screenshot": "/home/naman/CodeFiles/Jobagent/tests/form_results/screenshots/form_050_essay_address_closing_page_1_next_unscannable.png",
+      "reason": ""
+    },
+    {
+      "form": "form_052_education_skills_work_auth_closing",
+      "status": "failed",
+      "passes": 1,
+      "filled": 5,
+      "fields": 5,
+      "unresolved": [],
+      "actions": [
+        "Next"
+      ],
+      "error": "Next clicked but the form state could not be verified.",
+      "elapsed": 39.173048872002255,
+      "screenshot": "/home/naman/CodeFiles/Jobagent/tests/form_results/screenshots/form_052_education_skills_work_auth_closing_page_1_next_unscannable.png",
+      "reason": ""
+    },
+    {
+      "form": "form_053_education_address_preferences_assessment_skills",
+      "status": "failed",
+      "passes": 1,
+      "filled": 4,
+      "fields": 4,
+      "unresolved": [],
+      "actions": [
+        "Next"
+      ],
+      "error": "Next clicked but the form state could not be verified.",
+      "elapsed": 38.95587134900052,
+      "screenshot": "/home/naman/CodeFiles/Jobagent/tests/form_results/screenshots/form_053_education_address_preferences_assessment_skills_page_1_next_unscannable.png",
+      "reason": ""
+    },
+    {
+      "form": "form_054_misc_assessment_skills_preferences_address_essay",
+      "status": "failed",
+      "passes": 1,
+      "filled": 3,
+      "fields": 3,
+      "unresolved": [],
+      "actions": [
+        "Next"
+      ],
+      "error": "Next clicked but the form state could not be verified.",
+      "elapsed": 37.854819593001594,
+      "screenshot": "/home/naman/CodeFiles/Jobagent/tests/form_results/screenshots/form_054_misc_assessment_skills_preferences_address_essay_page_1_next_unscannable.png",
+      "reason": ""
+    },
+    {
+      "form": "form_058_closing_g",
+      "status": "passed",
+      "passes": 1,
+      "filled": 6,
+      "fields": 6,
+      "unresolved": [],
+      "actions": [
+        "Review",
+        "Submit"
+      ],
+      "error": "",
+      "elapsed": 6.738672125997255,
+      "screenshot": "",
+      "reason": "Submitted after review step."
+    },
+    {
+      "form": "form_055_address_preferences_work_auth_scheduling_essay_g",
+      "status": "failed",
+      "passes": 1,
+      "filled": 5,
+      "fields": 5,
+      "unresolved": [],
+      "actions": [
+        "Next"
+      ],
+      "error": "Next clicked but the form state could not be verified.",
+      "elapsed": 39.328649993,
+      "screenshot": "/home/naman/CodeFiles/Jobagent/tests/form_results/screenshots/form_055_address_preferences_work_auth_scheduling_essay_g_page_1_next_unscannable.png",
+      "reason": ""
+    },
+    {
+      "form": "form_056_skills_essay_work_auth_assessment_education_addr",
+      "status": "failed",
+      "passes": 1,
+      "filled": 4,
+      "fields": 4,
+      "unresolved": [],
+      "actions": [
+        "Next"
+      ],
+      "error": "Next clicked but the form state could not be verified.",
+      "elapsed": 38.95730466399982,
+      "screenshot": "/home/naman/CodeFiles/Jobagent/tests/form_results/screenshots/form_056_skills_essay_work_auth_assessment_education_addr_page_1_next_unscannable.png",
+      "reason": ""
+    },
+    {
+      "form": "form_057_skills_misc_gauntlet_address_assessment_closing",
+      "status": "failed",
+      "passes": 1,
+      "filled": 4,
+      "fields": 4,
+      "unresolved": [],
+      "actions": [
+        "Next"
+      ],
+      "error": "Next clicked but the form state could not be verified.",
+      "elapsed": 38.6240723239971,
+      "screenshot": "/home/naman/CodeFiles/Jobagent/tests/form_results/screenshots/form_057_skills_misc_gauntlet_address_assessment_closing_page_1_next_unscannable.png",
+      "reason": ""
+    },
+    {
+      "form": "form_059_scheduling_essay_work_auth_skills_closing",
+      "status": "failed",
+      "passes": 1,
+      "filled": 4,
+      "fields": 4,
+      "unresolved": [],
+      "actions": [
+        "Next"
+      ],
+      "error": "Next clicked but the form state could not be verified.",
+      "elapsed": 38.98426302999724,
+      "screenshot": "/home/naman/CodeFiles/Jobagent/tests/form_results/screenshots/form_059_scheduling_essay_work_auth_skills_closing_page_1_next_unscannable.png",
+      "reason": ""
+    },
+    {
+      "form": "form_064_closing_h",
+      "status": "passed",
+      "passes": 1,
+      "filled": 5,
+      "fields": 5,
+      "unresolved": [],
+      "actions": [
+        "Review",
+        "Submit"
+      ],
+      "error": "",
+      "elapsed": 6.201530623999133,
+      "screenshot": "",
+      "reason": "Submitted after review step."
+    },
+    {
+      "form": "form_060_address_work_auth_skills_closing",
+      "status": "failed",
+      "passes": 1,
+      "filled": 5,
+      "fields": 5,
+      "unresolved": [],
+      "actions": [
+        "Next"
+      ],
+      "error": "Next clicked but the form state could not be verified.",
+      "elapsed": 39.37884068099811,
+      "screenshot": "/home/naman/CodeFiles/Jobagent/tests/form_results/screenshots/form_060_address_work_auth_skills_closing_page_1_next_unscannable.png",
+      "reason": ""
+    },
+    {
+      "form": "form_061_work_auth_misc_closing",
+      "status": "failed",
+      "passes": 1,
+      "filled": 4,
+      "fields": 4,
+      "unresolved": [],
+      "actions": [
+        "Next"
+      ],
+      "error": "Next clicked but the form state could not be verified.",
+      "elapsed": 38.33758415600096,
+      "screenshot": "/home/naman/CodeFiles/Jobagent/tests/form_results/screenshots/form_061_work_auth_misc_closing_page_1_next_unscannable.png",
+      "reason": ""
+    },
+    {
+      "form": "form_062_skills_scheduling_misc_work_auth_education_closi",
+      "status": "failed",
+      "passes": 1,
+      "filled": 2,
+      "fields": 2,
+      "unresolved": [],
+      "actions": [
+        "Next"
+      ],
+      "error": "Next clicked but the form state could not be verified.",
+      "elapsed": 37.001393012000335,
+      "screenshot": "/home/naman/CodeFiles/Jobagent/tests/form_results/screenshots/form_062_skills_scheduling_misc_work_auth_education_closi_page_1_next_unscannable.png",
+      "reason": ""
+    },
+    {
+      "form": "form_063_preferences_scheduling_gauntlet_misc_work_auth_e",
+      "status": "failed",
+      "passes": 1,
+      "filled": 3,
+      "fields": 3,
+      "unresolved": [],
+      "actions": [
+        "Next"
+      ],
+      "error": "Next clicked but the form state could not be verified.",
+      "elapsed": 37.73537262099853,
+      "screenshot": "/home/naman/CodeFiles/Jobagent/tests/form_results/screenshots/form_063_preferences_scheduling_gauntlet_misc_work_auth_e_page_1_next_unscannable.png",
+      "reason": ""
+    },
+    {
+      "form": "form_068_closing_i",
+      "status": "passed",
+      "passes": 1,
+      "filled": 6,
+      "fields": 6,
+      "unresolved": [],
+      "actions": [
+        "Review",
+        "Submit"
+      ],
+      "error": "",
+      "elapsed": 6.7341103439976,
+      "screenshot": "",
+      "reason": "Submitted after review step."
+    },
+    {
+      "form": "form_065_work_auth_skills_preferences_closing",
+      "status": "failed",
+      "passes": 1,
+      "filled": 4,
+      "fields": 4,
+      "unresolved": [],
+      "actions": [
+        "Next"
+      ],
+      "error": "Next clicked but the form state could not be verified.",
+      "elapsed": 38.923409615999844,
+      "screenshot": "/home/naman/CodeFiles/Jobagent/tests/form_results/screenshots/form_065_work_auth_skills_preferences_closing_page_1_next_unscannable.png",
+      "reason": ""
+    },
+    {
+      "form": "form_067_education_address_skills_work_auth_scheduling_cl",
+      "status": "failed",
+      "passes": 1,
+      "filled": 5,
+      "fields": 5,
+      "unresolved": [],
+      "actions": [
+        "Next"
+      ],
+      "error": "Next clicked but the form state could not be verified.",
+      "elapsed": 39.15283021700088,
+      "screenshot": "/home/naman/CodeFiles/Jobagent/tests/form_results/screenshots/form_067_education_address_skills_work_auth_scheduling_cl_page_1_next_unscannable.png",
+      "reason": ""
+    },
+    {
+      "form": "form_066_preferences_assessment_work_auth_closing",
+      "status": "failed",
+      "passes": 1,
+      "filled": 4,
+      "fields": 4,
+      "unresolved": [],
+      "actions": [
+        "Next"
+      ],
+      "error": "Next clicked but the form state could not be verified.",
+      "elapsed": 39.37344685300195,
+      "screenshot": "/home/naman/CodeFiles/Jobagent/tests/form_results/screenshots/form_066_preferences_assessment_work_auth_closing_page_1_next_unscannable.png",
+      "reason": ""
+    },
+    {
+      "form": "form_070_misc_address_closing",
+      "status": "failed",
+      "passes": 1,
+      "filled": 6,
+      "fields": 6,
+      "unresolved": [],
+      "actions": [
+        "Next"
+      ],
+      "error": "Next clicked but the form state could not be verified.",
+      "elapsed": 39.305234710998775,
+      "screenshot": "/home/naman/CodeFiles/Jobagent/tests/form_results/screenshots/form_070_misc_address_closing_page_1_next_unscannable.png",
+      "reason": ""
+    },
+    {
+      "form": "form_069_gauntlet_scheduling_preferences_education_work_a",
+      "status": "failed",
+      "passes": 1,
+      "filled": 4,
+      "fields": 4,
+      "unresolved": [],
+      "actions": [
+        "Next"
+      ],
+      "error": "Next clicked but the form state could not be verified.",
+      "elapsed": 38.75355417500032,
+      "screenshot": "/home/naman/CodeFiles/Jobagent/tests/form_results/screenshots/form_069_gauntlet_scheduling_preferences_education_work_a_page_1_next_unscannable.png",
+      "reason": ""
+    },
+    {
+      "form": "form_071_education_assessment_skills_closing",
+      "status": "failed",
+      "passes": 1,
+      "filled": 5,
+      "fields": 5,
+      "unresolved": [],
+      "actions": [
+        "Next"
+      ],
+      "error": "Next clicked but the form state could not be verified.",
+      "elapsed": 39.10795869899812,
+      "screenshot": "/home/naman/CodeFiles/Jobagent/tests/form_results/screenshots/form_071_education_assessment_skills_closing_page_1_next_unscannable.png",
+      "reason": ""
+    },
+    {
+      "form": "form_072_misc_work_auth_closing",
+      "status": "failed",
+      "passes": 1,
+      "filled": 5,
+      "fields": 5,
+      "unresolved": [],
+      "actions": [
+        "Next"
+      ],
+      "error": "Next clicked but the form state could not be verified.",
+      "elapsed": 39.278200639000715,
+      "screenshot": "/home/naman/CodeFiles/Jobagent/tests/form_results/screenshots/form_072_misc_work_auth_closing_page_1_next_unscannable.png",
+      "reason": ""
+    },
+    {
+      "form": "form_073_misc_scheduling_address_closing",
+      "status": "failed",
+      "passes": 1,
+      "filled": 4,
+      "fields": 4,
+      "unresolved": [],
+      "actions": [
+        "Next"
+      ],
+      "error": "Next clicked but the form state could not be verified.",
+      "elapsed": 39.42306216200086,
+      "screenshot": "/home/naman/CodeFiles/Jobagent/tests/form_results/screenshots/form_073_misc_scheduling_address_closing_page_1_next_unscannable.png",
+      "reason": ""
+    },
+    {
+      "form": "form_075_scheduling_education_closing",
+      "status": "failed",
+      "passes": 1,
+      "filled": 5,
+      "fields": 5,
+      "unresolved": [],
+      "actions": [
+        "Next"
+      ],
+      "error": "Next clicked but the form state could not be verified.",
+      "elapsed": 39.27348920499935,
+      "screenshot": "/home/naman/CodeFiles/Jobagent/tests/form_results/screenshots/form_075_scheduling_education_closing_page_1_next_unscannable.png",
+      "reason": ""
+    },
+    {
+      "form": "form_074_gauntlet_misc_education_assessment_skills_work_a",
+      "status": "failed",
+      "passes": 1,
+      "filled": 3,
+      "fields": 3,
+      "unresolved": [],
+      "actions": [
+        "Next"
+      ],
+      "error": "Next clicked but the form state could not be verified.",
+      "elapsed": 38.64048333900064,
+      "screenshot": "/home/naman/CodeFiles/Jobagent/tests/form_results/screenshots/form_074_gauntlet_misc_education_assessment_skills_work_a_page_1_next_unscannable.png",
+      "reason": ""
+    },
+    {
+      "form": "form_076_work_auth_skills_assessment_closing",
+      "status": "failed",
+      "passes": 1,
+      "filled": 3,
+      "fields": 3,
+      "unresolved": [],
+      "actions": [
+        "Next"
+      ],
+      "error": "Next clicked but the form state could not be verified.",
+      "elapsed": 38.220572358000936,
+      "screenshot": "/home/naman/CodeFiles/Jobagent/tests/form_results/screenshots/form_076_work_auth_skills_assessment_closing_page_1_next_unscannable.png",
+      "reason": ""
+    },
+    {
+      "form": "form_078_address_essay_preferences_closing",
+      "status": "failed",
+      "passes": 1,
+      "filled": 3,
+      "fields": 3,
+      "unresolved": [],
+      "actions": [
+        "Next"
+      ],
+      "error": "Next clicked but the form state could not be verified.",
+      "elapsed": 38.20583513499878,
+      "screenshot": "/home/naman/CodeFiles/Jobagent/tests/form_results/screenshots/form_078_address_essay_preferences_closing_page_1_next_unscannable.png",
+      "reason": ""
+    },
+    {
+      "form": "form_077_work_auth_preferences_address_closing",
+      "status": "failed",
+      "passes": 1,
+      "filled": 5,
+      "fields": 5,
+      "unresolved": [],
+      "actions": [
+        "Next"
+      ],
+      "error": "Next clicked but the form state could not be verified.",
+      "elapsed": 39.454561475002265,
+      "screenshot": "/home/naman/CodeFiles/Jobagent/tests/form_results/screenshots/form_077_work_auth_preferences_address_closing_page_1_next_unscannable.png",
+      "reason": ""
+    },
+    {
+      "form": "form_080_work_auth_misc_address_closing",
+      "status": "failed",
+      "passes": 1,
+      "filled": 5,
+      "fields": 5,
+      "unresolved": [],
+      "actions": [
+        "Next"
+      ],
+      "error": "Next clicked but the form state could not be verified.",
+      "elapsed": 39.43209473399838,
+      "screenshot": "/home/naman/CodeFiles/Jobagent/tests/form_results/screenshots/form_080_work_auth_misc_address_closing_page_1_next_unscannable.png",
+      "reason": ""
+    },
+    {
+      "form": "form_079_work_auth_essay_education_misc_address_closing",
+      "status": "failed",
+      "passes": 1,
+      "filled": 4,
+      "fields": 4,
+      "unresolved": [],
+      "actions": [
+        "Next"
+      ],
+      "error": "Next clicked but the form state could not be verified.",
+      "elapsed": 38.80281916200329,
+      "screenshot": "/home/naman/CodeFiles/Jobagent/tests/form_results/screenshots/form_079_work_auth_essay_education_misc_address_closing_page_1_next_unscannable.png",
+      "reason": ""
+    },
+    {
+      "form": "form_081_skills_address_education_closing",
+      "status": "failed",
+      "passes": 1,
+      "filled": 5,
+      "fields": 5,
+      "unresolved": [],
+      "actions": [
+        "Next"
+      ],
+      "error": "Next clicked but the form state could not be verified.",
+      "elapsed": 38.97552503999759,
+      "screenshot": "/home/naman/CodeFiles/Jobagent/tests/form_results/screenshots/form_081_skills_address_education_closing_page_1_next_unscannable.png",
+      "reason": ""
+    },
+    {
+      "form": "form_082_assessment_scheduling_work_auth_skills_preferenc",
+      "status": "failed",
+      "passes": 1,
+      "filled": 4,
+      "fields": 4,
+      "unresolved": [],
+      "actions": [
+        "Next"
+      ],
+      "error": "Next clicked but the form state could not be verified.",
+      "elapsed": 39.16363139199893,
+      "screenshot": "/home/naman/CodeFiles/Jobagent/tests/form_results/screenshots/form_082_assessment_scheduling_work_auth_skills_preferenc_page_1_next_unscannable.png",
+      "reason": ""
+    },
+    {
+      "form": "form_083_essay_preferences_assessment_scheduling_skills_e",
+      "status": "failed",
+      "passes": 1,
+      "filled": 3,
+      "fields": 3,
+      "unresolved": [],
+      "actions": [
+        "Next"
+      ],
+      "error": "Next clicked but the form state could not be verified.",
+      "elapsed": 38.45389241000157,
+      "screenshot": "/home/naman/CodeFiles/Jobagent/tests/form_results/screenshots/form_083_essay_preferences_assessment_scheduling_skills_e_page_1_next_unscannable.png",
+      "reason": ""
+    },
+    {
+      "form": "form_087_closing_k",
+      "status": "passed",
+      "passes": 1,
+      "filled": 4,
+      "fields": 4,
+      "unresolved": [],
+      "actions": [
+        "Review",
+        "Submit"
+      ],
+      "error": "",
+      "elapsed": 6.310570284000278,
+      "screenshot": "",
+      "reason": "Submitted after review step."
+    },
+    {
+      "form": "form_086_closing_j",
+      "status": "passed",
+      "passes": 1,
+      "filled": 7,
+      "fields": 7,
+      "unresolved": [],
+      "actions": [
+        "Review",
+        "Submit"
+      ],
+      "error": "",
+      "elapsed": 7.299084917001892,
+      "screenshot": "",
+      "reason": "Submitted after review step."
+    },
+    {
+      "form": "form_088_closing_l",
+      "status": "passed",
+      "passes": 1,
+      "filled": 5,
+      "fields": 5,
+      "unresolved": [],
+      "actions": [
+        "Review",
+        "Submit"
+      ],
+      "error": "",
+      "elapsed": 6.692411068001093,
+      "screenshot": "",
+      "reason": "Submitted after review step."
+    },
+    {
+      "form": "form_085_assessment_work_auth_misc_skills_closing",
+      "status": "failed",
+      "passes": 1,
+      "filled": 4,
+      "fields": 4,
+      "unresolved": [],
+      "actions": [
+        "Next"
+      ],
+      "error": "Next clicked but the form state could not be verified.",
+      "elapsed": 39.02180611199947,
+      "screenshot": "/home/naman/CodeFiles/Jobagent/tests/form_results/screenshots/form_085_assessment_work_auth_misc_skills_closing_page_1_next_unscannable.png",
+      "reason": ""
+    },
+    {
+      "form": "form_084_essay_preferences_misc_address_scheduling_closin",
+      "status": "failed",
+      "passes": 1,
+      "filled": 5,
+      "fields": 5,
+      "unresolved": [],
+      "actions": [
+        "Next"
+      ],
+      "error": "Next clicked but the form state could not be verified.",
+      "elapsed": 38.95844480899905,
+      "screenshot": "/home/naman/CodeFiles/Jobagent/tests/form_results/screenshots/form_084_essay_preferences_misc_address_scheduling_closin_page_1_next_unscannable.png",
+      "reason": ""
+    },
+    {
+      "form": "form_089_work_auth_assessment_misc_closing",
+      "status": "failed",
+      "passes": 1,
+      "filled": 5,
+      "fields": 5,
+      "unresolved": [],
+      "actions": [
+        "Next"
+      ],
+      "error": "Next clicked but the form state could not be verified.",
+      "elapsed": 39.272048078997614,
+      "screenshot": "/home/naman/CodeFiles/Jobagent/tests/form_results/screenshots/form_089_work_auth_assessment_misc_closing_page_1_next_unscannable.png",
+      "reason": ""
+    },
+    {
+      "form": "form_090_address_skills_assessment_essay_scheduling_closi",
+      "status": "failed",
+      "passes": 1,
+      "filled": 4,
+      "fields": 4,
+      "unresolved": [],
+      "actions": [
+        "Next"
+      ],
+      "error": "Next clicked but the form state could not be verified.",
+      "elapsed": 38.949923215001036,
+      "screenshot": "/home/naman/CodeFiles/Jobagent/tests/form_results/screenshots/form_090_address_skills_assessment_essay_scheduling_closi_page_1_next_unscannable.png",
+      "reason": ""
+    },
+    {
+      "form": "form_091_skills_address_assessment_education_scheduling_g",
+      "status": "failed",
+      "passes": 1,
+      "filled": 5,
+      "fields": 5,
+      "unresolved": [],
+      "actions": [
+        "Next"
+      ],
+      "error": "Next clicked but the form state could not be verified.",
+      "elapsed": 39.268928216999484,
+      "screenshot": "/home/naman/CodeFiles/Jobagent/tests/form_results/screenshots/form_091_skills_address_assessment_education_scheduling_g_page_1_next_unscannable.png",
+      "reason": ""
+    },
+    {
+      "form": "form_094_closing_m",
+      "status": "passed",
+      "passes": 1,
+      "filled": 5,
+      "fields": 5,
+      "unresolved": [],
+      "actions": [
+        "Review",
+        "Submit"
+      ],
+      "error": "",
+      "elapsed": 6.774039497999183,
+      "screenshot": "",
+      "reason": "Submitted after review step."
+    },
+    {
+      "form": "form_093_essay_gauntlet_misc_address_skills_assessment_wo",
+      "status": "failed",
+      "passes": 1,
+      "filled": 2,
+      "fields": 2,
+      "unresolved": [],
+      "actions": [
+        "Next"
+      ],
+      "error": "Next clicked but the form state could not be verified.",
+      "elapsed": 37.56502425099825,
+      "screenshot": "/home/naman/CodeFiles/Jobagent/tests/form_results/screenshots/form_093_essay_gauntlet_misc_address_skills_assessment_wo_page_1_next_unscannable.png",
+      "reason": ""
+    },
+    {
+      "form": "form_092_skills_address_work_auth_education_closing",
+      "status": "failed",
+      "passes": 1,
+      "filled": 3,
+      "fields": 3,
+      "unresolved": [],
+      "actions": [
+        "Next"
+      ],
+      "error": "Next clicked but the form state could not be verified.",
+      "elapsed": 37.98446875100126,
+      "screenshot": "/home/naman/CodeFiles/Jobagent/tests/form_results/screenshots/form_092_skills_address_work_auth_education_closing_page_1_next_unscannable.png",
+      "reason": ""
+    },
+    {
+      "form": "form_099_closing_n",
+      "status": "passed",
+      "passes": 1,
+      "filled": 4,
+      "fields": 4,
+      "unresolved": [],
+      "actions": [
+        "Review",
+        "Submit"
+      ],
+      "error": "",
+      "elapsed": 5.899629272000311,
+      "screenshot": "",
+      "reason": "Submitted after review step."
+    },
+    {
+      "form": "form_100_closing_o",
+      "status": "passed",
+      "passes": 1,
+      "filled": 6,
+      "fields": 6,
+      "unresolved": [],
+      "actions": [
+        "Review",
+        "Submit"
+      ],
+      "error": "",
+      "elapsed": 6.925746491000609,
+      "screenshot": "",
+      "reason": "Submitted after review step."
+    },
+    {
+      "form": "form_095_preferences_assessment_essay_closing",
+      "status": "failed",
+      "passes": 1,
+      "filled": 3,
+      "fields": 3,
+      "unresolved": [],
+      "actions": [
+        "Next"
+      ],
+      "error": "Next clicked but the form state could not be verified.",
+      "elapsed": 38.16866678200313,
+      "screenshot": "/home/naman/CodeFiles/Jobagent/tests/form_results/screenshots/form_095_preferences_assessment_essay_closing_page_1_next_unscannable.png",
+      "reason": ""
+    },
+    {
+      "form": "form_096_gauntlet_preferences_work_auth_closing",
+      "status": "failed",
+      "passes": 1,
+      "filled": 4,
+      "fields": 4,
+      "unresolved": [],
+      "actions": [
+        "Next"
+      ],
+      "error": "Next clicked but the form state could not be verified.",
+      "elapsed": 38.99549892600044,
+      "screenshot": "/home/naman/CodeFiles/Jobagent/tests/form_results/screenshots/form_096_gauntlet_preferences_work_auth_closing_page_1_next_unscannable.png",
+      "reason": ""
+    },
+    {
+      "form": "form_097_scheduling_skills_gauntlet_essay_work_auth_asses",
+      "status": "failed",
+      "passes": 1,
+      "filled": 4,
+      "fields": 4,
+      "unresolved": [],
+      "actions": [
+        "Next"
+      ],
+      "error": "Next clicked but the form state could not be verified.",
+      "elapsed": 38.566172008999274,
+      "screenshot": "/home/naman/CodeFiles/Jobagent/tests/form_results/screenshots/form_097_scheduling_skills_gauntlet_essay_work_auth_asses_page_1_next_unscannable.png",
+      "reason": ""
+    },
+    {
+      "form": "form_098_scheduling_work_auth_assessment_education_gauntl",
+      "status": "failed",
+      "passes": 1,
+      "filled": 4,
+      "fields": 4,
+      "unresolved": [],
+      "actions": [
+        "Next"
+      ],
+      "error": "Next clicked but the form state could not be verified.",
+      "elapsed": 39.015862666998146,
+      "screenshot": "/home/naman/CodeFiles/Jobagent/tests/form_results/screenshots/form_098_scheduling_work_auth_assessment_education_gauntl_page_1_next_unscannable.png",
+      "reason": ""
+    }
+  ]
+}
