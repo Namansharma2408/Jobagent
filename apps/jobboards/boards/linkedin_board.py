@@ -153,6 +153,14 @@ class LinkedInBoard(JobBoard):
         job_types: list[str] | None = None,
         min_salary: float = 0,
         max_pages_per_keyword: int = 3,
+        experience_levels: list[str] | None = None,
+        date_posted: str | None = None,
+        workplace_types: list[str] | None = None,
+        industries: list[str] | None = None,
+        easy_apply_only: bool = False,
+        max_jobs_per_company: int | None = None,
+        max_jobs_to_discover: int | None = None,
+        keyword_scheduler: 'KeywordScheduler | None' = None,
     ):
         if self.page is None:
             self.login()
@@ -163,8 +171,15 @@ class LinkedInBoard(JobBoard):
             location=location,
             job_types=job_types or [],
             min_salary=min_salary,
-            easy_apply_only=True,
+            easy_apply_only=easy_apply_only,
             max_pages_per_keyword=max_pages_per_keyword,
+            experience_levels=experience_levels,
+            date_posted=date_posted,
+            workplace_types=workplace_types,
+            industries=industries,
+            max_jobs_per_company=max_jobs_per_company,
+            max_jobs_to_discover=max_jobs_to_discover,
+            keyword_scheduler=keyword_scheduler,
         )
 
     # ========================================================

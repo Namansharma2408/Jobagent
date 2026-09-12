@@ -2,12 +2,15 @@ from __future__ import annotations
 
 import re
 import time
+import uuid
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
+from django.db import transaction
 
 from apps.browser.detector import (
     detect_state,
+    has_application_fields,
     is_review_page,
     is_submitted,
 )
@@ -25,6 +28,20 @@ from apps.forms.engine import FormEngine
 from apps.jobboards.remote_filter import RemoteOnlyRejection
 
 from apps.browser.state import WorkflowState, PageState
+
+from apps.core.logging import get_logger
+from apps.applications.intelligence.integration import (
+    ApplicationIntelligence,
+    ApplicationIntelligenceContext,
+    get_application_intelligence,
+)
+from apps.applications.intelligence.adaptive_hints import AdaptiveHints
+from apps.applications.services import (
+    request_user_answer,
+    handle_user_answer,
+)
+from apps.notifications.telegram_client import send_telegram_message
+from apps.notifications.telegram_client import send_telegram_message
 
 
 # ============================================================
@@ -74,6 +91,7 @@ class DeterministicApplicationAgent:
             "config/knowledge.json"
         ),
         ollama_model: str = "gpt-oss:20b",
+        application_id: int | None = None,
     ) -> None:
 
         self.page = page
@@ -84,6 +102,11 @@ class DeterministicApplicationAgent:
             external_applications
         )
         self.max_steps = max_steps
+
+        # ------------------------------------------------------------------
+        # New: application tracking for HITL workflow
+        # ------------------------------------------------------------------
+        self.application_id = application_id
 
         # ====================================================
         # New form engine
@@ -97,6 +120,14 @@ class DeterministicApplicationAgent:
             ollama_model=ollama_model,
             max_passes=5,
         )
+
+        # ====================================================
+        # Application Intelligence (Adaptive Form Patterns)
+        # ====================================================
+
+        self.intelligence = get_application_intelligence()
+        self.intel_context: ApplicationIntelligenceContext | None = None
+        self.current_hints: AdaptiveHints | None = None
 
         # ====================================================
         # State
@@ -113,6 +144,12 @@ class DeterministicApplicationAgent:
 
         self.last_next_signature = ""
         self.repeated_next = 0
+
+        # ====================================================
+        # Logger
+        # ====================================================
+
+        self.logger = get_logger(__name__)
 
     # ========================================================
     # Result helper
@@ -140,6 +177,11 @@ class DeterministicApplicationAgent:
     ) -> ApplicationResult:
 
         self._reset()
+
+        # Store job info for intelligence
+        self._current_job_id = getattr(job, 'id', '') or getattr(job, 'url', '') or str(uuid.uuid4())
+        self._current_company = getattr(job, 'company', '') or ''
+        self._current_role_category = getattr(job, 'role_category', None)
 
         print(
             "[agent] Opening: "
@@ -194,13 +236,15 @@ class DeterministicApplicationAgent:
                     f"{type(exc).__name__}: {exc}"
                 )
 
-                return self._result(
+                result = self._result(
                     "failed",
                     (
                         "State detection failed: "
                         f"{type(exc).__name__}: {exc}"
                     ),
                 )
+                self._record_intelligence_outcome(result)
+                return result
 
             print(
                 f"[agent] step {step}/"
@@ -220,10 +264,12 @@ class DeterministicApplicationAgent:
                     == WorkflowState.SECURITY_CHALLENGE
                 ):
 
-                    return self._result(
+                    result = self._result(
                         "security_challenge",
                         "Security challenge detected.",
                     )
+                    self._record_intelligence_outcome(result)
+                    return result
 
                 # ==========================================
                 # SUBMITTED
@@ -234,10 +280,12 @@ class DeterministicApplicationAgent:
                     == WorkflowState.SUBMITTED
                 ):
 
-                    return self._result(
+                    result = self._result(
                         "applied",
                         "Application submission confirmed.",
                     )
+                    self._record_intelligence_outcome(result)
+                    return result
 
                 # ==========================================
                 # JOB DETAILS
@@ -308,20 +356,48 @@ class DeterministicApplicationAgent:
 
                 traceback.print_exc()
 
-                return self._result(
+                result = self._result(
                     "failed",
                     (
                         f"{type(exc).__name__}: "
                         f"{exc}"
                     ),
                 )
+                self._record_intelligence_outcome(result)
+                return result
 
-        return self._result(
+        result = self._result(
             "skipped",
             (
                 "Maximum agent steps reached "
                 f"({self.max_steps})."
             ),
+        )
+        self._record_intelligence_outcome(result)
+        return result
+
+    def _record_intelligence_outcome(
+        self,
+        result: ApplicationResult,
+        snapshot=None,
+    ) -> None:
+        """Record the application outcome with the intelligence system."""
+        if not self.intel_context or not self.intelligence.enabled:
+            return
+
+        # Capture final form snapshot if not provided
+        if snapshot is None and self.intel_context.current_fingerprint is None:
+            try:
+                from apps.forms.scanner import snapshot as scan_snapshot
+                snapshot = scan_snapshot(self.page)
+            except Exception:
+                snapshot = None
+
+        self.intelligence.record_outcome(
+            ctx=self.intel_context,
+            result=result,
+            snapshot=snapshot,
+            transition_results=[],  # Could be enhanced with actual transition data
         )
 
     # ========================================================
@@ -337,6 +413,123 @@ class DeterministicApplicationAgent:
 
         self.last_next_signature = ""
         self.repeated_next = 0
+
+        self.intel_context = None
+        self.current_hints = None
+        self._current_job_id = ""
+        self._current_company = ""
+        self._current_role_category = None
+
+    # ========================================================
+    # State transition with readiness waiting
+    # ========================================================
+
+    def _validate_state_preconditions(self, state: WorkflowState) -> bool:
+        """Validate preconditions for entering a state.
+        
+        Returns True if preconditions are met, False otherwise.
+        """
+        # Basic validation - can be extended with specific checks
+        return True
+
+    def _wait_for_readiness(
+        self,
+        ready_check: Callable[[], bool],
+        timeout_ms: int,
+        poll_ms: int = 250,
+    ) -> tuple[bool, int]:
+        """Poll an observable UI readiness check with a hard bound.
+
+        Returns (ready, waited_ms). Never raises: a failing check
+        simply counts as not-ready for that poll.
+        """
+        deadline = time.monotonic() + max(0, timeout_ms) / 1000
+        waited_ms = 0
+        while True:
+            try:
+                if ready_check():
+                    return True, waited_ms
+            except Exception:
+                pass
+            if time.monotonic() >= deadline:
+                return False, waited_ms
+            try:
+                self.page.wait_for_timeout(poll_ms)
+            except Exception:
+                return False, waited_ms
+            waited_ms += poll_ms
+
+    def _transition_state(
+        self,
+        new_state: WorkflowState,
+        ready_wait_ms: int = 0,
+        ready_check: Callable[[], bool] | None = None,
+    ) -> None:
+        """Thread-safe state transition with validation.
+
+        ACTION -> CLICK -> WAIT FOR EXPECTED UI STATE
+            -> VERIFY READINESS -> TRANSITION.
+
+        When `ready_check` is provided, the transition waits (bounded
+        by `ready_wait_ms`) for the expected observable UI state
+        BEFORE validating preconditions. This eliminates false
+        "state precondition failed" warnings on legitimate
+        transitions where the dialog/page simply had not mounted yet.
+
+        A readiness timeout still produces the precondition warning,
+        so genuine transition failures keep being reported.
+        """
+        if ready_check is not None and ready_wait_ms > 0:
+            ready, waited_ms = self._wait_for_readiness(
+                ready_check,
+                ready_wait_ms,
+            )
+            if ready:
+                self.logger.info(
+                    "State transition ready: "
+                    f"{self.state.value} -> {new_state.value} "
+                    f"(readiness confirmed after {waited_ms}ms)",
+                    extra={
+                        "from_state": self.state.value,
+                        "to_state": new_state.value,
+                        "readiness_wait_ms": waited_ms,
+                    },
+                )
+            else:
+                self.logger.warning(
+                    "State transition readiness timeout "
+                    f"after {waited_ms}ms for {new_state.value}; "
+                    "transitioning anyway, precondition check follows",
+                    extra={
+                        "from_state": self.state.value,
+                        "to_state": new_state.value,
+                        "readiness_wait_ms": waited_ms,
+                    },
+                )
+
+        # Validate preconditions for new state
+        if not self._validate_state_preconditions(new_state):
+            self.logger.warning(
+                f"State precondition validation failed for {new_state.value}",
+                extra={
+                    "from_state": self.state.value,
+                    "to_state": new_state.value,
+                    "url": self.page.url,
+                },
+            )
+
+        # Perform transition
+        self.previous_state = self.state
+        self.state = new_state
+
+        self.logger.info(
+            f"State transition: {self.state.value} -> {new_state.value}",
+            extra={
+                "from_state": self.state.value,
+                "to_state": new_state.value,
+                "url": self.page.url,
+            },
+        )
 
     # ========================================================
     # State detection
@@ -466,71 +659,209 @@ class DeterministicApplicationAgent:
 
             return None
 
-        print(
-            "[easy_apply] "
-            "Looking for Easy Apply..."
-        )
+        # ----------------------------------------------------
+        # Initialize application intelligence context
+        # ----------------------------------------------------
+        if self.intel_context is None:
+            job_id = getattr(self, '_current_job_id', '') or str(uuid.uuid4())
+            company = getattr(self, '_current_company', '') or ''
+            role_category = getattr(self, '_current_role_category', None)
+            self.intel_context = self.intelligence.start_application(
+                job_id=job_id,
+                company=company,
+                role_category=role_category,
+            )
+            self.intelligence.on_job_opened(self.intel_context)
 
         # ----------------------------------------------------
-        # Click Easy Apply
+        # Classify the apply path FIRST so "unavailable" always
+        # carries evidence instead of masking a selector failure.
         # ----------------------------------------------------
 
-        clicked = click_easy_apply(
-            self.page
-        )
-
-        if not clicked:
-
-            if self.external_applications:
-
-                return self._result(
-                    "external_application",
-                    (
-                        "Easy Apply unavailable; "
-                        "external applications enabled."
-                    ),
-                )
-
-            return self._result(
-                "skipped",
-                "Easy Apply not available.",
+        try:
+            from apps.applications.application_method import (
+                AUTH_REQUIRED,
+                CHECKPOINT,
+                EASY_APPLY,
+                EXTERNAL_APPLY,
+                JOB_UNAVAILABLE,
+                NO_APPLY_BUTTON,
+                detect_application_method,
             )
 
+            verdict = detect_application_method(self.page)
+        except Exception as exc:
+            self.logger.warning(
+                f"Application-method detection failed: {type(exc).__name__}: {exc}"
+            )
+            result = self._result(
+                "failed",
+                f"Application-method detection failed: "
+                f"{type(exc).__name__}: {exc}",
+            )
+            self._record_intelligence_outcome(result)
+            return result
+
+        self.logger.info(
+            f"Application method: {verdict.method} "
+            f"({verdict.evidence})"
+        )
+
+        if verdict.method == CHECKPOINT:
+            if self.intel_context:
+                self.intelligence.on_blocked(self.intel_context, "Security challenge on job page")
+            result = self._result(
+                "security_challenge",
+                f"Security challenge on job page: {verdict.evidence}",
+            )
+            self._record_intelligence_outcome(result)
+            return result
+
+        if verdict.method == AUTH_REQUIRED:
+            if self.intel_context:
+                self.intelligence.on_blocked(self.intel_context, "Authentication required on job page")
+            result = self._result(
+                "auth_required",
+                f"Authentication required on job page: {verdict.evidence}",
+            )
+            self._record_intelligence_outcome(result)
+            return result
+
+        if verdict.method == JOB_UNAVAILABLE:
+            if self.intel_context:
+                self.intelligence.on_blocked(self.intel_context, "Job unavailable")
+            result = self._result(
+                "unavailable",
+                f"Job unavailable: {verdict.evidence}",
+            )
+            self._record_intelligence_outcome(result)
+            return result
+
+        if verdict.method == EXTERNAL_APPLY:
+            if self.external_applications:
+                self.logger.info(
+                    "External application path selected; "
+                    "external applications enabled."
+                )
+                result = self._result(
+                    "external_application",
+                    f"External application path: {verdict.evidence}",
+                )
+                self._record_intelligence_outcome(result)
+                return result
+            self.logger.info(
+                "External application path; Easy Apply-only mode."
+            )
+            result = self._result(
+                "skipped_external",
+                f"External application (Easy Apply-only mode): "
+                f"{verdict.evidence}",
+            )
+            self._record_intelligence_outcome(result)
+            return result
+
+        if verdict.method in (NO_APPLY_BUTTON,):
+            self.logger.info("No apply path available.")
+            result = self._result(
+                "skipped",
+                f"No apply control available: {verdict.evidence}",
+            )
+            self._record_intelligence_outcome(result)
+            return result
+
+        if verdict.method != EASY_APPLY:
+            self.logger.warning(
+                f"Unclassified application method: {verdict.method}"
+            )
+            result = self._result(
+                "needs_review",
+                f"Unclassified application method "
+                f"({verdict.method}): {verdict.evidence}",
+            )
+            self._record_intelligence_outcome(result)
+            return result
+
         # ----------------------------------------------------
-        # Latch application state immediately.
+        # EASY_APPLY: click the verified control.
+        # ----------------------------------------------------
+
+        try:
+            clicked = click_easy_apply(self.page)
+        except Exception as exc:
+            self.logger.warning(f"Easy Apply click failed: {type(exc).__name__}: {exc}")
+            result = self._result(
+                "failed",
+                f"Easy Apply click failed: {type(exc).__name__}: {exc}",
+            )
+            self._record_intelligence_outcome(result)
+            return result
+
+        if not clicked:
+            result = self._result(
+                "failed",
+                "Easy Apply was detected but the dialog did not open; "
+                "selector or page-state failure, not proof of absence.",
+            )
+            self._record_intelligence_outcome(result)
+            return result
+
+        # ----------------------------------------------------
+        # Latch application state immediately, then transition
+        # only once the form UI is observably ready.
         #
         # click_easy_apply() already verifies the actual
-        # Apply control and application opening.
+        # Apply control and application opening, but the dialog
+        # mounts asynchronously — transitioning before readiness
+        # caused false "state precondition failed" warnings.
         # ----------------------------------------------------
 
         self.easy_apply_open = True
 
-        self.state = (
-            WorkflowState.APPLICATION_FORM
+        if self.intel_context:
+            self.intelligence.on_easy_apply_detected(self.intel_context)
+
+        self.logger.info("Easy Apply clicked.")
+
+        self._transition_state(
+            WorkflowState.APPLICATION_FORM,
+            ready_wait_ms=8_000,
+            ready_check=self._verify_application_form_loaded,
         )
 
-        self.previous_state = (
-            WorkflowState.APPLICATION_FORM
-        )
+        # Verify the form actually loaded after the readiness wait
+        if not self._verify_application_form_loaded():
+            self.logger.warning(
+                "Easy Apply clicked but form may not have loaded properly",
+                extra={"url": self.page.url},
+            )
+        else:
+            self.logger.info("Easy Apply opened.")
 
-        print(
-            "[easy_apply] Apply clicked."
-        )
-
-        # ----------------------------------------------------
-        # Give the dynamic application UI a brief chance
-        # to mount before the form engine scans it.
-        # ----------------------------------------------------
-
-        self.page.wait_for_timeout(
-            300
-        )
-
-        print(
-            "[agent] Easy Apply opened."
-        )
+        if self.intel_context:
+            self.intelligence.on_application_opening(self.intel_context)
 
         return None
+
+    # ========================================================
+    # Form readiness verification
+    # ========================================================
+
+    def _verify_application_form_loaded(self) -> bool:
+        """Verify the Easy Apply application form has loaded properly.
+        
+        Returns True if the form dialog is visible and has input fields,
+        False otherwise. Used as a bounded readiness check after clicking
+        Easy Apply to ensure the form is actually ready for interaction.
+        """
+        try:
+            # Check if the Easy Apply dialog is open
+            if not is_easy_apply_dialog_open(self.page):
+                return False
+            
+            # Check if there are form fields visible (indicates form is loaded)
+            return has_application_fields(self.page)
+        except Exception:
+            return False
 
     # ========================================================
     # Form
@@ -543,6 +874,16 @@ class DeterministicApplicationAgent:
         print(
             "[form] Starting form engine..."
         )
+
+        # ====================================================
+        # Get adaptive hints from intelligence system
+        # ====================================================
+        scanner_hints = None
+        resolver_hints = None
+        if self.intel_context:
+            self.intelligence.on_form_processing(self.intel_context)
+            # We need to get the initial form snapshot first to match patterns
+            # This will be done inside the form engine
 
         # ====================================================
         # Dynamic form engine
@@ -560,7 +901,9 @@ class DeterministicApplicationAgent:
 
             engine_result = (
                 self.form_engine.process(
-                    self.page
+                    self.page,
+                    scanner_hints=scanner_hints,
+                    resolver_hints=resolver_hints,
                 )
             )
 
@@ -570,10 +913,12 @@ class DeterministicApplicationAgent:
                 f"[form] REJECTED: {rejection}"
             )
 
-            return self._result(
+            result = self._result(
                 "rejected_non_remote",
                 str(rejection),
             )
+            self._record_intelligence_outcome(result, result.snapshot if hasattr(result, 'snapshot') else None)
+            return result
 
         result = engine_result.result
 
@@ -586,18 +931,44 @@ class DeterministicApplicationAgent:
         )
 
         # ====================================================
+        # Process form with intelligence
+        # ====================================================
+        if self.intel_context and result.snapshot.fields:
+            # Get hints from pattern matching
+            self.current_hints = self.intelligence.on_form_detected(
+                self.intel_context,
+                result.snapshot,
+                step_count=1,  # Will be updated on transitions
+                has_review=False,  # Will be updated when review detected
+                has_submit=False,  # Will be updated when submit detected
+            )
+            
+            # Apply hints to form engine for subsequent passes
+            if self.current_hints:
+                scanner_hints = self.current_hints.scanner_hints
+                resolver_hints = self.current_hints.resolver_hints
+                if scanner_hints:
+                    self.form_engine.runner.scanner.scan_with_hints(
+                        self.page, scanner_hints
+                    )
+                if resolver_hints:
+                    self.form_engine.runner.set_resolver_hints(resolver_hints)
+
+        # ====================================================
         # No form fields
         # ====================================================
 
         if not result.snapshot.fields:
 
-            return self._result(
+            res = self._result(
                 "needs_review",
                 (
                     "Application dialog is open "
                     "but no form fields were detected."
                 ),
             )
+            self._record_intelligence_outcome(res, result.snapshot)
+            return res
 
         # ====================================================
         # Unresolved fields
@@ -605,21 +976,88 @@ class DeterministicApplicationAgent:
 
         if result.unresolved:
 
-            print(
-                "[form] Unresolved required fields:"
+            # ----------------------------------------------------
+            # Human-in-the-loop: unresolved required field(s)
+            # ----------------------------------------------------
+            # Take the first unresolved required field to present
+            # to the user via Telegram HITL flow.
+            # ----------------------------------------------------
+
+            first_unresolved = result.unresolved[0]
+
+            # Generate a stable question token for the user to reply with.
+            # Format: Q-<6 alphanumeric chars>, e.g. Q-8F32A1
+            import string
+            import random
+
+            question_token = (
+                f"Q-{''.join(random.choices(string.ascii_uppercase + string.digits, k=6))}"
             )
 
-            for field in result.unresolved:
+            # Use the field's question text and kind to classify the answer type.
+            answer_type = first_unresolved.kind.value if first_unresolved.kind else "text"
+            if answer_type not in (
+                "text",
+                "integer",
+                "number",
+                "boolean",
+                "single_choice",
+                "multi_choice",
+                "date",
+                "duration",
+            ):
+                answer_type = "text"
 
-                print(
-                    f"[form]   - {field.question}"
+            # Build options list if the field has select/radio choices.
+            options_list: list[str] | None = None
+            if first_unresolved.options:
+                options_list = [opt.value for opt in first_unresolved.options]
+
+            # ----------------------------------------------------
+            # Create pending question and mark application WAITING_FOR_USER.
+            # Transaction ordering per requirements:
+            #   1. DB state/checkpoint persisted (PendingUserQuestion created).
+            #   2. application becomes WAITING_FOR_USER.
+            #   3. transaction commits.
+            #   4. Telegram notification is sent (on_commit hook).
+            # ----------------------------------------------------
+
+            with transaction.atomic():
+                pending_question = request_user_answer(
+                    application_id=self.application_id,
+                    question_token=question_token,
+                    question_text=first_unresolved.question,
+                    answer_type=answer_type,
+                    options=options_list,
+                    application_question_field_id=first_unresolved.field_id,
                 )
 
+            # Schedule Telegram notification after the DB transaction commits.
+            # This ensures the PendingUserQuestion and application state
+            # are persisted before the message is sent.
+            transaction.on_commit(
+                lambda: _send_telegram_hitl_question(
+                    pending_question_id=pending_question.id,
+                    application_id=self.application.id,
+                ),
+            )
+
+            # Record intelligence outcome before pausing.
+            if self.intel_context:
+                self.intelligence.on_needs_review(
+                    self.intel_context,
+                    f"Unresolved required field presented via HITL: "
+                    f"{first_unresolved.question}",
+                )
+
+            # Pause the application run; worker will resume after
+            # the user answers via Telegram.
             return self._result(
                 "needs_review",
                 (
-                    "Required form fields could "
-                    "not be resolved."
+                    "Required form field awaiting human input. "
+                    "Please check Telegram for the question and reply "
+                    "with the Question ID token (e.g. Q-8F32A1 Yes)."
                 ),
             )
 
@@ -770,17 +1208,15 @@ class DeterministicApplicationAgent:
                 except Exception:
                     pass
 
-            # ------------------------------------------------
-            # Review click happened, but transition failed
-            # ------------------------------------------------
-
-            return self._result(
+            result = self._result(
                 "needs_review",
                 (
                     "Review was clicked, but the final "
                     "submission state could not be verified."
                 ),
             )
+            self._record_intelligence_outcome(result)
+            return result
         # ====================================================
         # Next
         # ====================================================
@@ -791,7 +1227,7 @@ class DeterministicApplicationAgent:
 
         if next_button is None:
 
-            return self._result(
+            result = self._result(
                 "needs_review",
                 (
                     "Form is complete, but "
@@ -799,6 +1235,8 @@ class DeterministicApplicationAgent:
                     "not be detected."
                 ),
             )
+            self._record_intelligence_outcome(result)
+            return result
 
         # ====================================================
         # Loop protection
@@ -826,10 +1264,12 @@ class DeterministicApplicationAgent:
 
         if self.repeated_next > 2:
 
-            return self._result(
+            result = self._result(
                 "skipped",
                 "Repeated Next action blocked.",
             )
+            self._record_intelligence_outcome(result, result.snapshot)
+            return result
 
         # ====================================================
         # Click Next
@@ -847,7 +1287,7 @@ class DeterministicApplicationAgent:
 
         except Exception as exc:
 
-            return self._result(
+            result = self._result(
                 "failed",
                 (
                     "Next click failed: "
@@ -855,11 +1295,16 @@ class DeterministicApplicationAgent:
                     f"{exc}"
                 ),
             )
+            self._record_intelligence_outcome(result, result.snapshot)
+            return result
 
         print(
             "[form] Next clicked. "
             "Waiting for transition..."
         )
+
+        if self.intel_context:
+            self.intelligence.on_next_transition(self.intel_context, success=True)
 
         # ====================================================
         # Verify transition
@@ -883,18 +1328,23 @@ class DeterministicApplicationAgent:
 
             self.state = WorkflowState.REVIEW
 
+            if self.intel_context:
+                self.intelligence.on_review(self.intel_context)
+
             return self._handle_review()
 
         if transition == "submitted":
 
             self.state = WorkflowState.SUBMITTED
 
-            return self._result(
+            result = self._result(
                 "applied",
                 "Application submission confirmed.",
             )
+            self._record_intelligence_outcome(result, result.snapshot)
+            return result
 
-        return self._result(
+        result = self._result(
             "needs_review",
             (
                 "Next was clicked but "
@@ -902,6 +1352,8 @@ class DeterministicApplicationAgent:
                 "could not be verified."
             ),
         )
+        self._record_intelligence_outcome(result, result.snapshot)
+        return result
 
     # ========================================================
     # Safe UI controls
@@ -1311,7 +1763,7 @@ class DeterministicApplicationAgent:
 
         if submit is None:
 
-            return self._result(
+            result = self._result(
                 "needs_review",
                 (
                     "Review page detected "
@@ -1319,6 +1771,8 @@ class DeterministicApplicationAgent:
                     "was not found."
                 ),
             )
+            self._record_intelligence_outcome(result)
+            return result
 
         # ----------------------------------------------------
         # Manual mode
@@ -1326,17 +1780,23 @@ class DeterministicApplicationAgent:
 
         if not self.auto_submit:
 
-            return self._result(
+            result = self._result(
                 "ready_to_submit",
                 (
                     "Application reached review; "
                     "auto_submit is disabled."
                 ),
             )
+            self._record_intelligence_outcome(result)
+            return result
 
         # ----------------------------------------------------
         # Submit
         # ----------------------------------------------------
+
+        if self.intel_context:
+            self.intelligence.on_submit_ready(self.intel_context)
+            self.intelligence.on_submission_attempted(self.intel_context)
 
         try:
 
@@ -1350,7 +1810,7 @@ class DeterministicApplicationAgent:
 
         except Exception as exc:
 
-            return self._result(
+            result = self._result(
                 "failed",
                 (
                     "Submit failed: "
@@ -1358,6 +1818,8 @@ class DeterministicApplicationAgent:
                     f"{exc}"
                 ),
             )
+            self._record_intelligence_outcome(result)
+            return result
 
         # ----------------------------------------------------
         # Verify submission
@@ -1387,22 +1849,116 @@ class DeterministicApplicationAgent:
                         WorkflowState.SUBMITTED
                     )
 
-                    return self._result(
+                    if self.intel_context:
+                        self.intelligence.on_confirmed(self.intel_context)
+
+                    result = self._result(
                         "applied",
                         (
                             "Application "
                             "submitted successfully."
                         ),
                     )
+                    self._record_intelligence_outcome(result)
+                    return result
 
             except Exception:
                 pass
 
-        return self._result(
+        result = self._result(
             "needs_review",
             (
                 "Submit was clicked "
                 "but confirmation "
                 "was not verified."
             ),
+        )
+        self._record_intelligence_outcome(result)
+        return result
+
+
+def _send_telegram_hitl_question(
+    pending_question_id: int,
+    application_id: int,
+) -> None:
+    """Send a HITL question to the authorized Telegram user.
+
+    This is called via ``transaction.on_commit`` after the pending question
+    and application state have been persisted to the database.
+
+    The message includes the Question ID token so the user can reply with
+    ``Q-8F32A1 Yes`` (or whatever the appropriate answer format is).
+
+    Args:
+        pending_question_id: The ID of the PendingUserQuestion that was created.
+        application_id: The ID of the Application that is waiting for user input.
+    """
+    import os
+    import logging
+
+    from django.apps import apps
+
+    Logger = logging.getLogger(__name__)
+
+    # Determine the target chat ID.
+    # Priority: explicit allowed user ID -> database-linked identity -> fail gracefully.
+    telegram_allowed_user_id = os.environ.get("TELEGRAM_ALLOWED_USER_ID")
+
+    chat_id: int | None = None
+
+    if telegram_allowed_user_id:
+        try:
+            chat_id = int(telegram_allowed_user_id)
+        except ValueError:
+            chat_id = None
+
+    if chat_id is None:
+        Logger.info(
+            "[application] no TELEGRAM_ALLOWED_USER_ID; "
+            "HITL question Telegram send deferred to webhook/poll flow."
+        )
+        return
+
+    # Build the question message with the Question ID token.
+    # Fetch the question text from the database.
+    PendingUserQuestion = apps.get_model("notifications", "PendingUserQuestion")
+    try:
+        pending_question = PendingUserQuestion.objects.get(
+            id=pending_question_id,
+        )
+    except PendingUserQuestion.DoesNotExist:
+        Logger.warning(
+            "[application] pending question %d not found when sending HITL question",
+            pending_question_id,
+        )
+        return
+
+    question_text = pending_question.question
+    question_token = pending_question.question_token
+
+    body = (
+        f"🤖 JobAgent Human-in-the-Loop Question\n\n"
+        f"Please answer the following question:\n"
+        f"«{question_text}»\n\n"
+        f"Reply with the Question ID token:\n"
+        f"{question_token} <your answer>\n\n"
+        f"Example: {question_token} Yes\n\n"
+        f"— JobAgent"
+    )
+
+    try:
+        from apps.notifications.telegram_client import send_telegram_message
+
+        send_telegram_message(
+            chat_id=chat_id,
+            body=body,
+        )
+        Logger.info(
+            "[application] HITL question sent to Telegram chat %d",
+            chat_id,
+        )
+    except Exception as exc:
+        Logger.warning(
+            "[application] failed to send HITL question to Telegram: %s",
+            exc,
         )

@@ -1,10 +1,12 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from typing import Any
 
 from .dynamic import DynamicFormRunner, FormRunResult
 from .models import PhoneGroup
 from .phone import group_phone_fields
+from apps.applications.intelligence.adaptive_hints import ResolverHints, ScannerHints
 
 
 @dataclass
@@ -36,9 +38,17 @@ class FormEngine:
             max_passes=max_passes,
         )
 
-    def process(self, page) -> EngineResult:
+    def process(
+        self,
+        page,
+        scanner_hints: ScannerHints | None = None,
+        resolver_hints: ResolverHints | None = None,
+    ) -> EngineResult:
+        if resolver_hints:
+            self.runner.set_resolver_hints(resolver_hints)
+
         result = self.runner.run(
-            page
+            page,
         )
 
         phone_group = group_phone_fields(

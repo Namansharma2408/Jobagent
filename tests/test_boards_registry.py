@@ -251,7 +251,7 @@ class TestLinkedInBoardUnit:
         assert captured["location"] == "Berlin"
         assert captured["job_types"] == ["Full-time"]
         assert captured["min_salary"] == 100
-        assert captured["easy_apply_only"] is True
+        assert captured["easy_apply_only"] is False
         assert captured["max_pages_per_keyword"] == 2
 
     def test_apply_to_job_uses_agent_and_maps_result(self, monkeypatch):

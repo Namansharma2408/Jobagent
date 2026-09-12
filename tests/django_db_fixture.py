@@ -11,30 +11,39 @@ production database is never touched.
 
 from __future__ import annotations
 
-from apps.applications.models import (
-    Application,
-    ApplicationQuestion,
-    UserQuestion,
-)
-from apps.graph.models import (
-    CandidateEntity,
-    CandidateFact,
-    CandidateRelationship,
-)
-from apps.observability.models import AuditLog, LLMRun, SystemSetting
-from apps.questions.models import Question, QuestionAlias, QuestionKeyword
 
-ALL_UNMANAGED_MODELS = [
-    Question,
-    QuestionAlias,
-    QuestionKeyword,
-    CandidateEntity,
-    CandidateFact,
-    CandidateRelationship,
-    Application,
-    ApplicationQuestion,
-    UserQuestion,
-    LLMRun,
-    AuditLog,
-    SystemSetting,
-]
+def get_unmanaged_models():
+    """Lazy import of unmanaged models to avoid AppRegistryNotReady errors."""
+    from apps.applications.models import (
+        Application,
+        ApplicationQuestion,
+        UserQuestion,
+    )
+    from apps.graph.models import (
+        CandidateEntity,
+        CandidateFact,
+        CandidateRelationship,
+    )
+    from apps.observability.models import AuditLog, LLMRun, SystemSetting
+    from apps.questions.models import Question, QuestionAlias, QuestionKeyword
+
+    return [
+        Question,
+        QuestionAlias,
+        QuestionKeyword,
+        CandidateEntity,
+        CandidateFact,
+        CandidateRelationship,
+        Application,
+        ApplicationQuestion,
+        UserQuestion,
+        LLMRun,
+        AuditLog,
+        SystemSetting,
+    ]
+
+
+# For backward compatibility with code that iterates ALL_UNMANAGED_MODELS
+# at runtime (not at import time), provide a callable that returns the list.
+def ALL_UNMANAGED_MODELS():
+    return get_unmanaged_models()

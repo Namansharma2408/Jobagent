@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated_at": "2026-08-22T19:40:17.840339+00:00",
+  "updated_at": "2026-09-12T07:45:48.385087+00:00",
   "answers": {
     "full_name": {
       "canonical": "full_name",
@@ -1160,11 +1160,11 @@
     "current_role": {
       "canonical": "current_role",
       "question": "What is your current job title? | Related wording: current job title; current role; present role; current position; job title",
-      "answer": "None",
+      "answer": "Software Developer",
       "source": "profile",
       "confidence": 1.0,
       "semantic_key": "current_role",
-      "answer_status": "unanswered",
+      "answer_status": "answered",
       "semantic_terms": [
         "current_role",
         "current role",
@@ -1217,8 +1217,8 @@
     "current_company": {
       "canonical": "current_company",
       "question": "Current company?",
-      "answer": "Nil",
-      "source": "user",
+      "answer": "Ecera Systems",
+      "source": "profile",
       "confidence": 1.0,
       "updated_at": "2026-08-22T19:39:01Z",
       "metadata": {},
@@ -2429,26 +2429,6 @@
         "optional_count": 0
       }
     },
-    "cuda_hpc_experience": {
-      "canonical": "cuda_hpc_experience",
-      "question": "Describe your CUDA/HPC experience.",
-      "answer": "",
-      "source": "profile",
-      "confidence": 0.0,
-      "semantic_key": "cuda_hpc_experience",
-      "answer_status": "unanswered",
-      "semantic_terms": [
-        "cuda_hpc_experience",
-        "cuda hpc experience",
-        "Describe your CUDA/HPC experience.",
-        "experience with cuda hpc",
-        "experience in cuda hpc",
-        "years of cuda hpc experience",
-        "years using cuda hpc",
-        "how long have you used cuda hpc",
-        "how many years cuda hpc"
-      ]
-    },
     "cryptography_achievement": {
       "canonical": "cryptography_achievement",
       "question": "Describe your cryptography achievement.",
@@ -2475,34 +2455,6 @@
         "inter_iit_representation",
         "inter iit representation",
         "Have you represented your institute at Inter IIT?"
-      ]
-    },
-    "current_lms_project": {
-      "canonical": "current_lms_project",
-      "question": "Describe your LMS project.",
-      "answer": "",
-      "source": "profile",
-      "confidence": 0.0,
-      "semantic_key": "current_lms_project",
-      "answer_status": "unanswered",
-      "semantic_terms": [
-        "current_lms_project",
-        "current lms project",
-        "Describe your LMS project."
-      ]
-    },
-    "campus_platform": {
-      "canonical": "campus_platform",
-      "question": "Describe your campus platform project.",
-      "answer": "",
-      "source": "profile",
-      "confidence": 0.0,
-      "semantic_key": "campus_platform",
-      "answer_status": "unanswered",
-      "semantic_terms": [
-        "campus_platform",
-        "campus platform",
-        "Describe your campus platform project."
       ]
     },
     "causal_ai_project": {
@@ -3527,7 +3479,7 @@
     "sponsorship_required": {
       "canonical": "sponsorship_required",
       "question": "Will you require sponsorship? | Related wording: sponsorship; visa sponsorship; visa sponsor; require sponsorship; requires sponsorship; need sponsorship; need visa sponsorship; require visa sponsorship; requires visa sponsorship; employer sponsorship",
-      "answer": "No",
+      "answer": "no",
       "source": "profile",
       "confidence": 1.0,
       "semantic_key": "sponsorship_required",
@@ -4181,20 +4133,6 @@
         "What are your career goals?"
       ]
     },
-    "five_year_goals": {
-      "canonical": "five_year_goals",
-      "question": "Where do you see yourself in five years?",
-      "answer": "",
-      "source": "profile",
-      "confidence": 0.0,
-      "semantic_key": "five_year_goals",
-      "answer_status": "unanswered",
-      "semantic_terms": [
-        "five_year_goals",
-        "five year goals",
-        "Where do you see yourself in five years?"
-      ]
-    },
     "strengths": {
       "canonical": "strengths",
       "question": "What are your strengths?",
@@ -4206,124 +4144,6 @@
       "semantic_terms": [
         "strengths",
         "What are your strengths?"
-      ]
-    },
-    "weaknesses": {
-      "canonical": "weaknesses",
-      "question": "What are your weaknesses?",
-      "answer": "",
-      "source": "profile",
-      "confidence": 0.0,
-      "semantic_key": "weaknesses",
-      "answer_status": "unanswered",
-      "semantic_terms": [
-        "weaknesses",
-        "What are your weaknesses?"
-      ]
-    },
-    "motivation": {
-      "canonical": "motivation",
-      "question": "What motivates you?",
-      "answer": "",
-      "source": "profile",
-      "confidence": 0.0,
-      "semantic_key": "motivation",
-      "answer_status": "unanswered",
-      "semantic_terms": [
-        "motivation",
-        "What motivates you?"
-      ]
-    },
-    "relevant_experience": {
-      "canonical": "relevant_experience",
-      "question": "Describe your relevant experience.",
-      "answer": "",
-      "source": "dynamic",
-      "confidence": 0.0,
-      "semantic_key": "relevant_experience",
-      "answer_status": "unanswered",
-      "semantic_terms": [
-        "relevant_experience",
-        "relevant experience",
-        "Describe your relevant experience.",
-        "experience with relevant",
-        "experience in relevant",
-        "years of relevant experience",
-        "years using relevant",
-        "how long have you used relevant",
-        "how many years relevant"
-      ]
-    },
-    "relevant_project": {
-      "canonical": "relevant_project",
-      "question": "Describe your most relevant project.",
-      "answer": "",
-      "source": "dynamic",
-      "confidence": 0.0,
-      "semantic_key": "relevant_project",
-      "answer_status": "unanswered",
-      "semantic_terms": [
-        "relevant_project",
-        "relevant project",
-        "Describe your most relevant project."
-      ],
-      "category": "projects",
-      "aliases": [],
-      "keywords": [
-        "describe",
-        "most",
-        "complex",
-        "web",
-        "design",
-        "project"
-      ],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 1,
-        "optional_count": 0
-      }
-    },
-    "challenging_project": {
-      "canonical": "challenging_project",
-      "question": "Describe a challenging project you worked on.",
-      "answer": "",
-      "source": "profile",
-      "confidence": 0.0,
-      "semantic_key": "challenging_project",
-      "answer_status": "unanswered",
-      "semantic_terms": [
-        "challenging_project",
-        "challenging project",
-        "Describe a challenging project you worked on."
-      ],
-      "category": "projects",
-      "aliases": [],
-      "keywords": [
-        "describe",
-        "embedded",
-        "linux",
-        "hardware",
-        "project",
-        "worked"
-      ],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 1,
-        "optional_count": 0
-      }
-    },
-    "biggest_technical_challenge": {
-      "canonical": "biggest_technical_challenge",
-      "question": "Describe the biggest technical challenge you have solved.",
-      "answer": "",
-      "source": "profile",
-      "confidence": 0.0,
-      "semantic_key": "biggest_technical_challenge",
-      "answer_status": "unanswered",
-      "semantic_terms": [
-        "biggest_technical_challenge",
-        "biggest technical challenge",
-        "Describe the biggest technical challenge you have solved."
       ]
     },
     "failure_example": {
@@ -4429,103 +4249,6 @@
         "Is there anything else you would like us to know?"
       ]
     },
-    "references_available": {
-      "canonical": "references_available",
-      "question": "Can you provide professional references?",
-      "answer": "",
-      "source": "profile",
-      "confidence": 0.0,
-      "semantic_key": "references_available",
-      "answer_status": "unanswered",
-      "semantic_terms": [
-        "references_available",
-        "references available",
-        "Can you provide professional references?",
-        "references",
-        "professional references",
-        "provide references"
-      ]
-    },
-    "reference_1_name": {
-      "canonical": "reference_1_name",
-      "question": "Reference 1 name",
-      "answer": "",
-      "source": "profile",
-      "confidence": 0.0,
-      "semantic_key": "reference_1_name",
-      "answer_status": "unanswered",
-      "semantic_terms": [
-        "reference_1_name",
-        "reference 1 name"
-      ]
-    },
-    "reference_1_relationship": {
-      "canonical": "reference_1_relationship",
-      "question": "Reference 1 relationship",
-      "answer": "",
-      "source": "profile",
-      "confidence": 0.0,
-      "semantic_key": "reference_1_relationship",
-      "answer_status": "unanswered",
-      "semantic_terms": [
-        "reference_1_relationship",
-        "reference 1 relationship"
-      ]
-    },
-    "reference_1_contact": {
-      "canonical": "reference_1_contact",
-      "question": "Reference 1 email or phone",
-      "answer": "",
-      "source": "profile",
-      "confidence": 0.0,
-      "semantic_key": "reference_1_contact",
-      "answer_status": "unanswered",
-      "semantic_terms": [
-        "reference_1_contact",
-        "reference 1 contact",
-        "Reference 1 email or phone"
-      ]
-    },
-    "reference_2_name": {
-      "canonical": "reference_2_name",
-      "question": "Reference 2 name",
-      "answer": "",
-      "source": "profile",
-      "confidence": 0.0,
-      "semantic_key": "reference_2_name",
-      "answer_status": "unanswered",
-      "semantic_terms": [
-        "reference_2_name",
-        "reference 2 name"
-      ]
-    },
-    "reference_2_relationship": {
-      "canonical": "reference_2_relationship",
-      "question": "Reference 2 relationship",
-      "answer": "",
-      "source": "profile",
-      "confidence": 0.0,
-      "semantic_key": "reference_2_relationship",
-      "answer_status": "unanswered",
-      "semantic_terms": [
-        "reference_2_relationship",
-        "reference 2 relationship"
-      ]
-    },
-    "reference_2_contact": {
-      "canonical": "reference_2_contact",
-      "question": "Reference 2 email or phone",
-      "answer": "",
-      "source": "profile",
-      "confidence": 0.0,
-      "semantic_key": "reference_2_contact",
-      "answer_status": "unanswered",
-      "semantic_terms": [
-        "reference_2_contact",
-        "reference 2 contact",
-        "Reference 2 email or phone"
-      ]
-    },
     "publications": {
       "canonical": "publications",
       "question": "Do you have any publications?",
@@ -4586,20 +4309,6 @@
         "required_count": 1,
         "optional_count": 3
       }
-    },
-    "extracurricular_activities": {
-      "canonical": "extracurricular_activities",
-      "question": "What extracurricular activities or hobbies do you have?",
-      "answer": "",
-      "source": "profile",
-      "confidence": 0.0,
-      "semantic_key": "extracurricular_activities",
-      "answer_status": "unanswered",
-      "semantic_terms": [
-        "extracurricular_activities",
-        "extracurricular activities",
-        "What extracurricular activities or hobbies do you have?"
-      ]
     },
     "other_awards": {
       "canonical": "other_awards",
@@ -4701,8 +4410,8 @@
     "how_did_you_hear_about_us": {
       "canonical": "how_did_you_hear_about_us",
       "question": "How did you hear about this opportunity?",
-      "answer": "Linkedin",
-      "source": "dynamic",
+      "answer": "LinkedIn",
+      "source": "profile",
       "confidence": 1.0,
       "semantic_key": "how_did_you_hear_about_us",
       "answer_status": "answered",
@@ -4753,20 +4462,6 @@
         "preferred_contact_method",
         "preferred contact method",
         "What is your preferred method of contact?"
-      ]
-    },
-    "interview_availability_dates": {
-      "canonical": "interview_availability_dates",
-      "question": "Please list dates/times you are available for an interview.",
-      "answer": "",
-      "source": "dynamic",
-      "confidence": 0.0,
-      "semantic_key": "interview_availability_dates",
-      "answer_status": "unanswered",
-      "semantic_terms": [
-        "interview_availability_dates",
-        "interview availability dates",
-        "Please list dates/times you are available for an interview."
       ]
     },
     "preferred_interview_time": {
@@ -4937,28 +4632,14 @@
         "Do you have a secondary school certificate/diploma?"
       ]
     },
-    "unknown_questions": {
-      "canonical": "unknown_questions",
-      "question": "Questions that require a future answer",
-      "answer": "",
-      "source": "system",
-      "confidence": 0.0,
-      "semantic_key": "unknown_questions",
-      "answer_status": "unanswered",
-      "semantic_terms": [
-        "unknown_questions",
-        "unknown questions",
-        "Questions that require a future answer"
-      ]
-    },
     "do_you_have_a_high_school_diploma_or": {
       "canonical": "do_you_have_a_high_school_diploma_or",
       "question": "Do you have a high school diploma,or have you successfully passed a high school equivalency exam such as the ged?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
+      "answer": "yes",
+      "source": "profile",
+      "confidence": 1.0,
       "semantic_key": "do_you_have_a_high_school_diploma_or",
-      "answer_status": "unanswered",
+      "answer_status": "answered",
       "category": "education",
       "technology": null,
       "keywords": [
@@ -5081,11 +4762,11 @@
     "preferred_first_name": {
       "canonical": "preferred_first_name",
       "question": "Preferred first name?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
+      "answer": "Naman",
+      "source": "profile",
+      "confidence": 1.0,
       "semantic_key": "preferred_first_name",
-      "answer_status": "unanswered",
+      "answer_status": "answered",
       "category": "other",
       "technology": null,
       "keywords": [
@@ -5167,11 +4848,11 @@
     "how_did_you_hear_about_this_job": {
       "canonical": "how_did_you_hear_about_this_job",
       "question": "How did you hear about this job?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
+      "answer": "LinkedIn",
+      "source": "profile",
+      "confidence": 1.0,
       "semantic_key": "how_did_you_hear_about_this_job",
-      "answer_status": "unanswered",
+      "answer_status": "answered",
       "category": "other",
       "technology": null,
       "keywords": [
@@ -5294,41 +4975,6 @@
       ],
       "updated_at": "2026-08-19T19:47:23.910707+00:00"
     },
-    "history_with_anduril": {
-      "canonical": "history_with_anduril",
-      "question": "History with anduril?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "history_with_anduril",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "anduril",
-        "did",
-        "hear",
-        "history"
-      ],
-      "aliases": [
-        "How did you hear about Anduril?"
-      ],
-      "question_metadata": {
-        "frequency": 97,
-        "required_count": 97,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_5f40da4a5f73",
-      "examples": [
-        {
-          "company": "Anduril Industries",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
     "during_this_application_process_i_agree_to_use": {
       "canonical": "during_this_application_process_i_agree_to_use",
       "question": "During this application process i agree to use only my own words.i understand that plagiarism,the use of ai or other generated content will disqualify my application?",
@@ -5408,11 +5054,11 @@
     "indicate_your_nationality": {
       "canonical": "indicate_your_nationality",
       "question": "Indicate your nationality:?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
+      "answer": "Indian",
+      "source": "profile",
+      "confidence": 1.0,
       "semantic_key": "indicate_your_nationality",
-      "answer_status": "unanswered",
+      "answer_status": "answered",
       "category": "other",
       "technology": null,
       "keywords": [
@@ -5471,11 +5117,11 @@
     "portfolio_website": {
       "canonical": "portfolio_website",
       "question": "Portfolio/website:?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
+      "answer": "https://github.com/Namansharma2408",
+      "source": "profile",
+      "confidence": 1.0,
       "semantic_key": "portfolio_website",
-      "answer_status": "unanswered",
+      "answer_status": "answered",
       "category": "other",
       "technology": null,
       "keywords": [
@@ -5540,34 +5186,13 @@
     "which_gender_do_you_identify_as": {
       "canonical": "which_gender_do_you_identify_as",
       "question": "Which gender do you identify as?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "which_gender_do_you_identify_as",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "which",
-        "gender",
-        "identify"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 71,
-        "required_count": 71,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_88fd53352ecb",
-      "examples": [
-        {
-          "company": "Canonical",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
+      "answer": "Male",
+      "source": "user",
+      "confidence": 1.0,
+      "updated_at": "2026-09-12T07:42:13Z",
+      "metadata": {},
+      "answer_status": "answered",
+      "semantic_key": "which_gender_do_you_identify_as"
     },
     "if_other_specify": {
       "canonical": "if_other_specify",
@@ -5656,11 +5281,11 @@
     "how_did_you_learn_about_this_job": {
       "canonical": "how_did_you_learn_about_this_job",
       "question": "How did you learn about this job?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
+      "answer": "LinkedIn",
+      "source": "profile",
+      "confidence": 1.0,
       "semantic_key": "how_did_you_learn_about_this_job",
-      "answer_status": "unanswered",
+      "answer_status": "answered",
       "category": "other",
       "technology": null,
       "keywords": [
@@ -5690,50 +5315,14 @@
         }
       ]
     },
-    "have_you_ever_been_employed_by_anduril_or": {
-      "canonical": "have_you_ever_been_employed_by_anduril_or",
-      "question": "Have you ever been employed by anduril or any company that anduril has acquired?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "have_you_ever_been_employed_by_anduril_or",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "anduril",
-        "ever",
-        "been",
-        "employed",
-        "any",
-        "company",
-        "acquired"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 47,
-        "required_count": 47,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_558f5d129a33",
-      "examples": [
-        {
-          "company": "Anduril Industries",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
     "conflict_of_interest": {
       "canonical": "conflict_of_interest",
       "question": "Conflict of interest?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
+      "answer": "no",
+      "source": "profile",
+      "confidence": 1.0,
       "semantic_key": "conflict_of_interest",
-      "answer_status": "unanswered",
+      "answer_status": "answered",
       "category": "behavioral",
       "technology": null,
       "keywords": [
@@ -5839,101 +5428,14 @@
         }
       ]
     },
-    "do_you_have_any_friends_or_relatives_currently": {
-      "canonical": "do_you_have_any_friends_or_relatives_currently",
-      "question": "Do you have any friends or relatives currently employed at zoominfo?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "do_you_have_any_friends_or_relatives_currently",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "any",
-        "friends",
-        "relatives",
-        "currently",
-        "employed",
-        "zoominfo"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 39,
-        "required_count": 39,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_ae0c658190f0",
-      "examples": [
-        {
-          "company": "ZoomInfo",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "rockstar_games_application_data_privacy_consent": {
-      "canonical": "rockstar_games_application_data_privacy_consent",
-      "question": "Rockstar games application/data privacy consent?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "rockstar_games_application_data_privacy_consent",
-      "answer_status": "unanswered",
-      "category": "legal_consent",
-      "technology": null,
-      "keywords": [
-        "application",
-        "data",
-        "privacy",
-        "consent",
-        "rockstar",
-        "games",
-        "digital",
-        "extremes"
-      ],
-      "aliases": [
-        "T2 Application/Data Privacy Consent",
-        "Digital Extremes Application/Data Privacy Consent"
-      ],
-      "question_metadata": {
-        "frequency": 39,
-        "required_count": 39,
-        "optional_count": 0,
-        "company_count": 3
-      },
-      "question_id": "q_50ad104c9b01",
-      "examples": [
-        {
-          "company": "Rockstar Games",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        },
-        {
-          "company": "Take-Two Interactive",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        },
-        {
-          "company": "Digital extremes",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
     "email_me_about_other_job_openings_within_the": {
       "canonical": "email_me_about_other_job_openings_within_the",
       "question": "Email me about other job openings within the booking holding's entities and recruitment-related newsletters?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
+      "answer": "no",
+      "source": "profile",
+      "confidence": 1.0,
       "semantic_key": "email_me_about_other_job_openings_within_the",
-      "answer_status": "unanswered",
+      "answer_status": "answered",
       "category": "other",
       "technology": null,
       "keywords": [
@@ -6050,11 +5552,11 @@
     "are_you_legally_entitled_for_employment_in_canada": {
       "canonical": "are_you_legally_entitled_for_employment_in_canada",
       "question": "Are you legally entitled for employment in canada or in the us?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
+      "answer": "no",
+      "source": "profile",
+      "confidence": 1.0,
       "semantic_key": "are_you_legally_entitled_for_employment_in_canada",
-      "answer_status": "unanswered",
+      "answer_status": "answered",
       "category": "other",
       "technology": null,
       "keywords": [
@@ -6095,11 +5597,11 @@
     "do_you_allow_us_to_provide_you_text": {
       "canonical": "do_you_allow_us_to_provide_you_text",
       "question": "Do you allow us to provide you text/sms updates of your interview process?we may engage with a service provider to do so?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
+      "answer": "no",
+      "source": "profile",
+      "confidence": 1.0,
       "semantic_key": "do_you_allow_us_to_provide_you_text",
-      "answer_status": "unanswered",
+      "answer_status": "answered",
       "category": "other",
       "technology": null,
       "keywords": [
@@ -6179,67 +5681,14 @@
         }
       ]
     },
-    "avez_vous_d_j_t_employ_e_par": {
-      "canonical": "avez_vous_d_j_t_employ_e_par",
-      "question": "Avez-vous déjà été employé(e) par tower research capital?| have you been employed by tower research capital before?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "avez_vous_d_j_t_employ_e_par",
-      "answer_status": "dismissed",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "tower",
-        "research",
-        "capital",
-        "been",
-        "employed",
-        "before",
-        "avez-vous",
-        "employ",
-        "par",
-        "recommand",
-        "pour",
-        "poste",
-        "actuel",
-        "oui",
-        "veuillez",
-        "indiquer",
-        "son",
-        "nom.",
-        "were",
-        "referred"
-      ],
-      "aliases": [
-        "Avez-vous été recommandé(e) pour ce poste par un(e) employé(e) actuel(le) de Tower Research Capital? Si oui, veuillez indiquer son nom. | Were you referred to this role by a current Tower Research Capital employee? If so, please provide their name.",
-        "Have you been employed by Tower Research Capital before?",
-        "Avez-vous déjà été employé par Tower Research Capital ?"
-      ],
-      "question_metadata": {
-        "frequency": 28,
-        "required_count": 28,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_389368dccd08",
-      "examples": [
-        {
-          "company": "Tower Research Capital",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
     "do_you_wish_to_be_considered_for_other": {
       "canonical": "do_you_wish_to_be_considered_for_other",
       "question": "Do you wish to be considered for other roles?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
+      "answer": "yes",
+      "source": "profile",
+      "confidence": 1.0,
       "semantic_key": "do_you_wish_to_be_considered_for_other",
-      "answer_status": "unanswered",
+      "answer_status": "answered",
       "category": "other",
       "technology": null,
       "keywords": [
@@ -6311,41 +5760,6 @@
       "examples": [
         {
           "company": "Tower Research Capital",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "do_you_as_a_candidate_have_a_personal": {
-      "canonical": "do_you_as_a_candidate_have_a_personal",
-      "question": "Do you as a candidate have a personal relationship with a current agoda employee?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "do_you_as_a_candidate_have_a_personal",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "candidate",
-        "personal",
-        "relationship",
-        "current",
-        "agoda",
-        "employee"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 26,
-        "required_count": 26,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_eb4800525692",
-      "examples": [
-        {
-          "company": "Agoda",
           "job_title": "",
           "job_url": "",
           "required": true
@@ -6469,55 +5883,14 @@
         }
       ]
     },
-    "zscaler_confidential_information": {
-      "canonical": "zscaler_confidential_information",
-      "question": "Zscaler confidential information?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "zscaler_confidential_information",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "information",
-        "zscaler",
-        "confidential",
-        "additional"
-      ],
-      "aliases": [
-        "Additional information"
-      ],
-      "question_metadata": {
-        "frequency": 26,
-        "required_count": 24,
-        "optional_count": 2,
-        "company_count": 2
-      },
-      "question_id": "q_1d95fc262ef1",
-      "examples": [
-        {
-          "company": "Zscaler",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        },
-        {
-          "company": "Outfit7",
-          "job_title": "",
-          "job_url": "",
-          "required": false
-        }
-      ]
-    },
     "privacy_policy": {
       "canonical": "privacy_policy",
       "question": "[privacy policy]?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
+      "answer": "yes",
+      "source": "profile",
+      "confidence": 1.0,
       "semantic_key": "privacy_policy",
-      "answer_status": "unanswered",
+      "answer_status": "answered",
       "category": "legal_consent",
       "technology": null,
       "keywords": [
@@ -6561,78 +5934,6 @@
       "answer_status": "answered",
       "semantic_key": "are_you_located_in_the_us"
     },
-    "are_you_an_employee_of_flutter_or_a": {
-      "canonical": "are_you_an_employee_of_flutter_or_a",
-      "question": "Are you an employee of flutter or a flutter brand?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "are_you_an_employee_of_flutter_or_a",
-      "answer_status": "unanswered",
-      "category": "company_relationship",
-      "technology": "flutter",
-      "keywords": [
-        "flutter",
-        "employee",
-        "brand"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 24,
-        "required_count": 24,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_fc99b3981074",
-      "examples": [
-        {
-          "company": "FanDuel",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "have_you_been_involved_in_procurement_or_contract": {
-      "canonical": "have_you_been_involved_in_procurement_or_contract",
-      "question": "Have you been involved in procurement or contract award activities involving zscaler as a government employee or official?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "have_you_been_involved_in_procurement_or_contract",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "been",
-        "involved",
-        "procurement",
-        "contract",
-        "award",
-        "activities",
-        "involving",
-        "zscaler",
-        "government",
-        "employee",
-        "official"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 24,
-        "required_count": 24,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_3d81399ae840",
-      "examples": [
-        {
-          "company": "Zscaler",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
     "if_yes_advise_what_support_is_needed": {
       "canonical": "if_yes_advise_what_support_is_needed",
       "question": "If yes, advise what support is needed:?",
@@ -6671,11 +5972,11 @@
     "how_did_you_hear_about_this_role": {
       "canonical": "how_did_you_hear_about_this_role",
       "question": "How did you hear about this role?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
+      "answer": "LinkedIn",
+      "source": "profile",
+      "confidence": 1.0,
       "semantic_key": "how_did_you_hear_about_this_role",
-      "answer_status": "unanswered",
+      "answer_status": "answered",
       "category": "other",
       "technology": null,
       "keywords": [
@@ -6708,11 +6009,11 @@
     "current_company_2": {
       "canonical": "current_company_2",
       "question": "Current company?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
+      "answer": "Ecera Systems",
+      "source": "profile",
+      "confidence": 1.0,
       "semantic_key": "current_company_2",
-      "answer_status": "unanswered",
+      "answer_status": "answered",
       "category": "other",
       "technology": null,
       "keywords": [
@@ -6739,11 +6040,11 @@
     "current_title": {
       "canonical": "current_title",
       "question": "Current title?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
+      "answer": "Software Developer",
+      "source": "profile",
+      "confidence": 1.0,
       "semantic_key": "current_title",
-      "answer_status": "unanswered",
+      "answer_status": "answered",
       "category": "other",
       "technology": null,
       "keywords": [
@@ -6891,43 +6192,6 @@
         }
       ]
     },
-    "i_acknowledge_that_i_have_read_and_understand": {
-      "canonical": "i_acknowledge_that_i_have_read_and_understand",
-      "question": "I acknowledge that i have read and understand the epic games candidate privacy notice?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "i_acknowledge_that_i_have_read_and_understand",
-      "answer_status": "unanswered",
-      "category": "legal_consent",
-      "technology": null,
-      "keywords": [
-        "acknowledge",
-        "read",
-        "understand",
-        "epic",
-        "games",
-        "candidate",
-        "privacy",
-        "notice"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 21,
-        "required_count": 21,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_1aac90b98f05",
-      "examples": [
-        {
-          "company": "Epic Games",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
     "if_yes_can_you_provide_the_company_with": {
       "canonical": "if_yes_can_you_provide_the_company_with",
       "question": "If yes,can you provide the company with a copy of the agreement?",
@@ -6998,11 +6262,11 @@
     "what_is_your_overall_years_of_relevant_experience": {
       "canonical": "what_is_your_overall_years_of_relevant_experience",
       "question": "What is your overall years of relevant experience?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
+      "answer": "1",
+      "source": "profile",
+      "confidence": 1.0,
       "semantic_key": "what_is_your_overall_years_of_relevant_experience",
-      "answer_status": "unanswered",
+      "answer_status": "answered",
       "category": "other",
       "technology": null,
       "keywords": [
@@ -7018,79 +6282,6 @@
         "company_count": 1
       },
       "question_id": "q_222882f8c27f",
-      "examples": [
-        {
-          "company": "Agoda",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "are_you_subject_to_a_non_competition_agreement": {
-      "canonical": "are_you_subject_to_a_non_competition_agreement",
-      "question": "Are you subject to a non-competition agreement or other agreement that would preclude or restrict your employment with crunchyroll?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "are_you_subject_to_a_non_competition_agreement",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "agreement",
-        "subject",
-        "non-competition",
-        "other",
-        "preclude",
-        "restrict",
-        "employment",
-        "crunchyroll"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 20,
-        "required_count": 20,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_cd1587cb520d",
-      "examples": [
-        {
-          "company": "Crunchyroll",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "have_you_read_our_engineering_blog_https_medium": {
-      "canonical": "have_you_read_our_engineering_blog_https_medium",
-      "question": "Have you read our engineering blog?(https://medium.com/agoda-engineering)?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "have_you_read_our_engineering_blog_https_medium",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "read",
-        "our",
-        "engineering",
-        "blog",
-        "https",
-        "medium.com",
-        "agoda-engineering"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 20,
-        "required_count": 20,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_a617cdf4824a",
       "examples": [
         {
           "company": "Agoda",
@@ -7182,43 +6373,6 @@
         }
       ]
     },
-    "describe_your_total_rewards_expectations_in_order_to": {
-      "canonical": "describe_your_total_rewards_expectations_in_order_to",
-      "question": "Describe your total rewards expectations in order to consider a new role with crunchyroll?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "describe_your_total_rewards_expectations_in_order_to",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "describe",
-        "total",
-        "rewards",
-        "expectations",
-        "order",
-        "consider",
-        "new",
-        "crunchyroll"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 17,
-        "required_count": 0,
-        "optional_count": 17,
-        "company_count": 1
-      },
-      "question_id": "q_87e2d6996df7",
-      "examples": [
-        {
-          "company": "Crunchyroll",
-          "job_title": "",
-          "job_url": "",
-          "required": false
-        }
-      ]
-    },
     "are_at_least_18_years_or_older": {
       "canonical": "are_at_least_18_years_or_older",
       "question": "Are at least 18 years or older?",
@@ -7229,74 +6383,6 @@
       "metadata": {},
       "answer_status": "answered",
       "semantic_key": "are_at_least_18_years_or_older"
-    },
-    "question": {
-      "canonical": "question",
-      "question": "カバーレター?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "question",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "fingerprint",
-        "nom",
-        "phone"
-      ],
-      "aliases": [
-        "이메일",
-        "커버 레터",
-        "Prénom",
-        "Nom",
-        "Téléphone",
-        "Fingerprint"
-      ],
-      "question_metadata": {
-        "frequency": 15,
-        "required_count": 4,
-        "optional_count": 11,
-        "company_count": 4
-      },
-      "question_id": "q_850b173515bf",
-      "examples": [
-        {
-          "company": "Sony Interactive Entertainment",
-          "job_title": "",
-          "job_url": "",
-          "required": false
-        },
-        {
-          "company": "bluehole",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        },
-        {
-          "company": "Tower Research Capital",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        },
-        {
-          "company": "Dropbox",
-          "job_title": "",
-          "job_url": "",
-          "required": false
-        }
-      ]
-    },
-    "are_you_a_twitch_employee": {
-      "canonical": "are_you_a_twitch_employee",
-      "question": "Are you a twitch employee?",
-      "answer": "No",
-      "source": "user",
-      "confidence": 1.0,
-      "updated_at": "2026-08-22T19:30:22Z",
-      "metadata": {},
-      "answer_status": "answered",
-      "semantic_key": "are_you_a_twitch_employee"
     },
     "if_willing_to_share_your_transcripts_upload_them": {
       "canonical": "if_willing_to_share_your_transcripts_upload_them",
@@ -7342,11 +6428,11 @@
     "in_what_city_and_state_is_your_primary": {
       "canonical": "in_what_city_and_state_is_your_primary",
       "question": "In what city and state is your primary residence?(e.g.san jose,ca)?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
+      "answer": "Bhilai, Chhattisgarh, India",
+      "source": "profile",
+      "confidence": 1.0,
       "semantic_key": "in_what_city_and_state_is_your_primary",
-      "answer_status": "unanswered",
+      "answer_status": "answered",
       "category": "other",
       "technology": null,
       "keywords": [
@@ -7448,10 +6534,10 @@
       "canonical": "personal_blog",
       "question": "Personal blog?",
       "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
+      "source": "profile",
+      "confidence": 1.0,
       "semantic_key": "personal_blog",
-      "answer_status": "unanswered",
+      "answer_status": "answered",
       "category": "other",
       "technology": null,
       "keywords": [
@@ -7485,44 +6571,6 @@
         }
       ]
     },
-    "provide_japanese_name_kanji_if_not_katakana": {
-      "canonical": "provide_japanese_name_kanji_if_not_katakana",
-      "question": "氏名を漢字またはカタカナで記載ください。 provide japanese name (kanji,if not katakana)?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "provide_japanese_name_kanji_if_not_katakana",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "provide",
-        "japanese",
-        "name",
-        "kanji",
-        "not",
-        "katakana",
-        "katanaka"
-      ],
-      "aliases": [
-        "氏名のフリガナをカタカナで記載ください。Please provide your Japanese name (Katanaka)."
-      ],
-      "question_metadata": {
-        "frequency": 10,
-        "required_count": 10,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_9fa47139c8d1",
-      "examples": [
-        {
-          "company": "Sony Interactive Entertainment",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
     "language_skill_english": {
       "canonical": "language_skill_english",
       "question": "英語スキル language skill (english)?",
@@ -7552,82 +6600,6 @@
       "examples": [
         {
           "company": "Sony Interactive Entertainment",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "do_you_consent_to_easygo_verifying_your_work": {
-      "canonical": "do_you_consent_to_easygo_verifying_your_work",
-      "question": "Do you consent to easygo verifying your work rights and completing a criminal history check if you are successful in securing the role?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "do_you_consent_to_easygo_verifying_your_work",
-      "answer_status": "unanswered",
-      "category": "legal_consent",
-      "technology": null,
-      "keywords": [
-        "consent",
-        "easygo",
-        "verifying",
-        "work",
-        "rights",
-        "completing",
-        "criminal",
-        "history",
-        "check",
-        "successful",
-        "securing"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 9,
-        "required_count": 9,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_6d1b1c5cfd55",
-      "examples": [
-        {
-          "company": "easygo",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "do_you_like_to_be_considered_for_future": {
-      "canonical": "do_you_like_to_be_considered_for_future",
-      "question": "Do you like to be considered for future opportunities at twitch when you apply?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "do_you_like_to_be_considered_for_future",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "like",
-        "considered",
-        "future",
-        "opportunities",
-        "twitch",
-        "when",
-        "apply"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 9,
-        "required_count": 9,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_7719bba01841",
-      "examples": [
-        {
-          "company": "Twitch",
           "job_title": "",
           "job_url": "",
           "required": true
@@ -7678,50 +6650,14 @@
         }
       ]
     },
-    "if_offered_employment_by_amazon_do_you_be": {
-      "canonical": "if_offered_employment_by_amazon_do_you_be",
-      "question": "If offered employment by amazon,do you be legally eligible to begin employment immediately?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "if_offered_employment_by_amazon_do_you_be",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "employment",
-        "offered",
-        "amazon",
-        "legally",
-        "eligible",
-        "begin",
-        "immediately"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 9,
-        "required_count": 9,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_de58b699767c",
-      "examples": [
-        {
-          "company": "Twitch",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
     "which_tech_stack_have_you_had_professional_experience": {
       "canonical": "which_tech_stack_have_you_had_professional_experience",
       "question": "Which tech stack have you had professional experience?( select top 3 options)?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
+      "answer": "Python, TypeScript, React, Node.js, Django, PostgreSQL",
+      "source": "profile",
+      "confidence": 1.0,
       "semantic_key": "which_tech_stack_have_you_had_professional_experience",
-      "answer_status": "unanswered",
+      "answer_status": "answered",
       "category": "other",
       "technology": null,
       "keywords": [
@@ -7834,11 +6770,11 @@
     "how_has_ai_changed_the_way_you_approach": {
       "canonical": "how_has_ai_changed_the_way_you_approach",
       "question": "How has ai changed the way you approach your work?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
+      "answer": "AI tools assist with code generation, debugging, and research, increasing productivity.",
+      "source": "profile",
+      "confidence": 1.0,
       "semantic_key": "how_has_ai_changed_the_way_you_approach",
-      "answer_status": "unanswered",
+      "answer_status": "answered",
       "category": "other",
       "technology": null,
       "keywords": [
@@ -7899,11 +6835,11 @@
     "where_are_you_presently_located": {
       "canonical": "where_are_you_presently_located",
       "question": "Where are you presently located?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
+      "answer": "Bhilai, Chhattisgarh, India",
+      "source": "profile",
+      "confidence": 1.0,
       "semantic_key": "where_are_you_presently_located",
-      "answer_status": "unanswered",
+      "answer_status": "answered",
       "category": "other",
       "technology": null,
       "keywords": [
@@ -7945,96 +6881,6 @@
         }
       ]
     },
-    "if_you_have_a_side_job_and_plan": {
-      "canonical": "if_you_have_a_side_job_and_plan",
-      "question": "現在副業中で、入社後も継続をご希望の方はその旨お知らせください。 if you have a side job and plan to continue doing it after joining sie, let us know?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "if_you_have_a_side_job_and_plan",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "side",
-        "job",
-        "plan",
-        "continue",
-        "doing",
-        "after",
-        "joining",
-        "sie",
-        "let",
-        "know"
-      ],
-      "aliases": [
-        "現在副業中で、入社後も継続をご希望の方はその旨お知らせください。\nIf you have a side job and plan to continue doing it after joining SIE, please let us know."
-      ],
-      "question_metadata": {
-        "frequency": 7,
-        "required_count": 7,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_01e1d02f5819",
-      "examples": [
-        {
-          "company": "Sony Interactive Entertainment",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "penn_entertainment_participates_in_a_federal_tax_credit": {
-      "canonical": "penn_entertainment_participates_in_a_federal_tax_credit",
-      "question": "Penn entertainment participates in a federal tax credit program called the work opportunity tax credit (wotc).all us only candidates are encouraged to complete a short online tax credit survey.all information provided will be kept confidential and will be used only for the purpose of determining potential wotc eligibility.do you would like to participate?( click the link in the description below)?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "penn_entertainment_participates_in_a_federal_tax_credit",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "tax",
-        "credit",
-        "wotc",
-        "only",
-        "penn",
-        "entertainment",
-        "participates",
-        "federal",
-        "program",
-        "called",
-        "work",
-        "opportunity",
-        "all",
-        "candidates",
-        "encouraged",
-        "complete",
-        "short",
-        "online",
-        "survey.all",
-        "information"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 6,
-        "required_count": 6,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_080b19f46bfe",
-      "examples": [
-        {
-          "company": "Penn Interactive",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
     "select_the_one_that_applies_to_you": {
       "canonical": "select_the_one_that_applies_to_you",
       "question": "Select the one that applies to you:?",
@@ -8061,82 +6907,6 @@
       "examples": [
         {
           "company": "Duolingo",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "linkedin_profile": {
-      "canonical": "linkedin_profile",
-      "question": "リンクトインプロフィール linkedin profile?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "linkedin_profile",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "linkedin",
-        "profile",
-        "profil"
-      ],
-      "aliases": [
-        "Profil LinkedIn"
-      ],
-      "question_metadata": {
-        "frequency": 6,
-        "required_count": 0,
-        "optional_count": 6,
-        "company_count": 2
-      },
-      "question_id": "q_0efde8b6d403",
-      "examples": [
-        {
-          "company": "Sony Interactive Entertainment",
-          "job_title": "",
-          "job_url": "",
-          "required": false
-        },
-        {
-          "company": "Tower Research Capital",
-          "job_title": "",
-          "job_url": "",
-          "required": false
-        }
-      ]
-    },
-    "cv": {
-      "canonical": "cv",
-      "question": "履歴書/cv?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "cv",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [],
-      "aliases": [
-        "이력서/CV"
-      ],
-      "question_metadata": {
-        "frequency": 6,
-        "required_count": 6,
-        "optional_count": 0,
-        "company_count": 2
-      },
-      "question_id": "q_b8e3ca39dbc3",
-      "examples": [
-        {
-          "company": "Sony Interactive Entertainment",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        },
-        {
-          "company": "bluehole",
           "job_title": "",
           "job_url": "",
           "required": true
@@ -8177,11 +6947,11 @@
     "applicant_privacy_notice": {
       "canonical": "applicant_privacy_notice",
       "question": "Applicant privacy notice?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
+      "answer": "yes",
+      "source": "profile",
+      "confidence": 1.0,
       "semantic_key": "applicant_privacy_notice",
-      "answer_status": "unanswered",
+      "answer_status": "answered",
       "category": "other",
       "technology": null,
       "keywords": [
@@ -8200,75 +6970,6 @@
       "examples": [
         {
           "company": "FanDuel",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "do_you_have_experience_the_creator_economy_beyond": {
-      "canonical": "do_you_have_experience_the_creator_economy_beyond",
-      "question": "Do you have experience the creator economy beyond twitch?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "do_you_have_experience_the_creator_economy_beyond",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "experience",
-        "creator",
-        "economy",
-        "beyond",
-        "twitch"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 5,
-        "required_count": 5,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_edb9fd6bdab2",
-      "examples": [
-        {
-          "company": "Twitch",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "have_you_been_previously_employed_at_sony_music": {
-      "canonical": "have_you_been_previously_employed_at_sony_music",
-      "question": "Have you been previously employed at sony music entertainment?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "have_you_been_previously_employed_at_sony_music",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "been",
-        "previously",
-        "employed",
-        "sony",
-        "music",
-        "entertainment"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 5,
-        "required_count": 5,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_26ac2ceaef41",
-      "examples": [
-        {
-          "company": "Sony Music Entertainment",
           "job_title": "",
           "job_url": "",
           "required": true
@@ -8303,40 +7004,6 @@
       "examples": [
         {
           "company": "Dropbox",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "how_do_you_describe_your_experience_twitch_select": {
-      "canonical": "how_do_you_describe_your_experience_twitch_select",
-      "question": "How do you describe your experience twitch?(select one)?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "how_do_you_describe_your_experience_twitch_select",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "describe",
-        "experience",
-        "twitch",
-        "select",
-        "one"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 5,
-        "required_count": 5,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_ae697cd3939a",
-      "examples": [
-        {
-          "company": "Twitch",
           "job_title": "",
           "job_url": "",
           "required": true
@@ -8421,7 +7088,7 @@
       "source": "career_question_bank",
       "confidence": 0.0,
       "semantic_key": "years_have_you_been_active_on_the_platform",
-      "answer_status": "unanswered",
+      "answer_status": "dismissed",
       "category": "other",
       "technology": null,
       "keywords": [
@@ -8443,36 +7110,6 @@
           "job_title": "",
           "job_url": "",
           "required": true
-        }
-      ]
-    },
-    "accessibility": {
-      "canonical": "accessibility",
-      "question": "アクセシビリティ accessibility?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "accessibility",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "accessibility"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 5,
-        "required_count": 0,
-        "optional_count": 5,
-        "company_count": 1
-      },
-      "question_id": "q_a2c2a1b90192",
-      "examples": [
-        {
-          "company": "Sony Interactive Entertainment",
-          "job_title": "",
-          "job_url": "",
-          "required": false
         }
       ]
     },
@@ -8511,112 +7148,6 @@
         }
       ]
     },
-    "cover_letter_submit_at_the_cover_letter_part": {
-      "canonical": "cover_letter_submit_at_the_cover_letter_part",
-      "question": "職務経歴書はcover letterと記載のあるところから提出してください。またもし他に提出したい書類がある場合には、こちらから提出ください。 submit 職務経歴書 at the cover letter part,and if you have more documents to submit, submit from here?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "cover_letter_submit_at_the_cover_letter_part",
-      "answer_status": "unanswered",
-      "category": "cover_letter",
-      "technology": null,
-      "keywords": [
-        "submit",
-        "cover",
-        "letter",
-        "part",
-        "more",
-        "documents",
-        "from",
-        "here"
-      ],
-      "aliases": [
-        "職務経歴書はCover Letterと記載のあるところから提出してください。またもし他に提出したい書類がある場合には、こちらから提出ください。\nPlease submit 職務経歴書 at the cover letter part, and if you have more documents to submit, please submit from here"
-      ],
-      "question_metadata": {
-        "frequency": 5,
-        "required_count": 0,
-        "optional_count": 5,
-        "company_count": 1
-      },
-      "question_id": "q_3627771c7672",
-      "examples": [
-        {
-          "company": "Sony Interactive Entertainment",
-          "job_title": "",
-          "job_url": "",
-          "required": false
-        }
-      ]
-    },
-    "question_3": {
-      "canonical": "question_3",
-      "question": "電子メール?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "question_3",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 5,
-        "required_count": 5,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_fca5c560376c",
-      "examples": [
-        {
-          "company": "Sony Interactive Entertainment",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "agoda_will_be_holding_a_fast_track_1": {
-      "canonical": "agoda_will_be_holding_a_fast_track_1",
-      "question": "Agoda will be holding a fast-track 1-day interview program for this position on 6th august (thursday),do you be open to participating?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "agoda_will_be_holding_a_fast_track_1",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "agoda",
-        "holding",
-        "fast-track",
-        "day",
-        "interview",
-        "program",
-        "august",
-        "thursday",
-        "open",
-        "participating"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 4,
-        "required_count": 4,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_a1db5891d52e",
-      "examples": [
-        {
-          "company": "Agoda",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
     "are_you_ready_work_in_hybrid_pune_mode": {
       "canonical": "are_you_ready_work_in_hybrid_pune_mode",
       "question": "Are you ready work in hybrid(pune) mode?",
@@ -8642,11 +7173,11 @@
     "github_gitlab_account": {
       "canonical": "github_gitlab_account",
       "question": "Github/gitlab account?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
+      "answer": "https://github.com/Namansharma2408",
+      "source": "profile",
+      "confidence": 1.0,
       "semantic_key": "github_gitlab_account",
-      "answer_status": "unanswered",
+      "answer_status": "answered",
       "category": "other",
       "technology": null,
       "keywords": [
@@ -8674,11 +7205,11 @@
     "website_github": {
       "canonical": "website_github",
       "question": "Website (github/...)?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
+      "answer": "https://github.com/Namansharma2408",
+      "source": "profile",
+      "confidence": 1.0,
       "semantic_key": "website_github",
-      "answer_status": "unanswered",
+      "answer_status": "answered",
       "category": "other",
       "technology": null,
       "keywords": [
@@ -8714,11 +7245,11 @@
     "are_you_able_to_work_in_germany": {
       "canonical": "are_you_able_to_work_in_germany",
       "question": "Are you able to work in germany?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
+      "answer": "no",
+      "source": "profile",
+      "confidence": 1.0,
       "semantic_key": "are_you_able_to_work_in_germany",
-      "answer_status": "unanswered",
+      "answer_status": "answered",
       "category": "other",
       "technology": null,
       "keywords": [
@@ -8746,11 +7277,11 @@
     "are_you_able_to_work_in_the_czech": {
       "canonical": "are_you_able_to_work_in_the_czech",
       "question": "Are you able to work in the czech republic?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
+      "answer": "no",
+      "source": "profile",
+      "confidence": 1.0,
       "semantic_key": "are_you_able_to_work_in_the_czech",
-      "answer_status": "unanswered",
+      "answer_status": "answered",
       "category": "other",
       "technology": null,
       "keywords": [
@@ -8779,11 +7310,11 @@
     "are_you_able_to_work_in_the_united": {
       "canonical": "are_you_able_to_work_in_the_united",
       "question": "Are you able to work in the united kingdom?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
+      "answer": "no",
+      "source": "profile",
+      "confidence": 1.0,
       "semantic_key": "are_you_able_to_work_in_the_united",
-      "answer_status": "unanswered",
+      "answer_status": "answered",
       "category": "other",
       "technology": null,
       "keywords": [
@@ -8836,11 +7367,11 @@
     "current_location_e_g_san_francisco_ca": {
       "canonical": "current_location_e_g_san_francisco_ca",
       "question": "Current location (e.g.san francisco,ca):?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
+      "answer": "Bhilai, Chhattisgarh, India",
+      "source": "profile",
+      "confidence": 1.0,
       "semantic_key": "current_location_e_g_san_francisco_ca",
-      "answer_status": "unanswered",
+      "answer_status": "answered",
       "category": "other",
       "technology": null,
       "keywords": [
@@ -9050,55 +7581,6 @@
         "company_count": 1
       },
       "question_id": "q_e22b371311e2",
-      "examples": [
-        {
-          "company": "Agoda",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "have_you_undergone_interview_process_coding_platform_system": {
-      "canonical": "have_you_undergone_interview_process_coding_platform_system",
-      "question": "Have you undergone interview process (coding/platform/system design/culture) for any of the following positions at agoda in the past 6 months:senior software engineer,staff software engineer,lead software engineer,and engineering manager?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "have_you_undergone_interview_process_coding_platform_system",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "software",
-        "engineer",
-        "undergone",
-        "interview",
-        "process",
-        "coding",
-        "platform",
-        "system",
-        "design",
-        "culture",
-        "any",
-        "following",
-        "positions",
-        "agoda",
-        "past",
-        "months",
-        "senior",
-        "staff",
-        "lead",
-        "engineering"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 3,
-        "required_count": 3,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_b64f58b30717",
       "examples": [
         {
           "company": "Agoda",
@@ -9421,11 +7903,11 @@
     "what_is_your_current_company": {
       "canonical": "what_is_your_current_company",
       "question": "What is your current company?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
+      "answer": "Ecera Systems",
+      "source": "profile",
+      "confidence": 1.0,
       "semantic_key": "what_is_your_current_company",
-      "answer_status": "unanswered",
+      "answer_status": "answered",
       "category": "other",
       "technology": null,
       "keywords": [
@@ -9452,11 +7934,11 @@
     "what_is_your_current_role": {
       "canonical": "what_is_your_current_role",
       "question": "What is your current role?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
+      "answer": "Software Developer",
+      "source": "profile",
+      "confidence": 1.0,
       "semantic_key": "what_is_your_current_role",
-      "answer_status": "unanswered",
+      "answer_status": "answered",
       "category": "other",
       "technology": null,
       "keywords": [
@@ -9559,11 +8041,11 @@
     "years_of_engineering_experience_do_you_have": {
       "canonical": "years_of_engineering_experience_do_you_have",
       "question": "Years of engineering experience do you have?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
+      "answer": "1",
+      "source": "profile",
+      "confidence": 1.0,
       "semantic_key": "years_of_engineering_experience_do_you_have",
-      "answer_status": "unanswered",
+      "answer_status": "answered",
       "category": "other",
       "technology": null,
       "keywords": [
@@ -9593,11 +8075,11 @@
     "years_of_relevant_full_time_experience_do_you": {
       "canonical": "years_of_relevant_full_time_experience_do_you",
       "question": "Years of relevant full-time experience do you have?(excluding internship)?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
+      "answer": "1",
+      "source": "profile",
+      "confidence": 1.0,
       "semantic_key": "years_of_relevant_full_time_experience_do_you",
-      "answer_status": "unanswered",
+      "answer_status": "answered",
       "category": "other",
       "technology": null,
       "keywords": [
@@ -9627,11 +8109,11 @@
     "required_consent_for_collection_and_usage_of_personal": {
       "canonical": "required_consent_for_collection_and_usage_of_personal",
       "question": "【 (필수) 개인정보 수집 및 이용에 대한 동의 / (required) consent for collection and usage of personal information 】?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
+      "answer": "yes",
+      "source": "profile",
+      "confidence": 1.0,
       "semantic_key": "required_consent_for_collection_and_usage_of_personal",
-      "answer_status": "unanswered",
+      "answer_status": "answered",
       "category": "legal_consent",
       "technology": null,
       "keywords": [
@@ -10190,11 +8672,11 @@
     "github_other_vcs_links": {
       "canonical": "github_other_vcs_links",
       "question": "Github,other vcs links?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
+      "answer": "https://github.com/Namansharma2408",
+      "source": "profile",
+      "confidence": 1.0,
       "semantic_key": "github_other_vcs_links",
-      "answer_status": "unanswered",
+      "answer_status": "answered",
       "category": "other",
       "technology": null,
       "keywords": [
@@ -10220,39 +8702,6 @@
           "job_title": "",
           "job_url": "",
           "required": true
-        }
-      ]
-    },
-    "have_you_applied_for_a_job_at_mobius": {
-      "canonical": "have_you_applied_for_a_job_at_mobius",
-      "question": "Have you applied for a job at mobius before?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "have_you_applied_for_a_job_at_mobius",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "applied",
-        "job",
-        "mobius",
-        "before"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 2,
-        "required_count": 0,
-        "optional_count": 2,
-        "company_count": 1
-      },
-      "question_id": "q_a33e2fb37005",
-      "examples": [
-        {
-          "company": "Mobius",
-          "job_title": "",
-          "job_url": "",
-          "required": false
         }
       ]
     },
@@ -10289,38 +8738,6 @@
       "examples": [
         {
           "company": "Agoda",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "how_did_you_hear_about_skillz": {
-      "canonical": "how_did_you_hear_about_skillz",
-      "question": "How did you hear about skillz?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "how_did_you_hear_about_skillz",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "did",
-        "hear",
-        "skillz"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 2,
-        "required_count": 2,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_95739b45cf8e",
-      "examples": [
-        {
-          "company": "Skillz Inc.",
           "job_title": "",
           "job_url": "",
           "required": true
@@ -10446,11 +8863,11 @@
     "privacy_policy_acknowledgement": {
       "canonical": "privacy_policy_acknowledgement",
       "question": "Privacy policy acknowledgement?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
+      "answer": "yes",
+      "source": "profile",
+      "confidence": 1.0,
       "semantic_key": "privacy_policy_acknowledgement",
-      "answer_status": "unanswered",
+      "answer_status": "answered",
       "category": "legal_consent",
       "technology": null,
       "keywords": [
@@ -10478,11 +8895,11 @@
     "select_the_option_that_best_describes_your_most": {
       "canonical": "select_the_option_that_best_describes_your_most",
       "question": "Select the option that best describes your most recent role as a software engineer?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
+      "answer": "Software Engineer",
+      "source": "profile",
+      "confidence": 1.0,
       "semantic_key": "select_the_option_that_best_describes_your_most",
-      "answer_status": "unanswered",
+      "answer_status": "answered",
       "category": "other",
       "technology": null,
       "keywords": [
@@ -10590,7 +9007,7 @@
       "source": "career_question_bank",
       "confidence": 0.0,
       "semantic_key": "twitter_account",
-      "answer_status": "unanswered",
+      "answer_status": "dismissed",
       "category": "other",
       "technology": null,
       "keywords": [
@@ -10620,11 +9037,11 @@
     "what_ai_tools_have_you_been_using": {
       "canonical": "what_ai_tools_have_you_been_using",
       "question": "What ai tools have you been using?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
+      "answer": "Ollama, LangChain, RAG",
+      "source": "profile",
+      "confidence": 1.0,
       "semantic_key": "what_ai_tools_have_you_been_using",
-      "answer_status": "unanswered",
+      "answer_status": "answered",
       "category": "other",
       "technology": null,
       "keywords": [
@@ -10655,33 +9072,13 @@
     "what_do_you_use_discord_for": {
       "canonical": "what_do_you_use_discord_for",
       "question": "What do you use discord for?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "what_do_you_use_discord_for",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "use",
-        "discord"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 2,
-        "required_count": 2,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_d35ef737fc85",
-      "examples": [
-        {
-          "company": "Discord",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
+      "answer": "For communication among teams and for networking within the communities.",
+      "source": "user",
+      "confidence": 1.0,
+      "updated_at": "2026-09-12T07:44:04Z",
+      "metadata": {},
+      "answer_status": "answered",
+      "semantic_key": "what_do_you_use_discord_for"
     },
     "which_programming_languages_or_ecosystems_have_you_worked": {
       "canonical": "which_programming_languages_or_ecosystems_have_you_worked",
@@ -10712,52 +9109,6 @@
       "examples": [
         {
           "company": "Canonical",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "why_are_you_interested_in_skillz_e_g": {
-      "canonical": "why_are_you_interested_in_skillz_e_g",
-      "question": "Why are you interested in skillz?(e.g.passion for gaming,interested in mobile gaming industry,really like skillz culture,favorite skillz games,etc.)?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "why_are_you_interested_in_skillz_e_g",
-      "answer_status": "unanswered",
-      "category": "motivation",
-      "technology": null,
-      "keywords": [
-        "skillz",
-        "interested",
-        "why",
-        "gaming",
-        "e.g.passion",
-        "mobile",
-        "industry",
-        "really",
-        "like",
-        "culture",
-        "favorite",
-        "games",
-        "etc.",
-        "active",
-        "gamer"
-      ],
-      "aliases": [
-        "Are you an active gamer? Why are you interested in Skillz?"
-      ],
-      "question_metadata": {
-        "frequency": 2,
-        "required_count": 2,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_cb52c05774b5",
-      "examples": [
-        {
-          "company": "Skillz Inc.",
           "job_title": "",
           "job_url": "",
           "required": true
@@ -10867,48 +9218,6 @@
         }
       ]
     },
-    "indicate_whether_you_are_eligible_for_a_veteran": {
-      "canonical": "indicate_whether_you_are_eligible_for_a_veteran",
-      "question": "【 보훈 대상 여부를 확인해주세요 (채용에 합격하였을 경우,관련 서류를 제출해야합니다.) / indicate whether you are eligible for a veteran service.】?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "indicate_whether_you_are_eligible_for_a_veteran",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "indicate",
-        "whether",
-        "service.",
-        "eligible",
-        "veteran",
-        "currently",
-        "subject",
-        "one",
-        "following",
-        "types",
-        "military"
-      ],
-      "aliases": [
-        "【 병역 관련 사항을 확인하여 주세요 / Please indicate whether you are currently subject to one of the following types of military service. 】"
-      ],
-      "question_metadata": {
-        "frequency": 2,
-        "required_count": 2,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_21174cb14d58",
-      "examples": [
-        {
-          "company": "bluehole",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
     "adresse_e_mail": {
       "canonical": "adresse_e_mail",
       "question": "Adresse e-mail?",
@@ -10920,94 +9229,6 @@
       "answer_status": "answered",
       "semantic_key": "adresse_e_mail"
     },
-    "approximately_what_percentage_of_your_daily_tasks_involve": {
-      "canonical": "approximately_what_percentage_of_your_daily_tasks_involve",
-      "question": "Approximately what percentage of your daily tasks involve hands-on coding (writing or debugging code)? do not include activities like code reviews,meetings,or documentation in your calculation?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "approximately_what_percentage_of_your_daily_tasks_involve",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "code",
-        "approximately",
-        "percentage",
-        "daily",
-        "tasks",
-        "involve",
-        "hands-on",
-        "coding",
-        "writing",
-        "debugging",
-        "not",
-        "include",
-        "activities",
-        "like",
-        "reviews",
-        "meetings",
-        "documentation",
-        "calculation"
-      ],
-      "aliases": [
-        "Approximately what percentage of your daily tasks involve hands-on coding (writing or debugging code)? Please do not include activities like code reviews, meetings, or documentation in your calculation."
-      ],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 1,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_cd46cbcfa26f",
-      "examples": [
-        {
-          "company": "Agoda",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "are_you_able_to_work_onsite_at_striking": {
-      "canonical": "are_you_able_to_work_onsite_at_striking",
-      "question": "Are you able to work onsite at striking distance studios in san ramon,ca or do you require remote?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "are_you_able_to_work_onsite_at_striking",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "able",
-        "work",
-        "onsite",
-        "striking",
-        "distance",
-        "studios",
-        "san",
-        "ramon",
-        "require",
-        "remote"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 1,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_0997c6f75d2a",
-      "examples": [
-        {
-          "company": "Striking Distance Studios",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
     "are_you_based_in_the_uk": {
       "canonical": "are_you_based_in_the_uk",
       "question": "Are you based in the uk?",
@@ -11018,55 +9239,6 @@
       "metadata": {},
       "answer_status": "answered",
       "semantic_key": "are_you_based_in_the_uk"
-    },
-    "are_you_experienced_in_packet_level_network_analysis": {
-      "canonical": "are_you_experienced_in_packet_level_network_analysis",
-      "question": "Are you experienced in packet-level network analysis (e.g.,running packet captures with tcpdump) and troubleshooting core protocol mechanics such as step-by-step dns resolution chains and tls handshakes?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "are_you_experienced_in_packet_level_network_analysis",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "experienced",
-        "packet-level",
-        "network",
-        "analysis",
-        "e.g.",
-        "running",
-        "packet",
-        "captures",
-        "tcpdump",
-        "troubleshooting",
-        "core",
-        "protocol",
-        "mechanics",
-        "such",
-        "step-by-step",
-        "dns",
-        "resolution",
-        "chains",
-        "tls",
-        "handshakes"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 1,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_54c8b7d9e355",
-      "examples": [
-        {
-          "company": "Zscaler",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
     },
     "are_you_located_in_country": {
       "canonical": "are_you_located_in_country",
@@ -11089,3421 +9261,6 @@
       "metadata": {},
       "answer_status": "answered",
       "semantic_key": "are_you_proficient_in_both_python_typescript"
-    },
-    "are_you_willing_to_participate_in_a_recurring": {
-      "canonical": "are_you_willing_to_participate_in_a_recurring",
-      "question": "Are you willing to participate in a recurring on-call rotations?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "are_you_willing_to_participate_in_a_recurring",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "willing",
-        "participate",
-        "recurring",
-        "on-call",
-        "rotations"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 1,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_f659c3c3d69b",
-      "examples": [
-        {
-          "company": "Zscaler",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "are_you_willing_to_work_in_person_for": {
-      "canonical": "are_you_willing_to_work_in_person_for",
-      "question": "Are you willing to work in-person for 12 weeks during the internship?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "are_you_willing_to_work_in_person_for",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "willing",
-        "work",
-        "in-person",
-        "weeks",
-        "during",
-        "internship"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 1,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_55cc93889246",
-      "examples": [
-        {
-          "company": "Anduril Industries",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "briefly_describe_the_ideal_developer_and_gitops_experience": {
-      "canonical": "briefly_describe_the_ideal_developer_and_gitops_experience",
-      "question": "Briefly describe the ideal developer and gitops experience you would like to offer on your private cloud?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "briefly_describe_the_ideal_developer_and_gitops_experience",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "briefly",
-        "describe",
-        "ideal",
-        "developer",
-        "gitops",
-        "experience",
-        "like",
-        "offer",
-        "private",
-        "cloud"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 1,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_a8820341951c",
-      "examples": [
-        {
-          "company": "Canonical",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "current_location_e_g_burnaby_vancouver": {
-      "canonical": "current_location_e_g_burnaby_vancouver",
-      "question": "Current location:(e.g.burnaby,vancouver)?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "current_location_e_g_burnaby_vancouver",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "current",
-        "location",
-        "e.g.burnaby",
-        "vancouver"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 1,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_02d50d0a7faf",
-      "examples": [
-        {
-          "company": "2K",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "current_most_recent_company": {
-      "canonical": "current_most_recent_company",
-      "question": "Current/most recent company:?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "current_most_recent_company",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "current",
-        "most",
-        "recent",
-        "company"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 1,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_18a4341a142a",
-      "examples": [
-        {
-          "company": "2K",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "describe_your_best_personal_software_project_outside_of": {
-      "canonical": "describe_your_best_personal_software_project_outside_of",
-      "question": "Describe your best personal software project,outside of curriculum or work?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "describe_your_best_personal_software_project_outside_of",
-      "answer_status": "unanswered",
-      "category": "projects",
-      "technology": null,
-      "keywords": [
-        "describe",
-        "best",
-        "personal",
-        "software",
-        "project",
-        "outside",
-        "curriculum",
-        "work"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 1,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_e2d2333e4155",
-      "examples": [
-        {
-          "company": "Canonical",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "golang_experience": {
-      "canonical": "golang_experience",
-      "question": "Describe your engineering experience golang or rust?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "golang_experience",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": "golang",
-      "keywords": [
-        "describe",
-        "engineering",
-        "experience",
-        "golang",
-        "rust"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 1,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_294a3a798700",
-      "examples": [
-        {
-          "company": "Canonical",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "describe_your_experience_developing_products_projects_in_the": {
-      "canonical": "describe_your_experience_developing_products_projects_in_the",
-      "question": "Describe your experience developing products/projects in the automotive and/or the industrial sectors?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "describe_your_experience_developing_products_projects_in_the",
-      "answer_status": "unanswered",
-      "category": "projects",
-      "technology": null,
-      "keywords": [
-        "describe",
-        "experience",
-        "developing",
-        "products",
-        "projects",
-        "automotive",
-        "industrial",
-        "sectors"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 1,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_31c57d288153",
-      "examples": [
-        {
-          "company": "Canonical",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "describe_your_experience_ensuring_the_quality_and_correctness": {
-      "canonical": "describe_your_experience_ensuring_the_quality_and_correctness",
-      "question": "Describe your experience ensuring the quality and correctness of your software?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "describe_your_experience_ensuring_the_quality_and_correctness",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "describe",
-        "experience",
-        "ensuring",
-        "quality",
-        "correctness",
-        "software"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 1,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_e267211d4042",
-      "examples": [
-        {
-          "company": "Canonical",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "describe_your_experience_go_or_c": {
-      "canonical": "describe_your_experience_go_or_c",
-      "question": "Describe your experience go or c?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "describe_your_experience_go_or_c",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "describe",
-        "experience"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 1,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_71bf08a48b25",
-      "examples": [
-        {
-          "company": "Canonical",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "describe_your_experience_go": {
-      "canonical": "describe_your_experience_go",
-      "question": "Describe your experience go?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "describe_your_experience_go",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "describe",
-        "experience"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 1,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_f614063e7e6f",
-      "examples": [
-        {
-          "company": "Canonical",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "describe_your_experience_graphics_stacks": {
-      "canonical": "describe_your_experience_graphics_stacks",
-      "question": "Describe your experience graphics stacks?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "describe_your_experience_graphics_stacks",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "describe",
-        "experience",
-        "graphics",
-        "stacks"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 1,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_c0f6f85171f1",
-      "examples": [
-        {
-          "company": "Canonical",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "describe_your_experience_identity_management_technologies_provide_specifics": {
-      "canonical": "describe_your_experience_identity_management_technologies_provide_specifics",
-      "question": "Describe your experience identity management technologies (provide specifics)?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "describe_your_experience_identity_management_technologies_provide_specifics",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "describe",
-        "experience",
-        "identity",
-        "management",
-        "technologies",
-        "provide",
-        "specifics"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 1,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_9e042d3531f5",
-      "examples": [
-        {
-          "company": "Canonical",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "describe_your_experience_pc_and_iot_board_bios": {
-      "canonical": "describe_your_experience_pc_and_iot_board_bios",
-      "question": "Describe your experience pc and iot board bios,bringup and enablement?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "describe_your_experience_pc_and_iot_board_bios",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "describe",
-        "experience",
-        "iot",
-        "board",
-        "bios",
-        "bringup",
-        "enablement"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 1,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_4ff48e1c0aae",
-      "examples": [
-        {
-          "company": "Canonical",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "describe_your_experience_workflow_engines_and_ci_cd": {
-      "canonical": "describe_your_experience_workflow_engines_and_ci_cd",
-      "question": "Describe your experience workflow engines and ci/cd?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "describe_your_experience_workflow_engines_and_ci_cd",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "describe",
-        "experience",
-        "workflow",
-        "engines"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 0,
-        "optional_count": 1,
-        "company_count": 1
-      },
-      "question_id": "q_57618c9aec45",
-      "examples": [
-        {
-          "company": "Canonical",
-          "job_title": "",
-          "job_url": "",
-          "required": false
-        }
-      ]
-    },
-    "describe_your_involvement_in_a_production_project_which": {
-      "canonical": "describe_your_involvement_in_a_production_project_which",
-      "question": "Describe your involvement in a production project which you are particularly proud of or contribution to a web framework?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "describe_your_involvement_in_a_production_project_which",
-      "answer_status": "unanswered",
-      "category": "projects",
-      "technology": null,
-      "keywords": [
-        "describe",
-        "involvement",
-        "production",
-        "project",
-        "which",
-        "particularly",
-        "proud",
-        "contribution",
-        "web",
-        "framework"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 1,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_a68a139c2628",
-      "examples": [
-        {
-          "company": "Canonical",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "do_you_currently_know_or_have_a_personal": {
-      "canonical": "do_you_currently_know_or_have_a_personal",
-      "question": "Do you currently know or have a personal connection with anyone who works at skillz?if so specify who.(optional)?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "do_you_currently_know_or_have_a_personal",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "currently",
-        "know",
-        "personal",
-        "connection",
-        "anyone",
-        "who",
-        "works",
-        "skillz",
-        "specify",
-        "who.",
-        "optional"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 0,
-        "optional_count": 1,
-        "company_count": 1
-      },
-      "question_id": "q_7395f7aab8be",
-      "examples": [
-        {
-          "company": "Skillz Inc.",
-          "job_title": "",
-          "job_url": "",
-          "required": false
-        }
-      ]
-    },
-    "do_you_have_12_years_building_and_shipping": {
-      "canonical": "do_you_have_12_years_building_and_shipping",
-      "question": "Do you have 12+ years building and shipping production software?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "do_you_have_12_years_building_and_shipping",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "building",
-        "shipping",
-        "production",
-        "software"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 1,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_15f1afd5e229",
-      "examples": [
-        {
-          "company": "Crunchyroll",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "do_you_have_a_working_permit_in_beijing": {
-      "canonical": "do_you_have_a_working_permit_in_beijing",
-      "question": "Do you have a working permit in beijing?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "do_you_have_a_working_permit_in_beijing",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "working",
-        "permit",
-        "beijing"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 1,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_de484414ff6a",
-      "examples": [
-        {
-          "company": "Canonical",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "do_you_have_any_friend_and_or_relative": {
-      "canonical": "do_you_have_any_friend_and_or_relative",
-      "question": "Do you have any friend and/or relative that currently work for any wildlife entity?if yes, identify the person?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "do_you_have_any_friend_and_or_relative",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "any",
-        "friend",
-        "relative",
-        "currently",
-        "work",
-        "wildlife",
-        "entity",
-        "yes",
-        "identify",
-        "person"
-      ],
-      "aliases": [
-        "Do you have any friend and/or relative that currently work for any Wildlife entity? If yes, please identify the person"
-      ],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 1,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_c338a65c72b3",
-      "examples": [
-        {
-          "company": "Wildlife Studios",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "do_you_have_at_least_5_years_of_2": {
-      "canonical": "do_you_have_at_least_5_years_of_2",
-      "question": "Do you have at least 5+ years of hands-on experience network testing and automation?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "do_you_have_at_least_5_years_of_2",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "least",
-        "hands-on",
-        "experience",
-        "network",
-        "testing",
-        "automation"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 1,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_a3a04805d7bc",
-      "examples": [
-        {
-          "company": "Zscaler",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "do_you_have_at_least_six_months_remaining": {
-      "canonical": "do_you_have_at_least_six_months_remaining",
-      "question": "Do you have at least six months remaining on active duty,national guard or reserves?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "do_you_have_at_least_six_months_remaining",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "least",
-        "six",
-        "months",
-        "remaining",
-        "active",
-        "duty",
-        "national",
-        "guard",
-        "reserves"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 1,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_27930ca977c7",
-      "examples": [
-        {
-          "company": "Zscaler",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "do_you_have_experience_content_delivery_networks_cdn": {
-      "canonical": "do_you_have_experience_content_delivery_networks_cdn",
-      "question": "Do you have experience content delivery networks (cdn) with vendors like fastly,akamai,etc?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "do_you_have_experience_content_delivery_networks_cdn",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "experience",
-        "content",
-        "delivery",
-        "networks",
-        "cdn",
-        "vendors",
-        "like",
-        "fastly",
-        "akamai",
-        "etc"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 1,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_d6257a06c5e5",
-      "examples": [
-        {
-          "company": "Crunchyroll",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "do_you_have_experience_programming_with_typescript_go": {
-      "canonical": "do_you_have_experience_programming_with_typescript_go",
-      "question": "Do you have experience programming with typescript,go,or rust?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "do_you_have_experience_programming_with_typescript_go",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": "typescript",
-      "keywords": [
-        "experience",
-        "programming",
-        "typescript",
-        "rust"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 1,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_590a24af9829",
-      "examples": [
-        {
-          "company": "Crunchyroll",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "do_you_have_experience_scala_and_spark": {
-      "canonical": "do_you_have_experience_scala_and_spark",
-      "question": "Do you have experience scala and spark?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "do_you_have_experience_scala_and_spark",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "experience",
-        "scala",
-        "spark"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 1,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_1214fa176933",
-      "examples": [
-        {
-          "company": "ZoomInfo",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "do_you_have_experience_the_entertainment_or_gaming": {
-      "canonical": "do_you_have_experience_the_entertainment_or_gaming",
-      "question": "Do you have experience the entertainment or gaming industry?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "do_you_have_experience_the_entertainment_or_gaming",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "experience",
-        "entertainment",
-        "gaming",
-        "industry"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 0,
-        "optional_count": 1,
-        "company_count": 1
-      },
-      "question_id": "q_c3745cf1d110",
-      "examples": [
-        {
-          "company": "Atari",
-          "job_title": "",
-          "job_url": "",
-          "required": false
-        }
-      ]
-    },
-    "do_you_have_experience_working_in_either_video": {
-      "canonical": "do_you_have_experience_working_in_either_video",
-      "question": "Do you have experience working in either video games,or engine technology for video games?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "do_you_have_experience_working_in_either_video",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "video",
-        "games",
-        "experience",
-        "working",
-        "either",
-        "engine",
-        "technology"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 1,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_82b695ba10c6",
-      "examples": [
-        {
-          "company": "PlayStation Global",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "do_you_have_hands_on_expererience_with_event": {
-      "canonical": "do_you_have_hands_on_expererience_with_event",
-      "question": "Do you have hands on expererience with event-driven architectures and event interfaces (kafka,sns/sqs,eventbridge,kinesis)?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "do_you_have_hands_on_expererience_with_event",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "hands",
-        "expererience",
-        "event-driven",
-        "architectures",
-        "event",
-        "interfaces",
-        "kafka",
-        "sns",
-        "sqs",
-        "eventbridge",
-        "kinesis"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 1,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_a5fef6a941df",
-      "examples": [
-        {
-          "company": "Crunchyroll",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "do_you_have_hands_on_aws_cloud_experience": {
-      "canonical": "do_you_have_hands_on_aws_cloud_experience",
-      "question": "Do you have hands-on aws cloud experience?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "do_you_have_hands_on_aws_cloud_experience",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": "aws",
-      "keywords": [
-        "hands-on",
-        "aws",
-        "cloud",
-        "experience"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 1,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_a5cc0ec169df",
-      "examples": [
-        {
-          "company": "Clutch",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "do_you_have_hands_on_experience_ai_modeling": {
-      "canonical": "do_you_have_hands_on_experience_ai_modeling",
-      "question": "Do you have hands-on experience ai modeling,including feature generation,prompt engineering,evaluations,and productionization?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "do_you_have_hands_on_experience_ai_modeling",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "hands-on",
-        "experience",
-        "modeling",
-        "including",
-        "feature",
-        "generation",
-        "prompt",
-        "engineering",
-        "evaluations",
-        "productionization"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 1,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_6642588add10",
-      "examples": [
-        {
-          "company": "Zscaler",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "do_you_have_hands_on_experience_debugging_linux": {
-      "canonical": "do_you_have_hands_on_experience_debugging_linux",
-      "question": "Do you have hands-on experience debugging linux os internals and file systems?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "do_you_have_hands_on_experience_debugging_linux",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "hands-on",
-        "experience",
-        "debugging",
-        "linux",
-        "internals",
-        "file",
-        "systems"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 1,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_1a54af401d8f",
-      "examples": [
-        {
-          "company": "Zscaler",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "do_you_have_hands_on_experience_embedded_web": {
-      "canonical": "do_you_have_hands_on_experience_embedded_web",
-      "question": "Do you have hands-on experience embedded web in mobile apps (webview/wkwebview or hybrid features)?if yes,what did you work on (e.g.,performance/stability,auth/session/cookies,native↔web integration)?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "do_you_have_hands_on_experience_embedded_web",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "web",
-        "hands-on",
-        "experience",
-        "embedded",
-        "mobile",
-        "apps",
-        "webview",
-        "wkwebview",
-        "hybrid",
-        "features",
-        "yes",
-        "did",
-        "work",
-        "e.g.",
-        "performance",
-        "stability",
-        "auth",
-        "session",
-        "cookies",
-        "native"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 1,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_d47fcf956185",
-      "examples": [
-        {
-          "company": "Agoda",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "do_you_have_hands_on_penetration_testing_or": {
-      "canonical": "do_you_have_hands_on_penetration_testing_or",
-      "question": "Do you have hands-on penetration-testing or vulnerability-testing experience?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "do_you_have_hands_on_penetration_testing_or",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "hands-on",
-        "penetration-testing",
-        "vulnerability-testing",
-        "experience"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 1,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_6bfe00e22965",
-      "examples": [
-        {
-          "company": "Atari",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "do_you_have_hands_on_terraform_experience": {
-      "canonical": "do_you_have_hands_on_terraform_experience",
-      "question": "Do you have hands-on terraform experience?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "do_you_have_hands_on_terraform_experience",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "hands-on",
-        "terraform",
-        "experience"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 1,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_58980c17d4df",
-      "examples": [
-        {
-          "company": "Clutch",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "explain_your_experience_local_inference_frameworks_hardware_accelerators": {
-      "canonical": "explain_your_experience_local_inference_frameworks_hardware_accelerators",
-      "question": "Explain your experience local inference frameworks,hardware accelerators (gpu/npu),and deployment of models on edge devices?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "explain_your_experience_local_inference_frameworks_hardware_accelerators",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "explain",
-        "experience",
-        "local",
-        "inference",
-        "frameworks",
-        "hardware",
-        "accelerators",
-        "gpu",
-        "npu",
-        "deployment",
-        "models",
-        "edge",
-        "devices"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 0,
-        "optional_count": 1,
-        "company_count": 1
-      },
-      "question_id": "q_88705114e9e8",
-      "examples": [
-        {
-          "company": "Canonical",
-          "job_title": "",
-          "job_url": "",
-          "required": false
-        }
-      ]
-    },
-    "for_this_role_you_will_be_building_discord": {
-      "canonical": "for_this_role_you_will_be_building_discord",
-      "question": "For this role,you will be building discord's experimentation platform.tell us about a particularly difficult or interesting experiment that you worked on.what was difficult about it?how did you approach the problem?what did you learn?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "for_this_role_you_will_be_building_discord",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "difficult",
-        "did",
-        "building",
-        "discord",
-        "experimentation",
-        "platform.tell",
-        "particularly",
-        "interesting",
-        "experiment",
-        "worked",
-        "on.what",
-        "was",
-        "approach",
-        "problem",
-        "learn"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 1,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_b334b486bfa2",
-      "examples": [
-        {
-          "company": "Discord",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "github_gitlab_or_similar_urls": {
-      "canonical": "github_gitlab_or_similar_urls",
-      "question": "Github / gitlab or similar urls?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "github_gitlab_or_similar_urls",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "github",
-        "gitlab",
-        "similar",
-        "urls"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 0,
-        "optional_count": 1,
-        "company_count": 1
-      },
-      "question_id": "q_d373500fb102",
-      "examples": [
-        {
-          "company": "Canonical",
-          "job_title": "",
-          "job_url": "",
-          "required": false
-        }
-      ]
-    },
-    "github_kaggle": {
-      "canonical": "github_kaggle",
-      "question": "Github/kaggle?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "github_kaggle",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "github",
-        "kaggle"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 0,
-        "optional_count": 1,
-        "company_count": 1
-      },
-      "question_id": "q_36c0c2004c9f",
-      "examples": [
-        {
-          "company": "Agoda",
-          "job_title": "",
-          "job_url": "",
-          "required": false
-        }
-      ]
-    },
-    "have_you_worked_on_high_volume_high_performance": {
-      "canonical": "have_you_worked_on_high_volume_high_performance",
-      "question": "Have you worked on high-volume,high-performance systems? share an example and how you handled scaling or performance challenges?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "have_you_worked_on_high_volume_high_performance",
-      "answer_status": "unanswered",
-      "category": "behavioral",
-      "technology": null,
-      "keywords": [
-        "worked",
-        "high-volume",
-        "high-performance",
-        "systems",
-        "share",
-        "example",
-        "handled",
-        "scaling",
-        "performance",
-        "challenges"
-      ],
-      "aliases": [
-        "Have you worked on high-volume, high-performance systems? Please share an example and how you handled scaling or performance challenges."
-      ],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 1,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_0c1d785f129d",
-      "examples": [
-        {
-          "company": "Zeta Global",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "have_you_worked_on_projects_that_involved_interfacing": {
-      "canonical": "have_you_worked_on_projects_that_involved_interfacing",
-      "question": "Have you worked on projects that involved interfacing with hardware devices?describe your experiences?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "have_you_worked_on_projects_that_involved_interfacing",
-      "answer_status": "unanswered",
-      "category": "projects",
-      "technology": null,
-      "keywords": [
-        "worked",
-        "projects",
-        "involved",
-        "interfacing",
-        "hardware",
-        "devices",
-        "describe",
-        "experiences"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 0,
-        "optional_count": 1,
-        "company_count": 1
-      },
-      "question_id": "q_fc6519547efc",
-      "examples": [
-        {
-          "company": "Canonical",
-          "job_title": "",
-          "job_url": "",
-          "required": false
-        }
-      ]
-    },
-    "how_comfortable_are_you_with_system_design": {
-      "canonical": "how_comfortable_are_you_with_system_design",
-      "question": "How comfortable are you with system design?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "how_comfortable_are_you_with_system_design",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "comfortable",
-        "system",
-        "design"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 1,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_9942935bf0c7",
-      "examples": [
-        {
-          "company": "Skillz Inc.",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "how_do_you_describe_your_familiarity_with_apache": {
-      "canonical": "how_do_you_describe_your_familiarity_with_apache",
-      "question": "How do you describe your familiarity with apache spark?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "how_do_you_describe_your_familiarity_with_apache",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "describe",
-        "familiarity",
-        "apache",
-        "spark"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 1,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_9fba049373ce",
-      "examples": [
-        {
-          "company": "Agoda",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "how_do_you_rate_your_proficiency_in_sql": {
-      "canonical": "how_do_you_rate_your_proficiency_in_sql",
-      "question": "How do you rate your proficiency in sql?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "how_do_you_rate_your_proficiency_in_sql",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": "sql",
-      "keywords": [
-        "rate",
-        "proficiency",
-        "sql"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 1,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_a279961582e9",
-      "examples": [
-        {
-          "company": "Agoda",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "how_much_of_your_current_role_involves_hands": {
-      "canonical": "how_much_of_your_current_role_involves_hands",
-      "question": "How much of your current role involves hands-on coding?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "how_much_of_your_current_role_involves_hands",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "much",
-        "current",
-        "involves",
-        "hands-on",
-        "coding"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 1,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_f3d23d9123c1",
-      "examples": [
-        {
-          "company": "Zeta Global",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "if_you_have_any_gaps_in_your_employment": {
-      "canonical": "if_you_have_any_gaps_in_your_employment",
-      "question": "If you have any gaps in your employment history, state the reason for each gap:?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "if_you_have_any_gaps_in_your_employment",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "any",
-        "gaps",
-        "employment",
-        "history",
-        "state",
-        "reason",
-        "each",
-        "gap"
-      ],
-      "aliases": [
-        "If you have any gaps in your employment history, please state the reason for each gap:"
-      ],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 0,
-        "optional_count": 1,
-        "company_count": 1
-      },
-      "question_id": "q_1c0699363607",
-      "examples": [
-        {
-          "company": "Take-Two Interactive",
-          "job_title": "",
-          "job_url": "",
-          "required": false
-        }
-      ]
-    },
-    "let_us_know_your_internship_duration_approx_start": {
-      "canonical": "let_us_know_your_internship_duration_approx_start",
-      "question": "Let us know your internship duration (approx.start and end date)?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "let_us_know_your_internship_duration_approx_start",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "let",
-        "know",
-        "internship",
-        "duration",
-        "approx.start",
-        "end",
-        "date"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 1,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_ea21b980e360",
-      "examples": [
-        {
-          "company": "Agoda",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "lettre_de_motivation": {
-      "canonical": "lettre_de_motivation",
-      "question": "Lettre de motivation?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "lettre_de_motivation",
-      "answer_status": "unanswered",
-      "category": "motivation",
-      "technology": null,
-      "keywords": [
-        "lettre",
-        "motivation"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 0,
-        "optional_count": 1,
-        "company_count": 1
-      },
-      "question_id": "q_c8c6b7a9377f",
-      "examples": [
-        {
-          "company": "Tower Research Capital",
-          "job_title": "",
-          "job_url": "",
-          "required": false
-        }
-      ]
-    },
-    "link_to_design_implementation_examples": {
-      "canonical": "link_to_design_implementation_examples",
-      "question": "Link to design/implementation examples?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "link_to_design_implementation_examples",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "link",
-        "design",
-        "implementation",
-        "examples"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 1,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_3af6f8bcde18",
-      "examples": [
-        {
-          "company": "BOLD",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "match_villains_oyununu_ka_level_oynad_n": {
-      "canonical": "match_villains_oyununu_ka_level_oynad_n",
-      "question": "Match villains oyununu kaç level oynadın?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "match_villains_oyununu_ka_level_oynad_n",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "match",
-        "villains",
-        "oyununu",
-        "level",
-        "oynad"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 1,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_838e0f0e7ca8",
-      "examples": [
-        {
-          "company": "good job games",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "ma_trisez_vous_le_fran_ais_tant_l": {
-      "canonical": "ma_trisez_vous_le_fran_ais_tant_l",
-      "question": "Maîtrisez-vous le français,tant à l'oral qu'à l'écrit?| are you proficient in french,both spoken and written?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "ma_trisez_vous_le_fran_ais_tant_l",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "trisez-vous",
-        "fran",
-        "ais",
-        "tant",
-        "oral",
-        "crit",
-        "proficient",
-        "french",
-        "both",
-        "spoken",
-        "written"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 1,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_e128abdae1ab",
-      "examples": [
-        {
-          "company": "Tower Research Capital",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "outline_your_experience_configuration_management_infrastructure_as_code": {
-      "canonical": "outline_your_experience_configuration_management_infrastructure_as_code",
-      "question": "Outline your experience configuration management,infrastructure-as-code and other provisioning tools?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "outline_your_experience_configuration_management_infrastructure_as_code",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "outline",
-        "experience",
-        "configuration",
-        "management",
-        "infrastructure-as-code",
-        "other",
-        "provisioning",
-        "tools"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 1,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_6e5e93cb492f",
-      "examples": [
-        {
-          "company": "Canonical",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "outline_your_practical_experience_installing_configuring_and_operating": {
-      "canonical": "outline_your_practical_experience_installing_configuring_and_operating",
-      "question": "Outline your practical experience installing,configuring and operating mongodb?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "outline_your_practical_experience_installing_configuring_and_operating",
-      "answer_status": "unanswered",
-      "category": "technical_experience",
-      "technology": "mongodb",
-      "keywords": [
-        "outline",
-        "practical",
-        "experience",
-        "installing",
-        "configuring",
-        "operating",
-        "mongodb"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 1,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_0e104c8e3a45",
-      "examples": [
-        {
-          "company": "Canonical",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "outline_your_professional_experience_golang": {
-      "canonical": "outline_your_professional_experience_golang",
-      "question": "Outline your professional experience golang?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "outline_your_professional_experience_golang",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": "golang",
-      "keywords": [
-        "outline",
-        "professional",
-        "experience",
-        "golang"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 1,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_ed60ec0802e7",
-      "examples": [
-        {
-          "company": "Canonical",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "outline_your_thoughts_on_leadership_in_the_context": {
-      "canonical": "outline_your_thoughts_on_leadership_in_the_context",
-      "question": "Outline your thoughts on leadership in the context of software development.what helps teams align around a particular mission,approach,or practice?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "outline_your_thoughts_on_leadership_in_the_context",
-      "answer_status": "unanswered",
-      "category": "behavioral",
-      "technology": null,
-      "keywords": [
-        "outline",
-        "thoughts",
-        "leadership",
-        "context",
-        "software",
-        "development.what",
-        "helps",
-        "teams",
-        "align",
-        "around",
-        "particular",
-        "mission",
-        "approach",
-        "practice"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 1,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_023ea138cf29",
-      "examples": [
-        {
-          "company": "Canonical",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "provide_a_detailed_overview_of_your_work_with": {
-      "canonical": "provide_a_detailed_overview_of_your_work_with",
-      "question": "Provide a detailed overview of your work with ai agents and applications of llms that extend beyond standard conversational interfaces?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "provide_a_detailed_overview_of_your_work_with",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "provide",
-        "detailed",
-        "overview",
-        "work",
-        "agents",
-        "applications",
-        "llms",
-        "extend",
-        "beyond",
-        "standard",
-        "conversational",
-        "interfaces"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 1,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_c2d1941aa1a0",
-      "examples": [
-        {
-          "company": "Canonical",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "provide_the_zip_code_of_your_primary_residence": {
-      "canonical": "provide_the_zip_code_of_your_primary_residence",
-      "question": "Provide the zip code of your primary residence?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "provide_the_zip_code_of_your_primary_residence",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "provide",
-        "zip",
-        "code",
-        "primary",
-        "residence"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 1,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_da9e2e6f52be",
-      "examples": [
-        {
-          "company": "Dropbox",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "qual_a_sua_pretens_o_salarial": {
-      "canonical": "qual_a_sua_pretens_o_salarial",
-      "question": "Qual a sua pretensão salarial?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "qual_a_sua_pretens_o_salarial",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "qual",
-        "sua",
-        "pretens",
-        "salarial"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 1,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_00fa2fa9359d",
-      "examples": [
-        {
-          "company": "Wildlife Studios",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "reason_for_leaving_current_or_last_employment": {
-      "canonical": "reason_for_leaving_current_or_last_employment",
-      "question": "Reason for leaving current or last employment:?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "reason_for_leaving_current_or_last_employment",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "reason",
-        "leaving",
-        "current",
-        "last",
-        "employment"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 1,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_3c11a6956682",
-      "examples": [
-        {
-          "company": "Take-Two Interactive",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "state_any_professional_certifications_obtained": {
-      "canonical": "state_any_professional_certifications_obtained",
-      "question": "State any professional certifications obtained?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "state_any_professional_certifications_obtained",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "state",
-        "any",
-        "professional",
-        "certifications",
-        "obtained"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 0,
-        "optional_count": 1,
-        "company_count": 1
-      },
-      "question_id": "q_a3b1621ad9f2",
-      "examples": [
-        {
-          "company": "Take-Two Interactive",
-          "job_title": "",
-          "job_url": "",
-          "required": false
-        }
-      ]
-    },
-    "summarise_any_experience_you_have_in_software_build": {
-      "canonical": "summarise_any_experience_you_have_in_software_build",
-      "question": "Summarise any experience you have in software build automation and/or packaging?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "summarise_any_experience_you_have_in_software_build",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "summarise",
-        "any",
-        "experience",
-        "software",
-        "build",
-        "automation",
-        "packaging"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 0,
-        "optional_count": 1,
-        "company_count": 1
-      },
-      "question_id": "q_b3fb265e02d1",
-      "examples": [
-        {
-          "company": "Canonical",
-          "job_title": "",
-          "job_url": "",
-          "required": false
-        }
-      ]
-    },
-    "take_two_is_an_equal_opportunities_employer_and": {
-      "canonical": "take_two_is_an_equal_opportunities_employer_and",
-      "question": "Take-two is an equal opportunities employer and as such will endeavor to provide reasonable adjustments throughout the recruitment process where required.do you require any reasonable adjustments to be made to facilitate your participation in the selection process?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "take_two_is_an_equal_opportunities_employer_and",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "reasonable",
-        "adjustments",
-        "process",
-        "take-two",
-        "equal",
-        "opportunities",
-        "employer",
-        "such",
-        "endeavor",
-        "provide",
-        "throughout",
-        "recruitment",
-        "where",
-        "required.do",
-        "require",
-        "any",
-        "made",
-        "facilitate",
-        "participation",
-        "selection"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 1,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_7ef941b16330",
-      "examples": [
-        {
-          "company": "Take-Two Interactive",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "tell_us_about_a_data_engineering_project_you": {
-      "canonical": "tell_us_about_a_data_engineering_project_you",
-      "question": "Tell us about a data engineering project you led end to end within the advertising domain,or in which you partnered closely with ml engineering?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "tell_us_about_a_data_engineering_project_you",
-      "answer_status": "unanswered",
-      "category": "projects",
-      "technology": null,
-      "keywords": [
-        "engineering",
-        "end",
-        "data",
-        "project",
-        "led",
-        "within",
-        "advertising",
-        "domain",
-        "which",
-        "partnered",
-        "closely"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 1,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_5576a7ab3215",
-      "examples": [
-        {
-          "company": "Discord",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "the_role_involves_learning_and_working_in_ruby": {
-      "canonical": "the_role_involves_learning_and_working_in_ruby",
-      "question": "The role involves learning and working in ruby.is this something you'd be interested in exploring?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "the_role_involves_learning_and_working_in_ruby",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": "ruby",
-      "keywords": [
-        "involves",
-        "learning",
-        "working",
-        "ruby.is",
-        "something",
-        "interested",
-        "exploring"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 1,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_9d0ed7c7a150",
-      "examples": [
-        {
-          "company": "Zeta Global",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "this_role_calls_for_engineers_who_work_at": {
-      "canonical": "this_role_calls_for_engineers_who_work_at",
-      "question": "This role calls for engineers who work at the abstraction level - building frameworks,tooling,or reusable systems rather than solving one-off pipeline problems.describe a specific project where you built something (a library,framework,internal tool,etc.) that other engineers on your team used,and the broader problem it solved beyond the original ask?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "this_role_calls_for_engineers_who_work_at",
-      "answer_status": "unanswered",
-      "category": "projects",
-      "technology": null,
-      "keywords": [
-        "engineers",
-        "calls",
-        "who",
-        "work",
-        "abstraction",
-        "level",
-        "building",
-        "frameworks",
-        "tooling",
-        "reusable",
-        "systems",
-        "rather",
-        "than",
-        "solving",
-        "one-off",
-        "pipeline",
-        "problems.describe",
-        "specific",
-        "project",
-        "where"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 1,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_86be4638d511",
-      "examples": [
-        {
-          "company": "Discord",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "this_role_is_hybrid_and_requires_coming_into": {
-      "canonical": "this_role_is_hybrid_and_requires_coming_into",
-      "question": "This role is hybrid and requires coming into our bethesda office three days a week.is that a commute you'd be on board with?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "this_role_is_hybrid_and_requires_coming_into",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "hybrid",
-        "requires",
-        "coming",
-        "into",
-        "our",
-        "bethesda",
-        "office",
-        "three",
-        "days",
-        "week.is",
-        "commute",
-        "board"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 1,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_c25eb73d0a37",
-      "examples": [
-        {
-          "company": "ZoomInfo",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "we_recommend_practicing_around_50_medium_level_questions": {
-      "canonical": "we_recommend_practicing_around_50_medium_level_questions",
-      "question": "We recommend practicing around 50 medium‐level questions before interview 1.is this something you're planning to do,or have you done this recently?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "we_recommend_practicing_around_50_medium_level_questions",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "recommend",
-        "practicing",
-        "around",
-        "medium",
-        "level",
-        "questions",
-        "before",
-        "interview",
-        "something",
-        "planning",
-        "done",
-        "recently"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 1,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_7841c27bfb25",
-      "examples": [
-        {
-          "company": "Agoda",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "we_re_on_a_hybrid_model_3x_a": {
-      "canonical": "we_re_on_a_hybrid_model_3x_a",
-      "question": "We're on a hybrid model (3x a week),do you accept this term?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "we_re_on_a_hybrid_model_3x_a",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "hybrid",
-        "model",
-        "week",
-        "accept",
-        "term"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 1,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_3e298e1d2168",
-      "examples": [
-        {
-          "company": "Wildlife Studios",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "what_are_the_two_most_important_things_to": {
-      "canonical": "what_are_the_two_most_important_things_to",
-      "question": "What are the two most important things to get right in building platforms that scale?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "what_are_the_two_most_important_things_to",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "two",
-        "most",
-        "important",
-        "things",
-        "get",
-        "right",
-        "building",
-        "platforms",
-        "scale"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 1,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_e8918ca76146",
-      "examples": [
-        {
-          "company": "Canonical",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "what_cryptography_or_security_certification_products_have_you": {
-      "canonical": "what_cryptography_or_security_certification_products_have_you",
-      "question": "What cryptography or security certification products have you contributed to before?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "what_cryptography_or_security_certification_products_have_you",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "cryptography",
-        "security",
-        "certification",
-        "products",
-        "contributed",
-        "before"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 1,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_2e15fbea7adb",
-      "examples": [
-        {
-          "company": "Canonical",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "what_experience_do_you_have_building_or_working": {
-      "canonical": "what_experience_do_you_have_building_or_working",
-      "question": "What experience do you have building or working with web crawlers,and years have you been working with them?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "what_experience_do_you_have_building_or_working",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "working",
-        "experience",
-        "building",
-        "web",
-        "crawlers",
-        "been",
-        "them"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 1,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_e26cc33d7817",
-      "examples": [
-        {
-          "company": "ZoomInfo",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "what_experience_do_you_have_with_discovering_analysing": {
-      "canonical": "what_experience_do_you_have_with_discovering_analysing",
-      "question": "What experience do you have with discovering,analysing or responding to software vulnerabilities?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "what_experience_do_you_have_with_discovering_analysing",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "experience",
-        "discovering",
-        "analysing",
-        "responding",
-        "software",
-        "vulnerabilities"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 1,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_7bb6ec59dfce",
-      "examples": [
-        {
-          "company": "Canonical",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "what_is_your_experience_python_based_microservices_e": {
-      "canonical": "what_is_your_experience_python_based_microservices_e",
-      "question": "What is your experience python-based microservices (e.g.,fastapi)?can you explain how you've designed and deployed scalable services?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "what_is_your_experience_python_based_microservices_e",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": "python",
-      "keywords": [
-        "experience",
-        "python-based",
-        "microservices",
-        "e.g.",
-        "fastapi",
-        "explain",
-        "designed",
-        "deployed",
-        "scalable",
-        "services"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 1,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_7a22220a5da6",
-      "examples": [
-        {
-          "company": "Zeta Global",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "what_is_your_favorite_skillz_game_bonus": {
-      "canonical": "what_is_your_favorite_skillz_game_bonus",
-      "question": "What is your favorite skillz game?(bonus)?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "what_is_your_favorite_skillz_game_bonus",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "favorite",
-        "skillz",
-        "game",
-        "bonus"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 0,
-        "optional_count": 1,
-        "company_count": 1
-      },
-      "question_id": "q_2daea8cb6084",
-      "examples": [
-        {
-          "company": "Skillz Inc.",
-          "job_title": "",
-          "job_url": "",
-          "required": false
-        }
-      ]
-    },
-    "what_is_your_internship_type": {
-      "canonical": "what_is_your_internship_type",
-      "question": "What is your internship type?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "what_is_your_internship_type",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "internship",
-        "type"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 1,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_f6cb04a4b264",
-      "examples": [
-        {
-          "company": "Agoda",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "what_is_your_proudest_success_as_a_software": {
-      "canonical": "what_is_your_proudest_success_as_a_software",
-      "question": "What is your proudest success as a software architect?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "what_is_your_proudest_success_as_a_software",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "proudest",
-        "success",
-        "software",
-        "architect"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 1,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_ce988c231426",
-      "examples": [
-        {
-          "company": "Canonical",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "what_programming_languages_have_you_used_for_data": {
-      "canonical": "what_programming_languages_have_you_used_for_data",
-      "question": "What programming languages have you used for data pipelines,internal tools,or data services? give a short example?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "what_programming_languages_have_you_used_for_data",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "data",
-        "programming",
-        "languages",
-        "used",
-        "pipelines",
-        "internal",
-        "tools",
-        "services",
-        "give",
-        "short",
-        "example"
-      ],
-      "aliases": [
-        "What programming languages have you used for data pipelines, internal tools, or data services? Please give a short example."
-      ],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 1,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_6b210f9ddec8",
-      "examples": [
-        {
-          "company": "Agoda",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "when_evaluating_distributed_system_design_what_is_the": {
-      "canonical": "when_evaluating_distributed_system_design_what_is_the",
-      "question": "When evaluating distributed system design,what is the one question you instinctively ask first?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "when_evaluating_distributed_system_design_what_is_the",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "when",
-        "evaluating",
-        "distributed",
-        "system",
-        "design",
-        "one",
-        "question",
-        "instinctively",
-        "ask",
-        "first"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 1,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_6f1005a358bd",
-      "examples": [
-        {
-          "company": "Canonical",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "where_are_you_based_city_town": {
-      "canonical": "where_are_you_based_city_town",
-      "question": "Where are you based?(city/town)?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "where_are_you_based_city_town",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "where",
-        "based",
-        "city",
-        "town"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 0,
-        "optional_count": 1,
-        "company_count": 1
-      },
-      "question_id": "q_8a7687863d18",
-      "examples": [
-        {
-          "company": "FanDuel",
-          "job_title": "",
-          "job_url": "",
-          "required": false
-        }
-      ]
-    },
-    "where_do_you_hear_about_agoda_early_careers": {
-      "canonical": "where_do_you_hear_about_agoda_early_careers",
-      "question": "Where do you hear about agoda early careers?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "where_do_you_hear_about_agoda_early_careers",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "where",
-        "hear",
-        "agoda",
-        "early",
-        "careers"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 1,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_e5d307052392",
-      "examples": [
-        {
-          "company": "Agoda",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "which_areas_of_engineering_are_most_interesting_to": {
-      "canonical": "which_areas_of_engineering_are_most_interesting_to",
-      "question": "Which areas of engineering are most interesting to you?(choose up to three)?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "which_areas_of_engineering_are_most_interesting_to",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "which",
-        "areas",
-        "engineering",
-        "most",
-        "interesting",
-        "choose",
-        "three"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 1,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_174f3e0607f6",
-      "examples": [
-        {
-          "company": "Canonical",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "which_big_data_technologies_you_are_most_familiar": {
-      "canonical": "which_big_data_technologies_you_are_most_familiar",
-      "question": "Which big data technologies you are most familiar with?( list top 3)?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "which_big_data_technologies_you_are_most_familiar",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "which",
-        "big",
-        "data",
-        "technologies",
-        "most",
-        "familiar",
-        "list",
-        "top"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 1,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_9660971af4ce",
-      "examples": [
-        {
-          "company": "Agoda",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "which_companies_do_you_think_are_innovating_best": {
-      "canonical": "which_companies_do_you_think_are_innovating_best",
-      "question": "Which companies do you think are innovating best in web design and design practices?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "which_companies_do_you_think_are_innovating_best",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "design",
-        "which",
-        "companies",
-        "think",
-        "innovating",
-        "best",
-        "web",
-        "practices"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 1,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_8b26b9459c29",
-      "examples": [
-        {
-          "company": "Canonical",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "why_are_you_interested_in_joining_our_team": {
-      "canonical": "why_are_you_interested_in_joining_our_team",
-      "question": "Why are you interested in joining our team?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "why_are_you_interested_in_joining_our_team",
-      "answer_status": "unanswered",
-      "category": "motivation",
-      "technology": null,
-      "keywords": [
-        "why",
-        "interested",
-        "joining",
-        "our",
-        "team"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 1,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_0a8ea4399649",
-      "examples": [
-        {
-          "company": "Skillz Inc.",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "why_are_you_interested_in_this_opportunity": {
-      "canonical": "why_are_you_interested_in_this_opportunity",
-      "question": "Why are you interested in this opportunity?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "why_are_you_interested_in_this_opportunity",
-      "answer_status": "unanswered",
-      "category": "motivation",
-      "technology": null,
-      "keywords": [
-        "why",
-        "interested",
-        "opportunity"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 1,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_5d8ce4d9ce9e",
-      "examples": [
-        {
-          "company": "Discord",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "why_are_you_interested_in_working_at_hightouch": {
-      "canonical": "why_are_you_interested_in_working_at_hightouch",
-      "question": "Why are you interested in working at hightouch?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "why_are_you_interested_in_working_at_hightouch",
-      "answer_status": "unanswered",
-      "category": "motivation",
-      "technology": null,
-      "keywords": [
-        "why",
-        "interested",
-        "working",
-        "hightouch"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 1,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_e5d9468b147e",
-      "examples": [
-        {
-          "company": "Hightouch",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "why_did_you_decide_to_apply_for_this": {
-      "canonical": "why_did_you_decide_to_apply_for_this",
-      "question": "Why did you decide to apply for this career opportunity with digital extremes?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "why_did_you_decide_to_apply_for_this",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "why",
-        "did",
-        "decide",
-        "apply",
-        "career",
-        "opportunity",
-        "digital",
-        "extremes"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 1,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_3b0041d8456e",
-      "examples": [
-        {
-          "company": "Digital extremes",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "years_of_audio_digital_signal_processing_experience_do": {
-      "canonical": "years_of_audio_digital_signal_processing_experience_do",
-      "question": "Years of audio digital signal processing experience do you have?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "years_of_audio_digital_signal_processing_experience_do",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "audio",
-        "digital",
-        "signal",
-        "processing",
-        "experience"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 1,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_4a3c4b4ee94b",
-      "examples": [
-        {
-          "company": "PlayStation Global",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "years_of_c_and_c_experience_do_you": {
-      "canonical": "years_of_c_and_c_experience_do_you",
-      "question": "Years of c and c++ experience do you have?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "years_of_c_and_c_experience_do_you",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": "c++",
-      "keywords": [
-        "c++",
-        "experience"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 1,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_b2843e77475e",
-      "examples": [
-        {
-          "company": "PlayStation Global",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "years_of_hands_on_devops_experience_do_you": {
-      "canonical": "years_of_hands_on_devops_experience_do_you",
-      "question": "Years of hands-on devops experience do you have?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "years_of_hands_on_devops_experience_do_you",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "hands-on",
-        "devops",
-        "experience"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 1,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_7080c8e7fa09",
-      "examples": [
-        {
-          "company": "Atari",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "years_of_relevant_experience_do_you_have_in": {
-      "canonical": "years_of_relevant_experience_do_you_have_in",
-      "question": "Years of relevant experience do you have in data engineering,analytics engineering,or data analytics?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "years_of_relevant_experience_do_you_have_in",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "data",
-        "engineering",
-        "analytics",
-        "relevant",
-        "experience"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 1,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_07e2d4630f58",
-      "examples": [
-        {
-          "company": "Agoda",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "years_of_solid_experience_qa_manual_testing_with": {
-      "canonical": "years_of_solid_experience_qa_manual_testing_with",
-      "question": "Years of solid experience qa manual testing with functional,regression,integration,system,exploratory,and user-acceptance testing?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "years_of_solid_experience_qa_manual_testing_with",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "testing",
-        "solid",
-        "experience",
-        "manual",
-        "functional",
-        "regression",
-        "integration",
-        "system",
-        "exploratory",
-        "user-acceptance"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 1,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_1dd3d2a3e00e",
-      "examples": [
-        {
-          "company": "QuinStreet",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "years_of_solid_experince_in_restful_apis_using": {
-      "canonical": "years_of_solid_experince_in_restful_apis_using",
-      "question": "Years of solid experince in restful apis using tools such as postman,swagger,insomnia,or similar tools?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "years_of_solid_experince_in_restful_apis_using",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "tools",
-        "solid",
-        "experince",
-        "restful",
-        "apis",
-        "using",
-        "such",
-        "postman",
-        "swagger",
-        "insomnia",
-        "similar"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 1,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_75f021093995",
-      "examples": [
-        {
-          "company": "QuinStreet",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "precautions_for_submitting_a_resume": {
-      "canonical": "precautions_for_submitting_a_resume",
-      "question": "【 이력서 제출 시 유의 사항 / precautions for submitting a resume.】?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "precautions_for_submitting_a_resume",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "precautions",
-        "submitting",
-        "resume."
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 1,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_bd5c5c13a9b8",
-      "examples": [
-        {
-          "company": "bluehole",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "indicate_whether_you_are_a_registered_person_with": {
-      "canonical": "indicate_whether_you_are_a_registered_person_with",
-      "question": "【 장애 대상 여부를 확인해주세요.(채용에 합격하였을 경우,관련 서류를 제출해야합니다.) / indicate whether you are a registered person with disabilities.】?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "indicate_whether_you_are_a_registered_person_with",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "indicate",
-        "whether",
-        "registered",
-        "person",
-        "disabilities."
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 1,
-        "optional_count": 0,
-        "company_count": 1
-      },
-      "question_id": "q_f46cf4c73f04",
-      "examples": [
-        {
-          "company": "bluehole",
-          "job_title": "",
-          "job_url": "",
-          "required": true
-        }
-      ]
-    },
-    "portfolio_attach_file": {
-      "canonical": "portfolio_attach_file",
-      "question": "【 포트폴리오 (파일 첨부) / portfolio (attach file) 】?",
-      "answer": "",
-      "source": "career_question_bank",
-      "confidence": 0.0,
-      "semantic_key": "portfolio_attach_file",
-      "answer_status": "unanswered",
-      "category": "other",
-      "technology": null,
-      "keywords": [
-        "portfolio",
-        "attach",
-        "file"
-      ],
-      "aliases": [],
-      "question_metadata": {
-        "frequency": 1,
-        "required_count": 0,
-        "optional_count": 1,
-        "company_count": 1
-      },
-      "question_id": "q_d356da91207c",
-      "examples": [
-        {
-          "company": "bluehole",
-          "job_title": "",
-          "job_url": "",
-          "required": false
-        }
-      ]
     },
     "gdpr_toggle": {
       "canonical": "gdpr_toggle",
@@ -14931,17 +9688,6 @@
       "answer_status": "answered",
       "semantic_key": "are_you_open_to_relocating_to_melbourne_for_this_role"
     },
-    "are_you_subject_to_a_non_competition_agreement_or_other_agreement_that_would_preclude_or_restrict_your_employment_with_crunchyroll": {
-      "canonical": "are_you_subject_to_a_non_competition_agreement_or_other_agreement_that_would_preclude_or_restrict_your_employment_with_crunchyroll",
-      "question": "Are you subject to a non-competition agreement or other agreement that would preclude or restrict your employment with crunchyroll?",
-      "answer": "No",
-      "source": "user",
-      "confidence": 1.0,
-      "updated_at": "2026-08-22T19:31:58Z",
-      "metadata": {},
-      "answer_status": "answered",
-      "semantic_key": "are_you_subject_to_a_non_competition_agreement_or_other_agreement_that_would_preclude_or_restrict_your_employment_with_crunchyroll"
-    },
     "are_you_willing_to_participate_in_a_recurring_on_call_rotations": {
       "canonical": "are_you_willing_to_participate_in_a_recurring_on_call_rotations",
       "question": "Are you willing to participate in a recurring on-call rotations?",
@@ -14985,17 +9731,6 @@
       "metadata": {},
       "answer_status": "answered",
       "semantic_key": "do_you_have_5_years_experience_working_within_an_aws_or_gcp_environment"
-    },
-    "cover_letter_submit_at_the_cover_letter_part_and_if_you_have_more_documents_to_submit_submit_from_here": {
-      "canonical": "cover_letter_submit_at_the_cover_letter_part_and_if_you_have_more_documents_to_submit_submit_from_here",
-      "question": "職務経歴書はcover letterと記載のあるところから提出してください。またもし他に提出したい書類がある場合には、こちらから提出ください。 submit 職務経歴書 at the cover letter part,and if you have more documents to submit, submit from here?",
-      "answer": "Dear Hiring Team,I am writing to express my interest in this opportunity. I am a Computer Science and Engineering student at IIT Bhilai and currently work as a Software Developer, where I have gained hands-on experience building practical software systems and solving real-world engineering problems.My experience spans full-stack and backend development, APIs, databases, cloud and infrastructure tooling, and AI-powered applications. I have worked with technologies including TypeScript, Python, React, Django, FastAPI, PostgreSQL, MongoDB, Docker, and modern AI and retrieval-based systems. Through academic, professional, and personal projects, I have developed a strong interest in designing reliable systems, debugging complex problems, and turning ideas into usable software.\\n\\nBeyond development, I have built a strong foundation in data structures and algorithms and have worked on projects involving backend architecture, automation, distributed systems concepts, and AI-assisted workflows. I also value ownership, continuous learning, and the ability to work effectively across different parts of a software system.I am particularly interested in opportunities where I can work on meaningful engineering problems, contribute to a strong technical team, and continue growing as a software engineer. I would be excited to bring my technical skills, problem-solving mindset, and willingness to learn to your organization.Thank you for considering my application. I would welcome the opportunity to discuss how my background and interests could contribute to your team.Sincerely,Naman Sharma",
-      "source": "user",
-      "confidence": 1.0,
-      "updated_at": "2026-08-22T19:38:54Z",
-      "metadata": {},
-      "answer_status": "answered",
-      "semantic_key": "cover_letter_submit_at_the_cover_letter_part_and_if_you_have_more_documents_to_submit_submit_from_here"
     },
     "describe_your_experience_c_which_standard_s_are_you_familiar_with_what_are_some_features_you_use_regularly": {
       "canonical": "describe_your_experience_c_which_standard_s_are_you_familiar_with_what_are_some_features_you_use_regularly",
@@ -15090,6 +9825,70 @@
         "current lms project",
         "Describe your LMS project."
       ]
+    },
+    "rate_your_interest_in_this_role_1_5_stars": {
+      "canonical": "rate_your_interest_in_this_role_1_5_stars",
+      "question": "Rate your interest in this role (1-5 stars)",
+      "answer": "5",
+      "source": "user",
+      "confidence": 1.0,
+      "updated_at": "2026-09-12T07:40:42Z",
+      "metadata": {
+        "kind": "widget",
+        "options": [
+          "★",
+          "★",
+          "★",
+          "★",
+          "★"
+        ]
+      },
+      "answer_status": "answered",
+      "semantic_key": "rate_your_interest_in_this_role_1_5_stars"
+    },
+    "years_of_solid_experince_in_spring_boot_spring_mvc_and_hibernate": {
+      "canonical": "years_of_solid_experince_in_spring_boot_spring_mvc_and_hibernate",
+      "question": "Years of solid experince in spring boot,spring mvc,and hibernate?",
+      "answer": "0",
+      "source": "user",
+      "confidence": 1.0,
+      "updated_at": "2026-09-12T07:40:57Z",
+      "metadata": {},
+      "answer_status": "answered",
+      "semantic_key": "years_of_solid_experince_in_spring_boot_spring_mvc_and_hibernate"
+    },
+    "which_programming_languages_or_ecosystems_have_you_worked_in_professionally": {
+      "canonical": "which_programming_languages_or_ecosystems_have_you_worked_in_professionally",
+      "question": "Which programming languages or ecosystems have you worked in professionally?",
+      "answer": "MERN, Django, Fastapi, Next",
+      "source": "user",
+      "confidence": 1.0,
+      "updated_at": "2026-09-12T07:42:05Z",
+      "metadata": {},
+      "answer_status": "answered",
+      "semantic_key": "which_programming_languages_or_ecosystems_have_you_worked_in_professionally"
+    },
+    "this_role_will_sit_in_seattle_wa_or_costa_mesa_ca_are_you_able_to_work_from_one_of_these_locations": {
+      "canonical": "this_role_will_sit_in_seattle_wa_or_costa_mesa_ca_are_you_able_to_work_from_one_of_these_locations",
+      "question": "This role will sit in seattle,wa or costa mesa,ca.are you able to work from one of these locations?",
+      "answer": "No",
+      "source": "user",
+      "confidence": 1.0,
+      "updated_at": "2026-09-12T07:43:05Z",
+      "metadata": {},
+      "answer_status": "answered",
+      "semantic_key": "this_role_will_sit_in_seattle_wa_or_costa_mesa_ca_are_you_able_to_work_from_one_of_these_locations"
+    },
+    "how_do_you_pronounce_your_name_e_g_an_na_or_ah_na": {
+      "canonical": "how_do_you_pronounce_your_name_e_g_an_na_or_ah_na",
+      "question": "How do you pronounce your name?(e.g.,'an-na' or 'ah-na')?",
+      "answer": "na-ma-na",
+      "source": "user",
+      "confidence": 1.0,
+      "updated_at": "2026-09-12T07:45:48Z",
+      "metadata": {},
+      "answer_status": "answered",
+      "semantic_key": "how_do_you_pronounce_your_name_e_g_an_na_or_ah_na"
     }
   },
   "unknown_questions": {
@@ -15145,30 +9944,6 @@
         "kind": "widget",
         "reason": "The candidate's information is incomplete or incomplete, as the required fields are not provided.",
         "options": []
-      }
-    },
-    "rate_your_interest_in_this_role_1_5_stars": {
-      "canonical": "rate_your_interest_in_this_role_1_5_stars",
-      "question": "Rate your interest in this role (1-5 stars)",
-      "status": "needs_resolution",
-      "suggested_answer": "",
-      "confidence": 0.0,
-      "times_seen": 20,
-      "first_seen": "2026-08-22T05:56:30Z",
-      "last_seen": "2026-08-22T07:32:00Z",
-      "variants": [
-        "Rate your interest in this role (1-5 stars)"
-      ],
-      "metadata": {
-        "kind": "widget",
-        "reason": "The candidate's response is not provided in the candidate profile.",
-        "options": [
-          "★",
-          "★",
-          "★",
-          "★",
-          "★"
-        ]
       }
     },
     "work_mode": {
@@ -15701,6 +10476,174 @@
       "metadata": {
         "kind": "widget",
         "reason": "No factual information is provided in the candidate profile about their job search context or requirements.",
+        "options": []
+      }
+    },
+    "please_select_your_total_additional_months_of_experience": {
+      "canonical": "please_select_your_total_additional_months_of_experience",
+      "question": "Please select your total additional months of experience:",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 2,
+      "first_seen": "2026-08-30T18:54:07Z",
+      "last_seen": "2026-08-30T18:54:22Z",
+      "variants": [
+        "Please select your total additional months of experience:"
+      ],
+      "metadata": {
+        "kind": "select",
+        "reason": "Ollama could not provide a safe answer.",
+        "options": [
+          "Select an option",
+          "0 month",
+          "1 month",
+          "2 months",
+          "3 months",
+          "4 months",
+          "5 months",
+          "6 months",
+          "7 months",
+          "8 months",
+          "9 months",
+          "10 months",
+          "11 months",
+          "12 months"
+        ]
+      }
+    },
+    "precisely_is_empowering_every_employee_with_ai_to_unlock_new_ways_of_working_learning_and_innovating_this_question_is_to_help_us_understand_the_extent_of_your_knowledge_and_use_with_ai_tools_in_your_current_job_please_select_one_of_the_below_that_best_describes_you": {
+      "canonical": "precisely_is_empowering_every_employee_with_ai_to_unlock_new_ways_of_working_learning_and_innovating_this_question_is_to_help_us_understand_the_extent_of_your_knowledge_and_use_with_ai_tools_in_your_current_job_please_select_one_of_the_below_that_best_describes_you",
+      "question": "Precisely is empowering every employee with AI to unlock new ways of working, learning, and innovating. This question is to help us understand the extent of your knowledge and use with AI tools in your current job. Please select one of the below that best describes you.",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 4,
+      "first_seen": "2026-09-05T07:13:40Z",
+      "last_seen": "2026-09-05T20:09:41Z",
+      "variants": [
+        "Precisely is empowering every employee with AI to unlock new ways of working, learning, and innovating. This question is to help us understand the extent of your knowledge and use with AI tools in your current job. Please select one of the below that best describes you."
+      ],
+      "metadata": {
+        "kind": "select",
+        "reason": "Ollama could not provide a safe answer.",
+        "options": [
+          "Select an option",
+          "Extensively – I use AI tools daily to complete core parts of my work",
+          "Moderately – I occasionally use AI tools to assist with tasks or increase efficiency",
+          "Minimally – I have tried AI tools but they are not a regular part of my workflow",
+          "Not at all – I do not use AI tools in my current role"
+        ]
+      }
+    },
+    "what_is_your_level_of_proficiency_in_english": {
+      "canonical": "what_is_your_level_of_proficiency_in_english",
+      "question": "What is your level of proficiency in English?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-09-05T20:03:55Z",
+      "last_seen": "2026-09-05T20:03:55Z",
+      "variants": [
+        "What is your level of proficiency in English?"
+      ],
+      "metadata": {
+        "kind": "select",
+        "reason": "Ollama could not provide a safe answer.",
+        "options": [
+          "Select an option",
+          "None",
+          "Conversational",
+          "Professional",
+          "Native or bilingual"
+        ]
+      }
+    },
+    "phone_country_code": {
+      "canonical": "phone_country_code",
+      "question": "Phone country code",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 13,
+      "first_seen": "2026-09-06T07:01:46Z",
+      "last_seen": "2026-09-06T07:24:36Z",
+      "variants": [
+        "Phone country code"
+      ],
+      "metadata": {
+        "kind": "select",
+        "reason": "Ollama could not provide a safe answer.",
+        "options": [
+          "Andorra (+376)",
+          "United Arab Emirates (+971)",
+          "Afghanistan (+93)",
+          "Antigua & Barbuda (+1)",
+          "Anguilla (+1)",
+          "Albania (+355)",
+          "Armenia (+374)",
+          "Angola (+244)",
+          "Antarctica (+0)",
+          "Argentina (+54)",
+          "American Samoa (+1)",
+          "Austria (+43)",
+          "Australia (+61)",
+          "Aruba (+297)",
+          "Åland Islands (+358)",
+          "Azerbaijan (+994)",
+          "Bosnia & Herzegovina (+387)",
+          "Barbados (+1)",
+          "Bangladesh (+880)",
+          "Belgium (+32)",
+          "Burkina Faso (+226)",
+          "Bulgaria (+359)",
+          "Bahrain (+973)",
+          "Burundi (+257)",
+          "Benin (+229)",
+          "St. Barthélemy (+590)",
+          "Bermuda (+1)",
+          "Brunei (+673)",
+          "Bolivia (+591)",
+          "Caribbean Netherlands (+599)",
+          "Brazil (+55)",
+          "Bahamas (+1)",
+          "Bhutan (+975)",
+          "Bouvet Island (+0)",
+          "Botswana (+267)",
+          "Belarus (+375)",
+          "Belize (+501)",
+          "Canada (+1)",
+          "Cocos (Keeling) Islands (+61)",
+          "Congo - Kinshasa (+243)",
+          "Central African Republic (+236)",
+          "Congo - Brazzaville (+242)",
+          "Switzerland (+41)",
+          "Côte d’Ivoire (+225)",
+          "Cook Islands (+682)",
+          "Chile (+56)",
+          "Cameroon (+237)",
+          "China (+86)",
+          "Colombia (+57)",
+          "Costa Rica (+506)"
+        ]
+      }
+    },
+    "preferred_location": {
+      "canonical": "preferred_location",
+      "question": "Preferred Location",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-09-06T07:13:31Z",
+      "last_seen": "2026-09-06T07:13:31Z",
+      "variants": [
+        "Preferred Location"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "Ollama could not provide a safe answer.",
         "options": []
       }
     }

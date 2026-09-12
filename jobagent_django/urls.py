@@ -25,6 +25,8 @@ urlpatterns = [
     # Engine service management APIs
     path("api/boards/", include("apps.jobboards.urls")),
     path("api/knowledge/", include("apps.knowledge.urls")),
+    # Twilio WhatsApp human-in-the-loop
+    path("api/webhooks/", include("apps.notifications.urls")),
     # Jinja2-rendered UI
     path("", dashboard_views.home, name="home"),
 ]

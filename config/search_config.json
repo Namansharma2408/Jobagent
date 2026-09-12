@@ -1,19 +1,60 @@
 {
   "remote_only": true,
   "keywords": [
-    "software developer",
-    "frontend developer"
+    "fastapi developer",
+    "django developer",
+    "python backend developer",
+    "react developer",
+    "full stack developer",
+    "devops engineer",
+    "cloud engineer",
+    "software engineer python",
+    "backend engineer python",
+    "python software engineer",
+    "full stack engineer react",
+    "frontend engineer react",
+    "typescript developer",
+    "node js developer",
+    "cloud platform engineer",
+    "platform engineer aws",
+    "site reliability engineer",
+    "machine learning engineer python",
+    "data engineer python",
+    "software development engineer"
   ],
   "location": "India",
   "job_type": [
-    "Full-time",
-    "Internship"
+    "Full-time"
   ],
-  "min_salary": 0,
-  "easy_apply_only": true,
+  "min_salary": 600000,
   "allow_external_applications": false,
-  "auto_submit": false,
-  "max_applications_per_run": 1,
-  "max_pages_per_keyword": 2,
-  "max_agent_steps_per_job": 10
+  "auto_submit": true,
+  "target_confirmed_applications": 10,
+  "max_attempts_per_run": 15,
+  "easy_apply_only": false,
+  "max_jobs_per_company": 3,
+  "max_jobs_to_discover": 200,
+  "max_pages_per_keyword": 3,
+  "max_agent_steps_per_job": 20,
+  "experience_levels": [
+    "internship",
+    "entry"
+  ],
+  "date_posted": "week",
+  "workplace_types": [
+    "remote"
+  ],
+  "industries": [
+    "technology",
+    "software",
+    "internet"
+  ],
+  "confirmation_timeout_ms": 15000,
+  "transition_timeout_ms": 8000,
+  "llm_timeout_ms": 10000,
+  "max_llm_calls_per_application": 5,
+  "form_max_passes": 5,
+  "job_open_timeout_ms": 30000,
+  "dialog_open_timeout_ms": 5000,
+  "inter_job_delay_s": [2.0, 5.0]
 }

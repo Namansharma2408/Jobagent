@@ -1,185 +1,171 @@
 {% extends "dashboard/base.jinja2" %}
 {% block title %}JobAgent Dashboard{% endblock %}
 {% block content %}
-<section class="panel">
-  <div class="row">
-    <button id="tab-btn-overview" onclick="showTab('overview')">Overview</button>
-    <button id="tab-btn-run" class="secondary" onclick="showTab('run')">Run</button>
-    <button id="tab-btn-hitl" class="secondary" onclick="showTab('hitl')">Pending Questions</button>
-    <button id="tab-btn-questions" class="secondary" onclick="showTab('questions')">Question Bank</button>
-    <button id="tab-btn-applications" class="secondary" onclick="showTab('applications')">Applications</button>
-    <button id="tab-btn-outreach" class="secondary" onclick="showTab('outreach')">Outreach</button>
-    <button id="tab-btn-errors" class="secondary" onclick="showTab('errors')">Errors</button>
-    <button id="tab-btn-logs" class="secondary" onclick="showTab('logs')">Logs</button>
-    <button id="tab-btn-config" class="secondary" onclick="showTab('config')">Config</button>
+<div id="tab-overview">
+  <div class="page-head">
+    <div>
+      <div class="eyebrow">Operations</div>
+      <h1 class="page-title">Overview</h1>
+      <p class="page-subtitle">A quiet command center for applications, outreach, and agent runs.</p>
+    </div>
+    <div class="inline-actions">
+      <button class="secondary" onclick="showTab('questions')">Question bank</button>
+      <button class="primary" onclick="showTab('run')">Start a run</button>
+    </div>
   </div>
+  <section class="panel">
+    <div class="panel-head">
+      <div><h2 class="panel-title">Today</h2><p class="panel-desc">Current application activity and search context.</p></div>
+    </div>
+    <div class="stats-grid" id="summary-stats"></div>
+  </section>
+  <section class="split">
+    <section class="panel">
+      <div class="panel-head">
+        <div><h2 class="panel-title">Application activity</h2><p class="panel-desc">Last 14 days — applied, skipped, and failed.</p></div>
+      </div>
+      <div class="table-wrap"><table id="trend-table"><thead><tr><th>Date</th><th>Applied</th><th>Skipped</th><th>Failed</th></tr></thead><tbody></tbody></table></div>
+    </section>
+    <section class="panel">
+      <div class="panel-head">
+        <div><h2 class="panel-title">Outreach</h2><p class="panel-desc">People contacted through the agent.</p></div>
+        <button class="secondary" onclick="showTab('outreach')">View</button>
+      </div>
+      <div class="stack" id="outreach-stats"></div>
+    </section>
+  </section>
+</div>
 
-  <!-- ================= Overview ================= -->
-  <div id="tab-overview">
-    <div class="grid" id="summary-stats"></div>
-    <h3>Outreach</h3>
-    <div class="grid" id="outreach-stats"></div>
-    <h3>Last 14 days (applied / skipped / failed)</h3>
-    <table id="trend-table"><thead><tr><th>Date</th><th>Applied</th><th>Skipped</th><th>Failed</th></tr></thead><tbody></tbody></table>
+<!-- Run -->
+<div id="tab-run" class="hidden">
+  <div class="page-head">
+    <div><div class="eyebrow">Automation</div><h1 class="page-title">Run agent</h1><p class="page-subtitle">Choose sources and launch a controlled application run.</p></div>
   </div>
-
-  <!-- ================= Run control ================= -->
-  <div id="tab-run" class="hidden">
+  <section class="panel">
+    <div class="panel-head"><div><h2 class="panel-title">Run options</h2><p class="panel-desc">These settings are sent directly to the agent runner.</p></div><span class="badge" id="run-state">Idle</span></div>
+    <div class="section-title">Sources</div>
     <div class="row">
       <label><input type="checkbox" id="run-linkedin" checked> linkedin</label>
       <label><input type="checkbox" id="run-glassdoor"> glassdoor</label>
       <label><input type="checkbox" id="run-indeed"> indeed</label>
       <label><input type="checkbox" id="run-wellfound"> wellfound</label>
       <label><input type="checkbox" id="run-career-pages"> career pages</label>
+    </div>
+    <div class="section-title">Automation</div>
+    <div class="row">
       <label><input type="checkbox" id="run-outreach"> outreach</label>
       <label><input type="checkbox" id="run-headless"> headless</label>
       <label><input type="checkbox" id="run-auto-submit" checked> auto-submit</label>
     </div>
-    <div class="row">
-      <button id="btn-start" onclick="startRun()">Start</button>
-      <button id="btn-stop" class="danger" onclick="stopRun()">Stop</button>
-      <span class="muted" id="run-state"></span>
+    <div class="inline-actions" style="margin-top:4px">
+      <button class="primary" id="btn-start" onclick="startRun()">Start run</button>
+      <button class="danger" id="btn-stop" onclick="stopRun()">Stop</button>
     </div>
+  </section>
+  <section class="panel">
+    <div class="panel-head"><div><h2 class="panel-title">Live console</h2><p class="panel-desc">Tail of the current run log.</p></div></div>
     <pre class="log" id="run-log">No active run.</pre>
-  </div>
+  </section>
+</div>
 
-  <!-- ================= HITL pending questions ================= -->
-  <div id="tab-hitl" class="hidden">
-    <div class="row">
-      <span class="muted" id="hitl-meta"></span>
-      <button class="secondary" onclick="loadPending()">Refresh</button>
-      <span class="muted" id="index-status"></span>
-    </div>
-    <table id="pending-table"><thead><tr><th>Question</th><th>Kind</th><th>Asked</th><th>Suggested</th><th></th></tr></thead><tbody></tbody></table>
-    <div id="answer-form" class="hidden">
-      <h3>Answer: <span id="answer-question-label" class="muted"></span></h3>
+<!-- HITL -->
+<div id="tab-hitl" class="hidden">
+  <div class="page-head"><div><div class="eyebrow">Knowledge</div><h1 class="page-title">Pending questions</h1><p class="page-subtitle">Resolve uncertain form questions so future runs can answer them automatically.</p></div></div>
+  <section class="panel">
+    <div class="subbar"><div><strong id="hitl-meta">0 pending</strong><div class="muted" id="index-status" style="font-size:11px"></div></div><button class="secondary" onclick="loadPending()">Refresh</button></div>
+    <div class="table-wrap"><table id="pending-table"><thead><tr><th>Question</th><th>Kind</th><th>Asked</th><th>Suggested</th><th></th></tr></thead><tbody></tbody></table></div>
+    <div id="answer-form" class="hidden" style="margin-top:16px">
+      <div class="callout"><strong>Answer question</strong><div id="answer-question-label" class="muted" style="margin-top:3px"></div></div>
       <input type="hidden" id="answer-key">
-      <div class="row"><textarea id="answer-text" placeholder="Your answer"></textarea></div>
-      <div class="row">
-        <button onclick="submitAnswer()">Save answer</button>
-        <button class="secondary" onclick="closeAnswerForm()">Cancel</button>
-      </div>
+      <div class="field" style="margin-top:10px"><label>Your answer</label><textarea id="answer-text" placeholder="Enter the answer the agent should reuse"></textarea></div>
+      <div class="inline-actions" style="margin-top:10px"><button class="primary" onclick="submitAnswer()">Save answer</button><button class="secondary" onclick="closeAnswerForm()">Cancel</button></div>
     </div>
-  </div>
+  </section>
+</div>
 
-  <!-- ================= Question bank ================= -->
-  <div id="tab-questions" class="hidden">
-    <div class="row">
-      <input id="q-search" placeholder="Search…" oninput="loadQuestionsDebounced()">
-      <select id="q-status" onchange="loadQuestions()">
-        <option value="">any status</option>
-        <option value="answered">answered</option>
-        <option value="unanswered">unanswered</option>
-      </select>
+<!-- Questions -->
+<div id="tab-questions" class="hidden">
+  <div class="page-head"><div><div class="eyebrow">Knowledge</div><h1 class="page-title">Question bank</h1><p class="page-subtitle">Canonical questions, aliases, answers, and semantic metadata.</p></div><button class="primary" onclick="openQuestionForm()">New question</button></div>
+  <section class="panel">
+    <div class="toolbar">
+      <input id="q-search" placeholder="Search questions…" oninput="loadQuestionsDebounced()">
+      <select id="q-status" onchange="loadQuestions()"><option value="">any status</option><option value="answered">answered</option><option value="unanswered">unanswered</option></select>
       <select id="q-category" onchange="loadQuestions()"><option value="">any category</option></select>
-      <select id="q-sort" onchange="loadQuestions()">
-        <option value="frequency">frequency</option>
-        <option value="recent">recent</option>
-        <option value="alpha">alpha</option>
-      </select>
-      <button class="secondary" onclick="openQuestionForm()">New question</button>
+      <select id="q-sort" onchange="loadQuestions()"><option value="frequency">frequency</option><option value="recent">recent</option><option value="alpha">alpha</option></select>
     </div>
-    <table id="questions-table"><thead><tr><th>Key</th><th>Question</th><th>Status</th><th>Freq</th><th></th></tr></thead><tbody></tbody></table>
-    <div id="question-form" class="hidden">
-      <h3 id="question-form-title">New question</h3>
+    <div class="table-wrap"><table id="questions-table"><thead><tr><th>Key</th><th>Question</th><th>Status</th><th>Freq</th><th></th></tr></thead><tbody></tbody></table></div>
+    <div id="question-form" class="hidden" style="margin-top:16px">
+      <div class="subbar"><strong id="question-form-title">New question</strong></div>
       <input type="hidden" id="qf-id">
-      <div class="row"><input id="qf-key" placeholder="semantic_key" style="min-width:260px"></div>
-      <div class="row"><input id="qf-question" placeholder="Question text" style="min-width:420px"></div>
-      <div class="row"><input id="qf-answer" placeholder="Answer" style="min-width:420px"></div>
-      <div class="row">
-        <input id="qf-category" placeholder="category">
-        <input id="qf-technology" placeholder="technology">
+      <div class="form-grid">
+        <div class="field"><label>Semantic key</label><input id="qf-key" placeholder="semantic_key"></div>
+        <div class="field"><label>Category</label><input id="qf-category" placeholder="category"></div>
+        <div class="field" style="grid-column:1/-1"><label>Question</label><input id="qf-question" placeholder="Question text"></div>
+        <div class="field" style="grid-column:1/-1"><label>Answer</label><input id="qf-answer" placeholder="Answer"></div>
+        <div class="field"><label>Technology</label><input id="qf-technology" placeholder="technology"></div>
+        <div class="field"><label>Aliases</label><input id="qf-aliases" placeholder="aliases, comma separated"></div>
+        <div class="field"><label>Keywords</label><input id="qf-keywords" placeholder="keywords, comma separated"></div>
       </div>
-      <div class="row"><input id="qf-aliases" placeholder="aliases, comma separated" style="min-width:420px"></div>
-      <div class="row"><input id="qf-keywords" placeholder="keywords, comma separated" style="min-width:420px"></div>
-      <div class="row">
-        <button onclick="saveQuestion()">Save</button>
-        <button class="secondary" onclick="closeQuestionForm()">Cancel</button>
-      </div>
+      <div class="inline-actions" style="margin-top:12px"><button class="primary" onclick="saveQuestion()">Save</button><button class="secondary" onclick="closeQuestionForm()">Cancel</button></div>
     </div>
-  </div>
+  </section>
+</div>
 
-  <!-- ================= Applications ================= -->
-  <div id="tab-applications" class="hidden">
-    <div class="row">
-      <input id="app-q" placeholder="Search title / company / note" oninput="loadApplicationsDebounced()">
-      <select id="app-status" onchange="loadApplications()">
-        <option value="">any status</option>
-        <option value="applied">applied</option>
-        <option value="skipped">skipped</option>
-        <option value="failed">failed</option>
-      </select>
-    </div>
-    <table id="apps-table"><thead><tr><th>Date</th><th>Title</th><th>Company</th><th>Status</th><th>Note</th></tr></thead><tbody></tbody></table>
-  </div>
+<!-- Applications -->
+<div id="tab-applications" class="hidden">
+  <div class="page-head"><div><div class="eyebrow">Workspace</div><h1 class="page-title">Applications</h1><p class="page-subtitle">Search and review the jobs processed by the agent.</p></div></div>
+  <section class="panel">
+    <div class="toolbar"><input id="app-q" placeholder="Search title, company, note…" oninput="loadApplicationsDebounced()"><select id="app-status" onchange="loadApplications()"><option value="">any status</option><option value="applied">applied</option><option value="skipped">skipped</option><option value="failed">failed</option></select></div>
+    <div class="table-wrap"><table id="apps-table"><thead><tr><th>Date</th><th>Title</th><th>Company</th><th>Status</th><th>Note</th></tr></thead><tbody></tbody></table></div>
+  </section>
+</div>
 
-  <!-- ================= Outreach ================= -->
-  <div id="tab-outreach" class="hidden">
-    <div class="grid" id="outreach-summary-stats"></div>
-    <h3>Top companies</h3>
-    <table id="top-companies"><thead><tr><th>Company</th><th>Contacted</th></tr></thead><tbody></tbody></table>
-    <h3>Contacts</h3>
-    <div class="row">
-      <input id="o-q" placeholder="Search name / company" oninput="loadContactsDebounced()">
-      <select id="o-status" onchange="loadContacts()">
-        <option value="">any status</option>
-        <option value="sent_note">sent_note</option>
-        <option value="sent_message">sent_message</option>
-        <option value="pending">pending</option>
-      </select>
-    </div>
-    <table id="contacts-table"><thead><tr><th>Date</th><th>Name</th><th>Company</th><th>Status</th></tr></thead><tbody></tbody></table>
-  </div>
+<!-- Outreach -->
+<div id="tab-outreach" class="hidden">
+  <div class="page-head"><div><div class="eyebrow">Workspace</div><h1 class="page-title">Outreach</h1><p class="page-subtitle">Track contacts and the companies receiving outreach.</p></div></div>
+  <section class="panel"><div class="stats-grid" id="outreach-summary-stats"></div></section>
+  <section class="split">
+    <div class="panel"><div class="panel-head"><div><h2 class="panel-title">Top companies</h2></div></div><div class="table-wrap"><table id="top-companies"><thead><tr><th>Company</th><th>Contacted</th></tr></thead><tbody></tbody></table></div></div>
+    <div class="panel"><div class="panel-head"><div><h2 class="panel-title">Filter contacts</h2></div></div><div class="field"><label>Search</label><input id="o-q" placeholder="Name or company" oninput="loadContactsDebounced()"></div><div class="field" style="margin-top:10px"><label>Status</label><select id="o-status" onchange="loadContacts()"><option value="">any status</option><option value="sent_note">sent_note</option><option value="sent_message">sent_message</option><option value="pending">pending</option></select></div></div>
+  </section>
+  <section class="panel"><div class="panel-head"><div><h2 class="panel-title">Contacts</h2></div></div><div class="table-wrap"><table id="contacts-table"><thead><tr><th>Date</th><th>Name</th><th>Company</th><th>Status</th></tr></thead><tbody></tbody></table></div></section>
+</div>
 
-  <!-- ================= Errors ================= -->
-  <div id="tab-errors" class="hidden">
-    <div class="row"><span class="muted" id="errors-severity"></span>
-      <button class="secondary" onclick="loadErrors()">Refresh</button></div>
-    <table id="errors-table"><thead><tr><th>Date</th><th>Company</th><th>Title</th><th>Severity</th><th>Note</th><th>Suggestion</th></tr></thead><tbody></tbody></table>
-  </div>
+<!-- Errors -->
+<div id="tab-errors" class="hidden">
+  <div class="page-head"><div><div class="eyebrow">System</div><h1 class="page-title">Errors & issues</h1><p class="page-subtitle">Failures, warnings, and the agent's suggested fixes.</p></div><button class="secondary" onclick="loadErrors()">Refresh</button></div>
+  <section class="panel"><div class="subbar"><span class="muted" id="errors-severity">none</span></div><div class="table-wrap"><table id="errors-table"><thead><tr><th>Date</th><th>Company</th><th>Title</th><th>Severity</th><th>Note</th><th>Suggestion</th></tr></thead><tbody></tbody></table></div></section>
+</div>
 
-  <!-- ================= Logs ================= -->
-  <div id="tab-logs" class="hidden">
-    <div class="row">
-      <select id="log-select" onchange="tailSelectedLog()"><option value="">(latest)</option></select>
-      <button class="secondary" onclick="refreshLogs()">Refresh</button>
-    </div>
-    <pre class="log" id="log-view">Select a log file.</pre>
-  </div>
+<!-- Logs -->
+<div id="tab-logs" class="hidden">
+  <div class="page-head"><div><div class="eyebrow">System</div><h1 class="page-title">Logs</h1><p class="page-subtitle">Inspect recent runs and trace failures without leaving the workspace.</p></div></div>
+  <section class="panel"><div class="toolbar"><select id="log-select" onchange="tailSelectedLog()"><option value="">(latest)</option></select><button class="secondary" onclick="refreshLogs()">Refresh</button></div><pre class="log" id="log-view">Select a log file.</pre></section>
+</div>
 
-  <!-- ================= Config ================= -->
-  <div id="tab-config" class="hidden">
-    <h3>Search config</h3>
-    <div class="row"><input id="cfg-keywords" placeholder="keywords, comma separated" style="min-width:420px"></div>
-    <div class="row">
-      <input id="cfg-location" placeholder="location">
-      <label><input type="checkbox" id="cfg-easy-apply"> easy apply only</label>
-      <label><input type="checkbox" id="cfg-auto-submit"> auto submit</label>
+<!-- Config -->
+<div id="tab-config" class="hidden">
+  <div class="page-head"><div><div class="eyebrow">System</div><h1 class="page-title">Configuration</h1><p class="page-subtitle">Search defaults, career pages, and the persistent knowledge base.</p></div></div>
+  <section class="panel">
+    <div class="panel-head"><div><h2 class="panel-title">Search config</h2><p class="panel-desc">Defaults used when the agent starts a run.</p></div></div>
+    <div class="form-grid">
+      <div class="field" style="grid-column:1/-1"><label>Keywords</label><input id="cfg-keywords" placeholder="keywords, comma separated"></div>
+      <div class="field"><label>Location</label><input id="cfg-location" placeholder="location"></div>
+      <div class="field"><label>Options</label><div class="row" style="margin-top:4px"><label><input type="checkbox" id="cfg-easy-apply"> easy apply only</label><label><input type="checkbox" id="cfg-auto-submit"> auto submit</label></div></div>
     </div>
-    <div class="row">
-      <button onclick="saveSearchConfig()">Save search config</button>
-      <span class="muted" id="cfg-msg"></span>
-    </div>
-    <h3>Career pages</h3>
-    <table id="career-table"><thead><tr><th>URL</th><th>Comment</th><th></th></tr></thead><tbody></tbody></table>
-    <div class="row">
-      <input id="cp-url" placeholder="https://… careers URL" style="min-width:340px">
-      <input id="cp-comment" placeholder="comment (optional)">
-      <button onclick="addCareerPage()">Add</button>
-    </div>
-    <h3>Knowledge base</h3>
-    <div class="row">
-      <input id="kb-q" placeholder="Search knowledge answers" oninput="loadKnowledgeDebounced()">
-    </div>
-    <table id="knowledge-table"><thead><tr><th>Key</th><th>Question</th><th>Answer</th><th>Status</th><th></th></tr></thead><tbody></tbody></table>
-  </div>
-</section>
+    <div class="inline-actions" style="margin-top:12px"><button class="primary" onclick="saveSearchConfig()">Save search config</button><span class="muted" id="cfg-msg"></span></div>
+  </section>
+  <section class="panel"><div class="panel-head"><div><h2 class="panel-title">Career pages</h2></div></div><div class="table-wrap"><table id="career-table"><thead><tr><th>URL</th><th>Comment</th><th></th></tr></thead><tbody></tbody></table></div><div class="row" style="margin-top:12px"><input id="cp-url" placeholder="https://… careers URL" style="flex:1"><input id="cp-comment" placeholder="comment (optional)" style="flex:1"><button class="primary" onclick="addCareerPage()">Add</button></div></section>
+  <section class="panel"><div class="panel-head"><div><h2 class="panel-title">Knowledge base</h2><p class="panel-desc">Persistent answers available to future runs.</p></div></div><div class="toolbar"><input id="kb-q" placeholder="Search knowledge answers…" oninput="loadKnowledgeDebounced()"></div><div class="table-wrap"><table id="knowledge-table"><thead><tr><th>Key</th><th>Question</th><th>Answer</th><th>Status</th><th></th></tr></thead><tbody></tbody></table></div></section>
+</div>
 {% endblock %}
-
 {% block scripts %}
 <script>
 const TABS = ["overview", "run", "hitl", "questions", "applications", "outreach", "errors", "logs", "config"];
 function showTab(name) {
+  const labels = {overview:"Overview",run:"Run",hitl:"Pending Questions",questions:"Question Bank",applications:"Applications",outreach:"Outreach",errors:"Errors",logs:"Logs",config:"Config"};
+  const bc = document.getElementById("breadcrumb-current");
+  if (bc) bc.textContent = labels[name] || name;
   for (const tab of TABS) {
     document.getElementById(`tab-${tab}`).classList.toggle("hidden", tab !== name);
     document.getElementById(`tab-btn-${tab}`).className = tab === name ? "" : "secondary";
@@ -264,6 +250,8 @@ async function loadPending() {
     ]);
     document.getElementById("hitl-meta").textContent =
       `${pendingData.count} pending`;
+    const hitlBadge = document.getElementById("nav-badge-hitl");
+    if (hitlBadge) hitlBadge.textContent = pendingData.count;
     document.getElementById("index-status").textContent = indexData.index_exists
       ? (indexData.index_stale ? "semantic index stale — rebuild suggested"
                                : "semantic index up to date")
@@ -443,6 +431,8 @@ async function loadErrors() {
     const data = await api("/api/errors");
     document.getElementById("errors-severity").textContent =
       Object.entries(data.severity_counts).map(([k, v]) => `${k}: ${v}`).join(" · ") || "none";
+    const errBadge = document.getElementById("nav-badge-errors");
+    if (errBadge) errBadge.textContent = data.count || 0;
     document.querySelector("#errors-table tbody").innerHTML = data.errors.map(err => `
       <tr>
         <td class="muted">${esc(err.timestamp)}</td>

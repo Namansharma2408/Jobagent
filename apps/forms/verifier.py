@@ -35,6 +35,32 @@ class FormVerifier:
         page,
         field: FormField,
         expected: str,
+        timing_ctx=None,
+    ) -> bool:
+
+        ctx = timing_ctx
+        stage = None
+        if ctx is not None:
+            try:
+                stage = ctx.stage("verifier.verify")
+                stage.__enter__()
+            except Exception:
+                stage = None
+        try:
+            return self._verify_inner(page, field, expected, ctx)
+        finally:
+            if stage is not None:
+                try:
+                    stage.__exit__(None, None, None)
+                except Exception:
+                    pass
+
+    def _verify_inner(
+        self,
+        page,
+        field: FormField,
+        expected: str,
+        timing_ctx=None,
     ) -> bool:
 
         locator = self._locator(
@@ -319,6 +345,7 @@ class FormVerifier:
         self,
         page,
         fields: list[FormField],
+        timing_ctx=None,
     ) -> tuple[bool, list[str]]:
         missing: list[str] = []
 
@@ -343,6 +370,7 @@ class FormVerifier:
                         page,
                         field,
                         field.value,
+                        timing_ctx=timing_ctx,
                     ):
                         if not locator.is_checked():
                             missing.append(
@@ -362,6 +390,7 @@ class FormVerifier:
                         page,
                         field,
                         field.value,
+                        timing_ctx=timing_ctx,
                     ):
                         missing.append(
                             field.question

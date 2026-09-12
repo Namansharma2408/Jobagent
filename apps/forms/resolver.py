@@ -12,6 +12,42 @@ from apps.knowledge.store import KnowledgeStore
 from .validator import FormValidator
 from pathlib import Path
 
+try:
+    from apps.applications.timing import (
+        TimingContext,
+        create_timing_context,
+    )
+except Exception:  # pragma: no cover - timing is observability only
+    TimingContext = Any  # type: ignore[assignment,misc]
+    create_timing_context = lambda **kwargs: None  # type: ignore[assignment]
+
+# Precompiled alias patterns: avoids re.compile via re.search on every
+# field x alias comparison in deterministic_answer hot path.
+_ALIAS_PATTERNS: dict[str, re.Pattern[str]] = {}
+
+
+def _alias_pattern(alias: str) -> re.Pattern[str]:
+    pattern = _ALIAS_PATTERNS.get(alias)
+    if pattern is None:
+        pattern = re.compile(
+            rf"(?<![a-z0-9]){re.escape(alias)}(?![a-z0-9])"
+        )
+        _ALIAS_PATTERNS[alias] = pattern
+    return pattern
+
+
+# Kinds with a direct profile mapping: resolved without scanning the
+# full generic alias table when the kind alone determines the answer.
+_DIRECT_KIND_KEYS: dict[str, str] = {}
+
+
+class _null_stage:
+    def __enter__(self) -> None:
+        return None
+
+    def __exit__(self, *args: Any) -> None:
+        return None
+
 
 ALIASES: dict[str, tuple[str, ...]] = {
 
@@ -951,12 +987,7 @@ def _matches(
     alias: str,
 ) -> bool:
 
-    return re.search(
-        rf"(?<![a-z0-9])"
-        rf"{re.escape(alias)}"
-        rf"(?![a-z0-9])",
-        text,
-    ) is not None
+    return _alias_pattern(alias).search(text) is not None
 
 
 def _profile_value(
@@ -995,6 +1026,28 @@ def _profile_value(
     ).strip()
 
     return result or None
+
+
+def _yes_no(
+    value: str | None,
+) -> str | None:
+    """Map configured booleans to yes/no answers.
+
+    Profile booleans surface as "True"/"False" strings. LinkedIn
+    yes/no controls (radios/selects/checkboxes/text) expect literal
+    yes/no — answering "False" would fail option matching and push a
+    perfectly answerable question into the unknown bucket.
+    Only exact boolean spellings are mapped; numeric strings such as
+    "0" (notice period) or "0.0" (salary) pass through untouched.
+    """
+    if value is None:
+        return None
+    normed = normalize(value)
+    if normed == "true":
+        return "yes"
+    if normed == "false":
+        return "no"
+    return None
 
 
 def _canonical(
@@ -1069,6 +1122,7 @@ def _default_answer(
 def deterministic_answer(
     field: FormField,
     profile: dict[str, Any],
+    timing_ctx: TimingContext | None = None,
 ) -> str | None:
     """
     Resolve only from trusted deterministic profile data.
@@ -1076,9 +1130,38 @@ def deterministic_answer(
     Never invent an answer.
     """
 
+    ctx = timing_ctx or create_timing_context()
+    stage = ctx.stage("resolver.deterministic") if ctx is not None else None
+    if stage is None:
+        return _deterministic_inner(field, profile)
+    with stage:
+        result = _deterministic_inner(field, profile)
+        ctx.count(
+            "resolver.deterministic_hit" if result else "resolver.deterministic_miss"
+        )
+        return result
+
+
+def _deterministic_inner(
+    field: FormField,
+    profile: dict[str, Any],
+) -> str | None:
+
     text = normalize(
         f"{field.question} {field.context}"
     )
+
+    # Container-text bleed guard: the scanner occasionally surfaces a
+    # descriptive blob (e.g. job-description prose picked up as a
+    # question). Real application questions are short and (almost
+    # always) interrogative. Refusing to alias-match blobs prevents
+    # incidental word hits ("GPA" -> cgpa) from becoming answers.
+    # Curated knowledge answers are unaffected (separate lookup).
+    if (
+        len(field.question or "") > 150
+        and "?" not in f"{field.question} {field.context}"
+    ):
+        return None
 
     first = _profile_value(
         "first_name",
@@ -1436,6 +1519,114 @@ def deterministic_answer(
             )
 
     # ================================================================
+    # SKILL-SPECIFIC EXPERIENCE YEARS
+    # ================================================================
+    # Matches questions like:
+    # "How many years of experience do you have with Python?"
+    # "Years of work experience with React?"
+    # "How many years of Python experience?"
+    #
+    # Narrative TEXTAREA questions ("Describe your experience with
+    # AWS") must NOT match here: injecting a bare number as a
+    # description is fabricated content, not a resolved answer.
+
+    skill_exp = profile.get("skill_experience_years", {})
+    if isinstance(skill_exp, dict) and skill_exp:
+        # Check if question asks about years of experience with a specific skill
+        import re
+        # Pattern: "years.*experience.*with <skill>" or "experience.*with <skill>" or "<skill>.*experience"
+        quantity_shaped = any(
+            term in text
+            for term in ("year", "how many", "number of", "how much")
+        )
+        for skill, years in skill_exp.items():
+            if not skill or not years:
+                continue
+            skill_lower = skill.lower()
+            # Match skill name in question context
+            if skill_lower in text:
+                if field.kind == FieldKind.TEXTAREA and not quantity_shaped:
+                    continue
+                # Additional check: question should be about years/experience
+                if any(term in text for term in ("year", "experience", "exp")):
+                    print(f"[resolver] skill experience match: {skill} -> {years} years")
+                    return str(years)
+
+    # ================================================================
+    # WORK AUTHORIZATION (explicit yes/no from configured booleans)
+    #
+    # The profile stores this as `work_authorized` (bool), while the
+    # alias table is keyed `work_authorization` — without this block
+    # every authorization question falls through to the LLM fallback
+    # despite the answer being configured.
+    # ================================================================
+
+    if any(
+        _matches(
+            text,
+            alias,
+        )
+        for alias in ALIASES.get(
+            "work_authorization",
+            (),
+        )
+    ):
+
+        for key in (
+            "work_authorized",
+            "work_authorization",
+            "authorized_to_work",
+        ):
+            authorized = _profile_value(
+                key,
+                profile,
+            )
+
+            if authorized is None:
+                continue
+
+            mapped = _yes_no(authorized)
+
+            return mapped if mapped is not None else authorized
+
+    # ================================================================
+    # SPONSORSHIP (explicit yes/no from configured booleans)
+    #
+    # Falls back to application_preferences.requires_sponsorship.
+    # ================================================================
+
+    if any(
+        _matches(
+            text,
+            alias,
+        )
+        for alias in ALIASES.get(
+            "sponsorship_required",
+            (),
+        )
+    ):
+
+        sponsorship = _profile_value(
+            "sponsorship_required",
+            profile,
+        )
+
+        if sponsorship is None:
+            preferences = profile.get(
+                "application_preferences",
+                {},
+            )
+            if isinstance(preferences, dict):
+                nested = preferences.get("requires_sponsorship")
+                if nested is not None:
+                    sponsorship = str(nested).strip() or None
+
+        if sponsorship is not None:
+            mapped = _yes_no(sponsorship)
+
+            return mapped if mapped is not None else sponsorship
+
+    # ================================================================
     # GENERIC PROFILE ALIASES
     # ================================================================
 
@@ -1447,6 +1638,7 @@ def deterministic_answer(
         "last_name",
         "name",
         "resume_path",
+        "language",  # too broad, matches "Language" in "Programming Language"
     }
 
     for key, aliases in ALIASES.items():
@@ -1468,6 +1660,13 @@ def deterministic_answer(
             )
 
             if value is not None:
+                # Configured booleans ("True"/"False") are yes/no
+                # answers, never literal option text.
+                mapped = _yes_no(value)
+
+                if mapped is not None:
+                    return mapped
+
                 return value
 
     # ================================================================
@@ -1564,17 +1763,22 @@ class FormResolver:
     def deterministic(
         self,
         field: FormField,
+        timing_ctx: TimingContext | None = None,
     ) -> str | None:
 
         return deterministic_answer(
             field,
             self.profile,
+            timing_ctx,
         )
 
     def resolve(
         self,
         field: FormField,
+        timing_ctx: TimingContext | None = None,
     ) -> Resolution:
+
+        ctx = timing_ctx or create_timing_context()
 
         # ============================================================
         # 1. FILES
@@ -1595,6 +1799,8 @@ class FormResolver:
                 ).expanduser()
 
                 if path.is_file():
+                    if ctx is not None:
+                        ctx.count("resolver.file_hit")
                     return Resolution(
                         answer=str(
                             path.resolve()
@@ -1604,12 +1810,37 @@ class FormResolver:
                         reason="valid resume path from profile",
                     )
 
+            if ctx is not None:
+                ctx.count("resolver.file_miss")
             return Resolution(
                 answer=None,
                 source=ResolutionSource.NONE,
                 confidence=0.0,
                 reason="no valid file path available",
             )
+
+        # ============================================================
+        # 1b. DETERMINISTIC FAST PATH (contact kinds)
+        #
+        # Phone/email have a direct profile mapping. Try them before
+        # the knowledge file lookups so the common case skips IO.
+        # Knowledge still wins for other kinds (order preserved).
+        # ============================================================
+
+        if field.kind in {FieldKind.PHONE, FieldKind.EMAIL}:
+            with ctx.stage("resolver.fast_path") if ctx is not None else _null_stage():
+                fast = _deterministic_inner(field, self.profile)
+            if fast is not None:
+                valid, _ = self.validator.validate(field, fast)
+                if valid:
+                    if ctx is not None:
+                        ctx.count("resolver.fast_path_hit")
+                    return Resolution(
+                        answer=fast,
+                        source=ResolutionSource.PROFILE,
+                        confidence=1.0,
+                        reason="deterministic fast path",
+                    )
 
         # ============================================================
         # 2. TRUSTED KNOWLEDGE
@@ -1628,9 +1859,15 @@ class FormResolver:
         # ------------------------------------------------------------
 
         try:
-            known = self.knowledge.get_answer(
-                field.question
-            )
+            if ctx is not None:
+                with ctx.stage("resolver.knowledge_lookup"):
+                    known = self.knowledge.get_answer(
+                        field.question
+                    )
+            else:
+                known = self.knowledge.get_answer(
+                    field.question
+                )
         except Exception as exc:
             print(
                 "[resolver] exact knowledge lookup failed: "
@@ -1779,9 +2016,15 @@ class FormResolver:
                 )
 
                 try:
-                    known = self.knowledge.get_answer(
-                        alias
-                    )
+                    if ctx is not None:
+                        with ctx.stage("resolver.knowledge_alias_lookup"):
+                            known = self.knowledge.get_answer(
+                                alias
+                            )
+                    else:
+                        known = self.knowledge.get_answer(
+                            alias
+                        )
                 except Exception as exc:
                     print(
                         "[resolver] alias knowledge lookup failed: "
@@ -1809,6 +2052,8 @@ class FormResolver:
                         "[resolver] using knowledge answer"
                     )
 
+                    if ctx is not None:
+                        ctx.count("resolver.knowledge_hit")
                     return Resolution(
                         answer=known,
                         source=ResolutionSource.KNOWLEDGE,
@@ -1827,7 +2072,8 @@ class FormResolver:
 
         deterministic = (
             self.deterministic(
-                field
+                field,
+                ctx,
             )
         )
 
@@ -1841,6 +2087,8 @@ class FormResolver:
             )
 
             if valid:
+                if ctx is not None:
+                    ctx.count("resolver.deterministic_resolve_hit")
                 return Resolution(
                     answer=deterministic,
                     source=ResolutionSource.PROFILE,

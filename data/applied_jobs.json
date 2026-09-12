@@ -538,5 +538,115 @@
     "application_type": "wellfound",
     "application_url": "https://wellfound.com/jobs/3807696-senior-software-developer",
     "timestamp": "2026-08-21T19:33:29.814548+00:00"
+  },
+  {
+    "job_id": "4447126523",
+    "title": "Walk In || PYTHON Developer",
+    "company": "",
+    "status": "needs_review",
+    "note": "Review was clicked, but the final submission state could not be verified.",
+    "application_type": "linkedin",
+    "application_url": "https://www.linkedin.com/jobs/view/4447126523/?companyName=Tata+Consultancy+Services&trackingId=id7vKbsFR9ieWmlcckMF0Q%3D%3D&applicantTrackingSystemName=LinkedIn",
+    "timestamp": "2026-08-30T18:52:11.766234+00:00"
+  },
+  {
+    "job_id": "4457792098",
+    "title": "Full Stack Engineer",
+    "company": "",
+    "status": "applied",
+    "note": "Application submitted successfully.",
+    "application_type": "linkedin",
+    "application_url": "https://www.linkedin.com/jobs/view/4457792098/",
+    "timestamp": "2026-08-30T20:19:45.406469+00:00"
+  },
+  {
+    "job_id": "4458941532",
+    "title": "Frontend Developer (React / Next.js)",
+    "company": "",
+    "status": "needs_review",
+    "note": "Required form fields could not be resolved.",
+    "application_type": "linkedin",
+    "application_url": "https://www.linkedin.com/jobs/view/4458941532/?companyName=HYrEzy+Tech+Solutions&trackingId=F1f3vhB0TsuDMIpcUPi0wg%3D%3D&applicantTrackingSystemName=PyjamaHR",
+    "timestamp": "2026-08-30T18:54:26.418318+00:00"
+  },
+  {
+    "job_id": "4447643417",
+    "title": "Python Developer",
+    "company": "",
+    "status": "needs_review",
+    "note": "Next was clicked but the form transition could not be verified.",
+    "application_type": "linkedin",
+    "application_url": "https://www.linkedin.com/jobs/view/4447643417/?companyName=Tata+Consultancy+Services&trackingId=QEgR%2FWAeSuSQ7rV2MOIUAQ%3D%3D&applicantTrackingSystemName=LinkedIn",
+    "timestamp": "2026-08-30T19:27:17.292175+00:00"
+  },
+  {
+    "job_id": "4455850432",
+    "title": "Python Backend Engineer - FastAPI",
+    "company": "",
+    "status": "failed",
+    "note": "Next click failed: TimeoutError: Locator.click: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator(\"dialog[open], div[role='dialog']\").first.get_by_role(\"button\", name=\"Next\", exact=True).first\n    - locator resolved to <button type=\"button\" componentkey=\"0187181b-f26b-4697-b68a-ce61173d3ebc\" class=\"e9107c0a a98c26d6 b79e2b7a _06139ba0 a2b0af36 _1ce8d075 _91e1a4e5 ee0ca1fa b0c5f47e edbe0259 _13370284 c263db60 _20837f7b _3464c5d0\">…</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <dialog open=\"\" data-testid=\"dialog\" class=\"d1ffe2d8 _629396ec _519010e3 _5d3aead5 d67b46d5 _1cbfb44d a8576540 a9ec5584 b79e2b7a a2b0af36 _76907053 _77614ceb _90efa37c b0cea603 ed70456a _7d8f9edd _3fd33394 _1aa32dc3 a3c1e5f6\">…</dialog> intercepts pointer events\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <dialog open=\"\" data-testid=\"dialog\" class=\"d1ffe2d8 _629396ec _519010e3 _5d3aead5 d67b46d5 _1cbfb44d a8576540 a9ec5584 b79e2b7a a2b0af36 _76907053 _77614ceb _90efa37c b0cea603 ed70456a _7d8f9edd _3fd33394 _1aa32dc3 a3c1e5f6\">…</dialog> intercepts pointer events\n    - retrying click action\n      - waiting 100ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <dialog open=\"\" data-testid=\"dialog\" class=\"d1ffe2d8 _629396ec _519010e3 _5d3aead5 d67b46d5 _1cbfb44d a8576540 a9ec5584 b79e2b7a a2b0af36 _76907053 _77614ceb _90efa37c b0cea603 ed70456a _7d8f9edd _3fd33394 _1aa32dc3 a3c1e5f6\">…</dialog> intercepts pointer events\n    - retrying click action\n      - waiting 500ms\n    - waiting for element to be visible, enabled and stable\n  - element was detached from the DOM, retrying\n    - waiting for \"https://www.linkedin.com/jobs/search-results/?currentJobId=4455850432&keywords=fastapi%20developer&f_TPR=r604800&f_AL=true\" navigation to finish...\n    - navigated to \"https://www.linkedin.com/jobs/search-results/?currentJobId=4455850432&keywords=fastapi%20developer&f_TPR=r604800&f_AL=true\"\n",
+    "application_type": "linkedin",
+    "application_url": "https://www.linkedin.com/jobs/search-results/?currentJobId=4455850432&keywords=fastapi%20developer&f_TPR=r604800&f_AL=true",
+    "timestamp": "2026-08-30T20:46:20.333303+00:00"
+  },
+  {
+    "job_id": "4455058189",
+    "title": "React Native Developer",
+    "company": "",
+    "status": "needs_review",
+    "note": "Review was clicked, but the final submission state could not be verified.",
+    "application_type": "linkedin",
+    "application_url": "https://www.linkedin.com/jobs/view/4455058189/?companyName=InterviewDo&trackingId=hZsTF8RNQIOCKj0uCcPeow%3D%3D&applicantTrackingSystemName=LinkedIn",
+    "timestamp": "2026-08-30T20:31:18.354725+00:00"
+  },
+  {
+    "job_id": "4448153378",
+    "title": "DevOps Engineer",
+    "company": "",
+    "status": "applied",
+    "note": "Application submitted successfully.",
+    "application_type": "linkedin",
+    "application_url": "https://www.linkedin.com/jobs/view/4448153378/",
+    "timestamp": "2026-08-30T20:33:29.591174+00:00"
+  },
+  {
+    "job_id": "4453433253",
+    "title": "AI & Cloud Engineer",
+    "company": "",
+    "status": "applied",
+    "note": "Application submitted successfully.",
+    "application_type": "linkedin",
+    "application_url": "https://www.linkedin.com/jobs/view/4453433253/",
+    "timestamp": "2026-08-30T20:34:11.232441+00:00"
+  },
+  {
+    "job_id": "4461003363",
+    "title": "Python Developer",
+    "company": "",
+    "status": "applied",
+    "note": "Application submitted successfully.",
+    "application_type": "linkedin",
+    "application_url": "https://www.linkedin.com/jobs/view/4461003363/",
+    "timestamp": "2026-08-30T20:40:42.030316+00:00"
+  },
+  {
+    "job_id": "4458360377",
+    "title": "Mobile Application Developer",
+    "company": "",
+    "status": "applied",
+    "note": "Application submitted successfully.",
+    "application_type": "linkedin",
+    "application_url": "https://www.linkedin.com/jobs/view/4458360377/",
+    "timestamp": "2026-08-30T20:41:45.107503+00:00"
+  },
+  {
+    "job_id": "4458360478",
+    "title": "Associate DevOps Engineer",
+    "company": "",
+    "status": "applied",
+    "note": "Application submitted successfully.",
+    "application_type": "linkedin",
+    "application_url": "https://www.linkedin.com/jobs/view/4458360478/",
+    "timestamp": "2026-08-30T20:43:03.214409+00:00"
   }
 ]

@@ -18,7 +18,7 @@ from apps.jobboards.boards.base import (
     register_board,
 )
 
-from apps.applications.logger import AppliedJobsLogger
+from apps.applications.sqlite_logger import AppliedJobsLogger
 
 from fakes import FakeContext
 
@@ -49,7 +49,10 @@ class FakeBoard(JobBoard):
         return None
 
     def stream_jobs(self, keywords=None, location=None, job_types=None,
-                    min_salary=0, max_pages_per_keyword=3):
+                    min_salary=0, max_pages_per_keyword=3,
+                    experience_levels=None, date_posted=None,
+                    workplace_types=None, industries=None,
+                    easy_apply_only=False):
         yield from self.jobs
 
     def apply_to_job(self, job):
@@ -89,7 +92,12 @@ def _no_sleep(monkeypatch):
 
 
 def make_logger(tmp_path):
-    return AppliedJobsLogger(tmp_path / "applied_jobs.json")
+    return AppliedJobsLogger(tmp_path / "test_jobagent.db")
+
+
+def get_logged_jobs(logger):
+    """Get all logged jobs from SQLite logger."""
+    return logger.sqlite_logger.get_all_jobs()
 
 
 class TestMainImport:
@@ -100,6 +108,7 @@ class TestMainImport:
             "indeed",
             "wellfound",
             "ats",
+            "naukri",
         }
 
     def test_get_board_returns_registered_classes(self):
@@ -124,7 +133,7 @@ class TestRunBoard:
         )
 
         assert applied == 2
-        rows = list(logger._entries.values())
+        rows = get_logged_jobs(logger)
         assert len(rows) == 2
         for row in rows:
             assert row["application_type"] == "fake_integration"
@@ -188,7 +197,9 @@ class TestRunBoard:
         finally:
             monkeypatch.undo()
 
-        assert logger._entries == {}
+        # No jobs should be recorded since KeyboardInterrupt propagates immediately
+        rows = get_logged_jobs(logger)
+        assert rows == []
 
     def test_board_stop_called_in_finally(
         self, tmp_path, fake_board_registered, monkeypatch
@@ -241,7 +252,7 @@ class TestRunBoard:
             monkeypatch.undo()
 
         assert applied == 0
-        rows = list(logger._entries.values())
+        rows = get_logged_jobs(logger)
         assert len(rows) == 4
         for row in rows:
             assert row["status"] == "failed"

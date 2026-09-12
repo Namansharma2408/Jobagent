@@ -27,6 +27,7 @@ from apps.applications.logger import AppliedJobsLogger
 from apps.jobboards.page_monitor import PageMonitor, sync_store_from_file
 from apps.jobboards.page_store import DEFAULT_DB_PATH, PagesStore
 from apps.jobboards.remote_filter import RemoteOnlyRejection, check_job_remote
+from apps.core.queue_health import get_queue_health_tracker
 
 CONFIG_DIR = Path("config")
 DEFAULT_PAGES_PATH = CONFIG_DIR / "career_pages.txt"
@@ -116,6 +117,7 @@ def run_daily_monitor(
 
             logger = AppliedJobsLogger()
             applied = 0
+            queue_tracker = get_queue_health_tracker()
 
             for key, job in summary.new_jobs:
 
@@ -126,6 +128,9 @@ def run_daily_monitor(
                 if logger.already_processed(job.job_id):
                     continue
 
+                queue_tracker.mark_queued()
+                queue_tracker.mark_started()
+
                 try:
                     check_job_remote(
                         title=job.title,
@@ -134,6 +139,7 @@ def run_daily_monitor(
                     )
                 except RemoteOnlyRejection as rejection:
                     print(f"[daily] REJECTED: {rejection}")
+                    queue_tracker.record_result("rejected_non_remote")
                     outcome = {
                         "job_id": job.job_id,
                         "title": job.title,
@@ -162,6 +168,8 @@ def run_daily_monitor(
                     status, note = result.status, result.note
                 except Exception as exc:
                     status, note = "failed", f"{type(exc).__name__}: {exc}"
+
+                queue_tracker.record_result(status)
 
                 print(f"[daily] Result: {status} | {note}")
 

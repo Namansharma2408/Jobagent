@@ -99,6 +99,7 @@ class FakeElement:
         visible=True,
         value="",
         on_click=None,
+        enabled=True,
     ):
         self.tag = tag
         self.attrs = attrs or {}
@@ -107,6 +108,7 @@ class FakeElement:
         self.visible = visible
         self.value = value
         self.on_click = on_click
+        self.enabled = enabled
         self.clicks = 0
         self.fills: list[str] = []
         self.files: list[str] = []
@@ -127,10 +129,17 @@ class FakeElement:
     def nth(self, i):
         return self
 
+    def count(self):
+        # A FakeElement stands in for a single located element.
+        return 1
+
     # -- reads --------------------------------------------------------
 
     def is_visible(self):
         return self.visible
+
+    def is_enabled(self):
+        return self.enabled
 
     def get_attribute(self, name, timeout=None):
         return self.attrs.get(name)
@@ -145,6 +154,12 @@ class FakeElement:
         return self.checked
 
     def evaluate(self, expression, arg=None):
+        # File inputs: mirror the el.files introspection used by the
+        # form executor/verifier.
+        if "el.files" in str(expression or ""):
+            import os
+
+            return [os.path.basename(str(p)) for p in self.files]
         return self.tag
 
     # -- actions (recorded) --------------------------------------------
@@ -170,6 +185,9 @@ class FakeElement:
     def check(self, timeout=None):
         self.checked = True
 
+    def uncheck(self, timeout=None):
+        self.checked = False
+
     def type(self, text, delay=0):
         self._text += text
 
@@ -179,7 +197,19 @@ class FakeElement:
     def scroll_into_view_if_needed(self, timeout=None):
         pass
 
-    def select_option(self, value=None, label=None, index=None):
+    def select_option(self, value=None, label=None, index=None, timeout=None):
+        # Simulate a native select: the control value becomes the
+        # chosen option value (or label when value is absent).
+        if value is not None:
+            self.value = value
+        elif label is not None:
+            self.value = label
+        elif index is not None:
+            try:
+                options = self.children.get("option", [])
+                self.value = options[index].attrs.get("value", "")
+            except Exception:
+                pass
         self.fills.append(f"select:{label if label is not None else value}")
 
 
@@ -239,11 +269,19 @@ class FakeLocator:
     def is_checked(self):
         return self.first.is_checked()
 
-    def select_option(self, value=None, label=None, index=None):
-        self.first.select_option(value=value, label=label, index=index)
+    def is_enabled(self):
+        return self.first.is_enabled()
+
+    def uncheck(self, timeout=None):
+        self.first.uncheck(timeout=timeout)
+
+    def select_option(self, value=None, label=None, index=None, timeout=None):
+        self.first.select_option(
+            value=value, label=label, index=index, timeout=timeout
+        )
 
     def evaluate(self, expression, arg=None):
-        return self.first.evaluate(expression)
+        return self.first.evaluate(expression, arg)
 
 
 class FakeMouse:
@@ -342,6 +380,22 @@ class FakePage:
 
     def locator(self, selector):
         return FakeLocator(list(self.elements.get(selector, [])), selector)
+
+    def get_by_text(self, text, exact=False):
+        return FakeLocator(
+            list(self.elements.get(f"text:{text}", [])), f"text:{text}"
+        )
+
+    def get_by_role(self, role, name=None, exact=False):
+        return FakeLocator(
+            list(self.elements.get(f"role:{role}:{name}", [])),
+            f"role:{role}:{name}",
+        )
+
+    def get_by_label(self, text, exact=False):
+        return FakeLocator(
+            list(self.elements.get(f"label:{text}", [])), f"label:{text}"
+        )
 
     # -- page-level shortcuts ------------------------------------------
 

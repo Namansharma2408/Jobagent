@@ -35,11 +35,11 @@ class OllamaQuestionResolver:
         self,
         model: str = "qwen3.5:9b",
         base_url: str = "http://127.0.0.1:11434",
-        timeout: float = 450.0,
+        timeout: float = 120.0,
     ) -> None:
         self.model = model
         self.base_url = base_url.rstrip("/")
-        self.timeout = timeout
+        self.timeout = self._resolve_timeout(timeout)
 
         self.enabled = (
             os.getenv(
@@ -50,6 +50,30 @@ class OllamaQuestionResolver:
         )
 
         self.validator = FormValidator()
+
+    @staticmethod
+    def _resolve_timeout(configured: float) -> float:
+        raw = os.getenv("OLLAMA_TIMEOUT", "")
+        if raw.strip():
+            try:
+                value = float(raw.strip())
+                if value > 0:
+                    return min(value, 300.0)
+            except ValueError:
+                pass
+        try:
+            value = float(configured)
+        except (TypeError, ValueError):
+            return 120.0
+        if value <= 0:
+            return 120.0
+        return min(value, 300.0)
+
+    @staticmethod
+    def _debug_enabled() -> bool:
+        return os.getenv("PERFORMANCE_DEBUG", "0") not in {
+            "0", "false", "no", "off", "",
+        }
 
     # ------------------------------------------------------------------
     # Public API
@@ -64,6 +88,7 @@ class OllamaQuestionResolver:
         role: str = "",
         job_description: str = "",
         job_context: str = "",
+        timing_ctx: Any | None = None,
     ) -> OllamaDecision:
 
         if not self.enabled:
@@ -128,11 +153,23 @@ class OllamaQuestionResolver:
         )
 
         try:
-            content = self._call_ollama(
-                system=system,
-                prompt=prompt,
-            )
+            if timing_ctx is not None:
+                with timing_ctx.stage("ollama.request"):
+                    content = self._call_ollama(
+                        system=system,
+                        prompt=prompt,
+                    )
+            else:
+                content = self._call_ollama(
+                    system=system,
+                    prompt=prompt,
+                )
         except Exception as exc:
+            if timing_ctx is not None:
+                try:
+                    timing_ctx.count("ollama.error")
+                except Exception:
+                    pass
             return OllamaDecision(
                 None,
                 0.0,
@@ -145,17 +182,22 @@ class OllamaQuestionResolver:
         decision = self._parse_response(
             content,
         )
-        print(
-            "[ollama] raw response:"
-            f"\n{content}"
-        )
-
-        print(
-            "[ollama] parsed:"
-            f" answer={decision.answer!r}"
-            f" confidence={decision.confidence}"
-            f" reason={decision.reason!r}"
-        )
+        if self._debug_enabled():
+            print(
+                "[ollama] response "
+                f"chars={len(content)} "
+                f"confidence={decision.confidence} "
+                f"reason={decision.reason[:120]!r} "
+                f"answer_present={decision.answer is not None} "
+                f"answer_len={len(decision.answer or '')}"
+            )
+        if timing_ctx is not None:
+            try:
+                timing_ctx.count(
+                    "ollama.hit" if decision.answer else "ollama.miss"
+                )
+            except Exception:
+                pass
         if decision.answer is None:
             return decision
 
@@ -255,15 +297,16 @@ class OllamaQuestionResolver:
             method="POST",
         )
 
-        print(
-            "[ollama] request "
-            f"model={self.model} "
-            f"question_chars={len(prompt)}"
-        )
+        if self._debug_enabled():
+            print(
+                "[ollama] request "
+                f"model={self.model} "
+                f"question_chars={len(prompt)}"
+            )
 
         with urllib.request.urlopen(
             request,
-            timeout=self.timeout,
+            timeout=self._resolve_timeout(self.timeout),
         ) as response:
             raw = response.read().decode(
                 "utf-8",

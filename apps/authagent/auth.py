@@ -1,10 +1,16 @@
 from __future__ import annotations
 
 import getpass
+import logging
 import os
 from pathlib import Path
 
 from playwright.sync_api import BrowserContext, Page, TimeoutError as PlaywrightTimeoutError, sync_playwright
+
+from apps.core.logging import get_logger, log_security_event
+
+
+logger = get_logger(__name__)
 
 LOGIN_URL = "https://www.linkedin.com/login"
 FEED_URL = "https://www.linkedin.com/feed/"
@@ -51,8 +57,8 @@ class LinkedInAuth:
         return not self._is_challenge(page) and "/login" not in page.url.lower()
 
     def _manual_challenge(self, page: Page) -> None:
-        print("\n[auth] LinkedIn verification/challenge detected.")
-        print("[auth] Resolve it manually in the browser.")
+        logger.warning("\n[auth] LinkedIn verification/challenge detected.")
+        logger.warning("[auth] Resolve it manually in the browser.")
         input("[auth] Press ENTER when you are back on LinkedIn... ")
 
     def login(self, email: str | None = None, password: str | None = None) -> Page:
@@ -60,7 +66,7 @@ class LinkedInAuth:
             raise RuntimeError("Call auth.start() first.")
         page = self.context.pages[0] if self.context.pages else self.context.new_page()
         if self._is_logged_in(page):
-            print("[auth] Reusing existing session — already logged in.")
+            logger.info("[auth] Reusing existing session — already logged in.")
             return page
 
         page.goto(LOGIN_URL, wait_until="domcontentloaded", timeout=30_000)
@@ -91,5 +97,5 @@ class LinkedInAuth:
             self._manual_challenge(page)
         if not self._is_logged_in(page):
             raise RuntimeError("Login failed. Check credentials or resolve LinkedIn verification manually.")
-        print("[auth] Login successful — session saved.")
+        logger.info("[auth] Login successful — session saved.")
         return page

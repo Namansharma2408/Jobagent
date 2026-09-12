@@ -65,8 +65,16 @@ class JobBoard(ABC):
         job_types: list[str] | None = None,
         min_salary: float = 0,
         max_pages_per_keyword: int = 3,
+        **kwargs,
     ) -> Iterator[JobCard]:
-        """Yield JobCard objects as they are discovered."""
+        """Yield JobCard objects as they are discovered.
+
+        Boards accept the subset of search options they support;
+        callers filter kwargs per board (see main._filter_stream_kwargs).
+        LinkedIn additionally supports: experience_levels,
+        date_posted, workplace_types, industries, easy_apply_only,
+        max_jobs_per_company, max_jobs_to_discover.
+        """
 
     @abstractmethod
     def apply_to_job(self, job: JobCard) -> ApplyResult:

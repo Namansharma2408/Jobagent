@@ -1,11 +1,16 @@
 from __future__ import annotations
 
+import logging
 import re
 
 from playwright.sync_api import Page
 
 from apps.browser.state import WorkflowState
 
+from apps.core.logging import get_logger, log_security_event
+
+
+logger = get_logger(__name__)
 
 SECURITY_TERMS = (
     "captcha",
@@ -17,6 +22,22 @@ SECURITY_TERMS = (
     "identity verification",
 )
 
+CHALLENGE_INDICATORS = (
+    "captcha",
+    "verify",
+    "human verification",
+    "check the box",
+    "select all",
+    "i'm not a robot",
+    "i am not a robot",
+    "press & hold",
+    "drag to verify",
+    "slide to verify",
+    "recaptcha",
+    "hcaptcha",
+    "turnstile",
+)
+
 
 def _body_text(page: Page) -> str:
     try:
@@ -25,14 +46,80 @@ def _body_text(page: Page) -> str:
         return ""
 
 
+def _has_challenge_content(page: Page) -> bool:
+    """Check for actual challenge content on the page, not just URL markers."""
+    try:
+        # Check body text for challenge indicators
+        body = _body_text(page)
+        if any(indicator in body for indicator in CHALLENGE_INDICATORS):
+            return True
+
+        # Check for challenge-related DOM elements
+        challenge_selectors = (
+            "iframe[src*='recaptcha']",
+            "iframe[src*='hcaptcha']",
+            "iframe[src*='turnstile']",
+            "iframe[title*='challenge']",
+            ".g-recaptcha",
+            ".h-captcha",
+            "[data-sitekey]",
+            "#cf-chl-widget",
+            "#challenge-form",
+            "[id*='captcha']",
+            "[class*='captcha']",
+        )
+
+        for selector in challenge_selectors:
+            try:
+                if page.locator(selector).first.is_visible():
+                    return True
+            except Exception:
+                continue
+
+    except Exception as exc:
+        logger.debug(f"Challenge content check error: {exc}")
+
+    return False
+
+
 def is_security_challenge(page: Page) -> bool:
+    """Enhanced security challenge detection that validates actual challenge content."""
     url = page.url.lower()
     body = _body_text(page)
 
-    return any(
-        term in url or term in body
-        for term in SECURITY_TERMS
+    # Quick URL-based check first
+    url_match = any(term in url for term in SECURITY_TERMS)
+    body_match = any(term in body for term in SECURITY_TERMS)
+
+    if not (url_match or body_match):
+        return False
+
+    # Additional validation: check for actual challenge content
+    has_challenge = _has_challenge_content(page)
+
+    if has_challenge:
+        log_security_event(
+            logger,
+            "security_challenge_detected",
+            f"Security challenge confirmed on {page.url}",
+            severity="warning",
+        )
+        return True
+
+    # Log potential false positive
+    logger.warning(
+        f"Security challenge URL/body markers found but no challenge content detected: {page.url}",
+        extra={"url": page.url, "url_match": url_match, "body_match": body_match},
     )
+    log_security_event(
+        logger,
+        "potential_false_positive_challenge",
+        f"Challenge markers in URL/body but no interactive challenge found: {page.url}",
+        severity="info",
+    )
+
+    # Still return True for safety (conservative approach)
+    return True
 
 
 def is_search_page(page: Page) -> bool:

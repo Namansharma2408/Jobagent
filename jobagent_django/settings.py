@@ -16,7 +16,9 @@ from __future__ import annotations
 
 import os
 from pathlib import Path
+from dotenv import load_dotenv
 
+load_dotenv()
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 SECRET_KEY = os.environ.get(
@@ -45,6 +47,7 @@ INSTALLED_APPS = [
     "apps.applications",
     "apps.observability",
     "apps.ops",
+    "apps.notifications",
     # Agent engine services (ported from the legacy core/ package)
     "apps.knowledge",
     "apps.forms",

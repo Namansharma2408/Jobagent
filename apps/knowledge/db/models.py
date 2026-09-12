@@ -60,6 +60,19 @@ class Question(Base):
         index=True,
     )
 
+    # Contract §6: exactly one answer mode per question.
+    answer_mode: Mapped[str | None] = mapped_column(
+        String(20),
+        nullable=True,
+        index=True,
+    )
+
+    # Contract §3/§15: canonical fact keys this question resolves from.
+    canonical_fact_keys: Mapped[str | None] = mapped_column(
+        Text,
+        nullable=True,
+    )
+
     source: Mapped[str | None] = mapped_column(
         String(100),
         nullable=True,
@@ -328,6 +341,20 @@ class CandidateFact(Base):
         nullable=True,
     )
 
+    # Contract §1: context-specific facts remain context-specific.
+    context: Mapped[str] = mapped_column(
+        String(255),
+        default="",
+        nullable=False,
+    )
+
+    status: Mapped[str] = mapped_column(
+        String(30),
+        default="active",
+        nullable=False,
+        index=True,
+    )
+
     metadata_json: Mapped[str] = mapped_column(
         Text,
         default="{}",
@@ -558,6 +585,13 @@ class ApplicationQuestion(Base):
         nullable=True,
     )
 
+    # Contract §6 + §17: answer mode + provenance for every answer.
+    answer_mode: Mapped[str | None] = mapped_column(
+        String(20),
+        nullable=True,
+        index=True,
+    )
+
     confidence: Mapped[float] = mapped_column(
         Float,
         default=0.0,
@@ -646,6 +680,14 @@ class UserQuestion(Base):
     reason: Mapped[str | None] = mapped_column(
         Text,
         nullable=True,
+    )
+
+    # Contract §16: escalation queue category
+    # (missing_fact / ambiguous / legal / dynamic / low_confidence / company_specific).
+    escalation_reason: Mapped[str | None] = mapped_column(
+        String(50),
+        nullable=True,
+        index=True,
     )
 
     required: Mapped[bool] = mapped_column(

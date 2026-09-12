@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import re
 import time
+from collections import defaultdict
 from pathlib import Path
 from typing import Any
 
@@ -32,6 +33,16 @@ class KnowledgeStore:
         path: str | Path = "config/knowledge.json",
     ) -> None:
         self.path = Path(path)
+        self._cached_data: dict[str, Any] | None = None
+        self._cached_mtime: float | None = None
+        
+        # In-memory indexes (built on load, invalidated on mtime change)
+        self._index_built: bool = False
+        self._index_canonical: dict[str, dict] = {}
+        self._index_normalized: dict[str, list[str]] = defaultdict(list)
+        self._index_alias: dict[str, list[str]] = defaultdict(list)
+        self._index_category: dict[str, list[str]] = defaultdict(list)
+        self._index_field_kind: dict[str, list[str]] = defaultdict(list)
 
     # ------------------------------------------------------------------
     # File handling
@@ -45,6 +56,16 @@ class KnowledgeStore:
                 "answers": {},
                 "unknown_questions": {},
             }
+
+        try:
+            mtime = self.path.stat().st_mtime
+            if (
+                self._cached_data is not None
+                and self._cached_mtime == mtime
+            ):
+                return self._cached_data
+        except OSError:
+            mtime = None
 
         try:
             data = json.loads(
@@ -92,6 +113,11 @@ class KnowledgeStore:
         ):
             data["unknown_questions"] = {}
 
+        self._cached_data = data
+        try:
+            self._cached_mtime = self.path.stat().st_mtime
+        except OSError:
+            self._cached_mtime = mtime
         return data
 
     def _save(
@@ -130,9 +156,81 @@ class KnowledgeStore:
             encoding="utf-8",
         )
 
+        # Validate the written data by reading it back
+        try:
+            validated = json.loads(temporary.read_text(encoding="utf-8"))
+            if not isinstance(validated, dict):
+                raise ValueError("Written data is not a valid JSON object")
+            if "answers" not in validated:
+                raise ValueError("Written data missing 'answers' key")
+        except (json.JSONDecodeError, ValueError) as exc:
+            # Clean up temp file and raise
+            try:
+                temporary.unlink(missing_ok=True)
+            except Exception:
+                pass
+            raise RuntimeError(f"Atomic write validation failed: {exc}") from exc
+
         temporary.replace(
             self.path
         )
+
+        self._cached_data = data
+        try:
+            self._cached_mtime = self.path.stat().st_mtime
+        except OSError:
+            self._cached_data = None
+            self._cached_mtime = None
+        
+        # Invalidate indexes on data change
+        self._index_built = False
+
+    def _build_indexes(self, data: dict[str, Any]) -> None:
+        """Build in-memory indexes for fast retrieval."""
+        self._index_canonical.clear()
+        self._index_normalized.clear()
+        self._index_alias.clear()
+        self._index_category.clear()
+        self._index_field_kind.clear()
+        
+        answers = data.get("answers", {})
+        for canonical, entry in answers.items():
+            if not isinstance(entry, dict):
+                continue
+            
+            # Canonical index
+            self._index_canonical[canonical] = entry
+            
+            # Normalized question index
+            question = entry.get("question", "") or canonical
+            normalized = self._normalize(question)
+            self._index_normalized[normalized].append(canonical)
+            
+            # Alias index
+            aliases = entry.get("metadata", {}).get("aliases", [])
+            if isinstance(aliases, list):
+                for alias in aliases:
+                    alias_norm = self._normalize(alias)
+                    self._index_alias[alias_norm].append(canonical)
+            
+            # Category index
+            category = entry.get("metadata", {}).get("category", "")
+            if category:
+                self._index_category[category].append(canonical)
+            
+            # Field kind index
+            field_kind = entry.get("metadata", {}).get("kind", "")
+            if field_kind:
+                self._index_field_kind[field_kind].append(canonical)
+        
+        self._index_built = True
+
+    def _ensure_indexes(self) -> dict[str, Any]:
+        """Ensure indexes are built and return data."""
+        data = self._load()
+        if not self._index_built:
+            self._build_indexes(data)
+        return data
 
     # ------------------------------------------------------------------
     # Canonicalization
@@ -661,3 +759,177 @@ class KnowledgeStore:
         self._save(
             data
         )
+
+    # ------------------------------------------------------------------
+    # Question-aware retrieval API (Phase 9)
+    # ------------------------------------------------------------------
+
+    def retrieve(
+        self,
+        question: str,
+        category: str = "",
+        field_kind: str = "",
+        options: list[str] | None = None,
+        context: str = "",
+        top_k: int = 8,
+    ) -> list[dict[str, Any]]:
+        """
+        Question-aware retrieval with explicit relevance scoring.
+        
+        Priority order:
+        A. Exact question match (canonical)
+        B. Normalized exact match
+        C. Known alias match
+        D. Category match
+        E. Field kind match
+        F. Option overlap (for select/radio)
+        
+        Returns list of candidates with scores and retrieval reasons.
+        """
+        import time as _time
+        start = _time.monotonic()
+        
+        data = self._ensure_indexes()
+        answers = data.get("answers", {})
+        
+        if not answers:
+            return []
+        
+        question = str(question or "").strip()
+        if not question:
+            return []
+        
+        canonical_q = self.canonical(question)
+        normalized_q = self._normalize(question)
+        options_lower = [o.lower() for o in (options or [])]
+        
+        candidates: dict[str, dict] = {}  # canonical -> {score, reasons, entry}
+        
+        # A. Exact canonical match (highest priority)
+        if canonical_q in self._index_canonical:
+            entry = self._index_canonical[canonical_q]
+            ans = self._extract_answer(entry)
+            if ans:
+                candidates[canonical_q] = {
+                    "score": 100,
+                    "reasons": ["exact_canonical_match"],
+                    "entry": entry,
+                    "answer": ans,
+                }
+        
+        # B. Normalized exact match
+        for norm_key, canonicals in self._index_normalized.items():
+            if norm_key == normalized_q:
+                for canon in canonicals:
+                    if canon not in candidates:
+                        entry = answers.get(canon)
+                        if entry:
+                            ans = self._extract_answer(entry)
+                            if ans:
+                                candidates[canon] = {
+                                    "score": 90,
+                                    "reasons": ["normalized_exact_match"],
+                                    "entry": entry,
+                                    "answer": ans,
+                                }
+        
+        # C. Alias match
+        for alias_norm, canonicals in self._index_alias.items():
+            if alias_norm in normalized_q or normalized_q in alias_norm:
+                for canon in canonicals:
+                    if canon not in candidates:
+                        entry = answers.get(canon)
+                        if entry:
+                            ans = self._extract_answer(entry)
+                            if ans:
+                                candidates[canon] = {
+                                    "score": 80,
+                                    "reasons": ["alias_match"],
+                                    "entry": entry,
+                                    "answer": ans,
+                                }
+        
+        # D. Category match
+        if category:
+            for canon in self._index_category.get(category, []):
+                if canon not in candidates:
+                    entry = answers.get(canon)
+                    if entry:
+                        ans = self._extract_answer(entry)
+                        if ans:
+                            candidates[canon] = {
+                                "score": 60,
+                                "reasons": ["category_match"],
+                                "entry": entry,
+                                "answer": ans,
+                            }
+        
+        # E. Field kind match
+        if field_kind:
+            for canon in self._index_field_kind.get(field_kind, []):
+                if canon not in candidates:
+                    entry = answers.get(canon)
+                    if entry:
+                        ans = self._extract_answer(entry)
+                        if ans:
+                            candidates[canon] = {
+                                "score": 40,
+                                "reasons": ["field_kind_match"],
+                                "entry": entry,
+                                "answer": ans,
+                            }
+        
+        # F. Option overlap (for select/radio)
+        if options_lower:
+            for canon, entry in answers.items():
+                if canon in candidates:
+                    continue
+                # Check if entry metadata has options that overlap
+                entry_options = entry.get("metadata", {}).get("options", [])
+                if isinstance(entry_options, list):
+                    entry_opts_lower = [str(o).lower() for o in entry_options]
+                    overlap = len(set(entry_opts_lower) & set(options_lower))
+                    if overlap > 0:
+                        ans = self._extract_answer(entry)
+                        if ans:
+                            candidates[canon] = {
+                                "score": 30 + overlap * 10,
+                                "reasons": [f"option_overlap:{overlap}"],
+                                "entry": entry,
+                                "answer": ans,
+                            }
+        
+        # Sort by score descending, take top_k
+        sorted_candidates = sorted(
+            candidates.items(),
+            key=lambda x: -x[1]["score"]
+        )[:top_k]
+        
+        # Build result list
+        results = []
+        for canon, info in sorted_candidates:
+            entry = info["entry"]
+            results.append({
+                "canonical": canon,
+                "question": entry.get("question", ""),
+                "answer": info["answer"],
+                "source": entry.get("source", "unknown"),
+                "confidence": entry.get("confidence", 1.0),
+                "category": entry.get("metadata", {}).get("category", ""),
+                "field_kind": entry.get("metadata", {}).get("kind", ""),
+                "score": info["score"],
+                "retrieval_reason": ", ".join(info["reasons"]),
+            })
+        
+        elapsed = int((_time.monotonic() - start) * 1000)
+        # Could log timing here if timing_ctx passed
+        
+        return results
+
+    # ------------------------------------------------------------------
+    # Index management
+    # ------------------------------------------------------------------
+    
+    def invalidate_indexes(self) -> None:
+        """Force index rebuild on next access."""
+        self._index_built = False

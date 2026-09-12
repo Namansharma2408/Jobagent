@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import logging
 import re
 import time
 from dataclasses import dataclass
@@ -11,6 +12,10 @@ from playwright.sync_api import (
     TimeoutError as PlaywrightTimeoutError,
 )
 
+from apps.core.logging import get_logger, log_security_event
+
+
+logger = get_logger(__name__)
 
 # ============================================================
 # Result types
@@ -23,6 +28,11 @@ class EasyApplyResult:
     opened: bool
     state: str
     message: str
+    confirmation_evidence: list[str] = None
+
+    def __post_init__(self):
+        if self.confirmation_evidence is None:
+            self.confirmation_evidence = []
 
 
 @dataclass
@@ -50,6 +60,22 @@ SECURITY_TERMS = (
     "identity verification",
 )
 
+CHALLENGE_INDICATORS = (
+    "captcha",
+    "verify",
+    "human verification",
+    "check the box",
+    "select all",
+    "i'm not a robot",
+    "i am not a robot",
+    "press & hold",
+    "drag to verify",
+    "slide to verify",
+    "recaptcha",
+    "hcaptcha",
+    "turnstile",
+)
+
 
 def _contains_security_text(text: str) -> bool:
     normalized = str(text or "").lower()
@@ -58,6 +84,42 @@ def _contains_security_text(text: str) -> bool:
         term in normalized
         for term in SECURITY_TERMS
     )
+
+
+def _has_challenge_content(page: Page) -> bool:
+    """Check for actual challenge content on the page."""
+    try:
+        # Check body text
+        body = page.locator("body").inner_text(timeout=3000).lower()
+        if any(indicator in body for indicator in CHALLENGE_INDICATORS):
+            return True
+
+        # Check for challenge-related DOM elements
+        challenge_selectors = (
+            "iframe[src*='recaptcha']",
+            "iframe[src*='hcaptcha']",
+            "iframe[src*='turnstile']",
+            "iframe[title*='challenge']",
+            ".g-recaptcha",
+            ".h-captcha",
+            "[data-sitekey]",
+            "#cf-chl-widget",
+            "#challenge-form",
+            "[id*='captcha']",
+            "[class*='captcha']",
+        )
+
+        for selector in challenge_selectors:
+            try:
+                if page.locator(selector).first.is_visible():
+                    return True
+            except Exception:
+                continue
+
+    except Exception as exc:
+        logger.debug(f"Challenge content check error: {exc}")
+
+    return False
 
 
 def security_check(page: Page) -> bool:
@@ -72,16 +134,45 @@ def security_check(page: Page) -> bool:
         url = page.url.lower()
 
         if _contains_security_text(url):
-            return True
+            # Verify actual challenge content
+            if _has_challenge_content(page):
+                log_security_event(
+                    logger,
+                    "security_challenge_detected",
+                    f"Security challenge confirmed via URL and content: {page.url}",
+                    severity="warning",
+                )
+                return True
+            else:
+                logger.warning(
+                    f"Security challenge URL markers found but no challenge content: {page.url}"
+                )
+                # Conservative: still return True
+                return True
 
-        body = page.locator("body").inner_text(
-            timeout=3000
-        ).lower()
+        body = page.locator("body").inner_text(timeout=3000).lower()
 
-        return _contains_security_text(body)
+        if _contains_security_text(body):
+            # Verify actual challenge content
+            if _has_challenge_content(page):
+                log_security_event(
+                    logger,
+                    "security_challenge_detected",
+                    f"Security challenge confirmed via body text and content: {page.url}",
+                    severity="warning",
+                )
+                return True
+            else:
+                logger.warning(
+                    f"Security challenge body markers found but no challenge content: {page.url}"
+                )
+                # Conservative: still return True
+                return True
 
-    except Exception:
-        return False
+    except Exception as exc:
+        logger.debug(f"Security check error: {exc}")
+
+    return False
 
 
 # ============================================================
@@ -311,31 +402,69 @@ def _get_exact_apply_candidates(
     page: Page,
 ) -> list[Locator]:
     """
-    Find visible elements whose exact rendered text is "Apply".
+    Find visible candidate elements for the Easy Apply control.
 
     This function is only used before the application dialog opens.
+    Matches:
+      - Buttons/anchors/role=button with exact inner text "Apply" or "Easy Apply"
+      - Elements with aria-label (case-insensitive) equal to "apply",
+        "easy apply", "easy apply to this job", or containing "easy apply"
+      - Any visible element with exact text "Easy Apply"
     """
 
     candidates: list[Locator] = []
+    seen: set[str] = set()
 
+    def _add_if_visible(loc: Locator, key: str) -> None:
+        if key in seen:
+            return
+        try:
+            if loc.count() == 0:
+                return
+            for i in range(loc.count()):
+                candidate = loc.nth(i)
+                try:
+                    if candidate.is_visible():
+                        candidates.append(candidate)
+                        seen.add(key)
+                        break
+                except Exception:
+                    continue
+        except Exception:
+            pass
+
+    # 1. Elements with exact text "Apply"
+    _add_if_visible(page.get_by_text("Apply", exact=True), "exact:Apply")
+
+    # 2. Elements with exact text "Easy Apply"
+    _add_if_visible(page.get_by_text("Easy Apply", exact=True), "exact:Easy Apply")
+
+    # 3. Buttons/role=button/anchors whose inner text normalizes to "Apply" or "Easy Apply"
     try:
-        locator = page.get_by_text(
-            "Apply",
-            exact=True,
-        )
+        for role in ("button", "link"):
+            for text in ("Apply", "Easy Apply"):
+                loc = page.get_by_role(role, name=text, exact=True)
+                _add_if_visible(loc, f"role:{role}:{text}")
+    except Exception:
+        pass
 
-        count = locator.count()
+    # 4. Elements with aria-label matching apply/easy apply variants
+    aria_patterns = [
+        'apply',
+        'easy apply',
+        'easy apply to this job',
+    ]
+    for pattern in aria_patterns:
+        try:
+            loc = page.locator(f'[aria-label="{pattern}"]')
+            _add_if_visible(loc, f"aria-label:{pattern}")
+        except Exception:
+            pass
 
-        for index in range(count):
-            candidate = locator.nth(index)
-
-            try:
-                if candidate.is_visible():
-                    candidates.append(candidate)
-
-            except Exception:
-                continue
-
+    # 5. Elements with aria-label containing "easy apply" (case-insensitive)
+    try:
+        loc = page.locator('[aria-label*="easy apply" i]')
+        _add_if_visible(loc, "aria-label:contains:easy apply")
     except Exception:
         pass
 
@@ -401,7 +530,7 @@ def find_apply_control(
     dialog = get_open_dialog(page)
 
     if dialog is not None:
-        print(
+        logger.debug(
             "[easy_apply] Application dialog already open; "
             "not searching background Apply button."
         )
@@ -409,7 +538,7 @@ def find_apply_control(
 
     candidates = _get_exact_apply_candidates(page)
 
-    print(
+    logger.debug(
         "[easy_apply][debug] "
         f"exact Apply candidates={len(candidates)}"
     )
@@ -425,7 +554,7 @@ def find_apply_control(
 
             text = candidate.inner_text().strip()
 
-            print(
+            logger.debug(
                 "[easy_apply][debug] "
                 f"candidate #{index}: "
                 f"tag={tag} text={text!r}"
@@ -436,7 +565,7 @@ def find_apply_control(
             )
 
             if control is None:
-                print(
+                logger.debug(
                     "[easy_apply][debug] "
                     f"candidate #{index}: "
                     "no clickable ancestor"
@@ -462,7 +591,7 @@ def find_apply_control(
                 or ""
             )
 
-            print(
+            logger.debug(
                 "[easy_apply][debug] "
                 f"candidate #{index}: "
                 f"clickable={control_tag} "
@@ -502,7 +631,7 @@ def find_apply_control(
                 fallback = control
 
         except Exception as exc:
-            print(
+            logger.debug(
                 "[easy_apply][debug] "
                 f"candidate #{index} failed: "
                 f"{type(exc).__name__}: {exc}"
@@ -533,7 +662,7 @@ def open_easy_apply(
     existing_dialog = get_open_dialog(page)
 
     if existing_dialog is not None:
-        print(
+        logger.info(
             "[easy_apply] Application dialog "
             "is already open."
         )
@@ -545,14 +674,12 @@ def open_easy_apply(
             message="Application dialog already open.",
         )
 
-    print(
-        "[easy_apply] Looking for Apply control..."
-    )
+    logger.info("[easy_apply] Looking for Apply control...")
 
     control = find_apply_control(page)
 
     if control is None:
-        print(
+        logger.warning(
             "[easy_apply] No clickable Apply "
             "element found."
         )
@@ -565,27 +692,18 @@ def open_easy_apply(
         )
 
     try:
-        control.scroll_into_view_if_needed(
-            timeout=5000
-        )
+        control.scroll_into_view_if_needed(timeout=5000)
 
         # ----------------------------------------------------
         # Click exactly once.
         # ----------------------------------------------------
 
-        control.click(
-            timeout=10_000
-        )
+        control.click(timeout=10_000)
 
-        print(
-            "[easy_apply] Apply clicked."
-        )
+        logger.info("[easy_apply] Apply clicked.")
 
     except Exception as exc:
-        print(
-            "[easy_apply] Click failed: "
-            f"{type(exc).__name__}: {exc}"
-        )
+        log_exception(logger, f"[easy_apply] Click failed: {type(exc).__name__}: {exc}", exc_info=True)
 
         return EasyApplyResult(
             found=True,
@@ -607,7 +725,7 @@ def open_easy_apply(
         )
 
     except PlaywrightTimeoutError:
-        print(
+        logger.warning(
             "[easy_apply] Apply clicked, "
             "but no dialog appeared."
         )
@@ -638,7 +756,7 @@ def open_easy_apply(
 
     state = detect_application_state(page)
 
-    print(
+    logger.info(
         "[easy_apply] Easy Apply dialog detected. "
         f"state={state}"
     )
@@ -688,11 +806,9 @@ def inspect_application_form(
             "button"
         ).count()
 
-        state = detect_application_state(
-            page
-        )
+        state = detect_application_state(page)
 
-        print(
+        logger.debug(
             "[form] "
             f"state={state} "
             f"inputs={inputs} "
@@ -711,10 +827,7 @@ def inspect_application_form(
         )
 
     except Exception as exc:
-        print(
-            "[form] Inspection failed: "
-            f"{type(exc).__name__}: {exc}"
-        )
+        log_exception(logger, f"[form] Inspection failed: {type(exc).__name__}: {exc}", exc_info=True)
 
         return FormState(
             state="unknown",
@@ -1074,35 +1187,26 @@ def _get_application_dialog_or_log(
     started = time.monotonic()
 
     dialog = get_open_dialog(page)
+    elapsed = time.monotonic() - started
 
-    elapsed = (
-        time.monotonic()
-        - started
-    )
-
-    print(
+    logger.debug(
         "[easy_apply][timing] "
         f"get_open_dialog={elapsed:.3f}s"
     )
 
     if dialog is None:
-        print(
-            "[easy_apply] No active application dialog."
-        )
+        logger.debug("[easy_apply] No active application dialog.")
 
     return dialog
+
 
 def find_next_button(
     page: Page,
 ) -> Optional[Locator]:
 
-    print(
-        "[easy_apply] Looking for Next control..."
-    )
+    logger.debug("[easy_apply] Looking for Next control...")
 
-    dialog = _get_application_dialog_or_log(
-        page
-    )
+    dialog = _get_application_dialog_or_log(page)
 
     if dialog is None:
         return None
@@ -1111,23 +1215,13 @@ def find_next_button(
     for text in ("Next", "Continue"):
 
         try:
-            button = dialog.get_by_role(
-                "button",
-                name=text,
-                exact=True,
-            )
+            button = dialog.get_by_role("button", name=text, exact=True)
 
             if button.count() > 0:
-
                 button = button.first
 
-                if (
-                    button.is_visible()
-                    and button.is_enabled()
-                ):
-                    print(
-                        "[easy_apply] Next control found."
-                    )
+                if button.is_visible() and button.is_enabled():
+                    logger.debug("[easy_apply] Next control found.")
                     return button
 
         except Exception:
@@ -1136,24 +1230,18 @@ def find_next_button(
     # Existing fallback.
     return _find_clickable_text_control(
         dialog,
-        (
-            "next",
-            "continue",
-        ),
+        ("next", "continue"),
         exact=True,
     )
+
 
 def find_review_button(
     page: Page,
 ) -> Optional[Locator]:
 
-    print(
-        "[easy_apply] Looking for Review control..."
-    )
+    logger.debug("[easy_apply] Looking for Review control...")
 
-    dialog = _get_application_dialog_or_log(
-        page
-    )
+    dialog = _get_application_dialog_or_log(page)
 
     if dialog is None:
         return None
@@ -1165,7 +1253,6 @@ def find_review_button(
         "Review your application",
         "Review and submit",
     ):
-
         try:
             button = dialog.get_by_role(
                 "button",
@@ -1177,13 +1264,8 @@ def find_review_button(
 
                 button = button.first
 
-                if (
-                    button.is_visible()
-                    and button.is_enabled()
-                ):
-                    print(
-                        "[easy_apply] Review control found."
-                    )
+                if button.is_visible() and button.is_enabled():
+                    logger.debug("[easy_apply] Review control found.")
                     return button
 
         except Exception:
@@ -1201,157 +1283,484 @@ def find_review_button(
         exact=False,
     )
 
+# ============================================================
+# Final Submit Button Detection
+# ============================================================
+
+# Known legitimate final-submit labels (normalized)
+_FINAL_SUBMIT_LABELS = (
+    "submit",
+    "submit application",
+    "review and submit",
+    "review & submit",
+    "submit application now",
+)
+
+# Labels that indicate a "go to review" button, NOT a final submit
+_REVIEW_NAVIGATION_LABELS = (
+    "review",
+    "review application",
+    "preview",
+    "review your application",
+)
+
+# Negative labels that must be rejected
+_NEGATIVE_SUBMIT_LABELS = (
+    "submit feedback",
+    "submit a comment",
+    "submit search",
+    "submit job",
+    "submit review",
+    "send message",
+    "send inquiry",
+    "apply for",
+    "apply now",
+    "apply here",
+    "dismiss",
+    "close",
+    "cancel",
+    "back",
+    "previous",
+    "discard",
+    "skip",
+    "not now",
+    "maybe later",
+    "save",
+    "save for later",
+)
+
+
+def _normalize_label(text: str) -> str:
+    """
+    Normalize a button label for comparison.
+
+    - trim whitespace
+    - lowercase
+    - collapse repeated spaces
+    - normalize & vs and
+    - remove harmless punctuation
+    """
+    if not text:
+        return ""
+    normalized = re.sub(r"\s+", " ", str(text).strip().lower())
+    normalized = normalized.replace("&", "and")
+    normalized = re.sub(r"[.,;:]+$", "", normalized)
+    return normalized
+
+
+def _is_negative_label(text: str) -> bool:
+    """Check if label is a known negative (non-submit) action."""
+    normalized = _normalize_label(text)
+    return any(neg in normalized for neg in _NEGATIVE_SUBMIT_LABELS)
+
+
+def _candidate_score(
+    button: Locator,
+    text: str,
+    aria_label: str | None,
+    accessible_name: str | None,
+) -> tuple[int, dict]:
+    """
+    Score a submit button candidate.
+
+    Returns (score, evidence_dict). Higher score = better candidate.
+
+    Scoring precedence:
+    1. Exact known final-submit label match (via accessible name or text)
+    2. Exact aria-label match
+    3. Known review-dialog context
+    4. Application-modal containment
+    5. Visible
+    6. Enabled
+    7. Strong semantic match (contains known submit term)
+    8. Weak text match (generic "submit" only)
+    """
+    evidence = {
+        "matched_text": False,
+        "matched_aria": False,
+        "exact_label": False,
+        "review_context": False,
+        "visible": False,
+        "enabled": False,
+        "candidate_text": text,
+        "candidate_aria": aria_label,
+        "candidate_accessible": accessible_name,
+    }
+
+    score = 0
+
+    # Visibility and enabled are prerequisites
+    try:
+        evidence["visible"] = button.is_visible()
+        evidence["enabled"] = button.is_enabled()
+    except Exception:
+        evidence["visible"] = False
+        evidence["enabled"] = False
+
+    if not evidence["visible"] or not evidence["enabled"]:
+        return -100, evidence  # Disqualified
+
+    normalized_text = _normalize_label(text)
+    normalized_aria = _normalize_label(aria_label) if aria_label else ""
+    normalized_accessible = _normalize_label(accessible_name) if accessible_name else ""
+
+    # Check all text sources for exact known labels
+    all_sources = [
+        ("text", normalized_text),
+        ("aria", normalized_aria),
+        ("accessible", normalized_accessible),
+    ]
+
+    # 1. Exact known final-submit label (highest priority)
+    # Prioritize more specific labels over generic "submit"
+    label_priority = {
+        "submit application now": 110,
+        "review and submit": 105,
+        "review & submit": 105,
+        "submit application": 100,
+        "submit": 90,
+    }
+
+    for source_name, source_value in all_sources:
+        if source_value in label_priority:
+            evidence[f"matched_{source_name}"] = True
+            evidence["exact_label"] = True
+            score += label_priority[source_value]
+            break
+
+    # 2. Exact aria-label match for known submit terms
+    if not evidence["matched_aria"] and normalized_aria in label_priority:
+        evidence["matched_aria"] = True
+        evidence["exact_label"] = True
+        score += label_priority[normalized_aria] - 5  # Slightly lower than text match
+
+    # 3. Strong semantic match: contains known submit terms
+    # Prefer "review and submit" pattern over generic "submit"
+    strong_terms = ("review and submit", "review & submit", "submit application")
+    for term in strong_terms:
+        for source_name, source_value in all_sources:
+            if term in source_value:
+                if source_name == "aria":
+                    evidence["matched_aria"] = True
+                elif source_name == "text":
+                    evidence["matched_text"] = True
+                score += 50
+                break
+        if score >= 50:
+            break
+
+    # 4. Generic "submit" term (lower priority)
+    if score < 50:
+        for source_name, source_value in all_sources:
+            if "submit" in source_value:
+                if source_name == "aria":
+                    evidence["matched_aria"] = True
+                elif source_name == "text":
+                    evidence["matched_text"] = True
+                score += 20
+                break
+
+    # 5. Penalize review navigation buttons (not final submit)
+    # Buttons that say just "Review", "Preview" etc. without "Submit" are for navigating TO review page
+    review_nav_terms = ("review", "preview", "review your application", "review application")
+    for source_name, source_value in all_sources:
+        if source_value in _REVIEW_NAVIGATION_LABELS:
+            score -= 50
+            evidence["is_review_navigation"] = True
+            break
+
+    # 6. Review context bonus (button appears on review page)
+    # Only give bonus if it's not a review navigation button
+    if not evidence.get("is_review_navigation", False):
+        try:
+            # Check if we're in a review-like context
+            dialog = button.locator("xpath=ancestor::dialog[1] | ancestor::*[@role='dialog'][1]")
+            if dialog.count() > 0:
+                dialog_text = _normalize_label(dialog.first.inner_text(timeout=300))
+                if any(term in dialog_text for term in ("review", "preview")):
+                    evidence["review_context"] = True
+                    score += 15
+        except Exception:
+            pass
+
+    # 7. Application modal containment (already scoped to dialog, but verify)
+    score += 10
+
+    return score, evidence
+
+
 def find_submit_button(
     page: Page,
 ) -> Optional[Locator]:
     """
     Find the final submission control INSIDE the application dialog.
 
-    LinkedIn's final review page normally exposes:
+    Supports LinkedIn's final review page variants:
+        - Submit
+        - Submit application
+        - Review and submit
+        - Review & submit
+        - Submit application now
 
-        Submit application
+    Detection strategy:
+        1. Exact accessible button name (role=button, name match)
+        2. Exact visible button text
+        3. aria-label / accessible name
+        4. Nested span text content
+        5. Generic clickable-text matcher (fallback)
 
-    as a native button.
-
-    Detection order:
-        1. Exact accessible button name.
-        2. Exact visible button text.
-        3. Existing generic clickable-text matcher.
-
+    Returns the best-ranked candidate or None if ambiguous/not found.
     Never searches the underlying LinkedIn job page.
     """
 
-    print(
-        "[easy_apply] Looking for Submit control..."
-    )
+    logger.debug("[easy_apply] Looking for Submit control...")
 
-    dialog = _get_application_dialog_or_log(
-        page
-    )
+    dialog = _get_application_dialog_or_log(page)
 
     if dialog is None:
+        logger.debug("[easy_apply] No application dialog found.")
         return None
 
-    # ========================================================
-    # 1. Exact LinkedIn accessible button
-    # ========================================================
+    candidates: list[tuple[int, Locator, dict]] = []
 
     try:
-
-        button = dialog.get_by_role(
-            "button",
-            name=re.compile(
-                r"^\s*submit application\s*$",
-                re.IGNORECASE,
-            ),
-        ).first
-
-        if (
-            button.count() > 0
-            and button.is_visible()
-            and button.is_enabled()
-        ):
-
-            print(
-                "[easy_apply] Submit Application "
-                "button found by role/name."
-            )
-
-            return button
-
-    except Exception:
-        pass
-
-    # ========================================================
-    # 2. Direct native button text fallback
-    # ========================================================
-
-    try:
-
-        buttons = dialog.locator(
-            "button"
-        )
-
+        buttons = dialog.locator("button, [role='button']")
         count = buttons.count()
 
         for index in range(count):
-
             button = buttons.nth(index)
 
             try:
-
                 if not button.is_visible():
                     continue
-
                 if not button.is_enabled():
                     continue
+            except Exception:
+                continue
 
+            # Get visible text
+            try:
+                text = _normalize_label(button.inner_text(timeout=500))
+            except Exception:
+                text = ""
+
+            # Get aria-label
+            try:
+                aria_label = button.get_attribute("aria-label")
+            except Exception:
+                aria_label = None
+
+            # Get accessible name (Playwright's get_by_role uses this)
+            try:
+                accessible_name = button.get_attribute("aria-labelledby")
+                if accessible_name:
+                    # Resolve aria-labelledby to actual text
+                    try:
+                        labelled_by = page.locator(f"#{accessible_name}").first
+                        if labelled_by.count() > 0:
+                            accessible_name = _normalize_label(labelled_by.inner_text(timeout=300))
+                        else:
+                            accessible_name = None
+                    except Exception:
+                        accessible_name = None
+                else:
+                    # Try to compute accessible name from button content
+                    accessible_name = text
+            except Exception:
+                accessible_name = None
+
+            # Skip negative labels
+            if _is_negative_label(text) or _is_negative_label(aria_label or "") or _is_negative_label(accessible_name or ""):
+                logger.debug(f"[easy_apply] Rejected negative submit candidate: text={text!r} aria={aria_label!r}")
+                continue
+
+            # Score the candidate
+            score, evidence = _candidate_score(button, text, aria_label, accessible_name)
+
+            if score > 0:
+                candidates.append((score, button, evidence))
+                logger.debug(
+                    f"[easy_apply] Submit candidate: score={score} "
+                    f"text={text!r} aria={aria_label!r} evidence={evidence}"
+                )
+
+    except Exception as exc:
+        logger.debug(f"[easy_apply] Submit candidate enumeration error: {exc}")
+
+    if not candidates:
+        logger.debug("[easy_apply] Submit control not found (no valid candidates).")
+        return None
+
+    # Sort by score descending
+    candidates.sort(key=lambda x: x[0], reverse=True)
+
+    # Check for ambiguity: top two candidates with same/close score
+    if len(candidates) >= 2:
+        top_score = candidates[0][0]
+        second_score = candidates[1][0]
+        # Allow clicking if top candidate is significantly better
+        if top_score == second_score or (top_score - second_score) < 10:
+            logger.warning(
+                f"[easy_apply] AMBIGUOUS submit buttons: "
+                f"top_score={top_score} second_score={second_score} "
+                f"candidates={len(candidates)}. NOT clicking."
+            )
+            return None
+
+    best_button = candidates[0][1]
+    best_evidence = candidates[0][2]
+
+    logger.info(
+        f"[easy_apply] Submit control selected: "
+        f"score={candidates[0][0]} text={best_evidence['candidate_text']!r} "
+        f"aria={best_evidence['candidate_aria']!r} evidence={best_evidence}"
+    )
+
+    return best_button
+
+
+def find_submit_button_with_evidence(
+    page: Page,
+) -> tuple[Optional[Locator], dict]:
+    """
+    Find the final submission control and return evidence.
+
+    Returns:
+        (button_locator, evidence_dict) or (None, evidence_dict)
+
+    Evidence dict contains:
+        - candidate_count: number of valid candidates found
+        - selected_evidence: evidence for the selected button (if any)
+        - all_candidates: list of all candidate evidence
+        - reason_rejected: reason if no button selected
+    """
+    logger.debug("[easy_apply] Looking for Submit control (with evidence)...")
+
+    dialog = _get_application_dialog_or_log(page)
+
+    if dialog is None:
+        logger.debug("[easy_apply] No application dialog found.")
+        return None, {
+            "candidate_count": 0,
+            "selected_evidence": None,
+            "all_candidates": [],
+            "reason_rejected": "no_dialog",
+        }
+
+    candidates: list[tuple[int, Locator, dict]] = []
+
+    try:
+        buttons = dialog.locator("button, [role='button']")
+        count = buttons.count()
+
+        for index in range(count):
+            button = buttons.nth(index)
+
+            try:
+                if not button.is_visible():
+                    continue
+                if not button.is_enabled():
+                    continue
             except Exception:
                 continue
 
             try:
-
-                text = _normalize_text(
-                    button.inner_text(
-                        timeout=500
-                    )
-                )
-
+                text = _normalize_label(button.inner_text(timeout=500))
             except Exception:
+                text = ""
+
+            try:
+                aria_label = button.get_attribute("aria-label")
+            except Exception:
+                aria_label = None
+
+            try:
+                accessible_name = button.get_attribute("aria-labelledby")
+                if accessible_name:
+                    try:
+                        labelled_by = page.locator(f"#{accessible_name}").first
+                        if labelled_by.count() > 0:
+                            accessible_name = _normalize_label(labelled_by.inner_text(timeout=300))
+                        else:
+                            accessible_name = None
+                    except Exception:
+                        accessible_name = None
+                else:
+                    accessible_name = text
+            except Exception:
+                accessible_name = None
+
+            # Log ALL buttons for diagnostics
+            logger.info(f"  [diag] Button {index}: text={text!r} aria={aria_label!r} accessible={accessible_name!r}")
+
+            if _is_negative_label(text) or _is_negative_label(aria_label or "") or _is_negative_label(accessible_name or ""):
+                logger.info(f"  [diag] Rejected negative: text={text!r} aria={aria_label!r}")
                 continue
 
-            if text == "submit application":
+            score, evidence = _candidate_score(button, text, aria_label, accessible_name)
 
-                print(
-                    "[easy_apply] Submit Application "
-                    "button found by text."
+            if score > 0:
+                candidates.append((score, button, evidence))
+                logger.debug(
+                    f"[easy_apply] Submit candidate: score={score} "
+                    f"text={text!r} aria={aria_label!r} evidence={evidence}"
                 )
+            else:
+                logger.debug(f"[easy_apply] Rejected low score: score={score} text={text!r} aria={aria_label!r}")
 
-                return button
+    except Exception as exc:
+        logger.debug(f"[easy_apply] Submit candidate enumeration error: {exc}")
 
-    except Exception:
-        pass
+    # Diagnostic: log all buttons found (even rejected ones)
+    logger.debug(f"[easy_apply] Submit detection complete. Total buttons checked: {count}, valid candidates: {len(candidates)}")
+    for c in candidates:
+        logger.debug(f"  Candidate: score={c[0]} text={c[2]['candidate_text']!r} aria={c[2]['candidate_aria']!r}")
 
-    # ========================================================
-    # 3. Existing generic matcher
-    # ========================================================
+    all_evidence = [c[2] for c in candidates]
 
-    button = _find_clickable_text_control(
-        dialog,
-        (
-            "submit application",
-            "submit your application",
-            "send application",
-            "submit",
-        ),
-        exact=False,
+    if not candidates:
+        logger.debug("[easy_apply] Submit control not found (no valid candidates).")
+        return None, {
+            "candidate_count": 0,
+            "selected_evidence": None,
+            "all_candidates": all_evidence,
+            "reason_rejected": "no_valid_candidates",
+        }
+
+    candidates.sort(key=lambda x: x[0], reverse=True)
+
+    if len(candidates) >= 2:
+        top_score = candidates[0][0]
+        second_score = candidates[1][0]
+        # Allow clicking if top candidate is significantly better
+        if top_score == second_score or (top_score - second_score) < 10:
+            logger.warning(
+                f"[easy_apply] AMBIGUOUS submit buttons: "
+                f"top_score={top_score} second_score={second_score} "
+                f"candidates={len(candidates)}. NOT clicking."
+            )
+            return None, {
+                "candidate_count": len(candidates),
+                "selected_evidence": None,
+                "all_candidates": all_evidence,
+                "reason_rejected": "ambiguous",
+            }
+
+    best_button = candidates[0][1]
+    best_evidence = candidates[0][2]
+
+    logger.info(
+        f"[easy_apply] Submit control selected: "
+        f"score={candidates[0][0]} text={best_evidence['candidate_text']!r} "
+        f"aria={best_evidence['candidate_aria']!r} evidence={best_evidence}"
     )
 
-    if button is not None:
-
-        try:
-
-            text = (
-                button.inner_text()
-                .strip()
-            )
-
-            print(
-                "[easy_apply] Submit control found "
-                "via generic matcher: "
-                f"{text!r}"
-            )
-
-        except Exception:
-            pass
-
-        return button
-
-    print(
-        "[easy_apply] Submit control not found."
-    )
-
-    return None
+    return best_button, {
+        "candidate_count": len(candidates),
+        "selected_evidence": best_evidence,
+        "all_candidates": all_evidence,
+        "reason_rejected": None,
+    }
 # ============================================================
 # Final submission
 # ============================================================
@@ -1401,15 +1810,121 @@ def _submission_confirmed(
         return False
 
 
+def _collect_confirmation_evidence(page: Page) -> list[str]:
+    """
+    Collect structured confirmation evidence from the page.
+
+    Returns a list of safe evidence identifiers (never raw text).
+    """
+    evidence: list[str] = []
+
+    try:
+        # Signal 1: Application state detector says submitted
+        if detect_application_state(page) == "submitted":
+            evidence.append("detector_submitted")
+    except Exception:
+        pass
+
+    try:
+        dialog = get_open_dialog(page)
+
+        if dialog is not None:
+            text = _dialog_text(dialog)
+
+            # Signal 2: Explicit success message in dialog
+            success_terms = (
+                "application submitted",
+                "your application was submitted",
+                "application has been submitted",
+                "you've applied",
+                "you have applied",
+                "application sent",
+                "application was sent",
+                "successfully submitted",
+            )
+
+            if any(term in text for term in success_terms):
+                evidence.append("explicit_success_message")
+
+            # Signal 3: Confirmation heading/UI
+            confirm_headings = (
+                "application confirmed",
+                "submission confirmed",
+                "thank you for applying",
+                "your application has been received",
+            )
+            if any(term in text for term in confirm_headings):
+                evidence.append("confirmation_heading")
+
+    except Exception:
+        pass
+
+    try:
+        # Signal 4: URL/state change to success page
+        url = page.url.lower()
+        if any(term in url for term in ("/jobs/apply/success", "/jobs/apply/confirm")):
+            evidence.append("success_url")
+    except Exception:
+        pass
+
+    try:
+        # Signal 5: Application status indicator in UI
+        status_indicators = page.locator(
+            "[data-test-application-status], "
+            ".application-status, "
+            "[aria-label*='application status']"
+        )
+        if status_indicators.count() > 0:
+            for i in range(status_indicators.count()):
+                try:
+                    indicator_text = _normalize_text(
+                        status_indicators.nth(i).inner_text(timeout=500)
+                    )
+                    if any(term in indicator_text for term in (
+                        "submitted", "applied", "confirmed"
+                    )):
+                        evidence.append("status_indicator")
+                        break
+                except Exception:
+                    continue
+    except Exception:
+        pass
+
+    return evidence
+
+
+def _confirmation_result_from_evidence(evidence: list[str]) -> str:
+    """
+    Determine confirmation result from collected evidence.
+
+    Strong evidence -> CONFIRMED
+    Weak/ambiguous -> NEEDS_REVIEW
+    No evidence -> FAILED
+    """
+    strong_evidence = {
+        "detector_submitted",
+        "explicit_success_message",
+        "confirmation_heading",
+        "success_url",
+        "status_indicator",
+    }
+
+    if evidence and any(e in strong_evidence for e in evidence):
+        return "CONFIRMED"
+    elif evidence:
+        return "NEEDS_REVIEW"
+    else:
+        return "FAILED"
+
+
 def _wait_for_submission_confirmation(
     page: Page,
     timeout_ms: int = 10_000,
-) -> bool:
+) -> tuple[bool, list[str]]:
     """
     Poll for a real submission confirmation.
 
-    LinkedIn can update the dialog asynchronously, so a single
-    fixed sleep after clicking Submit is not sufficient.
+    Returns (confirmed, evidence_list).
     """
     deadline = (
         time.monotonic()
@@ -1418,15 +1933,21 @@ def _wait_for_submission_confirmation(
 
     while time.monotonic() < deadline:
 
-        if _submission_confirmed(page):
-            return True
+        evidence = _collect_confirmation_evidence(page)
+        result = _confirmation_result_from_evidence(evidence)
+
+        if result == "CONFIRMED":
+            return True, evidence
 
         try:
             page.wait_for_timeout(300)
         except Exception:
-            return False
+            return False, evidence
 
-    return _submission_confirmed(page)
+    # Final check
+    evidence = _collect_confirmation_evidence(page)
+    result = _confirmation_result_from_evidence(evidence)
+    return result == "CONFIRMED", evidence
 
 
 def submit_application(
@@ -1514,7 +2035,7 @@ def submit_application(
         )
 
     if not auto_submit:
-        print(
+        logger.info(
             "[submit] Review reached; "
             "auto_submit=False."
         )
@@ -1529,54 +2050,47 @@ def submit_application(
         )
 
     try:
-        print(
+        logger.info(
             "[submit] Clicking final "
             "Submit Application..."
         )
 
-        button.scroll_into_view_if_needed(
-            timeout=5000
-        )
-
-        button.click(
-            timeout=10_000
-        )
+        button.scroll_into_view_if_needed(timeout=5000)
+        button.click(timeout=10_000)
 
     except Exception as exc:
+        log_exception(logger, f"Submit failed: {exc}", exc_info=True)
         return EasyApplyResult(
             found=True,
             opened=True,
             state="review",
-            message=(
-                f"Submit failed: {exc}"
-            ),
+            message=(f"Submit failed: {exc}"),
         )
 
-    print(
+    logger.info(
         "[submit] Submit Application clicked; "
         "waiting for confirmation..."
     )
 
-    if _wait_for_submission_confirmation(
-        page,
-        timeout_ms=10_000,
-    ):
-        print(
-            "[submit] Application submitted."
-        )
+    confirmed, evidence = _wait_for_submission_confirmation(page, timeout_ms=10_000)
+
+    if confirmed:
+        logger.info("[submit] Application submitted.")
 
         return EasyApplyResult(
             found=True,
             opened=True,
             state="submitted",
             message="Application submitted.",
+            confirmation_evidence=evidence,
         )
 
     final_state = detect_application_state(page)
 
-    print(
+    logger.warning(
         "[submit] Submit clicked, "
-        f"but confirmation state={final_state}"
+        f"but confirmation state={final_state} "
+        f"evidence={evidence}"
     )
 
     return EasyApplyResult(
@@ -1588,6 +2102,7 @@ def submit_application(
             "submission confirmation "
             "was not detected."
         ),
+        confirmation_evidence=evidence,
     )
 
 

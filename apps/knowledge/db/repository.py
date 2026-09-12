@@ -328,6 +328,10 @@ class GraphRepository:
         source: str | None = None,
         source_reference: str | None = None,
         metadata: dict | None = None,
+        context: str = "",
+        status: str = "active",
+        valid_from=None,
+        valid_to=None,
     ) -> CandidateFact:
         existing = self.find_fact(
             subject_entity_id=subject_entity_id,
@@ -336,17 +340,34 @@ class GraphRepository:
         )
 
         if existing is not None:
+            # Contract §18: same predicate with different context is valid
+            # (e.g. lives_in Bhilai vs permanent_home Kurukshetra) only when
+            # stored as distinct predicates/contexts. Same triple conflict
+            # without temporal disambiguation must not silently overwrite.
             if (
                 object_value is not None
                 and existing.object_value != object_value
+                and not (valid_from or valid_to or getattr(existing, "valid_to", None))
+                and (existing.context or "") == (context or "")
             ):
+                # Keep existing (higher truth stability); caller must supersede.
+                return existing
+            if object_value is not None and existing.object_value != object_value:
                 existing.object_value = object_value
                 existing.value_type = value_type
                 existing.confidence = max(
                     existing.confidence,
                     float(confidence),
                 )
-                self.session.flush()
+            if context:
+                existing.context = context
+            if status:
+                existing.status = status
+            if valid_from is not None:
+                existing.valid_from = valid_from
+            if valid_to is not None:
+                existing.valid_to = valid_to
+            self.session.flush()
             return existing
 
         fact = CandidateFact(
@@ -358,6 +379,10 @@ class GraphRepository:
             confidence=float(confidence),
             source=source,
             source_reference=source_reference,
+            context=context or "",
+            status=status or "active",
+            valid_from=valid_from,
+            valid_to=valid_to,
             metadata_json=to_json(metadata),
         )
 

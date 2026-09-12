@@ -1,0 +1,276 @@
+"""Management command to run Telegram long polling (getUpdates).
+
+Usage:
+    python manage.py telegram_poll
+
+Calls Telegram's getUpdates method in a loop, processing updates
+through the same inbound processing service as the webhook.
+
+Note:
+    - Do not use this and the webhook simultaneously.
+    - Telegram explicitly treats webhook and polling as mutually exclusive
+      update-delivery modes.
+    - Use this for development/local testing only.
+
+The update processing logic is shared with the webhook.
+"""
+
+from django.core.management.base import BaseCommand
+import time
+
+import requests
+
+from django.utils import timezone
+
+from apps.notifications.models import TelegramUpdate, PendingUserQuestion, TelegramBotIdentity
+from django.conf import settings
+import os
+import re
+import logging
+
+logger = logging.getLogger(__name__)
+
+TELEGRAM_API_BASE = "https://api.telegram.org"
+
+
+def get_updates(offset=None, timeout=30):
+    """Get updates from Telegram getUpdates API."""
+    token = os.environ.get("TELEGRAM_BOT_TOKEN", "")
+    url = f"{TELEGRAM_API_BASE}/bot{token}/getUpdates"
+    params = {"timeout": timeout, "allowed_updates": ["message"]}
+    if offset is not None:
+        params["offset"] = offset
+
+    try:
+        response = requests.get(url, params=params, timeout=timeout + 10)
+        response.raise_for_status()
+        data = response.json()
+        if data.get("ok"):
+            return data["result"]
+        else:
+            return []
+    except Exception as exc:
+        logger.error("getUpdates error: %s", exc)
+        return []
+
+
+class Command(BaseCommand):
+    help = "Run Telegram long polling to process inbound updates"
+
+    def add_arguments(self, parser):
+        parser.add_argument(
+            "--offset",
+            type=int,
+            default=None,
+            help="Start offset for getUpdates (usually None for fresh start)",
+        )
+        parser.add_argument(
+            "--poll-timeout",
+            type=int,
+            default=30,
+            help="Poll timeout in seconds (default: 30, for long polling)",
+        )
+        parser.add_argument(
+            "--max-updates",
+            type=int,
+            default=0,
+            help="Maximum number of updates to process before stopping (0 = run indefinitely)",
+        )
+
+    def handle(self, *args, **options):
+        offset = options.get("offset")
+        poll_timeout = options.get("poll_timeout")
+        max_updates = options.get("max_updates")
+
+        self.stdout.write("Telegram long polling started\n")
+        self.stdout.write("=" * 40 + "\n")
+        self.stdout.write("Press Ctrl+C to stop\n\n")
+
+        updates_processed = 0
+
+        try:
+            while True:
+                # Reset offset if None (fresh start)
+                if offset is None:
+                    offset = 0
+
+                updates = get_updates(offset=offset, timeout=poll_timeout)
+
+                if not updates:
+                    pass
+                else:
+                    for update in updates:
+                        update_id = update.get("update_id")
+                        if not update_id:
+                            continue
+
+                        # Deduplication check
+                        from apps.notifications.models import TelegramUpdate as TU
+
+                        try:
+                            existing = TU.objects.get(update_id=update_id)
+                            # Already processed, skip but advance offset
+                            offset = update_id + 1
+                            continue
+                        except TU.DoesNotExist:
+                            pass
+
+                        # Process the update through the same service
+                        self._process_telegram_update(update)
+
+                        # Advance offset
+                        offset = update_id + 1
+
+                        updates_processed += 1
+
+                        # Check max updates limit
+                        if max_updates > 0 and updates_processed >= max_updates:
+                            self.stdout.write(
+                                f"Processed {updates_processed} updates. Stopping.\n"
+                            )
+                            return
+
+                # Small pause between cycles if no updates
+                if not updates:
+                    time.sleep(0.5)
+
+        except KeyboardInterrupt:
+            self.stdout.write("\nLong polling stopped by user.\n")
+        except Exception as e:
+            self.stderr.write(f"\n✗ Long polling error: {e}\n")
+            import traceback
+            traceback.print_exc()
+
+    def _process_telegram_update(self, update):
+        """Process a single Telegram update through the inbound pipeline.
+
+        This mirrors the webhook processing logic.
+        """
+        update_id = update.get("update_id")
+        message = update.get("message")
+
+        if not message:
+            logger.info("Update %s is not a message update, skipping", update_id)
+            TU.objects.update_or_create(
+                update_id=update_id,
+                defaults={"status": "skipped"},
+            )
+            return
+
+        from_user = message.get("from", {})
+        chat = message.get("chat", {})
+        text = message.get("text", "")
+        telegram_message_id = message.get("message_id", 0)
+
+        telegram_user_id = from_user.get("id")
+        telegram_chat_id = chat.get("id")
+
+        if not telegram_user_id or not telegram_chat_id:
+            logger.warning("Update %s missing user_id or chat_id", update_id)
+            TU.objects.update_or_create(
+                update_id=update_id,
+                defaults={"status": "missing_identity"},
+            )
+            return
+
+        # Check for authorized identity
+        try:
+            identity = TelegramBotIdentity.objects.get(
+                telegram_user_id=telegram_user_id,
+                is_active=True,
+            )
+        except TelegramBotIdentity.DoesNotExist:
+            logger.warning(
+                "Unauthorized user %d attempting to interact", telegram_user_id
+            )
+            TU.objects.update_or_create(
+                update_id=update_id,
+                defaults={"status": "unauthorized"},
+            )
+            return
+
+        # Extract question token
+        question_token = None
+        tokens = re.findall(r"Q-[A-Z0-9]+", text)
+        if tokens:
+            question_token = tokens[0]
+
+        raw_answer = text.strip()
+
+        logger.info(
+            "Processing message from user %d chat %d: text='%s' token=%s",
+            telegram_user_id,
+            telegram_chat_id,
+            raw_answer[:80] if raw_answer else "",
+            question_token,
+        )
+
+        # Look up pending question
+        pending_question = PendingUserQuestion.objects.filter(
+            telegram_user_id=telegram_user_id,
+            telegram_chat_id=telegram_chat_id,
+            status=PendingUserQuestion.Status.PENDING,
+        ).order_by("-asked_at").first()
+
+        if not pending_question:
+            logger.info("No pending question for user %d chat %d", telegram_user_id, telegram_chat_id)
+            TU.objects.update_or_create(
+                update_id=update_id,
+                defaults={"status": "no_pending_question"},
+            )
+            return
+
+        # Validate answer
+        from apps.notifications.webhook import _validate_answer, _normalize_stored_answer
+
+        is_valid, validation_error = _validate_answer(
+            pending_question.answer_type,
+            pending_question.options_json,
+            raw_answer,
+        )
+
+        if not is_valid:
+            logger.warning("Invalid answer for question %s: %s", pending_question.question_token, validation_error)
+            pending_question.raw_user_answer = raw_answer
+            pending_question.normalized_answer = _normalize_stored_answer(
+                pending_question.answer_type, raw_answer
+            )
+            pending_question.save(
+                update_fields=["raw_user_answer", "normalized_answer"]
+            )
+            TU.objects.update_or_create(
+                update_id=update_id,
+                defaults={"status": "invalid_answer"},
+            )
+            return
+
+        # Store the answer
+        pending_question.raw_user_answer = raw_answer
+        pending_question.normalized_answer = _normalize_stored_answer(
+            pending_question.answer_type, raw_answer
+        )
+        pending_question.answered_at = timezone.now()
+        pending_question.status = PendingUserQuestion.Status.ANSWERED
+        pending_question.telegram_message_id = telegram_message_id
+        pending_question.telegram_update_id = update_id
+        pending_question.save()
+
+        # Mark application ready to resume
+        try:
+            from apps.applications.services import mark_application_ready_to_resume
+
+            mark_application_ready_to_resume(
+                application_id=pending_question.application_id,
+            )
+        except Exception:
+            logger.exception(
+                "Error marking application ready to resume for question %s",
+                pending_question.question_token,
+            )
+
+        TU.objects.update_or_create(
+            update_id=update_id,
+            defaults={"status": "answered"},
+        )
+
+        logger.info("Answer stored for question %s: %s", pending_question.question_token, raw_answer)

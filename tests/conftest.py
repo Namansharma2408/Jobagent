@@ -43,24 +43,30 @@ def django_db_setup(django_db_setup, django_db_blocker):
     """
     from django_db_fixture import ALL_UNMANAGED_MODELS
 
+    models = ALL_UNMANAGED_MODELS()
     with django_db_blocker.unblock():
         with connection.schema_editor() as editor:
-            for model in ALL_UNMANAGED_MODELS:
+            for model in models:
                 editor.create_model(model)
     yield
     with django_db_blocker.unblock():
         with connection.schema_editor() as editor:
             # Drop in reverse dependency order.
-            for model in reversed(ALL_UNMANAGED_MODELS):
+            for model in reversed(models):
                 editor.delete_model(model)
 
 
 @pytest.fixture()
 def django_models():
-    """Expose the unmanaged model list to individual tests."""
-    from django_db_fixture import ALL_UNMANAGED_MODELS
-
-    return ALL_UNMANAGED_MODELS
+    """Expose the unmanaged model list to individual tests.
+    
+    Returns a callable that returns the model list when invoked.
+    This avoids importing Django models at fixture setup time.
+    """
+    def _get_models():
+        from django_db_fixture import get_unmanaged_models
+        return get_unmanaged_models()
+    return _get_models
 
 
 @pytest.fixture(autouse=True)

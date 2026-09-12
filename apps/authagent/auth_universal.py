@@ -34,6 +34,7 @@ Usage:
 
 from __future__ import annotations
 
+import logging
 import os
 import random
 import re
@@ -44,6 +45,11 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 from playwright.sync_api import Frame, Locator, Page
+
+from apps.core.logging import get_logger, log_security_event
+
+
+logger = get_logger(__name__)
 
 # ============================================================
 # Errors & statuses
@@ -77,10 +83,9 @@ class AuthResult:
 
     @property
     def ok(self) -> bool:
-        return self.status not in (
-            AuthStatus.INVALID_CREDENTIALS,
-            AuthStatus.NO_FORM,
-            AuthStatus.FAILED,
+        return self.status in (
+            AuthStatus.SUCCESS,
+            AuthStatus.ALREADY_LOGGED_IN,
         )
 
 
@@ -425,14 +430,14 @@ class UniversalAuth:
         email, password = resolve_credentials(site)
         page = self._page(page)
         label = site or urlparse(url or page.url).netloc or "site"
-        print(f"[auth-universal] logging into {label} ...")
+        logger.info(f"[auth-universal] logging into {label} ...")
 
         if url:
             try:
                 page.goto(url, wait_until="domcontentloaded", timeout=45_000)
                 page.wait_for_timeout(1500)
             except Exception as exc:
-                print(f"[auth-universal] goto warning: {exc}")
+                logger.warning(f"[auth-universal] goto warning: {exc}")
 
         frame, pw_field = self._find_password_anywhere(page)
         if frame is None:
@@ -451,7 +456,7 @@ class UniversalAuth:
 
         last = AuthResult(AuthStatus.FAILED, "Not attempted.", page)
         for attempt in range(1, self.max_retries + 1):
-            print(f"[auth-universal] {label}: attempt {attempt}/{self.max_retries}")
+            logger.info(f"[auth-universal] {label}: attempt {attempt}/{self.max_retries}")
             status_result = self._pre_flight_checks(page)
             if status_result:
                 return status_result
@@ -472,7 +477,7 @@ class UniversalAuth:
             try:
                 self._fill_login_flow(frame, pw_field, email, password)
             except Exception as exc:
-                print(f"[auth-universal] fill failed: {type(exc).__name__}: {exc}")
+                log_exception(logger, f"[auth-universal] fill failed: {type(exc).__name__}: {exc}", exc_info=True)
                 self._shot(page, f"{label}-fill-fail-{attempt}")
                 last = AuthResult(AuthStatus.FAILED, f"Fill failed: {exc}", page)
                 continue
@@ -486,7 +491,7 @@ class UniversalAuth:
                 AuthStatus.SUCCESS,
                 AuthStatus.ALREADY_LOGGED_IN,
             ):
-                print(f"[auth-universal] {label}: {verdict.message}")
+                logger.info(f"[auth-universal] {label}: {verdict.message}")
                 return verdict
             last = verdict
             if verdict.status == AuthStatus.INVALID_CREDENTIALS and attempt >= 2:
@@ -517,14 +522,14 @@ class UniversalAuth:
         last = (profile or {}).get("last_name") or ""
         full = (profile or {}).get("name") or f"{first} {last}".strip()
 
-        print(f"[auth-universal] signing up on {label} ...")
+        logger.info(f"[auth-universal] signing up on {label} ...")
 
         if url:
             try:
                 page.goto(url, wait_until="domcontentloaded", timeout=45_000)
                 page.wait_for_timeout(1500)
             except Exception as exc:
-                print(f"[auth-universal] goto warning: {exc}")
+                logger.warning(f"[auth-universal] goto warning: {exc}")
 
         frame, pw_field = self._find_signup_form(page)
         if frame is None:
@@ -691,9 +696,9 @@ class UniversalAuth:
             )
             if outcome:
                 return outcome
-            page.wait_for_timeout(2000)
+            page.wait_for_timeout(3000)
             if self._is_challenge(page):
-                return AuthResult(AuthStatus.CHALLENGE, "Challenge still present.", page)
+                return AuthResult(AuthStatus.FAILED, "Challenge still present after manual resolution.", page)
         elif self._looks_like_mfa(page):
             self._shot(page, "mfa-detected")
             outcome = self._pause_for_human(
@@ -702,9 +707,9 @@ class UniversalAuth:
             )
             if outcome:
                 return outcome
-            page.wait_for_timeout(2000)
+            page.wait_for_timeout(3000)
             if self._looks_like_mfa(page):
-                return AuthResult(AuthStatus.MFA_REQUIRED, "MFA still pending.", page)
+                return AuthResult(AuthStatus.FAILED, "MFA still pending after manual resolution.", page)
         return None
 
     def _pause_for_human(self, headline: str, action: str) -> AuthResult | None:
@@ -992,18 +997,18 @@ class UniversalAuth:
             )
             if outcome:
                 return outcome
-            page.wait_for_timeout(2000)
+            page.wait_for_timeout(3000)
             if self._is_challenge(page):
-                return AuthResult(AuthStatus.CHALLENGE, "Challenge unresolved.", page)
+                return AuthResult(AuthStatus.FAILED, "Challenge still present after manual resolution.", page)
         if self._looks_like_mfa(page):
             outcome = self._pause_for_human(
                 "MFA requested after submit.", "Complete it in the browser"
             )
             if outcome:
                 return outcome
-            page.wait_for_timeout(2000)
+            page.wait_for_timeout(3000)
             if self._looks_like_mfa(page):
-                return AuthResult(AuthStatus.MFA_REQUIRED, "MFA unresolved.", page)
+                return AuthResult(AuthStatus.FAILED, "MFA still pending after manual resolution.", page)
 
         text = self._visible_text(page)
         err = find_error_term(text)
@@ -1038,6 +1043,9 @@ class UniversalAuth:
             )
             if outcome:
                 return outcome
+            page.wait_for_timeout(3000)
+            if self._is_challenge(page):
+                return AuthResult(AuthStatus.FAILED, "Challenge still present after manual resolution.", page)
 
         text = self._visible_text(page)
         err = find_error_term(text, include_signup_errors=True)
@@ -1091,11 +1099,11 @@ def universal_login_fallback(context, page: Page, site: str,
     try:
         return engine.login(page=page, url=None, site=site)
     except MissingCredentials as exc:
-        print(f"[auth-universal] fallback skipped: {exc}")
+        logger.warning(f"[auth-universal] fallback skipped: {exc}")
         return AuthResult(AuthStatus.FAILED, str(exc), page)
     except AuthChallengeRequired as exc:
-        print(f"[auth-universal] {exc}")
-        return AuthResult(AuthStatus.CHALLENGE, str(exc), page)
+        logger.warning(f"[auth-universal] {exc}")
+        return AuthResult(AuthStatus.FAILED, str(exc), page)
 
 
 def start_persistent_context(user_data_dir: str | Path = "data/browser_profile",

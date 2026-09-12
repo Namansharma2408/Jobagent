@@ -22,19 +22,6 @@ import pytest  # noqa: E402
 
 pytestmark = pytest.mark.django_db
 
-from apps.applications.models import (  # noqa: E402
-    Application,
-    ApplicationQuestion,
-    UserQuestion,
-)
-from apps.graph.models import (  # noqa: E402
-    CandidateEntity,
-    CandidateFact,
-    CandidateRelationship,
-)
-from apps.observability.models import AuditLog, LLMRun, SystemSetting  # noqa: E402
-from apps.questions.models import Question, QuestionAlias  # noqa: E402
-
 
 # ============================================================
 # Schema mapping
@@ -43,6 +30,19 @@ from apps.questions.models import Question, QuestionAlias  # noqa: E402
 
 class TestSchemaMapping:
     def test_all_twelve_models_are_unmanaged_with_pinned_tables(self):
+        from apps.applications.models import (
+            Application,
+            ApplicationQuestion,
+            UserQuestion,
+        )
+        from apps.graph.models import (
+            CandidateEntity,
+            CandidateFact,
+            CandidateRelationship,
+        )
+        from apps.observability.models import AuditLog, LLMRun, SystemSetting
+        from apps.questions.models import Question, QuestionAlias
+
         expected_tables = {
             "questions",
             "question_aliases",
@@ -58,12 +58,19 @@ class TestSchemaMapping:
             "system_settings",
         }
         actual = set()
-        for model in ALL_UNMANAGED_MODELS:
+        for model in ALL_UNMANAGED_MODELS():
             assert model._meta.managed is False, model.__name__
             actual.add(model._meta.db_table)
         assert actual == expected_tables
 
     def test_legacy_constraints_are_declared(self):
+        from apps.graph.models import (
+            CandidateEntity,
+            CandidateFact,
+            CandidateRelationship,
+        )
+        from apps.applications.models import ApplicationQuestion
+
         entity_constraints = {
             c.name for c in CandidateEntity._meta.constraints
         }
@@ -76,6 +83,10 @@ class TestSchemaMapping:
         assert appq_constraints == {"uq_application_field"}
 
     def test_foreign_key_columns_match_legacy_names(self):
+        from apps.questions.models import QuestionAlias
+        from apps.graph.models import CandidateFact
+        from apps.applications.models import UserQuestion
+
         assert QuestionAlias._meta.get_field("question").column == "question_id"
         fact = CandidateFact._meta.get_field("subject_entity")
         assert fact.column == "subject_entity_id"
@@ -89,7 +100,9 @@ class TestSchemaMapping:
 
 
 class TestQuestionsCrud:
-    def test_question_roundtrip_with_aliases(self, django_models):
+    def test_question_roundtrip_with_aliases(self):
+        from apps.questions.models import Question, QuestionAlias
+
         q = Question.objects.create(
             semantic_key="cpp_experience",
             canonical="cpp_experience",
@@ -105,12 +118,16 @@ class TestQuestionsCrud:
         assert fetched.created_at is not None
         assert fetched.updated_at is not None
 
-    def test_semantic_key_unique_enforced(self, django_models):
+    def test_semantic_key_unique_enforced(self):
+        from apps.questions.models import Question
+
         Question.objects.create(semantic_key="dup", question="Q?")
         with pytest.raises(IntegrityError):
             Question.objects.create(semantic_key="dup", question="Q? again")
 
-    def test_deleting_question_cascades_to_aliases(self, django_models):
+    def test_deleting_question_cascades_to_aliases(self):
+        from apps.questions.models import Question, QuestionAlias
+
         q = Question.objects.create(semantic_key="del", question="Q?")
         QuestionAlias.objects.create(question=q, alias="alias")
 
@@ -120,7 +137,9 @@ class TestQuestionsCrud:
 
 
 class TestGraphParity:
-    def test_entity_unique_constraint_type_and_name(self, django_models):
+    def test_entity_unique_constraint_type_and_name(self):
+        from apps.graph.models import CandidateEntity
+
         CandidateEntity.objects.create(
             entity_type="skill", name="Python", normalized_name="python"
         )
@@ -129,7 +148,9 @@ class TestGraphParity:
                 entity_type="skill", name="python", normalized_name="python"
             )
 
-    def test_relationship_triple_unique(self, django_models):
+    def test_relationship_triple_unique(self):
+        from apps.graph.models import CandidateEntity, CandidateRelationship
+
         a = CandidateEntity.objects.create(
             entity_type="candidate", name="C", normalized_name="c"
         )
@@ -151,8 +172,10 @@ class TestGraphParity:
             )
 
     def test_deleting_entity_cascades_facts_and_nulls_object_links(
-        self, django_models
+        self
     ):
+        from apps.graph.models import CandidateEntity, CandidateFact
+
         subject = CandidateEntity.objects.create(
             entity_type="candidate", name="C", normalized_name="c"
         )
@@ -175,7 +198,9 @@ class TestGraphParity:
 
 
 class TestApplicationParity:
-    def test_application_question_upsert_semantics(self, django_models):
+    def test_application_question_upsert_semantics(self):
+        from apps.applications.models import Application, ApplicationQuestion
+
         app = Application.objects.create(company="Acme")
         row = ApplicationQuestion.objects.create(
             application=app,
@@ -193,7 +218,9 @@ class TestApplicationParity:
         assert app.questions.count() == 1
         assert app.questions.first().position == 2
 
-    def test_application_field_unique(self, django_models):
+    def test_application_field_unique(self):
+        from apps.applications.models import Application, ApplicationQuestion
+
         app = Application.objects.create(company="Acme")
         ApplicationQuestion.objects.create(
             application=app, field_id="f1", question="Q?"
@@ -203,7 +230,10 @@ class TestApplicationParity:
                 application=app, field_id="f1", question="Q again?"
             )
 
-    def test_user_question_lifecycle_and_cascades(self, django_models):
+    def test_user_question_lifecycle_and_cascades(self):
+        from apps.applications.models import Application, ApplicationQuestion, UserQuestion
+        from django.utils import timezone
+
         app = Application.objects.create(company="Acme")
         app_q = ApplicationQuestion.objects.create(
             application=app, field_id="visa", question="Visa sponsorship?"
@@ -219,8 +249,6 @@ class TestApplicationParity:
 
         uq.status = "answered"
         uq.answer = "No"
-        from django.utils import timezone
-
         uq.answered_at = timezone.now()
         uq.save()
         assert uq.answered_at is not None
@@ -232,7 +260,9 @@ class TestApplicationParity:
 
 
 class TestObservability:
-    def test_llm_run_and_audit_log_write(self, django_models):
+    def test_llm_run_and_audit_log_write(self):
+        from apps.observability.models import LLMRun, AuditLog
+
         LLMRun.objects.create(
             provider="mistral",
             model="mistral-large-latest",
@@ -248,7 +278,9 @@ class TestObservability:
         assert LLMRun.objects.filter(status="success").count() == 1
         assert AuditLog.objects.filter(action="graph_migration").count() == 1
 
-    def test_system_setting_overwrite(self, django_models):
+    def test_system_setting_overwrite(self):
+        from apps.observability.models import SystemSetting
+
         SystemSetting.objects.create(key="auto_submit_enabled", value="0")
         row = SystemSetting.objects.get(pk="auto_submit_enabled")
         row.value = "1"
@@ -261,23 +293,24 @@ class TestObservability:
 # ============================================================
 
 
-def test_every_model_is_registered_with_the_admin(django_models):
+def test_every_model_is_registered_with_the_admin():
     from django.contrib import admin as django_admin
 
-    for model in ALL_UNMANAGED_MODELS:
+    for model in ALL_UNMANAGED_MODELS():
         assert model in django_admin.site._registry, (
             f"{model.__name__} missing from Django admin"
         )
 
 
-def test_admin_changelist_serves_for_registered_models(django_models, client):
+def test_admin_changelist_serves_for_registered_models(client):
     from django.contrib.auth.models import User
+    from apps.questions.models import Question
 
     User.objects.create_superuser(username="ops", password="pw12345!")
     assert client.login(username="ops", password="pw12345!")
 
     Question.objects.create(semantic_key="smoke", question="Smoke?")
-    for model in ALL_UNMANAGED_MODELS:
+    for model in ALL_UNMANAGED_MODELS():
         url = f"/admin/{model._meta.app_label}/{model._meta.model_name}/"
         response = client.get(url)
         assert response.status_code == 200, url

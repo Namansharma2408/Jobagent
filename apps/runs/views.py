@@ -15,7 +15,9 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
+from django import forms
 from django.http import HttpRequest, JsonResponse
+from django.views.decorators.csrf import csrf_exempt
 
 from apps.core.api import ApiError, api, body_json, iso_from_timestamp, query_int, read_log_tail
 from apps.core.layout import AVAILABLE_BOARDS, LOGS_DIR, ROOT
@@ -30,6 +32,60 @@ class RunState:
         self.lock = threading.Lock()
         self.last_exit_code: int | None = None
         self.last_finished_at: float | None = None
+
+
+class RunForm(forms.Form):
+    boards = forms.MultipleChoiceField(
+        choices=[(b, b) for b in AVAILABLE_BOARDS],
+        initial=["linkedin"],
+        widget=forms.CheckboxSelectMultiple(attrs={"class": "board-check"}),
+    )
+    career_pages = forms.BooleanField(required=False, label="Apply on career pages (config list)")
+    outreach = forms.BooleanField(required=False, label="HR outreach on LinkedIn")
+    headless = forms.BooleanField(required=False, label="Headless browser")
+    auto_submit = forms.BooleanField(required=False, label="Auto-submit applications", initial=True)
+    limit = forms.IntegerField(required=False, min_value=0, help_text="0 = unlimited (use search_config default)")
+    career_url = forms.URLField(required=False, widget=forms.TextInput(attrs={"placeholder": "https://... careers URL"}), help_text="Optional: single career page URL")
+    
+    def __init__(self, data=None, initial=None):
+        super().__init__(data=data, initial=initial)
+        self.fields["boards"].initial = initial.get("boards", ["linkedin"]) if initial else ["linkedin"]
+        if initial:
+            for field_name, default_value in initial.items():
+                if field_name in self.fields and not data:
+                    self.fields[field_name].initial = default_value
+    
+    def clean_boards(self):
+        boards = self.cleaned_data["boards"]
+        invalid_boards = [b for b in boards if b not in AVAILABLE_BOARDS]
+        if invalid_boards:
+            raise forms.ValidationError(f"Invalid boards: {invalid_boards}")
+        return boards
+    
+    def clean_limit(self):
+        limit = self.cleaned_data["limit"]
+        if limit is not None and limit < 0:
+            raise forms.ValidationError("limit must be >= 0 (0 = unlimited)")
+        return limit
+    
+    def to_api_payload(self):
+        payload = {
+            "boards": self.cleaned_data.get("boards", []),
+            "career_pages": self.cleaned_data.get("career_pages", False),
+            "outreach": self.cleaned_data.get("outreach", False),
+            "headless": self.cleaned_data.get("headless", False),
+            "auto_submit": self.cleaned_data.get("auto_submit", True),
+        }
+        career_url = self.cleaned_data.get("career_url")
+        if career_url:
+            payload["career_url"] = career_url
+        limit = self.cleaned_data.get("limit")
+        if limit is not None:
+            if limit == 0:
+                payload["limit"] = None  # unlimited
+            else:
+                payload["limit"] = limit
+        return payload
 
 
 RUN = RunState()
@@ -75,9 +131,18 @@ def _build_command(payload: dict) -> list[str]:
     return cmd
 
 
+@csrf_exempt
 @api
 def run_start(request: HttpRequest) -> JsonResponse:
-    payload = body_json(request)
+    # Handle both JSON (from JS) and form-encoded data
+    if request.content_type == "application/json":
+        payload = body_json(request)
+    else:
+        form = RunForm(request.POST or None)
+        if not form.is_valid():
+            raise ApiError(f"Invalid run configuration: {form.errors.as_json()}", status=400)
+        payload = form.to_api_payload()
+
     if not isinstance(payload, dict):
         raise ApiError("request body must be a JSON object", status=400)
 
@@ -125,6 +190,7 @@ def run_start(request: HttpRequest) -> JsonResponse:
     )
 
 
+@csrf_exempt
 @api
 def run_stop(request: HttpRequest) -> JsonResponse:
     with RUN.lock:
