@@ -301,19 +301,25 @@ def telegram_webhook(request):
         logger.warning("[telegram] update missing update_id")
         return HttpResponseBadRequest("Missing update_id")
 
-    # Deduplication: check if this update_id was already processed
+    # Deduplication: check if this update_id was already processed.
+    # get_or_create under a row-level guarantee (update_id is the PK) so
+    # two concurrent deliveries cannot both process the same update.
     from apps.notifications.models import TelegramUpdate
 
-    try:
-        existing = TelegramUpdate.objects.get(update_id=update_id)
+    _, created = TelegramUpdate.objects.get_or_create(
+        update_id=update_id,
+        defaults={"status": TelegramUpdate.Status.SKIPPED},
+    )
+    if not created:
         logger.info(
             "[telegram] duplicate update_id %s already processed",
             update_id,
         )
         # Still return 200 to acknowledge, but don't re-process
         return HttpResponse("OK")
-    except TelegramUpdate.DoesNotExist:
-        pass
+
+    def _mark(status: str) -> None:
+        TelegramUpdate.objects.filter(update_id=update_id).update(status=status)
 
     # Extract message from update
     message = update_data.get("message")
@@ -324,8 +330,7 @@ def telegram_webhook(request):
             "[telegram] update %s is not a message update, skipping",
             update_id,
         )
-        # Mark as processed so we don't keep getting it
-        TelegramUpdate.objects.create(update_id=update_id, status="skipped")
+        # Placeholder row already records skipped status.
         return HttpResponse("OK")
 
     # 4. Extract sender identity
@@ -345,24 +350,48 @@ def telegram_webhook(request):
             "[telegram] update %s missing user_id or chat_id",
             update_id,
         )
-        TelegramUpdate.objects.create(update_id=update_id, status="missing_identity")
+        _mark(TelegramUpdate.Status.MISSING_IDENTITY)
         return HttpResponse("OK")
 
     # 5. Validate sender identity
-    # Check if there's a bound Telegram identity for this bot
-    try:
-        identity = TelegramBotIdentity.objects.get(
-            telegram_user_id=telegram_user_id,
-            is_active=True,
-        )
-    except TelegramBotIdentity.DoesNotExist:
-        # No authorized user - reject
-        logger.warning(
-            "[telegram] unauthorized user %d attempting to interact",
-            telegram_user_id,
-        )
-        # Still return 200 to avoid revealing whether the user is authorized
-        return HttpResponse("OK")
+    # TELEGRAM_ALLOWED_USER_ID is the authorization boundary when set:
+    # only that Telegram user ID may interact. Otherwise fall back to
+    # the database-bound Telegram identity.
+    telegram_allowed_user_id = os.environ.get("TELEGRAM_ALLOWED_USER_ID")
+    env_authorized = False
+    if telegram_allowed_user_id:
+        try:
+            allowed_id = int(telegram_allowed_user_id)
+        except ValueError:
+            allowed_id = None
+        if allowed_id is not None:
+            if telegram_user_id != allowed_id:
+                logger.warning(
+                    "[telegram] unauthorized user %d (allowed: %d)",
+                    telegram_user_id,
+                    allowed_id,
+                )
+                # Still return 200 to avoid revealing authorization state.
+                _mark(TelegramUpdate.Status.UNAUTHORIZED)
+                return HttpResponse("OK")
+            env_authorized = True
+    if not env_authorized:
+        # Check if there's a bound Telegram identity for this bot
+        # (required when TELEGRAM_ALLOWED_USER_ID is not set)
+        try:
+            identity = TelegramBotIdentity.objects.get(
+                telegram_user_id=telegram_user_id,
+                is_active=True,
+            )
+        except TelegramBotIdentity.DoesNotExist:
+            # No authorized user - reject
+            logger.warning(
+                "[telegram] unauthorized user %d attempting to interact",
+                telegram_user_id,
+            )
+            # Still return 200 to avoid revealing whether the user is authorized
+            _mark(TelegramUpdate.Status.UNAUTHORIZED)
+            return HttpResponse("OK")
 
     # 6. Extract question token from user's message
     question_token = _extract_question_token(text)
@@ -390,11 +419,8 @@ def telegram_webhook(request):
         )
         # No active question - could be an old message or wrong state
         # Return success but don't process
-        # Record the update as processed (no question to answer)
-        TelegramUpdate.objects.create(
-            update_id=update_id,
-            status="no_pending_question",
-        )
+        # Update the placeholder idempotency row (no question to answer)
+        _mark(TelegramUpdate.Status.NO_PENDING_QUESTION)
         return HttpResponse("OK")
 
     # 8. Check for token mismatch - if user didn't include the Question ID
@@ -432,7 +458,8 @@ def telegram_webhook(request):
             pending_question.question_token,
             validation_error,
         )
-        # Store the rejection and keep PENDING
+        # Store the rejection and keep PENDING so the user's answer is
+        # never lost on Telegram failure paths.
         pending_question.raw_user_answer = raw_answer
         pending_question.normalized_answer = _normalize_stored_answer(
             pending_question.answer_type, raw_answer
@@ -442,13 +469,12 @@ def telegram_webhook(request):
         )
 
         # Record the update
-        TelegramUpdate.objects.create(
-            update_id=update_id,
-            status="invalid_answer",
-        )
+        _mark(TelegramUpdate.Status.INVALID_ANSWER)
         return HttpResponse("OK")
 
-    # 10. Store the answer in the pending question
+    # 10. Store the answer in the pending question.
+    # The answer is persisted BEFORE marking the application ready, so a
+    # resume failure can never lose the user's answer.
     pending_question.raw_user_answer = raw_answer
     pending_question.normalized_answer = _normalize_stored_answer(
         pending_question.answer_type, raw_answer
@@ -480,9 +506,6 @@ def telegram_webhook(request):
         )
 
     # 12. Record the update as processed
-    TelegramUpdate.objects.create(
-        update_id=update_id,
-        status="answered",
-    )
+    _mark(TelegramUpdate.Status.ANSWERED)
 
     return HttpResponse("OK")

@@ -104,16 +104,18 @@ class Command(BaseCommand):
                         if not update_id:
                             continue
 
-                        # Deduplication check
+                        # Deduplication check (update_id is the PK: the
+                        # first worker to insert wins, the loser skips).
                         from apps.notifications.models import TelegramUpdate as TU
 
-                        try:
-                            existing = TU.objects.get(update_id=update_id)
+                        _, created = TU.objects.get_or_create(
+                            update_id=update_id,
+                            defaults={"status": TU.Status.SKIPPED},
+                        )
+                        if not created:
                             # Already processed, skip but advance offset
                             offset = update_id + 1
                             continue
-                        except TU.DoesNotExist:
-                            pass
 
                         # Process the update through the same service
                         self._process_telegram_update(update)
@@ -146,15 +148,17 @@ class Command(BaseCommand):
 
         This mirrors the webhook processing logic.
         """
+        from apps.notifications.models import TelegramUpdate as TU
+
+        def _mark(uid, status):
+            TU.objects.filter(update_id=uid).update(status=status)
+
         update_id = update.get("update_id")
         message = update.get("message")
 
         if not message:
             logger.info("Update %s is not a message update, skipping", update_id)
-            TU.objects.update_or_create(
-                update_id=update_id,
-                defaults={"status": "skipped"},
-            )
+            _mark(update_id, TU.Status.SKIPPED)
             return
 
         from_user = message.get("from", {})
@@ -167,27 +171,39 @@ class Command(BaseCommand):
 
         if not telegram_user_id or not telegram_chat_id:
             logger.warning("Update %s missing user_id or chat_id", update_id)
-            TU.objects.update_or_create(
-                update_id=update_id,
-                defaults={"status": "missing_identity"},
-            )
+            _mark(update_id, TU.Status.MISSING_IDENTITY)
             return
 
-        # Check for authorized identity
-        try:
-            identity = TelegramBotIdentity.objects.get(
-                telegram_user_id=telegram_user_id,
-                is_active=True,
-            )
-        except TelegramBotIdentity.DoesNotExist:
-            logger.warning(
-                "Unauthorized user %d attempting to interact", telegram_user_id
-            )
-            TU.objects.update_or_create(
-                update_id=update_id,
-                defaults={"status": "unauthorized"},
-            )
-            return
+        # Authorization boundary: TELEGRAM_ALLOWED_USER_ID wins when set,
+        # otherwise require a database-bound Telegram identity.
+        telegram_allowed_user_id = os.environ.get("TELEGRAM_ALLOWED_USER_ID")
+        env_authorized = False
+        if telegram_allowed_user_id:
+            try:
+                allowed_id = int(telegram_allowed_user_id)
+            except ValueError:
+                allowed_id = None
+            if allowed_id is not None:
+                if telegram_user_id != allowed_id:
+                    logger.warning(
+                        "Unauthorized user %d attempting to interact",
+                        telegram_user_id,
+                    )
+                    _mark(update_id, TU.Status.UNAUTHORIZED)
+                    return
+                env_authorized = True
+        if not env_authorized:
+            try:
+                identity = TelegramBotIdentity.objects.get(
+                    telegram_user_id=telegram_user_id,
+                    is_active=True,
+                )
+            except TelegramBotIdentity.DoesNotExist:
+                logger.warning(
+                    "Unauthorized user %d attempting to interact", telegram_user_id
+                )
+                _mark(update_id, TU.Status.UNAUTHORIZED)
+                return
 
         # Extract question token
         question_token = None
@@ -214,10 +230,7 @@ class Command(BaseCommand):
 
         if not pending_question:
             logger.info("No pending question for user %d chat %d", telegram_user_id, telegram_chat_id)
-            TU.objects.update_or_create(
-                update_id=update_id,
-                defaults={"status": "no_pending_question"},
-            )
+            _mark(update_id, TU.Status.NO_PENDING_QUESTION)
             return
 
         # Validate answer
@@ -238,13 +251,11 @@ class Command(BaseCommand):
             pending_question.save(
                 update_fields=["raw_user_answer", "normalized_answer"]
             )
-            TU.objects.update_or_create(
-                update_id=update_id,
-                defaults={"status": "invalid_answer"},
-            )
+            _mark(update_id, TU.Status.INVALID_ANSWER)
             return
 
-        # Store the answer
+        # Store the answer BEFORE marking the application ready, so a
+        # resume failure can never lose the user's answer.
         pending_question.raw_user_answer = raw_answer
         pending_question.normalized_answer = _normalize_stored_answer(
             pending_question.answer_type, raw_answer
@@ -268,9 +279,6 @@ class Command(BaseCommand):
                 pending_question.question_token,
             )
 
-        TU.objects.update_or_create(
-            update_id=update_id,
-            defaults={"status": "answered"},
-        )
+        _mark(update_id, TU.Status.ANSWERED)
 
         logger.info("Answer stored for question %s: %s", pending_question.question_token, raw_answer)

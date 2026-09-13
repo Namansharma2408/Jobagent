@@ -1,7 +1,7 @@
 """Models for JobAgent human-in-the-loop tracking.
 
-Transport-neutral pending question model that supports multiple
-communication channels (Telegram, WhatsApp, etc.).
+Telegram-only pending question model (Twilio/WhatsApp removed in
+Phase 4 of the architecture cleanup).
 
 Database table: notifications_pending_user_question
 """
@@ -14,20 +14,15 @@ from django.utils import timezone
 
 def get_channel_choices():
     """Return channel choices for the pending question model."""
-    return [
-        ("telegram", "Telegram Bot"),
-        ("whatsapp", "WhatsApp"),
-    ]
+    return [("telegram", "Telegram Bot")]
 
 
 class PendingUserQuestion(models.Model):
     """A pending user question that requires human interaction.
 
-    This model is transport-neutral - it supports questions sent
-    via any communication channel (currently Telegram and WhatsApp).
-
-    Links to the existing ApplicationQuestion model when available,
-    but maintains its own state for the human-in-the-loop workflow.
+    Telegram-only. Links to the existing ApplicationQuestion model
+    when available, but maintains its own state for the
+    human-in-the-loop workflow.
 
     Database table: notifications_pending_user_question
     """
@@ -98,13 +93,13 @@ class PendingUserQuestion(models.Model):
         db_index=True,
     )
 
-    # Channel - communication transport used
+    # Channel - communication transport used (telegram only)
     channel = models.CharField(
         max_length=20,
         choices=get_channel_choices,
         default="telegram",
         db_index=True,
-        help_text="Telegram or WhatsApp",
+        help_text="Telegram",
     )
 
     # Telegram-specific identity
@@ -131,29 +126,6 @@ class PendingUserQuestion(models.Model):
         blank=True,
         db_index=True,
         help_text="Telegram update ID for idempotency",
-    )
-
-    # WhatsApp-specific fields (null when channel != whatsapp)
-    recipient = models.CharField(
-        max_length=50,
-        null=True,
-        blank=True,
-        db_index=True,
-        help_text="Normalized whatsapp:+<number> format",
-    )
-    outbound_twilio_message_sid = models.CharField(
-        max_length=100,
-        null=True,
-        blank=True,
-        db_index=True,
-        help_text="Twilio Message SID when outbound message was sent",
-    )
-    inbound_twilio_message_sid = models.CharField(
-        max_length=100,
-        null=True,
-        blank=True,
-        db_index=True,
-        help_text="Twilio Message SID of the inbound user response",
     )
 
     # Raw and normalized answers
@@ -188,12 +160,9 @@ class PendingUserQuestion(models.Model):
     def __str__(self) -> str:
         token_prefix = f"Q-{self.question_token}"
         question_pref = self.question[:40] if self.question else ""
-        channel = self.channel
-        if channel == "telegram" and self.telegram_chat_id:
+        if self.channel == "telegram" and self.telegram_chat_id:
             return f"{token_prefix} {question_pref} → chat{self.telegram_chat_id}"
-        elif channel == "whatsapp" and self.recipient:
-            return f"{token_prefix} {question_pref} → {self.recipient}"
-        return f"{token_prefix} {question_pref} → {channel}"
+        return f"{token_prefix} {question_pref} → {self.channel}"
 
     @property
     def is_active(self) -> bool:
@@ -219,11 +188,6 @@ class PendingUserQuestion(models.Model):
     def is_telegram(self) -> bool:
         """Check if this question uses Telegram channel."""
         return self.channel == "telegram"
-
-    @property
-    def is_whatsapp(self) -> bool:
-        """Check if this question uses WhatsApp channel."""
-        return self.channel == "whatsapp"
 
 
 class TelegramBotIdentity(models.Model):
@@ -264,3 +228,38 @@ class TelegramBotIdentity(models.Model):
 
     def __str__(self) -> str:
         return f"Telegram user {self.telegram_user_id} (chat {self.telegram_chat_id})"
+
+
+class TelegramUpdate(models.Model):
+    """Idempotency record for inbound Telegram updates.
+
+    One row per Telegram ``update_id``. The webhook/poll writes the row
+    when the update is first seen; a duplicate ``update_id`` is answered
+    with 200 OK and never re-processed, so duplicate deliveries cannot
+    create duplicate answers or resume jobs.
+
+    Database table: notifications_telegram_update
+    """
+
+    class Status(models.TextChoices):
+        SKIPPED = "skipped", "Skipped (non-message update)"
+        MISSING_IDENTITY = "missing_identity", "Missing user/chat identity"
+        UNAUTHORIZED = "unauthorized", "Unauthorized sender"
+        NO_PENDING_QUESTION = "no_pending_question", "No pending question"
+        INVALID_ANSWER = "invalid_answer", "Invalid answer (kept pending)"
+        ANSWERED = "answered", "Answered"
+
+    update_id = models.BigIntegerField(primary_key=True)
+    status = models.CharField(
+        max_length=20,
+        choices=Status.choices,
+        db_index=True,
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        db_table = "notifications_telegram_update"
+        ordering = ["-update_id"]
+
+    def __str__(self) -> str:
+        return f"update {self.update_id} → {self.status}"

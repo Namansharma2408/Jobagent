@@ -8,6 +8,8 @@ state management are consistent across both code paths.
 from __future__ import annotations
 
 import json
+import secrets
+import string
 from dataclasses import dataclass
 from django.db import transaction
 from django.utils import timezone
@@ -110,6 +112,9 @@ def request_user_answer(
 
     Returns:
         The created ``PendingUserQuestion`` instance.
+
+    Raises:
+        django.db.IntegrityError: if the token collides (caller retries).
     """
     with transaction.atomic():
         pending_question = PendingUserQuestion.objects.create(
@@ -126,6 +131,41 @@ def request_user_answer(
         mark_application_waiting_for_user(application_id)
 
     return pending_question
+
+
+def request_user_answer_auto_token(
+    application_id: int,
+    question_text: str,
+    answer_type: str,
+    options: list | None = None,
+    application_question_field_id: str | None = None,
+    *,
+    max_retries: int = 5,
+) -> PendingUserQuestion:
+    """Create a pending question, generating a collision-safe token.
+
+    Retries with a fresh token on unique-constraint collision so two
+    concurrent HITL requests can never produce duplicate pending questions.
+    """
+    from django.db import IntegrityError
+
+    last_exc: Exception | None = None
+    for _ in range(max_retries):
+        alphabet = string.ascii_uppercase + string.digits
+        token = f"Q-{''.join(secrets.choice(alphabet) for _ in range(6))}"
+        try:
+            return request_user_answer(
+                application_id=application_id,
+                question_token=token,
+                question_text=question_text,
+                answer_type=answer_type,
+                options=options,
+                application_question_field_id=application_question_field_id,
+            )
+        except IntegrityError as exc:
+            last_exc = exc
+            continue
+    raise last_exc  # type: ignore[misc]
 
 
 def handle_user_answer(
