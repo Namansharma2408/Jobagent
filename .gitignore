@@ -43,3 +43,9 @@ data/browser_profile/
 .ruff_cache/
 .coverage
 htmlcov/
+
+# Generated test run artifacts (runner output, not fixtures)
+tests/form_results/*.log
+tests/form_results/*.json
+tests/form_results/logs/
+tests/form_results/screenshots/
