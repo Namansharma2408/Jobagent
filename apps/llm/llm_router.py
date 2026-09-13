@@ -1,9 +1,18 @@
 from __future__ import annotations
 
 import json
+import os
 
 import ollama
 from pydantic import BaseModel, ValidationError
+
+
+def _default_ollama_host() -> str | None:
+    """Ollama host from config (OLLAMA_URL), or None for client default."""
+    url = os.environ.get("OLLAMA_URL", "").strip()
+    if url:
+        return url.rstrip("/")
+    return None
 
 
 class SemanticDecision(BaseModel):
@@ -35,11 +44,7 @@ class LLMRouter:
         self.temperature = temperature
         self.max_output_tokens = max_output_tokens
 
-        self.client = (
-            ollama.Client(host=host)
-            if host
-            else ollama.Client()
-        )
+        self.client = ollama.Client(host=host or _default_ollama_host())
 
     def decide(
         self,
