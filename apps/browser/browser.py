@@ -229,20 +229,13 @@ class BrowserExecutor:
             )
 
         if action_type == "ask_user":
-
-            question = (
-                value
-                or action.get("reason")
-                or "The agent needs more information."
-            )
-
-            answer = input(
-                f"\n[agent] {question}\n> "
-            )
-
-            return ExecutionResult(
-                True,
-                f"User supplied information: {answer}",
+            # Terminal input is obsolete: the application HITL service
+            # (apps.applications.services.request_user_answer + Telegram)
+            # owns human input. Fail loudly so no caller silently blocks
+            # on stdin in production.
+            raise BrowserActionError(
+                "ask_user must flow through the application HITL service "
+                "(Telegram PendingUserQuestion), not terminal input."
             )
 
         raise BrowserActionError(
