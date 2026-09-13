@@ -40,7 +40,7 @@ if str(PROJECT_ROOT) not in sys.path:
 
 from apps.applications.application import DeterministicApplicationAgent
 from apps.authagent.auth import LinkedInAuth
-from apps.applications.logger import AppliedJobsLogger
+from apps.applications.sqlite_logger import AppliedJobsLogger
 from apps.jobboards.search import stream_jobs
 
 

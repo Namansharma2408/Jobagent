@@ -23,7 +23,7 @@ from pathlib import Path
 from apps.jobboards.boards.base import BoardContext
 from apps.authagent.auth import LinkedInAuth
 from apps.jobboards.career_pages import CareerPageAgent
-from apps.applications.logger import AppliedJobsLogger
+from apps.applications.sqlite_logger import AppliedJobsLogger
 from apps.jobboards.page_monitor import PageMonitor, sync_store_from_file
 from apps.jobboards.page_store import DEFAULT_DB_PATH, PagesStore
 from apps.jobboards.remote_filter import RemoteOnlyRejection, check_job_remote
