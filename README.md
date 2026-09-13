@@ -137,6 +137,47 @@ When you deliberately want the agent to perform final submissions:
 "auto_submit": true
 ```
 
+## Architecture (post-cleanup)
+
+- **Server/application layer: Django only.** `jobagent_django/` + `apps/*`;
+  no FastAPI/uvicorn deployment remains.
+- **HITL transport: Telegram only.** `PendingUserQuestion` → Telegram Bot
+  API → webhook `/api/webhooks/telegram/` → answer → `READY_TO_RESUME` →
+  resume. Twilio/WhatsApp removed.
+- **LLM interface: `apps.llm.LLMRouter`** (small-model-first, Ollama
+  transport). `OLLAMA_URL` env configures the host.
+- **Candidate truth: candidate graph tables** (`candidate_entities` /
+  `candidate_facts` / `candidate_relationships`, migrated from
+  `profile.json` + `knowledge.json`) + `config/facts.json` fact store.
+- **Reusable question bank: SQLite** `questions` / `question_aliases` /
+  `question_keywords`; `config/knowledge.json` `answers` remains the
+  runtime answer source.
+- **Application tracking: SQLite** `applied_jobs_tracking`
+  (`apps.applications.sqlite_logger`); per-application state in
+  `applications` / `application_questions`, active human input in
+  `notifications_pending_user_question`, idempotency in
+  `notifications_telegram_update`.
+- **Configs:** `.env` = secrets/runtime; `config/*.json|txt` = persistent
+  user config; database = application state.
+- **Dashboard:** Django views + Jinja2 UI at `/`, REST at `/api/...`,
+  admin at `/admin/`.
+
+## Human-in-the-loop (Telegram)
+
+Unknown required field → `PendingUserQuestion` (token `Q-XXXXXX`,
+`WAITING_FOR_USER`) → Telegram message via `transaction.on_commit` →
+user replies `Q-XXXXXX <answer>` → webhook validates
+(`TELEGRAM_ALLOWED_USER_ID` allow-list or DB identity), checks
+`update_id` idempotency, validates answer type → `ANSWERED` →
+application `READY_TO_RESUME` → worker resumes from checkpoint
+(serializable form snapshot + field id, never live Playwright objects).
+
+```bash
+python manage.py telegram_poll          # dev/long-polling (not with webhook)
+python manage.py check_telegram         # config check
+python manage.py send_test_telegram     # send test message
+```
+
 ## Search behavior
 
 The searcher uses LinkedIn's current `/jobs/search-results/` route and extracts
