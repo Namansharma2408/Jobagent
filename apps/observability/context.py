@@ -16,6 +16,9 @@ class ObservabilityContext:
     application_id: str = field(default_factory=lambda: f"A{uuid.uuid4().hex[:8]}")
     job_id: str = ""
     stage: str = ""
+    field_id: str = ""
+    form_pass: int = 0
+    state: str = ""
     timing_ctx: TimingContext | None = None
 
     def __post_init__(self):
@@ -68,7 +71,38 @@ class ObservabilityContext:
             parts.append(f"job={self.job_id}")
         if self.stage:
             parts.append(f"stage={self.stage}")
+        if self.form_pass:
+            parts.append(f"pass={self.form_pass}")
+        if self.field_id:
+            parts.append(f"field={self.field_id[:12]}")
+        if self.state:
+            parts.append(f"state={self.state}")
         return " ".join(parts)
+
+    def log_prefix(self) -> str:
+        """Phase 0: `[run=.. app=.. job=.. pass=.. field=.. state=..]` prefix."""
+        from apps.observability.field_trace import format_prefix
+
+        return format_prefix(
+            run_id=self.run_id,
+            application_id=self.application_id,
+            job_id=self.job_id,
+            form_pass=self.form_pass,
+            field_id=self.field_id,
+            state=self.state or self.stage,
+        )
+
+    def with_field(self, field_id: str, form_pass: int = 0, state: str = "") -> ObservabilityContext:
+        return ObservabilityContext(
+            run_id=self.run_id,
+            application_id=self.application_id,
+            job_id=self.job_id,
+            stage=self.stage,
+            field_id=field_id,
+            form_pass=form_pass or self.form_pass,
+            state=state or self.state,
+            timing_ctx=self.timing_ctx,
+        )
 
 
 _current_context: contextvars.ContextVar[ObservabilityContext | None] = contextvars.ContextVar(

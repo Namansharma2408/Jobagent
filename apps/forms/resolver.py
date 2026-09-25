@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import logging
 import re
 from typing import Any
 from .models import (
@@ -11,6 +12,14 @@ from .models import (
 from apps.knowledge.store import KnowledgeStore
 from .validator import FormValidator
 from pathlib import Path
+
+logger = logging.getLogger(__name__)
+
+# Minimum knowledge score accepted. Anything below is a weak match and
+# must go to HITL rather than being filled. Exact (100), normalized (90)
+# and alias (80) matches pass; bare field_kind (40) never passes.
+MIN_KNOWLEDGE_SCORE = 60.0
+MIN_KNOWLEDGE_SCORE_REQUIRED = 75.0
 
 try:
     from apps.applications.timing import (
@@ -61,7 +70,9 @@ ALIASES: dict[str, tuple[str, ...]] = {
         "given name",
         "given-name",
         "firstname",
-        "first",
+        # Phase 4 item 24: bare "first" removed — it matched any
+        # question containing the common word ("First day available?",
+        # "first job") and returned the first name (wrong answer).
         "forename",
         "fore name",
         "personal name",
@@ -79,8 +90,10 @@ ALIASES: dict[str, tuple[str, ...]] = {
         "family-name",
         "surname",
         "lastname",
-        "last",
-        "family",
+        # Phase 4 item 24: bare "last"/"family" removed — "last"
+        # matched "last company"/"last drawn salary" (salary question
+        # answered with a surname); "family" matched "Family home
+        # address?" (address question answered with a surname).
         "candidate last name",
         "applicant last name",
         "legal last name",
@@ -195,7 +208,9 @@ ALIASES: dict[str, tuple[str, ...]] = {
         "present location city",
         "home city",
         "native city",
-        "location",
+        # Phase 4 item 24: bare "location" removed — it matched ANY
+        # location question (country/state/COLLEGE location) and
+        # returned the city. Keep the anchored variants below.
         "current location",
         "present location",
         "base location",
@@ -503,9 +518,9 @@ ALIASES: dict[str, tuple[str, ...]] = {
         "qualification type",
         "education level",
         "level of education",
-        "program",
-        "programme",
-        "course",
+        # Phase 4 items 24/25: bare "program"/"programme"/"course"
+        # removed — "What program did you use for tracking?" was
+        # answered with the degree. Keep the anchored "course name".
         "course name",
         "academic degree",
     ),
@@ -518,7 +533,9 @@ ALIASES: dict[str, tuple[str, ...]] = {
         "institution",
         "institution name",
         "educational institution",
-        "school",
+        # Phase 4 item 24: bare "school" removed ("High school
+        # location?" was answered with the university). Keep the
+        # anchored "school name".
         "school name",
         "college/university",
         "university/college",
@@ -676,9 +693,9 @@ ALIASES: dict[str, tuple[str, ...]] = {
         "remote opportunity",
         "remote job",
         "remote employment",
-        "hybrid work",
-        "hybrid position",
-        "hybrid role",
+        # Phase 4 item 24: hybrid entries removed — a hybrid question
+        # answered with the remote-work preference is a wrong answer.
+        # Hybrid questions fall through to HITL/knowledge.
         "onsite preference",
         "on-site preference",
         "work arrangement",
@@ -970,16 +987,10 @@ ALIASES: dict[str, tuple[str, ...]] = {
 }
 
 
-def normalize(
-    value: object,
-) -> str:
-    return re.sub(
-        r"\s+",
-        " ",
-        str(value or "")
-        .strip()
-        .lower(),
-    )
+def normalize(value: object) -> str:
+    from .normalizer import normalize as _normalize
+
+    return _normalize(value)
 
 
 def _matches(
@@ -1037,15 +1048,22 @@ def _yes_no(
     yes/no controls (radios/selects/checkboxes/text) expect literal
     yes/no — answering "False" would fail option matching and push a
     perfectly answerable question into the unknown bucket.
-    Only exact boolean spellings are mapped; numeric strings such as
-    "0" (notice period) or "0.0" (salary) pass through untouched.
+
+    Phase 4 item 27: accept the full boolean vocabulary (yes/no,
+    y/n, true/false, 1/0, agree/disagree). Callers invoke this only
+    for boolean-concept fields (authorization, sponsorship, ...), so
+    numeric notice-period/salary answers never reach it.
     """
     if value is None:
         return None
     normed = normalize(value)
-    if normed == "true":
+    # Phase 4 item 27: boolean vocabulary WITHOUT bare numerics.
+    # "1"/"0" are legitimate numeric answers (experience years,
+    # notice-period days) and must pass through untouched — mapping
+    # them turned notice "0" into "no" and experience "1" into "yes".
+    if normed in {"true", "yes", "y", "agree", "i agree", "checked", "on"}:
         return "yes"
-    if normed == "false":
+    if normed in {"false", "no", "n", "disagree", "unchecked", "off"}:
         return "no"
     return None
 
@@ -1053,12 +1071,9 @@ def _yes_no(
 def _canonical(
     value: str,
 ) -> str:
+    from .normalizer import canonicalize
 
-    return re.sub(
-        r"[^a-z0-9]+",
-        "_",
-        normalize(value),
-    ).strip("_")
+    return canonicalize(value)
 
 
 def _default_answer(
@@ -1142,6 +1157,60 @@ def deterministic_answer(
         return result
 
 
+def _normalize_phone_country_code(value: str | None) -> str | None:
+    """Normalize phone country code: strip '+' and return digits only.
+
+    Ensures exact matching: +91 -> 91, +591 -> 591.
+    Never matches +591 when looking for +91.
+    """
+    if value is None:
+        return None
+    s = str(value).strip()
+    if not s:
+        return None
+    # Strip leading '+' if present
+    if s.startswith("+"):
+        s = s[1:]
+    # Keep only digit characters
+    digits = "".join(ch for ch in s if ch.isdigit())
+    return digits or None
+
+def _normalize_phone_number(
+    value: str | None,
+    country_code: str | None = None,
+) -> str | None:
+    if value is None:
+        return None
+
+    digits = "".join(
+        ch
+        for ch in str(value)
+        if ch.isdigit()
+    )
+
+    if not digits:
+        return None
+
+    code_digits = "".join(
+        ch
+        for ch in str(country_code or "")
+        if ch.isdigit()
+    )
+
+    if (
+        code_digits
+        and digits.startswith(code_digits)
+        and len(digits) > len(code_digits)
+    ):
+        digits = digits[len(code_digits):]
+
+    # Your configured profile is an Indian number.
+    if code_digits == "91":
+        if len(digits) != 10:
+            return None
+
+    return digits
+
 def _deterministic_inner(
     field: FormField,
     profile: dict[str, Any],
@@ -1204,10 +1273,14 @@ def _deterministic_inner(
         )
     ):
 
-        return _profile_value(
+        raw = _profile_value(
             "phone_country_code",
             profile,
         )
+        normalized = _normalize_phone_country_code(raw)
+        if normalized:
+            return normalized
+        # Fall through if profile has no usable country code
 
     # ================================================================
     # EMAIL
@@ -1234,12 +1307,10 @@ def _deterministic_inner(
     # ================================================================
 
     if field.kind == FieldKind.PHONE:
-
-        return _profile_value(
-            "phone",
-            profile,
+        return _normalize_phone_number(
+            _profile_value("phone", profile),
         )
-
+    
     if any(
         _matches(
             text,
@@ -1543,14 +1614,21 @@ def _deterministic_inner(
             if not skill or not years:
                 continue
             skill_lower = skill.lower()
-            # Match skill name in question context
-            if skill_lower in text:
-                if field.kind == FieldKind.TEXTAREA and not quantity_shaped:
-                    continue
-                # Additional check: question should be about years/experience
-                if any(term in text for term in ("year", "experience", "exp")):
-                    print(f"[resolver] skill experience match: {skill} -> {years} years")
-                    return str(years)
+            # Phase 4 item 26: word-boundary match, not substring.
+            # `skill in text` matched skill "go" inside "going" and
+            # "r" inside every word containing r.
+            if not _alias_pattern(skill_lower).search(text):
+                continue
+            if field.kind == FieldKind.TEXTAREA and not quantity_shaped:
+                continue
+            # Additional check: question should be about years/experience
+            # (dedented to loop level — this return was previously
+            # stranded after `continue` as dead code, so skill-specific
+            # years never resolved and fell through to generic/wrong
+            # answers).
+            if any(term in text for term in ("year", "experience", "exp")):
+                print(f"[resolver] skill experience match: {skill} -> {years} years")
+                return str(years)
 
     # ================================================================
     # WORK AUTHORIZATION (explicit yes/no from configured booleans)
@@ -1772,6 +1850,7 @@ class FormResolver:
             timing_ctx,
         )
 
+
     def resolve(
         self,
         field: FormField,
@@ -1782,12 +1861,9 @@ class FormResolver:
 
         # ============================================================
         # 1. FILES
-        #
-        # Never let knowledge/Ollama invent file paths.
         # ============================================================
 
         if field.kind == FieldKind.FILE:
-
             resume_path = _profile_value(
                 "resume_path",
                 self.profile,
@@ -1800,7 +1876,10 @@ class FormResolver:
 
                 if path.is_file():
                     if ctx is not None:
-                        ctx.count("resolver.file_hit")
+                        ctx.count(
+                            "resolver.file_hit"
+                        )
+
                     return Resolution(
                         answer=str(
                             path.resolve()
@@ -1811,7 +1890,10 @@ class FormResolver:
                     )
 
             if ctx is not None:
-                ctx.count("resolver.file_miss")
+                ctx.count(
+                    "resolver.file_miss"
+                )
+
             return Resolution(
                 answer=None,
                 source=ResolutionSource.NONE,
@@ -1820,275 +1902,26 @@ class FormResolver:
             )
 
         # ============================================================
-        # 1b. DETERMINISTIC FAST PATH (contact kinds)
-        #
-        # Phone/email have a direct profile mapping. Try them before
-        # the knowledge file lookups so the common case skips IO.
-        # Knowledge still wins for other kinds (order preserved).
+        # 2. DETERMINISTIC PROFILE FIRST
         # ============================================================
 
-        if field.kind in {FieldKind.PHONE, FieldKind.EMAIL}:
-            with ctx.stage("resolver.fast_path") if ctx is not None else _null_stage():
-                fast = _deterministic_inner(field, self.profile)
-            if fast is not None:
-                valid, _ = self.validator.validate(field, fast)
-                if valid:
-                    if ctx is not None:
-                        ctx.count("resolver.fast_path_hit")
-                    return Resolution(
-                        answer=fast,
-                        source=ResolutionSource.PROFILE,
-                        confidence=1.0,
-                        reason="deterministic fast path",
-                    )
-
-        # ============================================================
-        # 2. TRUSTED KNOWLEDGE
-        #
-        # First try the exact question.
-        # Then try the field canonical name.
-        # Then try known aliases.
-        #
-        # This is especially important for open-ended questions.
-        # ============================================================
-
-        known = None
-
-        # ------------------------------------------------------------
-        # 2a. Exact question lookup
-        # ------------------------------------------------------------
-
-        try:
-            if ctx is not None:
-                with ctx.stage("resolver.knowledge_lookup"):
-                    known = self.knowledge.get_answer(
-                        field.question
-                    )
-            else:
-                known = self.knowledge.get_answer(
-                    field.question
-                )
-        except Exception as exc:
-            print(
-                "[resolver] exact knowledge lookup failed: "
-                f"{type(exc).__name__}: {exc}"
-            )
-
-        # ------------------------------------------------------------
-        # 2b. Canonical aliases
-        #
-        # The field scanner may produce:
-        #
-        #   why_are_you_interested_in_this_role
-        #
-        # while knowledge.json contains:
-        #
-        #   why_interested_in_role
-        # ------------------------------------------------------------
-
-        if known is None:
-
-            knowledge_aliases = {
-                # Motivation
-                "why_are_you_interested_in_this_role":
-                    "why_interested_in_role",
-
-                "why_are_you_interested_in_this_position":
-                    "why_interested_in_role",
-
-                "why_do_you_want_this_role":
-                    "why_interested_in_role",
-
-                "why_do_you_want_this_position":
-                    "why_interested_in_role",
-
-                "what_interests_you_about_this_role":
-                    "why_interested_in_role",
-
-                "what_interests_you_about_this_position":
-                    "why_interested_in_role",
-
-                # Company motivation
-                "why_do_you_want_to_work_with_us":
-                    "why_company",
-
-                "why_do_you_want_to_work_here":
-                    "why_company",
-
-                "why_this_company":
-                    "why_company",
-
-                "why_do_you_want_to_join_us":
-                    "why_company",
-
-                # Fit
-                "why_are_you_a_good_fit":
-                    "why_good_fit",
-
-                "why_are_you_good_fit":
-                    "why_good_fit",
-
-                "why_should_we_hire_you":
-                    "why_hire_you",
-
-                "why_should_we_choose_you":
-                    "why_hire_you",
-
-                # Experience
-                "describe_your_relevant_experience":
-                    "relevant_experience",
-
-                "tell_us_about_your_relevant_experience":
-                    "relevant_experience",
-
-                "relevant_experience":
-                    "relevant_experience",
-
-                # Projects
-                "describe_a_relevant_project":
-                    "relevant_project",
-
-                "describe_your_relevant_project":
-                    "relevant_project",
-
-                "describe_a_challenging_project_you_worked_on":
-                    "challenging_project",
-
-                "tell_us_about_a_challenging_project":
-                    "challenging_project",
-
-                # Contribution
-                "what_can_you_contribute_to_our_team":
-                    "contribution",
-
-                "what_would_you_contribute_to_our_team":
-                    "contribution",
-
-                # Career
-                "what_are_your_career_goals":
-                    "career_goals",
-
-                "where_do_you_see_yourself_in_five_years":
-                    "five_year_goals",
-
-                "where_do_you_see_yourself_in_5_years":
-                    "five_year_goals",
-
-                # General
-                "tell_me_about_yourself":
-                    "tell_me_about_yourself",
-
-                "tell_us_about_yourself":
-                    "tell_me_about_yourself",
-
-                "what_are_your_strengths":
-                    "strengths",
-
-                "what_are_your_weaknesses":
-                    "weaknesses",
-
-                "what_motivates_you":
-                    "motivation",
-
-                # Cover letter
-                "cover_letter":
-                    "cover_letter",
-
-                "write_a_cover_letter":
-                    "cover_letter",
-
-                # Additional information
-                "additional_information":
-                    "additional_information",
-
-                "is_there_anything_else_you_would_like_us_to_know":
-                    "additional_information",
-            }
-
-            alias = knowledge_aliases.get(
-                field.canonical
-            )
-
-            if alias:
-                print(
-                    "[resolver] knowledge alias: "
-                    f"{field.canonical!r} -> {alias!r}"
-                )
-
-                try:
-                    if ctx is not None:
-                        with ctx.stage("resolver.knowledge_alias_lookup"):
-                            known = self.knowledge.get_answer(
-                                alias
-                            )
-                    else:
-                        known = self.knowledge.get_answer(
-                            alias
-                        )
-                except Exception as exc:
-                    print(
-                        "[resolver] alias knowledge lookup failed: "
-                        f"{type(exc).__name__}: {exc}"
-                    )
-
-        # ------------------------------------------------------------
-        # 2c. Validate knowledge answer
-        # ------------------------------------------------------------
-
-        if known is not None:
-
-            # Empty strings should behave like no answer.
-            if str(known).strip():
-
-                valid, reason = (
-                    self.validator.validate(
-                        field,
-                        known,
-                    )
-                )
-
-                if valid:
-                    print(
-                        "[resolver] using knowledge answer"
-                    )
-
-                    if ctx is not None:
-                        ctx.count("resolver.knowledge_hit")
-                    return Resolution(
-                        answer=known,
-                        source=ResolutionSource.KNOWLEDGE,
-                        confidence=1.0,
-                        reason="stored knowledge answer",
-                    )
-
-                print(
-                    "[resolver] knowledge rejected: "
-                    f"{reason}"
-                )
-
-        # ============================================================
-        # 3. DETERMINISTIC PROFILE
-        # ============================================================
-
-        deterministic = (
-            self.deterministic(
-                field,
-                ctx,
-            )
+        deterministic = self.deterministic(
+            field,
+            ctx,
         )
 
         if deterministic is not None:
-
-            valid, reason = (
-                self.validator.validate(
-                    field,
-                    deterministic,
-                )
+            valid, reason = self.validator.validate(
+                field,
+                deterministic,
             )
 
             if valid:
                 if ctx is not None:
-                    ctx.count("resolver.deterministic_resolve_hit")
+                    ctx.count(
+                        "resolver.deterministic_resolve_hit"
+                    )
+
                 return Resolution(
                     answer=deterministic,
                     source=ResolutionSource.PROFILE,
@@ -2097,32 +1930,243 @@ class FormResolver:
                 )
 
             print(
-                "[resolver] deterministic answer rejected: "
-                f"{reason}"
+                f"[resolver] deterministic answer rejected "
+                f"for {field.question!r}: {reason}"
             )
 
         # ============================================================
-        # 4. NO TRUSTED ANSWER
-        #
-        # DynamicFormRunner will call Ollama.
+        # 3. QUESTION-AWARE TRUSTED KNOWLEDGE
         # ============================================================
 
-        if is_generative_question(
-            field
-        ):
+        try:
+            if ctx is not None:
+                with ctx.stage(
+                    "resolver.knowledge_lookup"
+                ):
+                    candidates = self.knowledge.retrieve(
+                        question=field.question,
+                        context=field.context,
+                        category="",
+                        field_kind=(
+                            field.kind.value
+                            if field.kind
+                            else ""
+                        ),
+                        options=[
+                            option.label
+                            for option in field.options
+                        ],
+                        top_k=8,
+                    )
+            else:
+                candidates = self.knowledge.retrieve(
+                    question=field.question,
+                    context=field.context,
+                    category="",
+                    field_kind=(
+                        field.kind.value
+                        if field.kind
+                        else ""
+                    ),
+                    options=[
+                        option.label
+                        for option in field.options
+                    ],
+                    top_k=8,
+                )
+        except Exception as exc:
+            print(
+                "[resolver] knowledge retrieval failed: "
+                f"{type(exc).__name__}: {exc}"
+            )
+            candidates = []
+
+        # ------------------------------------------------------------
+        # Evaluate candidates in retrieval order.
+        # Phase 0 item 5: log every candidate + selection with CODEs.
+        # Phase 1 item 8: reject weak matches — never fill them.
+        # ------------------------------------------------------------
+
+        try:
+            from apps.observability.field_trace import format_prefix, log_field_event
+            from apps.observability.pii import mask_value as _mask
+
+            _prefix = format_prefix(field_id=getattr(field, "field_id", ""))
+            _trace = True
+        except Exception:
+            _prefix = ""
+            _trace = False
+
+        if _trace:
+            _short = []
+            for _c in (candidates or [])[:8]:
+                _short.append(
+                    f"({_c.get('question', '')!r} s={_c.get('score', 0)} "
+                    f"{_c.get('retrieval_reason', '')})"
+                )
+            logger.debug(
+                f"{_prefix} RESOLVER_CANDIDATES CODE=RESOLVER_KNOWLEDGE_MATCH "
+                f"question={field.question!r} kind={getattr(field.kind, 'value', field.kind)!r} "
+                f"required={field.required} candidates=[{', '.join(_short)}]"
+            )
+
+        for candidate in candidates:
+            answer = candidate.get(
+                "answer"
+            )
+
+            if answer is None:
+                continue
+
+            answer = str(answer).strip()
+
+            if not answer:
+                continue
+
+            valid, reason = (
+                self.validator.validate(
+                    field,
+                    answer,
+                )
+            )
+
+            if not valid:
+                print(
+                    "[resolver] knowledge candidate rejected: "
+                    f"{candidate.get('question', '')!r}: "
+                    f"{reason}"
+                )
+                continue
+
+            score = float(
+                candidate.get(
+                    "score",
+                    0,
+                )
+            )
+
+            retrieval_reason = str(candidate.get("retrieval_reason", ""))
+
+            # Phase 1 item 8: reject weak knowledge matches.
+            # Bare field_kind_match (40) with zero lexical overlap must
+            # never become an answer (e.g. Search -> Math answer).
+            min_score = (
+                MIN_KNOWLEDGE_SCORE_REQUIRED
+                if field.required
+                or (field.kind in {FieldKind.RADIO, FieldKind.SELECT, FieldKind.COMBOBOX})
+                else MIN_KNOWLEDGE_SCORE
+            )
+            if score < min_score or (
+                retrieval_reason == "field_kind_match" and score < 80
+            ):
+                logger.warning(
+                    f"{_prefix if _trace else ''} RESOLVER_WEAK_MATCH "
+                    f"CODE=RESOLVER_WEAK_MATCH question={field.question!r} "
+                    f"matched={candidate.get('question', '')!r} score={score:.1f} "
+                    f"reason={retrieval_reason} required={field.required} "
+                    f"action=reject_to_hitl"
+                )
+                if ctx is not None:
+                    try:
+                        ctx.count("resolver.weak_match_rejected")
+                    except Exception:
+                        pass
+                continue
+
+            source = str(
+                candidate.get(
+                    "source",
+                    "knowledge",
+                )
+            ).lower()
+
+            # Exact / high-quality trusted retrieval.
+            if score >= 80:
+                confidence = 1.0
+            elif score >= 60:
+                confidence = 0.95
+            else:
+                # Unreachable given min_score above, but keep a safe
+                # default rather than a high-looking 0.75/0.85.
+                confidence = 0.5
+
+            # Preserve explicitly trusted stored confidence
+            # when it is lower than our retrieval-derived value.
+            stored_confidence = candidate.get(
+                "confidence"
+            )
+
+            if stored_confidence is not None:
+                try:
+                    confidence = min(
+                        confidence,
+                        float(stored_confidence),
+                    )
+                except (
+                    TypeError,
+                    ValueError,
+                ):
+                    pass
+
+            if ctx is not None:
+                ctx.count(
+                    "resolver.knowledge_hit"
+                )
+
+            print(
+                "[resolver] using knowledge answer: "
+                f"question={field.question!r} "
+                f"matched={candidate.get('question', '')!r} "
+                f"score={score:.1f} "
+                f"reason={candidate.get('retrieval_reason', '')}"
+            )
+            logger.info(
+                f"{_prefix if _trace else ''} RESOLVER_SELECTED "
+                f"CODE=RESOLVER_KNOWLEDGE_MATCH question={field.question!r} "
+                f"matched={candidate.get('question', '')!r} score={score:.1f} "
+                f"confidence={confidence:.2f} reason={candidate.get('retrieval_reason', '')}"
+            )
+
+            return Resolution(
+                answer=answer,
+                source=(
+                    ResolutionSource.KNOWLEDGE
+                    if source != "profile"
+                    else ResolutionSource.PROFILE
+                ),
+                confidence=confidence,
+                reason=(
+                    "question-aware knowledge match: "
+                    f"{candidate.get('retrieval_reason', 'retrieval')}"
+                ),
+            )
+
+        # ============================================================
+        # 4. UNKNOWN → DynamicFormRunner handles Ollama fallback
+        # ============================================================
+
+        if is_generative_question(field):
             reason = (
                 "open-ended application question; "
                 "use Ollama fallback"
             )
         else:
             reason = (
-                "no trusted deterministic answer; "
+                "no trusted deterministic/knowledge answer; "
                 "use Ollama fallback if safe"
             )
 
+        logger.info(
+            f"{_prefix if _trace else ''} RESOLVER_NO_MATCH "
+            f"CODE=RESOLVER_NO_MATCH question={field.question!r} "
+            f"kind={getattr(field.kind, 'value', field.kind)!r} required={field.required} "
+            f"action=hitl_or_llm_if_allowed"
+        )
         return Resolution(
             answer=None,
             source=ResolutionSource.NONE,
             confidence=0.0,
             reason=reason,
         )
+        
+        

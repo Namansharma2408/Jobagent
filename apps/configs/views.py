@@ -61,7 +61,7 @@ def get_search_config(request: HttpRequest) -> JsonResponse:
 SEARCH_MANAGED_KEYS = [
     "keywords",
     "location",
-    "job_type",
+    "job_types",
     "min_salary",
     "easy_apply_only",
     "allow_external_applications",
@@ -92,7 +92,7 @@ def put_search_config(request: HttpRequest) -> JsonResponse:
     data: dict = {
         "keywords": keywords,
         "location": location,
-        "job_type": payload.get("job_type") or [],
+        "job_types": payload.get("job_types") or [],
         "min_salary": payload.get("min_salary", 0),
         "easy_apply_only": payload.get("easy_apply_only", True),
         "allow_external_applications": payload.get("allow_external_applications", False),

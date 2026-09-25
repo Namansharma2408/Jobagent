@@ -111,7 +111,7 @@ def summary(request: HttpRequest) -> JsonResponse:
             "config": {
                 "keywords": config.get("keywords", []),
                 "location": config.get("location", ""),
-                "easy_apply_only": config.get("easy_apply_only", False),
+                "easy_apply_only": config.get("easy_apply_only", True),
                 "auto_submit": config.get("auto_submit", False),
                 "max_applications_per_run": config.get("max_applications_per_run"),
                 "max_pages_per_keyword": config.get("max_pages_per_keyword"),

@@ -168,8 +168,6 @@ def _fill_native(
 
                     if (
                         label == target
-                        or target in label
-                        or label in target
                     ):
                         chosen_value = (
                             value
@@ -184,12 +182,27 @@ def _fill_native(
                     timeout=3000,
                 )
 
+            # Phase 1 item 12: strict verification. `bool(actual)`
+            # returned success for ANY value, including the wrong
+            # option. Compare normalized values instead.
             actual = (
                 locator.input_value()
             )
 
-            return bool(
-                actual
+            try:
+                selected = locator.locator("option:checked")
+                if selected.count() > 0:
+                    actual_label = (
+                        selected.first.inner_text().strip().lower()
+                    )
+                else:
+                    actual_label = ""
+            except Exception:
+                actual_label = ""
+
+            return (
+                actual.strip().lower() == target
+                or actual_label == target
             )
 
         # ====================================================
@@ -246,11 +259,12 @@ def _fill_native(
                     except Exception:
                         pass
 
+                # Phase 1 item 9 (legacy): exact match only. Substring
+                # matching + page-wide radio search could check an
+                # unrelated radio and report success.
                 if (
                     target == radio_value
                     or target == label_text
-                    or target in label_text
-                    or label_text in target
                 ):
 
                     radio.check(

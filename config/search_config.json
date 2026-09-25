@@ -23,7 +23,7 @@
     "software development engineer"
   ],
   "location": "India",
-  "job_type": [
+  "job_types": [
     "Full-time"
   ],
   "min_salary": 600000,
@@ -31,7 +31,7 @@
   "auto_submit": true,
   "target_confirmed_applications": 10,
   "max_attempts_per_run": 15,
-  "easy_apply_only": false,
+  "easy_apply_only": true,
   "max_jobs_per_company": 3,
   "max_jobs_to_discover": 200,
   "max_pages_per_keyword": 3,

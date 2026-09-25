@@ -352,5 +352,103 @@ class TestIntegrationFormErrorSnapshotUnavailable:
         assert True
 
 
+class TestDynamicRunnerScanLogging:
+    def test_populated_scan_initializes_state_before_logging(self, monkeypatch):
+        """A populated form reaches the scan log without UnboundLocalError."""
+        from types import SimpleNamespace
+
+        from apps.forms.dynamic import DynamicFormRunner
+        from apps.forms.models import FormSnapshot
+        from fakes import FakePage
+
+        field = FormField(
+            field_id="name",
+            question="Name",
+            canonical="name",
+            kind=FieldKind.TEXT,
+            required=False,
+            value="Ada",
+            locator=LocatorSpec(strategy="css", value="#name"),
+        )
+        snapshot = FormSnapshot(
+            fields=[field],
+            signature="populated",
+            timestamp=1234567890.0,
+        )
+        runner = DynamicFormRunner(profile={}, max_passes=1)
+        runner.scanner = SimpleNamespace(
+            scan=lambda *args, **kwargs: snapshot,
+        )
+        monkeypatch.setattr(
+            "apps.forms.dynamic.find_review_button",
+            lambda page: None,
+        )
+
+        result = runner.run(FakePage())
+
+        assert result.stopped_reason == "form complete"
+        assert result.snapshot.fields == [field]
+
+    def test_verified_marker_satisfies_redacted_bulk_field(self):
+        from apps.forms.dynamic import DynamicFormRunner
+        from apps.forms.validator import FormValidator
+
+        field = FormField(
+            field_id="email",
+            question="Email address",
+            canonical="email",
+            kind=FieldKind.EMAIL,
+            required=True,
+            metadata={"value_present": True},
+        )
+        runner = DynamicFormRunner(profile={})
+        runner._mark_verified_fields([field], {"email"})
+
+        unresolved, _ = FormValidator().unresolved([field])
+
+        assert field.metadata["verified_filled"] is True
+        assert unresolved == []
+
+    def test_initial_scan_retries_while_easy_apply_dialog_renders(self, monkeypatch):
+        from types import SimpleNamespace
+
+        from apps.forms.dynamic import DynamicFormRunner
+        from apps.forms.models import FormSnapshot
+        from fakes import FakePage
+
+        field = FormField(
+            field_id="name",
+            question="Name",
+            canonical="name",
+            kind=FieldKind.TEXT,
+            required=False,
+            value="Ada",
+            locator=LocatorSpec(strategy="css", value="#name"),
+        )
+        empty = FormSnapshot(fields=[], signature="empty", timestamp=1.0)
+        populated = FormSnapshot(fields=[field], signature="ready", timestamp=2.0)
+        scans = iter([empty, populated, populated])
+        runner = DynamicFormRunner(profile={}, max_passes=1)
+        runner.scanner = SimpleNamespace(
+            scan=lambda *args, **kwargs: next(scans),
+        )
+        monkeypatch.setattr(
+            "apps.applications.easy_apply.detect_application_state",
+            lambda page: "application_form",
+        )
+        monkeypatch.setattr(
+            "apps.applications.easy_apply.is_easy_apply_dialog_open",
+            lambda page: True,
+        )
+        monkeypatch.setattr(
+            "apps.applications.easy_apply.find_review_button",
+            lambda page: None,
+        )
+
+        result = runner.run(FakePage())
+
+        assert result.stopped_reason == "form complete"
+
+
 if __name__ == "__main__":
     pytest.main([__file__, "-v"])

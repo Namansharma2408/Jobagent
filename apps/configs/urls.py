@@ -24,11 +24,15 @@ urlpatterns = [
     ),
     path(
         "ats",
-        dispatch_methods({"GET": views.get_ats_config, "PUT": views.put_ats_config}),
+        dispatch_methods(
+            {"GET": views.get_ats_config, "PUT": views.put_ats_config}
+        ),
     ),
     path(
         "profile",
-        dispatch_methods({"GET": views.get_profile, "PUT": views.put_profile}),
+        dispatch_methods(
+            {"GET": views.get_profile, "PUT": views.put_profile}
+        ),
     ),
     path(
         "career_pages",

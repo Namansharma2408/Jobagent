@@ -7,9 +7,9 @@
     "react developer"
   ],
   "location": "India",
-  "job_type": ["Full-time", "Internship"],
+  "job_types": ["Full-time", "Internship"],
   "min_salary": 1000000,
-  "easy_apply_only": false,
+  "easy_apply_only": true,
   "max_pages_per_keyword": 3,
   "max_applications_per_run": 5,
   "auto_submit": true,

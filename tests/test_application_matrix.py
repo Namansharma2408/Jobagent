@@ -384,7 +384,7 @@ class TestValidatorMatrix:
         required_empty = _field("A", required=True)
         required_full = _field("B", required=True, value="x")
         optional_empty = _field("C", required=False)
-        unresolved = validator.unresolved(
+        unresolved, _breakdown = validator.unresolved(
             [required_empty, required_full, optional_empty]
         )
         assert [f.question for f in unresolved] == ["A"]
@@ -407,7 +407,7 @@ class TestValidatorMatrix:
         """Required field with no answer should be tracked as unresolved."""
         validator = FormValidator()
         field = _field("Unknown required question", required=True, value="")
-        unresolved = validator.unresolved([field])
+        unresolved, _breakdown = validator.unresolved([field])
         assert len(unresolved) == 1
         assert unresolved[0].question == "Unknown required question"
 
@@ -1452,11 +1452,13 @@ class TestStatePreconditionRaceFix:
         assert agent.state == WorkflowState.APPLICATION_FORM
 
     def test_transition_readiness_timeout_still_transitions(self, monkeypatch):
-        """Readiness timeout logs warning but still transitions.
+        """Readiness timeout is fail-closed: no transition.
 
-        A genuine transition failure will still produce the
-        precondition warning. The readiness timeout should not
-        block the state machine — only log.
+        Phase 2 reliability fix: the old behavior logged a warning
+        but transitioned anyway ("transitioning anyway"), letting the
+        agent act on a DOM that was never ready. A timeout now
+        returns False with CODE=TRANSITION_TIMEOUT and leaves the
+        state unchanged so the caller routes to needs_review.
         """
         from apps.applications.application import DeterministicApplicationAgent
         from apps.browser.state import WorkflowState
@@ -1467,15 +1469,16 @@ class TestStatePreconditionRaceFix:
         def never_ready():
             return False
 
-        # Should transition despite timeout
-        agent._transition_state(
+        # Must NOT transition on timeout
+        ok = agent._transition_state(
             WorkflowState.APPLICATION_FORM,
             ready_wait_ms=100,
             ready_check=never_ready,
         )
 
-        # State still transitioned (precondition check follows)
-        assert agent.state == WorkflowState.APPLICATION_FORM
+        # Fail-closed: no transition, state unchanged
+        assert ok is False
+        assert agent.state == WorkflowState.JOB_DETAILS
 
     def test_transition_without_readiness_still_works(self, monkeypatch):
         """Backward compatibility: ready_check is optional.

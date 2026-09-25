@@ -15,16 +15,18 @@ class BoardContext:
     Everything a job board needs to operate.
 
     A single persistent browser context is shared across boards.
-    Each board may open its own page/tab from it.
+    Runtime job-search configuration comes from Django Admin.
     """
 
     context: Any
     profile: dict[str, Any]
+    search_config: dict[str, Any] = field(default_factory=dict)
     headless: bool = False
     auto_submit: bool = False
     max_agent_steps: int = 15
-
-
+    dry_run: bool = False
+    
+    
 @dataclass
 class ApplyResult:
     status: str

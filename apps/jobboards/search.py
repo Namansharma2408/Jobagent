@@ -17,7 +17,7 @@ from urllib.parse import (
 
 from playwright.sync_api import Page
 
-from apps.jobboards.remote_filter import check_job_remote, remote_only_enabled
+from apps.jobboards.remote_filter import check_job_remote
 
 
 # ============================================================
@@ -69,7 +69,7 @@ class JobCard:
     # True when the search-result card itself advertises Easy Apply.
     # Used for ranking/prioritisation only; the detail page is still
     # the source of truth at application time.
-    list_easy_apply: bool = False
+    list_easy_apply: bool = True
 
 Job = JobCard
 
@@ -360,15 +360,18 @@ def build_search_url(
     workplace_types: list[str] | None = None,
     industries: list[str] | None = None,
     start: int = 0,
+    remote_only: bool = True,
 ) -> str:
-
     params: dict[str, str] = {
         "keywords": keyword,
         "location": location,
     }
 
+    # --------------------------------------------------------
+    # Job type
+    # --------------------------------------------------------
     codes = [
-        JOB_TYPE_CODES[job_type]
+        JOB_TYPE_CODES[job_types]
         for job_type in job_types
         if job_type in JOB_TYPE_CODES
     ]
@@ -376,49 +379,76 @@ def build_search_url(
     if codes:
         params["f_JT"] = ",".join(codes)
 
-    # Workplace type filter (remote/hybrid/on-site)
+    # --------------------------------------------------------
+    # Workplace type
+    # Explicit workplace_types take priority.
+    # Otherwise use the remote_only setting from Admin config.
+    # --------------------------------------------------------
     if workplace_types:
         wt_codes = [
             WORKPLACE_TYPE_CODES[wt]
             for wt in workplace_types
             if wt in WORKPLACE_TYPE_CODES
         ]
+
         if wt_codes:
             params["f_WT"] = ",".join(wt_codes)
-    elif remote_only_enabled():
+
+    elif remote_only:
         params["f_WT"] = "2"
 
+    # --------------------------------------------------------
+    # Native LinkedIn Easy Apply filter
+    # --------------------------------------------------------
     if easy_apply_only:
         params["f_AL"] = "true"
 
-    # Salary filter (LinkedIn buckets are USD annual; skip for INR)
+    # --------------------------------------------------------
+    # Salary
+    # Currently disabled because min_salary is in INR while
+    # LinkedIn's salary filter uses USD buckets.
+    # --------------------------------------------------------
     # if min_salary > 0:
     #     bucket = _salary_to_bucket(min_salary)
     #     if bucket:
     #         params["f_SBI"] = bucket
 
-    # Experience level filter
+    # --------------------------------------------------------
+    # Experience level
+    # --------------------------------------------------------
     if experience_levels:
-        exp_codes = _experience_levels_to_codes(experience_levels)
+        exp_codes = _experience_levels_to_codes(
+            experience_levels
+        )
+
         if exp_codes:
             params["f_E"] = ",".join(exp_codes)
 
-    # Date posted filter
+    # --------------------------------------------------------
+    # Date posted
+    # --------------------------------------------------------
     if date_posted and date_posted in DATE_POSTED_CODES:
         params["f_TPR"] = DATE_POSTED_CODES[date_posted]
 
-    # Industry filter (deduplicate codes)
+    # --------------------------------------------------------
+    # Industry
+    # --------------------------------------------------------
     if industries:
-        ind_codes = list(dict.fromkeys(
-            INDUSTRY_CODES[ind]
-            for ind in industries
-            if ind in INDUSTRY_CODES
-        ))
+        ind_codes = list(
+            dict.fromkeys(
+                INDUSTRY_CODES[ind]
+                for ind in industries
+                if ind in INDUSTRY_CODES
+            )
+        )
+
         if ind_codes:
             params["f_I"] = ",".join(ind_codes)
 
-    # Verified offset pagination on /jobs/search/ (25 results/page).
-    if start and start > 0:
+    # --------------------------------------------------------
+    # Pagination
+    # --------------------------------------------------------
+    if start > 0:
         params["start"] = str(int(start))
 
     query = urlencode(
@@ -427,6 +457,7 @@ def build_search_url(
     )
 
     return f"{SEARCH_BASE}?{query}"
+
 
 # ============================================================
 # Salary
@@ -1002,6 +1033,43 @@ def _goto_search(
 
     except Exception as exc:
 
+        # Phase 5 item 32: classify network failures explicitly so
+        # outages (ERR_INTERNET_DISCONNECTED storms) are distinguishable
+        # from slow renders in the logs.
+        _msg = f"{type(exc).__name__}: {exc}"
+        if "ERR_ABORTED" in _msg:
+            # Chromium commonly aborts an in-flight search navigation when
+            # the page is reused for the next job. This is a navigation
+            # interruption, not evidence that the network is unavailable.
+            print(
+                "[search] CODE=NAVIGATION_INTERRUPTED "
+                f"goto was aborted: {_msg}"
+            )
+            return False
+        if any(
+            token in _msg
+            for token in (
+                "ERR_INTERNET_DISCONNECTED",
+                "ERR_NETWORK_CHANGED",
+                "ERR_QUIC_PROTOCOL_ERROR",
+                "ERR_NAME_NOT_RESOLVED",
+                "ERR_CONNECTION_RESET",
+                "ERR_CONNECTION_TIMED_OUT",
+                "net::",
+            )
+        ):
+            print(
+                "[search] CODE=NETWORK_UNAVAILABLE "
+                f"goto failed: {_msg}"
+            )
+            try:
+                from apps.observability.code_stats import record as _record
+
+                _record("NETWORK_UNAVAILABLE")
+            except Exception:
+                pass
+            return False
+
         print(
             "[search] goto warning: "
             f"{type(exc).__name__}: {exc}"
@@ -1136,8 +1204,14 @@ def _wait_for_search_results(
             break
 
     print(
-        "[search] Timeout waiting for job links."
+        "[search] CODE=SEARCH_TIMEOUT Timeout waiting for job links."
     )
+    try:
+        from apps.observability.code_stats import record as _record
+
+        _record("SEARCH_TIMEOUT")
+    except Exception:
+        pass
     return False
 
 
@@ -1359,16 +1433,14 @@ def _accept_candidate(
     job: JobCard,
     *,
     min_salary: float,
+    remote_only: bool,
     max_jobs_per_company: int | None,
     company_counts: dict[str, int],
     seen: set[str],
     tel: QueryTelemetry,
 ) -> bool:
-    """Apply dedup / salary / remote / company-cap filters.
+    """Apply dedup / salary / remote / company-cap filters."""
 
-    Accepted jobs are added to `seen` (and `company_counts`) and
-    return True. Rejected jobs update telemetry and return False.
-    """
     if job.job_id in seen:
         tel.duplicates += 1
         return False
@@ -1380,19 +1452,20 @@ def _accept_candidate(
     ):
         return False
 
-    if remote_only_enabled():
+    # Apply remote filtering only when enabled in Django Admin.
+    if remote_only:
         job.location = job.location or "Remote"
 
-    try:
-        check_job_remote(
-            title=job.title,
-            location=job.location,
-            source="linkedin",
-        )
-    except Exception as rejection:
-        tel.rejected_non_remote += 1
-        print(f"[search] rejected: {rejection}")
-        return False
+        try:
+            check_job_remote(
+                title=job.title,
+                location=job.location,
+                source="linkedin",
+            )
+        except Exception as rejection:
+            tel.rejected_non_remote += 1
+            print(f"[search] rejected: {rejection}")
+            return False
 
     key = _company_key(job.company)
 
@@ -1417,6 +1490,7 @@ def _accept_candidate(
         tel.easy_apply += 1
 
     return True
+
 
 
 def _collect_candidates(
@@ -1453,7 +1527,6 @@ def _collect_candidates(
 
     return candidates
 
-
 def stream_jobs(
     page: Page,
     keywords: list[str],
@@ -1461,52 +1534,44 @@ def stream_jobs(
     job_types: list[str],
     min_salary: float,
     easy_apply_only: bool = True,
-    max_pages_per_keyword: int = 3,
+    max_pages_per_keyword: int = 1,
+    remote_only: bool = True,
     experience_levels: list[str] | None = None,
     date_posted: str | None = None,
     workplace_types: list[str] | None = None,
     industries: list[str] | None = None,
     max_jobs_per_company: int | None = None,
     max_jobs_to_discover: int | None = None,
-    keyword_scheduler: 'KeywordScheduler | None' = None,
+    keyword_scheduler: "KeywordScheduler | None" = None,
 ) -> Iterator[JobCard]:
 
     seen: set[str] = set()
     company_counts: dict[str, int] = {}
     discovered_total = 0
-    
-    # Initialize keyword scheduler if not provided
+
     if keyword_scheduler is None:
         keyword_scheduler = KeywordScheduler()
-    
-    # Create a copy of keywords to track remaining
+
     remaining_keywords = list(keywords)
-    
+
     while remaining_keywords:
-        # Select next keyword using scheduler
-        keyword = keyword_scheduler.select_next_keyword(remaining_keywords)
+        keyword = keyword_scheduler.select_next_keyword(
+            remaining_keywords
+        )
         remaining_keywords.remove(keyword)
-        
+
         tel = QueryTelemetry(keyword=keyword)
         empty_pages_in_a_row = 0
-        
+
         new_jobs_this_keyword = 0
         duplicate_jobs_this_keyword = 0
 
-        print(
-            f"\n[search] {keyword}"
-        )
-
-        # ====================================================
-        # Verified offset pages: each start= offset is an
-        # independent result set (page 2 != page 1).
-        # ====================================================
+        print(f"\n[search] {keyword}")
 
         for page_number in range(
             1,
             max_pages_per_keyword + 1,
         ):
-
             if (
                 max_jobs_to_discover
                 and discovered_total >= max_jobs_to_discover
@@ -1520,48 +1585,71 @@ def stream_jobs(
 
             start = (page_number - 1) * PAGE_SIZE
 
-            search_url = (
-                build_search_url(
-                    keyword,
-                    location,
-                    job_types,
-                    easy_apply_only,
-                    min_salary=min_salary,
-                    experience_levels=experience_levels,
-                    date_posted=date_posted,
-                    workplace_types=workplace_types,
-                    industries=industries,
-                    start=start,
-                )
+            search_url = build_search_url(
+                keyword,
+                location,
+                job_types,
+                easy_apply_only,
+                min_salary=min_salary,
+                experience_levels=experience_levels,
+                date_posted=date_posted,
+                workplace_types=workplace_types,
+                industries=industries,
+                start=start,
+                remote_only=remote_only,
             )
 
-            # ====================================================
-            # Navigation with retries
-            # ====================================================
+            print(f"[search] URL: {search_url}")
 
             max_attempts = 3
             attempt = 0
             navigation_ok = False
+            genuine_empty_results = False
 
             while attempt < max_attempts and not navigation_ok:
                 attempt += 1
+
                 if attempt > 1:
+                    # Phase 5 item 31: bounded retries with backoff
+                    # (immediate retries hammered LinkedIn during
+                    # outages — 120 timeouts in a single run).
+                    _backoff_ms = 1000 * attempt
                     print(
                         f"[search] Retry {attempt}/{max_attempts} "
-                        f"for keyword '{keyword}' page {page_number}"
+                        f"for keyword '{keyword}' page {page_number} "
+                        f"after {_backoff_ms}ms backoff"
                     )
+                    try:
+                        page.wait_for_timeout(_backoff_ms)
+                    except Exception:
+                        pass
 
-                if not _goto_search(
-                    page,
-                    search_url,
-                ):
-                    print(
-                        "[search] navigation failed."
-                    )
+                if not _goto_search(page, search_url):
+                    print("[search] navigation failed.")
                     continue
 
                 if _wait_for_search_results(page):
                     navigation_ok = True
+                    break
+
+                try:
+                    no_results = page.locator(
+                        "text=/no matching jobs|no results|0 results|no jobs found/i"
+                    )
+
+                    genuine_empty_results = (
+                        no_results.count() > 0
+                        and no_results.first.is_visible()
+                    )
+                except Exception:
+                    genuine_empty_results = False
+
+                if genuine_empty_results:
+                    print(
+                        f"[search] LinkedIn returned an empty result set "
+                        f"for keyword '{keyword}' page {page_number}; "
+                        "stopping pagination for this keyword."
+                    )
                     break
 
                 print(
@@ -1569,27 +1657,33 @@ def stream_jobs(
                     f"(attempt {attempt}/{max_attempts})"
                 )
 
+            if genuine_empty_results:
+                break
+
             if not navigation_ok:
                 print(
                     f"[search] No job results rendered for keyword "
                     f"'{keyword}' page {page_number} after "
                     f"{max_attempts} attempts."
                 )
+
                 empty_pages_in_a_row += 1
+
                 if empty_pages_in_a_row >= 2:
                     break
-                continue
 
-            # ====================================================
-            # Extract + filter
-            # ====================================================
+                continue
 
             print(
                 f"[search] reading page "
                 f"{page_number} (start={start})"
             )
 
-            candidates = _collect_candidates(page, keyword)
+            candidates = _collect_candidates(
+                page,
+                keyword,
+            )
+
             tel.raw += len(candidates)
 
             jobs: list[JobCard] = []
@@ -1598,6 +1692,7 @@ def stream_jobs(
                 if _accept_candidate(
                     job,
                     min_salary=min_salary,
+                    remote_only=remote_only,
                     max_jobs_per_company=max_jobs_per_company,
                     company_counts=company_counts,
                     seen=seen,
@@ -1608,8 +1703,6 @@ def stream_jobs(
             tel.new += len(jobs)
             tel.unique_companies = len(company_counts)
 
-            # Easy Apply cards first: they are the cheapest to
-            # verify at application time.
             jobs.sort(
                 key=lambda job: (
                     not job.list_easy_apply,
@@ -1626,23 +1719,19 @@ def stream_jobs(
 
             if not jobs:
                 empty_pages_in_a_row += 1
+
                 if empty_pages_in_a_row >= 2:
                     print(
                         "[search] Two consecutive empty pages; "
-                        f"moving to next keyword."
+                        "moving to next keyword."
                     )
                     break
             else:
                 empty_pages_in_a_row = 0
 
-            # ------------------------------------------------
-            # Process jobs one at a time.
-            # ------------------------------------------------
-
             restore_failed = False
 
             for job in jobs:
-
                 discovered_total += 1
 
                 print(
@@ -1664,39 +1753,25 @@ def stream_jobs(
                     _log_telemetry(tel)
                     return
 
-                # ------------------------------------------------
-                # The application agent leaves us on the job page.
-                # Restore search before continuing.
-                # ------------------------------------------------
-
-                restored = (
-                    _restore_search_page(
-                        page,
-                        search_url,
-                        page_number,
-                    )
+                restored = _restore_search_page(
+                    page,
+                    search_url,
+                    page_number,
                 )
 
                 if not restored:
-
                     print(
                         "[search] Could not restore "
                         "search page; moving to next keyword "
                         "with a fresh navigation."
                     )
-
                     restore_failed = True
                     break
 
             if restore_failed:
                 break
 
-            # ------------------------------------------------
-            # Verified scroll rounds: drive the inner results
-            # container (not the viewport) and actually process
-            # newly lazy-loaded cards (bounded).
-            # ------------------------------------------------
-
+            # Keep the existing bounded lazy-loading behaviour.
             for scroll_round in range(3):
                 before_ids = set(seen)
                 revealed: set[str] = set()
@@ -1713,7 +1788,12 @@ def stream_jobs(
                         break
 
                     after_ids = _collect_ids(page)
-                    revealed = after_ids - seen - before_ids
+
+                    revealed = (
+                        after_ids
+                        - seen
+                        - before_ids
+                    )
 
                     if revealed:
                         print(
@@ -1726,35 +1806,29 @@ def stream_jobs(
                         f"[search] Scroll {scroll_iter + 1}: "
                         "no new jobs"
                     )
-                else:
-                    print(
-                        "[search] Max scroll attempts reached."
-                    )
 
                 if not revealed:
                     if scroll_round == 0:
-                        print(
-                            "[search] No new jobs after scroll."
-                        )
+                        print("[search] No new jobs after scroll.")
                     break
 
                 extra: list[JobCard] = []
 
-                round_candidates = _collect_candidates(page, keyword)
+                round_candidates = _collect_candidates(
+                    page,
+                    keyword,
+                )
+
                 tel.raw += len(round_candidates)
 
                 for job in round_candidates:
-                    if job.job_id in seen:
-                        tel.duplicates += 1
-                        continue
                     if job.job_id not in revealed:
-                        # Card instance for an id the id-collector
-                        # did not report (re-render edge); leave it
-                        # for a later round rather than losing it.
                         continue
+
                     if _accept_candidate(
                         job,
                         min_salary=min_salary,
+                        remote_only=remote_only,
                         max_jobs_per_company=max_jobs_per_company,
                         company_counts=company_counts,
                         seen=seen,
@@ -1762,22 +1836,15 @@ def stream_jobs(
                     ):
                         extra.append(job)
 
+                if not extra:
+                    break
+
                 extra.sort(
                     key=lambda job: (
                         not job.list_easy_apply,
                         _company_key(job.company),
                         job.title.lower(),
                     )
-                )
-
-                tel.new += len(extra)
-                tel.unique_companies = len(company_counts)
-
-                print(
-                    f"[search] {keyword} "
-                    f"page {page_number} scroll round "
-                    f"{scroll_round + 1}: "
-                    f"{len(extra)} new job(s)"
                 )
 
                 for job in extra:
@@ -1802,34 +1869,24 @@ def stream_jobs(
                         _log_telemetry(tel)
                         return
 
-                    restored = (
-                        _restore_search_page(
-                            page,
-                            search_url,
-                            page_number,
-                        )
+                    restored = _restore_search_page(
+                        page,
+                        search_url,
+                        page_number,
                     )
 
                     if not restored:
-                        print(
-                            "[search] Could not restore "
-                            "search page; moving to next keyword "
-                            "with a fresh navigation."
-                        )
-                        restore_failed = True
                         break
 
-                if restore_failed:
-                    break
+            # End of page.
 
-            if restore_failed:
-                break
-        
-        # Record keyword results for scheduler
-        keyword_scheduler.record_keyword_result(
-            keyword=keyword,
-            new_jobs=tel.new,
-            duplicate_jobs=tel.duplicates
-        )
-        
         _log_telemetry(tel)
+
+        new_jobs_this_keyword = tel.new
+        duplicate_jobs_this_keyword = tel.duplicates
+
+        keyword_scheduler.record_keyword_result(
+            keyword,
+            new_jobs_this_keyword,
+            duplicate_jobs_this_keyword,
+        )

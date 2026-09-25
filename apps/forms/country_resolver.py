@@ -48,14 +48,40 @@ class CountryCodeResolver:
         "citizenship",
     )
 
-    def __init__(self, profile: dict[str, Any]) -> None:
+    def __init__(
+        self,
+        profile: dict[str, Any],
+    ) -> None:
         self.profile = profile
-        
+
         # Profile-derived country signals
         self.profile_country = self._get_profile_country()
-        self.profile_phone_code = self.profile.get("phone_country_code", "").strip()
-        self.profile_nationality = self.profile.get("nationality", "").strip()
-        self.profile_citizenship = self.profile.get("citizenship", "").strip()
+
+        self.profile_phone_code = "".join(
+            ch
+            for ch in str(
+                self.profile.get(
+                    "phone_country_code",
+                    "",
+                )
+            )
+            if ch.isdigit()
+        )
+
+        self.profile_nationality = str(
+            self.profile.get(
+                "nationality",
+                "",
+            )
+        ).strip()
+
+        self.profile_citizenship = str(
+            self.profile.get(
+                "citizenship",
+                "",
+            )
+        ).strip()
+
 
     def _get_profile_country(self) -> str:
         """Get the strongest country signal from profile."""
@@ -148,70 +174,114 @@ class CountryCodeResolver:
         else:
             return self._resolve_country(field)
 
-    def _resolve_country_code(self, field: FormField) -> CountryCodeResult:
-        """Resolve country code selector using profile phone_country_code."""
-        # Primary: exact match on profile phone_country_code
+    def _resolve_country_code(
+        self,
+        field: FormField,
+    ) -> CountryCodeResult:
+        """Resolve country-code selector using profile phone country code."""
+
         if self.profile_phone_code:
+            normalized_code = self.profile_phone_code
+
             for opt in field.options:
                 label = (opt.label or "").strip()
                 value = (opt.value or "").strip()
-                
-                # Match +91, +91 India, India (+91), etc.
-                if (self.profile_phone_code in label or 
-                    self.profile_phone_code in value or
-                    label.startswith(self.profile_phone_code) or
-                    value.startswith(self.profile_phone_code)):
+
+                label_digits = "".join(
+                    ch for ch in label
+                    if ch.isdigit()
+                )
+
+                value_digits = "".join(
+                    ch for ch in value
+                    if ch.isdigit()
+                )
+
+                # Exact digit equality.
+                # 91 must match 91, not 591.
+                if (
+                    normalized_code == label_digits
+                    or normalized_code == value_digits
+                ):
                     return CountryCodeResult(
                         answer=opt.value or opt.label,
                         confidence=0.99,
-                        reason=f"exact profile phone_country_code match: {self.profile_phone_code}",
-                        matched_option=opt,
-                    )
-                
-                # Also try matching just the digits (91 matches +91)
-                digits = self.profile_phone_code.lstrip("+")
-                if digits and (digits in label or digits in value):
-                    return CountryCodeResult(
-                        answer=opt.value or opt.label,
-                        confidence=0.95,
-                        reason=f"digits match for phone_country_code: {digits}",
+                        reason=(
+                            "exact phone country code digit "
+                            f"match: {normalized_code}"
+                        ),
                         matched_option=opt,
                     )
 
-        # Secondary: match by profile country name in options
+                # Explicit + prefix.
+                if (
+                    f"+{normalized_code}" == label
+                    or f"+{normalized_code}" == value
+                ):
+                    return CountryCodeResult(
+                        answer=opt.value or opt.label,
+                        confidence=0.99,
+                        reason=(
+                            "phone country code with + prefix "
+                            f"match: +{normalized_code}"
+                        ),
+                        matched_option=opt,
+                    )
+
+        # Secondary: profile country name
         if self.profile_country:
+            profile_lower = self.profile_country.lower()
+
             for opt in field.options:
                 label = (opt.label or "").lower()
                 value = (opt.value or "").lower()
-                profile_lower = self.profile_country.lower()
-                
-                if profile_lower in label or profile_lower in value:
+
+                if (
+                    profile_lower in label
+                    or profile_lower in value
+                ):
                     return CountryCodeResult(
                         answer=opt.value or opt.label,
-                        confidence=0.9,
-                        reason=f"profile country name match: {self.profile_country}",
+                        confidence=0.90,
+                        reason=(
+                            "profile country name match: "
+                            f"{self.profile_country}"
+                        ),
                         matched_option=opt,
                     )
 
-        # Tertiary: match by nationality
+        # Tertiary: nationality
         if self.profile_nationality:
+            nationality_lower = (
+                self.profile_nationality.lower()
+            )
+
             for opt in field.options:
                 label = (opt.label or "").lower()
                 value = (opt.value or "").lower()
-                nat_lower = self.profile_nationality.lower()
-                
-                if nat_lower in label or nat_lower in value:
+
+                if (
+                    nationality_lower in label
+                    or nationality_lower in value
+                ):
                     return CountryCodeResult(
                         answer=opt.value or opt.label,
                         confidence=0.85,
-                        reason=f"nationality match: {self.profile_nationality}",
+                        reason=(
+                            "nationality match: "
+                            f"{self.profile_nationality}"
+                        ),
                         matched_option=opt,
                     )
 
         return CountryCodeResult(
-            None,
-            0.0,
-            f"no deterministic match for country_code (profile_code={self.profile_phone_code}, profile_country={self.profile_country})",
+            answer=None,
+            confidence=0.0,
+            reason=(
+                "no deterministic match for country_code "
+                f"(profile_code={self.profile_phone_code}, "
+                f"profile_country={self.profile_country})"
+            ),
         )
 
     def _resolve_country(self, field: FormField) -> CountryCodeResult:

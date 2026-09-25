@@ -6,7 +6,11 @@ import time
 from collections import defaultdict
 from pathlib import Path
 from typing import Any
-
+from apps.forms.normalizer import (
+    canonicalize,
+    matches_alias,
+    normalize,
+)
 
 class KnowledgeStore:
     """
@@ -237,34 +241,12 @@ class KnowledgeStore:
     # ------------------------------------------------------------------
 
     @staticmethod
-    def canonical(
-        question: str,
-    ) -> str:
-
-        text = str(
-            question or ""
-        ).lower().strip()
-
-        text = re.sub(
-            r"[^a-z0-9]+",
-            "_",
-            text,
-        )
-
-        return text.strip("_")
+    def canonical(question: str) -> str:
+        return canonicalize(question)
 
     @staticmethod
-    def _normalize(
-        value: str,
-    ) -> str:
-
-        return re.sub(
-            r"\s+",
-            " ",
-            str(value or "")
-            .strip()
-            .lower(),
-        )
+    def _normalize(value: str) -> str:
+        return normalize(value)
 
     # ------------------------------------------------------------------
     # Read answer
@@ -774,158 +756,290 @@ class KnowledgeStore:
         top_k: int = 8,
     ) -> list[dict[str, Any]]:
         """
-        Question-aware retrieval with explicit relevance scoring.
-        
-        Priority order:
-        A. Exact question match (canonical)
-        B. Normalized exact match
-        C. Known alias match
-        D. Category match
-        E. Field kind match
-        F. Option overlap (for select/radio)
-        
-        Returns list of candidates with scores and retrieval reasons.
+        Retrieve relevant trusted knowledge candidates.
+
+        Priority:
+            1. Exact canonical question
+            2. Exact normalized question
+            3. Explicit alias match
+            4. Category match
+            5. Field-kind match
+            6. Option overlap
+
+        Scores are retrieval scores, not confidence in the answer itself.
         """
+
         import time as _time
+
         start = _time.monotonic()
-        
+
         data = self._ensure_indexes()
         answers = data.get("answers", {})
-        
-        if not answers:
+
+        if not isinstance(answers, dict) or not answers:
             return []
-        
+
         question = str(question or "").strip()
         if not question:
             return []
-        
+
         canonical_q = self.canonical(question)
         normalized_q = self._normalize(question)
-        options_lower = [o.lower() for o in (options or [])]
-        
-        candidates: dict[str, dict] = {}  # canonical -> {score, reasons, entry}
-        
-        # A. Exact canonical match (highest priority)
-        if canonical_q in self._index_canonical:
-            entry = self._index_canonical[canonical_q]
-            ans = self._extract_answer(entry)
-            if ans:
-                candidates[canonical_q] = {
-                    "score": 100,
-                    "reasons": ["exact_canonical_match"],
+
+        options_lower = {
+            self._normalize(str(option))
+            for option in (options or [])
+            if str(option).strip()
+        }
+
+        candidates: dict[str, dict[str, Any]] = {}
+
+        def add_candidate(
+            canonical_key: str,
+            entry: dict[str, Any],
+            score: float,
+            reason: str,
+        ) -> None:
+            answer = self._extract_answer(entry)
+
+            if not answer:
+                return
+
+            existing = candidates.get(canonical_key)
+
+            if existing is None:
+                candidates[canonical_key] = {
+                    "score": score,
+                    "reasons": [reason],
                     "entry": entry,
-                    "answer": ans,
+                    "answer": answer,
                 }
-        
-        # B. Normalized exact match
-        for norm_key, canonicals in self._index_normalized.items():
-            if norm_key == normalized_q:
-                for canon in canonicals:
-                    if canon not in candidates:
-                        entry = answers.get(canon)
-                        if entry:
-                            ans = self._extract_answer(entry)
-                            if ans:
-                                candidates[canon] = {
-                                    "score": 90,
-                                    "reasons": ["normalized_exact_match"],
-                                    "entry": entry,
-                                    "answer": ans,
-                                }
-        
-        # C. Alias match
+                return
+
+            if score > existing["score"]:
+                existing["score"] = score
+
+            if reason not in existing["reasons"]:
+                existing["reasons"].append(reason)
+
+        # --------------------------------------------------------------
+        # A. Exact canonical match
+        # --------------------------------------------------------------
+
+        entry = self._index_canonical.get(canonical_q)
+
+        if isinstance(entry, dict):
+            add_candidate(
+                canonical_q,
+                entry,
+                100,
+                "exact_canonical_match",
+            )
+
+        # --------------------------------------------------------------
+        # B. Exact normalized question
+        # --------------------------------------------------------------
+
+        for canon in self._index_normalized.get(normalized_q, []):
+            entry = answers.get(canon)
+
+            if isinstance(entry, dict):
+                add_candidate(
+                    canon,
+                    entry,
+                    90,
+                    "normalized_exact_match",
+                )
+
+        # --------------------------------------------------------------
+        # C. Explicit alias match
+        # --------------------------------------------------------------
+
         for alias_norm, canonicals in self._index_alias.items():
-            if alias_norm in normalized_q or normalized_q in alias_norm:
-                for canon in canonicals:
-                    if canon not in candidates:
-                        entry = answers.get(canon)
-                        if entry:
-                            ans = self._extract_answer(entry)
-                            if ans:
-                                candidates[canon] = {
-                                    "score": 80,
-                                    "reasons": ["alias_match"],
-                                    "entry": entry,
-                                    "answer": ans,
-                                }
-        
+            if not alias_norm:
+                continue
+
+            alias_matches = (
+                alias_norm == normalized_q
+                or matches_alias(normalized_q, [alias_norm])
+            )
+
+            if not alias_matches:
+                continue
+
+            for canon in canonicals:
+                entry = answers.get(canon)
+
+                if isinstance(entry, dict):
+                    add_candidate(
+                        canon,
+                        entry,
+                        80,
+                        "alias_match",
+                    )
+
+        # --------------------------------------------------------------
         # D. Category match
+        # --------------------------------------------------------------
+
         if category:
             for canon in self._index_category.get(category, []):
-                if canon not in candidates:
-                    entry = answers.get(canon)
-                    if entry:
-                        ans = self._extract_answer(entry)
-                        if ans:
-                            candidates[canon] = {
-                                "score": 60,
-                                "reasons": ["category_match"],
-                                "entry": entry,
-                                "answer": ans,
-                            }
-        
-        # E. Field kind match
+                entry = answers.get(canon)
+
+                if isinstance(entry, dict):
+                    add_candidate(
+                        canon,
+                        entry,
+                        60,
+                        "category_match",
+                    )
+
+        # --------------------------------------------------------------
+        # E. Field-kind match
+        # --------------------------------------------------------------
+
         if field_kind:
             for canon in self._index_field_kind.get(field_kind, []):
-                if canon not in candidates:
-                    entry = answers.get(canon)
-                    if entry:
-                        ans = self._extract_answer(entry)
-                        if ans:
-                            candidates[canon] = {
-                                "score": 40,
-                                "reasons": ["field_kind_match"],
-                                "entry": entry,
-                                "answer": ans,
-                            }
-        
-        # F. Option overlap (for select/radio)
+                entry = answers.get(canon)
+
+                if isinstance(entry, dict):
+                    add_candidate(
+                        canon,
+                        entry,
+                        40,
+                        "field_kind_match",
+                    )
+
+        # --------------------------------------------------------------
+        # F. Option overlap — Phase 4 item 28.
+        #
+        # Generic options (yes/no/...) overlap across UNRELATED
+        # questions ("Do you have a driver's license? [Yes/No]" matched
+        # an unrelated Yes/No entry). Ignore generic options and
+        # require at least one SPECIFIC overlapping option. Capped
+        # below alias_match (80) so lexical evidence always wins.
+        # --------------------------------------------------------------
+
+        _GENERIC_OPTIONS = {
+            "yes", "no", "y", "n", "true", "false",
+            "agree", "disagree", "maybe", "na", "n/a", "none",
+            "other", "select", "please select", "choose",
+        }
+
         if options_lower:
-            for canon, entry in answers.items():
-                if canon in candidates:
-                    continue
-                # Check if entry metadata has options that overlap
-                entry_options = entry.get("metadata", {}).get("options", [])
-                if isinstance(entry_options, list):
-                    entry_opts_lower = [str(o).lower() for o in entry_options]
-                    overlap = len(set(entry_opts_lower) & set(options_lower))
+            specific_options = {
+                opt
+                for opt in options_lower
+                if opt not in _GENERIC_OPTIONS and len(opt) >= 3
+            }
+            if specific_options:
+                for canon, entry in answers.items():
+                    if canon in candidates:
+                        continue
+
+                    if not isinstance(entry, dict):
+                        continue
+
+                    metadata = entry.get("metadata", {})
+
+                    if not isinstance(metadata, dict):
+                        continue
+
+                    entry_options = metadata.get("options", [])
+
+                    if not isinstance(entry_options, list):
+                        continue
+
+                    entry_options_lower = {
+                        self._normalize(str(option))
+                        for option in entry_options
+                        if str(option).strip()
+                    }
+                    entry_specific = {
+                        opt
+                        for opt in entry_options_lower
+                        if opt not in _GENERIC_OPTIONS and len(opt) >= 3
+                    }
+
+                    overlap = len(
+                        entry_specific & specific_options
+                    )
+
                     if overlap > 0:
-                        ans = self._extract_answer(entry)
-                        if ans:
-                            candidates[canon] = {
-                                "score": 30 + overlap * 10,
-                                "reasons": [f"option_overlap:{overlap}"],
-                                "entry": entry,
-                                "answer": ans,
-                            }
-        
-        # Sort by score descending, take top_k
+                        add_candidate(
+                            canon,
+                            entry,
+                            min(30 + min(overlap, 4) * 10, 70),
+                            f"option_overlap:{overlap}",
+                        )
+
+        # --------------------------------------------------------------
+        # Sort and return
+        # --------------------------------------------------------------
+
+        # Phase 4: tie-break by stored confidence (not alphabetical),
+        # so a stale duplicate never beats a trusted entry at the
+        # same score.
+        def _tiebreak(item: tuple[str, dict]) -> tuple:
+            canon, info = item
+            try:
+                conf = float((info.get("entry") or {}).get("confidence", 0.0))
+            except (TypeError, ValueError):
+                conf = 0.0
+            return (-info["score"], -conf, canon)
+
         sorted_candidates = sorted(
             candidates.items(),
-            key=lambda x: -x[1]["score"]
-        )[:top_k]
-        
-        # Build result list
-        results = []
+            key=_tiebreak,
+        )[:max(1, top_k)]
+
+        results: list[dict[str, Any]] = []
+
         for canon, info in sorted_candidates:
             entry = info["entry"]
-            results.append({
-                "canonical": canon,
-                "question": entry.get("question", ""),
-                "answer": info["answer"],
-                "source": entry.get("source", "unknown"),
-                "confidence": entry.get("confidence", 1.0),
-                "category": entry.get("metadata", {}).get("category", ""),
-                "field_kind": entry.get("metadata", {}).get("kind", ""),
-                "score": info["score"],
-                "retrieval_reason": ", ".join(info["reasons"]),
-            })
-        
-        elapsed = int((_time.monotonic() - start) * 1000)
-        # Could log timing here if timing_ctx passed
-        
-        return results
 
+            metadata = entry.get("metadata", {})
+
+            if not isinstance(metadata, dict):
+                metadata = {}
+
+            results.append(
+                {
+                    "canonical": canon,
+                    "question": entry.get(
+                        "question",
+                        "",
+                    ),
+                    "answer": info["answer"],
+                    "source": entry.get(
+                        "source",
+                        "unknown",
+                    ),
+                    "confidence": entry.get(
+                        "confidence",
+                        1.0,
+                    ),
+                    "category": metadata.get(
+                        "category",
+                        "",
+                    ),
+                    "field_kind": metadata.get(
+                        "kind",
+                        "",
+                    ),
+                    "score": info["score"],
+                    "retrieval_reason": ", ".join(
+                        info["reasons"]
+                    ),
+                }
+            )
+
+        elapsed = int(
+            (_time.monotonic() - start) * 1000
+        )
+
+        return results
+        
     # ------------------------------------------------------------------
     # Index management
     # ------------------------------------------------------------------

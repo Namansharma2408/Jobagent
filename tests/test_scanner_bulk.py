@@ -153,6 +153,29 @@ class TestBulkEquivalence:
         fields = scan_page(page)
         assert [f.question for f in fields] == ["Q3", "Q1", "Q2", "Q0"]
 
+    def test_radio_group_required_if_any_option_is_required(self):
+        items = [
+            _meta(
+                0, input_type="radio", role="radio",
+                question="Have you completed a degree?", name="degree",
+                radio_group_key="name:degree", radio_option_label="Yes",
+                value_attr="yes", group_labelledby_text="Have you completed a degree?",
+            ),
+            _meta(
+                1, input_type="radio", role="radio",
+                question="Have you completed a degree?", name="degree",
+                required=True, radio_group_key="name:degree",
+                radio_option_label="No", value_attr="no",
+                group_labelledby_text="Have you completed a degree?",
+            ),
+        ]
+
+        fields = _fields_from_bulk_metadata(items)
+
+        assert len(fields) == 1
+        assert fields[0].required is True
+        assert [option.value for option in fields[0].options] == ["yes", "no"]
+
 
 # ================================================================
 # Labels / kinds / requiredness / visibility

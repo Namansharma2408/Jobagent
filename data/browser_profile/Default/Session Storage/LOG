@@ -1,3 +1,2 @@
-2026/09/09-09:20:29.782 13902e Reusing MANIFEST /home/naman/CodeFiles/Jobagent/data/browser_profile/Default/Session Storage/MANIFEST-000001
-2026/09/09-09:20:29.782 13902e Recovering log #3
-2026/09/09-09:20:29.782 13902e Reusing old log /home/naman/CodeFiles/Jobagent/data/browser_profile/Default/Session Storage/000003.log 
+2026/09/25-20:18:34.589 51b04 Creating DB /home/naman/CodeFiles/Jobagent/data/browser_profile/Default/Session Storage since it was missing.
+2026/09/25-20:18:34.593 51b04 Reusing MANIFEST /home/naman/CodeFiles/Jobagent/data/browser_profile/Default/Session Storage/MANIFEST-000001

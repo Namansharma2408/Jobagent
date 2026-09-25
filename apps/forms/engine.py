@@ -6,7 +6,10 @@ from typing import Any
 from .dynamic import DynamicFormRunner, FormRunResult
 from .models import PhoneGroup
 from .phone import group_phone_fields
-from apps.applications.intelligence.adaptive_hints import ResolverHints, ScannerHints
+from apps.applications.intelligence.adaptive_hints import (
+    ResolverHints,
+    ScannerHints,
+)
 
 
 @dataclass
@@ -20,7 +23,7 @@ class FormEngine:
 
     def __init__(
         self,
-        profile: dict,
+        profile: dict[str, Any],
         knowledge_path: str = "config/knowledge.json",
         ollama_model: str = "gpt-oss:20b",
         max_passes: int = 5,
@@ -30,26 +33,80 @@ class FormEngine:
                 "FormEngine.profile must be dict"
             )
 
+        if max_passes < 1:
+            raise ValueError(
+                "FormEngine.max_passes must be >= 1"
+            )
+
         self.profile = profile
+        self.knowledge_path = knowledge_path
+        self.ollama_model = ollama_model
+        self.max_passes = max_passes
+
         self.runner = DynamicFormRunner(
             profile=self.profile,
-            knowledge_path=knowledge_path,
-            ollama_model=ollama_model,
-            max_passes=max_passes,
+            knowledge_path=self.knowledge_path,
+            ollama_model=self.ollama_model,
+            max_passes=self.max_passes,
         )
+
+    def set_scanner_hints(
+        self,
+        scanner_hints: ScannerHints | None = None,
+    ) -> None:
+        if scanner_hints is None:
+            return
+
+        setter = getattr(
+            self.runner,
+            "set_scanner_hints",
+            None,
+        )
+
+        if callable(setter):
+            setter(scanner_hints)
+
+    def set_resolver_hints(
+        self,
+        resolver_hints: ResolverHints | None = None,
+    ) -> None:
+        if resolver_hints is None:
+            return
+
+        setter = getattr(
+            self.runner,
+            "set_resolver_hints",
+            None,
+        )
+
+        if callable(setter):
+            setter(resolver_hints)
 
     def process(
         self,
-        page,
+        page: Any,
         scanner_hints: ScannerHints | None = None,
         resolver_hints: ResolverHints | None = None,
     ) -> EngineResult:
-        if resolver_hints:
-            self.runner.set_resolver_hints(resolver_hints)
+        if page is None:
+            raise ValueError(
+                "FormEngine.process() requires a page"
+            )
 
-        result = self.runner.run(
-            page,
-        )
+        self.set_scanner_hints(scanner_hints)
+        self.set_resolver_hints(resolver_hints)
+
+        result = self.runner.run(page)
+
+        if result is None:
+            raise RuntimeError(
+                "DynamicFormRunner.run() returned None"
+            )
+
+        if not hasattr(result, "snapshot"):
+            raise TypeError(
+                "DynamicFormRunner.run() returned an invalid result"
+            )
 
         phone_group = group_phone_fields(
             result.snapshot.fields

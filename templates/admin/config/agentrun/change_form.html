@@ -1,0 +1,145 @@
+{% extends "admin/change_form.html" %}
+
+{% block extrastyle %}
+    {{ block.super }}
+
+    <style>
+        .jobagent-run-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .jobagent-stop-button {
+            background: #dc2626;
+            color: white;
+            border: 0;
+            border-radius: 6px;
+            padding: 8px 16px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .jobagent-stop-button:hover {
+            background: #b91c1c;
+        }
+
+        .jobagent-run-info {
+            padding: 14px 16px;
+            margin-bottom: 20px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            background: #f8fafc;
+        }
+
+        .jobagent-run-info strong {
+            margin-right: 8px;
+        }
+
+        .jobagent-run-status-running {
+            color: #16a34a;
+        }
+
+        .jobagent-run-status-stopping {
+            color: #d97706;
+        }
+
+        .jobagent-run-status-completed {
+            color: #2563eb;
+        }
+
+        .jobagent-run-status-failed {
+            color: #dc2626;
+        }
+    </style>
+{% endblock %}
+
+
+{% block object-tools-items %}
+
+    {% if original %}
+
+        {% if original.status == "running" %}
+
+            <li>
+                <form
+                    method="post"
+                    action="{% url 'admin:configs_agentrun_stop' original.pk %}"
+                    style="display:inline;"
+                >
+
+                    {% csrf_token %}
+
+                    <button
+                        type="submit"
+                        class="jobagent-stop-button"
+                        onclick="return confirm('Stop this JobAgent run?');"
+                    >
+                        ■ Stop Agent
+                    </button>
+
+                </form>
+            </li>
+
+        {% elif original.status == "stopping" %}
+
+            <li>
+                <span
+                    style="
+                        display:inline-block;
+                        padding:8px 14px;
+                        color:#92400e;
+                        font-weight:600;
+                    "
+                >
+                    Stopping…
+                </span>
+            </li>
+
+        {% endif %}
+
+    {% endif %}
+
+    {{ block.super }}
+
+{% endblock %}
+
+
+{% block content %}
+
+    {% if original %}
+
+        <div class="jobagent-run-info">
+
+            <strong>
+                Run #{{ original.pk }}
+            </strong>
+
+            {% if original.status == "running" %}
+                <span class="jobagent-run-status-running">
+                    ● Running
+                </span>
+
+            {% elif original.status == "stopping" %}
+                <span class="jobagent-run-status-stopping">
+                    ● Stopping
+                </span>
+
+            {% elif original.status == "completed" %}
+                <span class="jobagent-run-status-completed">
+                    ● Completed
+                </span>
+
+            {% elif original.status == "failed" %}
+                <span class="jobagent-run-status-failed">
+                    ● Failed
+                </span>
+            {% endif %}
+
+        </div>
+
+    {% endif %}
+
+    {{ block.super }}
+
+{% endblock %}

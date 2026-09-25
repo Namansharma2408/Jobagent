@@ -1,0 +1,71 @@
+{% extends "admin/base.html" %}
+{% load static i18n %}
+
+{% block title %}
+    {% if title %}{{ title }} | {% endif %}JobAgent Administration
+{% endblock %}
+
+{% block extrastyle %}
+    {{ block.super }}
+    <link
+        rel="stylesheet"
+        href="{% static 'admin/css/jobagent.css' %}"
+    >
+{% endblock %}
+
+{% block branding %}
+    <div class="jobagent-brand">
+        <div class="jobagent-brand-mark">J</div>
+
+        <div class="jobagent-brand-text">
+            <strong>JobAgent</strong>
+            <span>Application Automation</span>
+        </div>
+    </div>
+{% endblock %}
+
+{% block usertools %}
+    {% if has_permission %}
+        <div id="user-tools">
+
+            {% block welcome-msg %}
+                {% translate "Welcome," %}
+                <strong>
+                    {% firstof user.get_short_name user.get_username %}
+                </strong>
+            {% endblock %}
+
+            {% block userlinks %}
+
+                <a href="{% url 'admin:index' %}">
+                    Dashboard
+                </a>
+
+                {% if site_url %}
+                    <a href="{{ site_url }}">
+                        {% translate "View site" %}
+                    </a>
+                {% endif %}
+
+                {% if user.is_active and user.is_staff %}
+                    <a href="{% url 'admin:password_change' %}">
+                        {% translate "Change password" %}
+                    </a>
+                {% endif %}
+
+                <form
+                    action="{% url 'admin:logout' %}"
+                    method="post"
+                    class="jobagent-logout-form"
+                >
+                    {% csrf_token %}
+                    <button type="submit">
+                        {% translate "Log out" %}
+                    </button>
+                </form>
+
+            {% endblock %}
+
+        </div>
+    {% endif %}
+{% endblock %}

@@ -31,6 +31,14 @@ def setup_logging(
         force=True,
     )
 
+    # Phase 6 item 37: count CODE= tokens for the end-of-run summary.
+    try:
+        from apps.observability.code_stats import install as _install_codes
+
+        _install_codes()
+    except Exception:
+        pass
+
     root_logger = logging.getLogger()
     return root_logger
 
@@ -63,14 +71,16 @@ class StructuredLogger:
         self._log(logging.WARNING, message, **kwargs)
 
     def error(self, message: str, exc_info: bool = False, **kwargs: Any) -> None:
-        self._log(logging.ERROR, message, **kwargs)
         if exc_info:
-            self._logger.exception(message, extra=kwargs)
+            self._logger.exception(message)
+        else:
+            self._log(logging.ERROR, message, **kwargs)
 
     def critical(self, message: str, exc_info: bool = False, **kwargs: Any) -> None:
-        self._log(logging.CRITICAL, message, **kwargs)
         if exc_info:
-            self._logger.exception(message, extra=kwargs)
+            self._logger.critical(message, exc_info=True)
+        else:
+            self._log(logging.CRITICAL, message, **kwargs)
 
     def with_context(self, **kwargs: Any) -> "StructuredLogger":
         """Create a new logger with additional context."""

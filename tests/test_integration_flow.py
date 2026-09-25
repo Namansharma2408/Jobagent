@@ -26,7 +26,7 @@ from fakes import FakeContext
 SEARCH_CONFIG = {
     "keywords": ["python"],
     "location": "Berlin",
-    "job_type": ["Full-time"],
+    "job_types": ["Full-time"],
     "min_salary": 0,
     "max_pages_per_keyword": 1,
 }

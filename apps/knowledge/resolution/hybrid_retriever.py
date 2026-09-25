@@ -60,8 +60,16 @@ class BM25Index:
         self.avg_doc_len = avg_doc_len
 
     def _tokenize(self, text: str) -> list[str]:
-        """Simple tokenization: lowercase, split on non-alphanumeric."""
-        return [t for t in text.lower().split() if t.isalnum()]
+        """Tokenize preserving tech tokens (c++, c#, node.js, e-mail).
+
+        Phase 4 item 29: the old `split() + isalnum` filter silently
+        dropped every tech token containing +/#/.-, so skill queries
+        never matched on their most distinctive term.
+        """
+        import re as _re
+
+        lowered = (text or "").lower().replace("-", " ").replace(".", " ")
+        return _re.findall(r"[a-z0-9]+[+#]*", lowered)
 
     def bm25_score(self, doc_idx: int, query_terms: list[str]) -> float:
         """Compute BM25 score for a document given query terms."""
@@ -172,21 +180,26 @@ class HybridRetriever:
         Returns:
             List of entries sorted by hybrid reranking score, highest first.
         """
-        query_terms = [t for t in question.lower().split() if t.isalnum()]
+        query_terms = self._tokenize(question)
 
         # 1. BM25 retrieval
         bm25_results = self.bm25.search(question, top_k=self.top_k * 2)
 
-        # 2. Embedding retrieval
+        # 2. Embedding retrieval — Phase 4 item 29: when Ollama is
+        # down _embed returns a zero vector whose cosine (0.0) passed
+        # the old `> -0.5` gate, retrieving EVERY entry ranked by
+        # noise. Skip embeddings entirely in that case.
         query_emb = self._embed(question)
         emb_results: list[tuple[float, dict]] = []
-        for entry in self.index:
-            emb = entry.get("embedding")
-            if not emb:
-                continue
-            sim = self._cosine_similarity(query_emb, emb)
-            if sim > -0.5:  # only include reasonably similar
-                emb_results.append((sim, entry))
+        _query_is_zero = not any(query_emb)
+        if not _query_is_zero:
+            for entry in self.index:
+                emb = entry.get("embedding")
+                if not emb:
+                    continue
+                sim = self._cosine_similarity(query_emb, emb)
+                if sim > 0.15:  # genuine similarity, not noise
+                    emb_results.append((sim, entry))
 
         # 3. Merge and deduplicate by canonical key
         seen: dict[str, dict] = {}  # canonical -> entry

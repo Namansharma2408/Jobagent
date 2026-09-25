@@ -256,9 +256,15 @@ class ResolutionIndex:
             self._stats.total_latency_ms += int((time.monotonic() - start_time) * 1000)
             return entry.intent, entry.parameters, entry.confidence, "exact_index"
 
-        # Level 3: Normalized pattern match (substring)
+        # Level 3: Normalized pattern match (substring, one direction).
+        # Phase 4 item 29: the old bidirectional check
+        # (`pattern in normalized or normalized in pattern`) let short
+        # patterns ("degree") match inside unrelated words ("agreed")
+        # and let long patterns match tiny questions. Only a pattern
+        # contained in the question counts, with a minimum length.
         for pattern, entries in self._normalized_index.items():
-            if pattern in normalized or normalized in pattern:
+            if len(pattern) < 4 or pattern not in normalized:
+                continue
                 for entry in entries:
                     if field_kind and entry.field_kind and entry.field_kind != field_kind.value:
                         continue
@@ -326,11 +332,22 @@ class ResolutionIndex:
                     self._stats.total_latency_ms += int((time.monotonic() - start_time) * 1000)
                     return entry.intent, entry.parameters, entry.confidence * 0.7, "category_index"
 
-        # Level 7: Field kind match
+        # Level 7: Field kind match — Phase 4 item 29: requires at
+        # least one shared token with the question. A field-kind-only
+        # hit with zero lexical evidence previously returned an
+        # intent at 0.6 confidence (wrong derived answer).
         if field_kind:
             fk_key = field_kind.value
             if fk_key in self._field_kind_index:
+                question_tokens = set(normalized.split("_")) - {""}
                 for entry in self._field_kind_index[fk_key]:
+                    entry_tokens = set(
+                        str(getattr(entry, "normalized_question", "") or "").split("_")
+                    ) - {""}
+                    if question_tokens and not (
+                        question_tokens & entry_tokens
+                    ):
+                        continue
                     entry.usage_count += 1
                     entry.last_used = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
                     self._stats.field_kind_index_hits += 1

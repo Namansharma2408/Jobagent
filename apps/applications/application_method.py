@@ -70,7 +70,6 @@ CHECKPOINT_URL_MARKERS = (
     "checkpoint",
     "challenge",
     "captcha",
-    "verify",
     "verification",
 )
 
@@ -221,7 +220,6 @@ def _scan_controls(
 
     return easy_candidate, external_candidate
 
-
 def detect_application_method(
     page,
     *,
@@ -229,74 +227,267 @@ def detect_application_method(
 ) -> MethodVerdict:
     """Inspect a LinkedIn job detail page and classify the apply path.
 
-    The detail pane renders asynchronously, so controls are polled
-    until `timeout_ms` instead of scanned once — a single premature
-    scan previously misreported "no apply button" on pages whose
-    Easy Apply control appeared a moment later.
+    Detection priority:
+        1. Security/auth state
+        2. Job unavailable
+        3. Easy Apply
+        4. Explicit external application
+        5. No apply button
+
+    Easy Apply always wins over a generic/external Apply control because
+    LinkedIn can render multiple application-related controls on the same
+    page.
     """
     try:
         url = page.url or ""
     except Exception:
         url = ""
 
+    # ---------------------------------------------------------
+    # Authentication / security checks
+    # ---------------------------------------------------------
     auth_state = classify_auth_state(url)
+
     if auth_state == CHECKPOINT:
         return MethodVerdict(
             method=CHECKPOINT,
             evidence=f"challenge markers in URL: {url[:160]}",
         )
+
     if auth_state == AUTH_REQUIRED:
         return MethodVerdict(
             method=AUTH_REQUIRED,
             evidence=f"auth markers in URL: {url[:160]}",
         )
 
-    deadline = time.monotonic() + max(0, timeout_ms) / 1000
-    body = ""
+    # ---------------------------------------------------------
+    # Poll because LinkedIn renders the job detail pane async.
+    # ---------------------------------------------------------
+    deadline = (
+        time.monotonic()
+        + max(0, timeout_ms) / 1000
+    )
 
-    while True:
+    last_body = ""
+
+    while time.monotonic() < deadline:
         try:
-            body = page.locator("body").inner_text(timeout=3000) or ""
+            last_body = (
+                page.locator("body")
+                .inner_text(timeout=3000)
+                or ""
+            )
         except Exception:
-            body = ""
+            last_body = ""
 
-        closed_term = classify_unavailable(body)
+        # -----------------------------------------------------
+        # Closed / unavailable job
+        # -----------------------------------------------------
+        closed_term = classify_unavailable(last_body)
+
         if closed_term:
             return MethodVerdict(
                 method=JOB_UNAVAILABLE,
                 evidence=f"closed-job wording: {closed_term!r}",
             )
 
-        easy_candidate, external_candidate = _scan_controls(page)
+        # =====================================================
+        # 1. EASY APPLY -- ALWAYS CHECK FIRST
+        # =====================================================
 
-        if easy_candidate is not None:
-            return easy_candidate
-        if external_candidate is not None:
-            return external_candidate
+        try:
+            controls = page.locator(
+                "button, a, [role='button']"
+            )
 
-        if time.monotonic() >= deadline:
-            break
+            count = controls.count()
+
+            for i in range(count):
+                control = controls.nth(i)
+
+                try:
+                    if not control.is_visible():
+                        continue
+                except Exception:
+                    continue
+
+                # Collect every useful label we can get from LinkedIn.
+                text = ""
+                aria = ""
+                title = ""
+
+                try:
+                    text = control.inner_text(timeout=500) or ""
+                except Exception:
+                    pass
+
+                try:
+                    aria = (
+                        control.get_attribute("aria-label")
+                        or ""
+                    )
+                except Exception:
+                    pass
+
+                try:
+                    title = (
+                        control.get_attribute("title")
+                        or ""
+                    )
+                except Exception:
+                    pass
+
+                combined = " ".join(
+                    part.strip()
+                    for part in (text, aria, title)
+                    if part
+                ).strip()
+
+                normalized = " ".join(
+                    combined.lower().split()
+                )
+
+                # -------------------------------------------------
+                # Strong Easy Apply indicators.
+                # Do NOT require exact text equality because LinkedIn
+                # may add extra words to aria-label/title.
+                # -------------------------------------------------
+                if (
+                    "easy apply" in normalized
+                    or "easy-apply" in normalized
+                ):
+                    return MethodVerdict(
+                        method=EASY_APPLY,
+                        evidence=(
+                            f"Easy Apply control detected: "
+                            f"text={text!r} "
+                            f"aria={aria!r} "
+                            f"title={title!r}"
+                        ),
+                    )
+
+        except Exception:
+            pass
+
+        # =====================================================
+        # 2. EXPLICIT EXTERNAL APPLY
+        # =====================================================
+
+        try:
+            controls = page.locator(
+                "button, a, [role='button']"
+            )
+
+            count = controls.count()
+
+            for i in range(count):
+                control = controls.nth(i)
+
+                try:
+                    if not control.is_visible():
+                        continue
+                except Exception:
+                    continue
+
+                text = ""
+                aria = ""
+                title = ""
+
+                try:
+                    text = control.inner_text(timeout=500) or ""
+                except Exception:
+                    pass
+
+                try:
+                    aria = (
+                        control.get_attribute("aria-label")
+                        or ""
+                    )
+                except Exception:
+                    pass
+
+                try:
+                    title = (
+                        control.get_attribute("title")
+                        or ""
+                    )
+                except Exception:
+                    pass
+
+                combined = " ".join(
+                    part.strip()
+                    for part in (text, aria, title)
+                    if part
+                ).strip()
+
+                normalized = " ".join(
+                    combined.lower().split()
+                )
+
+                # -------------------------------------------------
+                # Explicit proof of external application.
+                # -------------------------------------------------
+                explicit_external = (
+                    "apply on company website" in normalized
+                    or "apply on employer website" in normalized
+                    or "apply on company site" in normalized
+                    or "company website" in normalized
+                    or "external application" in normalized
+                    or "responses managed off linkedin" in normalized
+                )
+
+                if explicit_external:
+                    return MethodVerdict(
+                        method=EXTERNAL_APPLY,
+                        evidence=(
+                            f"External apply control detected: "
+                            f"text={text!r} "
+                            f"aria={aria!r} "
+                            f"title={title!r}"
+                        ),
+                    )
+
+        except Exception:
+            pass
+
+        # -----------------------------------------------------
+        # Give LinkedIn another rendering opportunity.
+        # -----------------------------------------------------
         try:
             page.wait_for_timeout(500)
         except Exception:
             break
 
-    lowered_body = (body or "").lower()
+    # =========================================================
+    # Final body-text fallback
+    # =========================================================
+
+    lowered_body = (last_body or "").lower()
+
+    # IMPORTANT:
+    # If Easy Apply is mentioned, prefer Easy Apply over external.
     if "easy apply" in lowered_body:
         return MethodVerdict(
             method=EASY_APPLY,
-            evidence="page mentions Easy Apply but no clickable "
-            "control was isolated",
+            evidence=(
+                "page mentions Easy Apply but no clickable "
+                "control was isolated"
+            ),
         )
+
     if "responses managed off linkedin" in lowered_body:
         return MethodVerdict(
             method=EXTERNAL_APPLY,
-            evidence="page states responses are managed off LinkedIn",
+            evidence=(
+                "page states responses are managed off LinkedIn"
+            ),
         )
 
     return MethodVerdict(
         method=NO_APPLY_BUTTON,
-        evidence="detail page loaded and controls settled; no Easy "
-        "Apply or external apply control found among visible "
-        "buttons/links",
+        evidence=(
+            "detail page loaded and controls settled; "
+            "no Easy Apply or explicit external apply "
+            "control was found"
+        ),
     )

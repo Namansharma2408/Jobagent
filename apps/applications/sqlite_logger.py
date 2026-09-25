@@ -54,18 +54,34 @@ class SQLiteAppliedJobsLogger:
                 conn.close()
 
     def already_processed(self, job_id: str) -> bool:
-        """Check if a job has been processed before (any status)."""
+        """Return True only when a job reached a terminal state."""
+        terminal_statuses = (
+            "applied",
+            "skipped",
+            "blocked",
+            "rejected_non_remote",
+            "unavailable",
+        )
+
         with self._lock:
             conn = sqlite3.connect(self.db_path)
             try:
+                placeholders = ",".join("?" for _ in terminal_statuses)
+
                 cursor = conn.execute(
-                    "SELECT 1 FROM applied_jobs_tracking WHERE job_id = ?",
-                    (str(job_id),)
+                    f"""
+                    SELECT 1
+                    FROM applied_jobs_tracking
+                    WHERE job_id = ?
+                    AND status IN ({placeholders})
+                    """,
+                    (str(job_id), *terminal_statuses),
                 )
+
                 return cursor.fetchone() is not None
             finally:
                 conn.close()
-
+                
     def was_applied_successfully(self, job_id: str) -> bool:
         """Check if a job was successfully applied to."""
         with self._lock:

@@ -22,7 +22,8 @@ from apps.knowledge.learning.learning_pipeline import (
 )
 from apps.knowledge.core import KnowledgeCore
 from apps.forms.classifier import QuestionCategory, get_classifier
-from apps.forms.models import FieldKind
+from apps.forms.models import FieldKind, FormField, FormOption
+from apps.forms.country_resolver import CountryCodeResolver
 
 
 class TestFactStore:
@@ -570,3 +571,26 @@ class TestIntegration:
 
 if __name__ == "__main__":
     pytest.main([__file__, "-v"])
+
+class TestPhoneCountryCodeOptionRange:
+    def test_resolves_code_when_option_is_after_first_fifty(self):
+        options = [
+            FormOption(value=f"+{code}", label=f"Country {code}")
+            for code in range(100, 170)
+        ]
+        options.append(FormOption(value="+91", label="India (+91)"))
+        field = FormField(
+            field_id="phone-country-code",
+            question="Phone country code",
+            canonical="phone_country_code",
+            kind=FieldKind.SELECT,
+            required=True,
+            options=options,
+        )
+
+        result = CountryCodeResolver(
+            {"phone_country_code": "+91"}
+        ).resolve(field)
+
+        assert result.answer == "+91"
+        assert result.matched_option == options[-1]

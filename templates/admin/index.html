@@ -1,0 +1,1010 @@
+{% extends "admin/base.html" %} {% load static %} {% block title %}JobAgent
+Dashboard{% endblock %} {% block extrastyle %} {{ block.super }}
+
+<style>
+  :root {
+    --ja-bg: #080b12;
+    --ja-surface: #10151f;
+    --ja-surface-2: #151c28;
+    --ja-surface-3: #1b2432;
+    --ja-border: #273142;
+    --ja-text: #f4f7fb;
+    --ja-muted: #8c98aa;
+    --ja-blue: #4f8cff;
+    --ja-green: #31c48d;
+    --ja-red: #f05252;
+    --ja-yellow: #f5b942;
+    --ja-purple: #9b87f5;
+  }
+
+  #content {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  #content-main {
+    width: 100% !important;
+    max-width: none !important;
+    float: none !important;
+  }
+
+  .dashboard-shell {
+    min-height: calc(100vh - 50px);
+    background: var(--ja-bg);
+    color: var(--ja-text);
+    padding: 32px;
+  }
+
+  .dashboard-container {
+    max-width: 1500px;
+    margin: 0 auto;
+  }
+
+  /* Header */
+
+  .dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+    margin-bottom: 30px;
+  }
+
+  .dashboard-eyebrow {
+    color: var(--ja-blue);
+    text-transform: uppercase;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    margin-bottom: 8px;
+  }
+
+  .dashboard-title {
+    font-size: 34px;
+    line-height: 1.1;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin: 0;
+  }
+
+  .dashboard-subtitle {
+    color: var(--ja-muted);
+    margin-top: 8px;
+    font-size: 14px;
+  }
+
+  .header-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .ja-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 0 17px;
+    border-radius: 10px;
+    text-decoration: none !important;
+    font-size: 13px;
+    font-weight: 700;
+    border: 1px solid var(--ja-border);
+    cursor: pointer;
+    transition: 0.18s ease;
+  }
+
+  .ja-btn-primary {
+    color: white !important;
+    background: var(--ja-blue);
+    border-color: var(--ja-blue);
+  }
+
+  .ja-btn-primary:hover {
+    background: #3d79ea;
+  }
+
+  .ja-btn-secondary {
+    color: var(--ja-text) !important;
+    background: var(--ja-surface-2);
+  }
+
+  .ja-btn-secondary:hover {
+    background: var(--ja-surface-3);
+  }
+
+  /* Status */
+
+  .status-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    background: linear-gradient(135deg, #111a29, #10151f);
+    border: 1px solid var(--ja-border);
+    border-radius: 16px;
+    padding: 20px 22px;
+    margin-bottom: 18px;
+  }
+
+  .status-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .status-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--ja-green);
+    box-shadow: 0 0 0 5px rgba(49, 196, 141, 0.1);
+  }
+
+  .status-dot.idle {
+    background: var(--ja-muted);
+    box-shadow: none;
+  }
+
+  .status-title {
+    font-size: 15px;
+    font-weight: 750;
+  }
+
+  .status-subtitle {
+    margin-top: 3px;
+    color: var(--ja-muted);
+    font-size: 12px;
+  }
+
+  .status-run {
+    color: var(--ja-muted);
+    font-size: 12px;
+  }
+
+  /* Stats */
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+
+  .stat-card {
+    background: var(--ja-surface);
+    border: 1px solid var(--ja-border);
+    border-radius: 15px;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .stat-card::after {
+    content: "";
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    right: -45px;
+    bottom: -45px;
+    background: rgba(79, 140, 255, 0.08);
+  }
+
+  .stat-label {
+    color: var(--ja-muted);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .stat-value {
+    margin-top: 10px;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+  }
+
+  .stat-note {
+    margin-top: 6px;
+    color: var(--ja-muted);
+    font-size: 11px;
+  }
+
+  .stat-success .stat-value {
+    color: var(--ja-green);
+  }
+
+  .stat-failed .stat-value {
+    color: var(--ja-red);
+  }
+
+  .stat-pending .stat-value {
+    color: var(--ja-yellow);
+  }
+
+  /* Main grid */
+
+  .main-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(320px, 0.9fr);
+    gap: 18px;
+    margin-bottom: 18px;
+  }
+
+  .panel {
+    background: var(--ja-surface);
+    border: 1px solid var(--ja-border);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 20px;
+    border-bottom: 1px solid var(--ja-border);
+  }
+
+  .panel-title {
+    font-size: 14px;
+    font-weight: 750;
+    margin: 0;
+  }
+
+  .panel-description {
+    margin-top: 4px;
+    color: var(--ja-muted);
+    font-size: 11px;
+  }
+
+  .panel-body {
+    padding: 20px;
+  }
+
+  /* Config */
+
+  .config-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .config-item {
+    padding: 13px;
+    background: var(--ja-surface-2);
+    border: 1px solid var(--ja-border);
+    border-radius: 10px;
+  }
+
+  .config-item-label {
+    color: var(--ja-muted);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+  }
+
+  .config-item-value {
+    margin-top: 5px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 10px;
+  }
+
+  .tag {
+    background: #172337;
+    border: 1px solid #283950;
+    color: #c7d5ea;
+    padding: 6px 9px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 650;
+  }
+
+  /* Recent runs */
+
+  .runs-list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .run-row {
+    display: grid;
+    grid-template-columns: 52px 1fr auto;
+    gap: 14px;
+    align-items: center;
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--ja-border);
+  }
+
+  .run-row:last-child {
+    border-bottom: 0;
+  }
+
+  .run-id {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--ja-muted);
+  }
+
+  .run-main-title {
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .run-meta {
+    color: var(--ja-muted);
+    margin-top: 3px;
+    font-size: 10px;
+  }
+
+  .run-badge {
+    padding: 5px 9px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 750;
+    background: var(--ja-surface-3);
+  }
+
+  .run-running {
+    color: var(--ja-green);
+  }
+
+  .run-completed {
+    color: var(--ja-blue);
+  }
+
+  .run-failed {
+    color: var(--ja-red);
+  }
+
+  .run-stopping {
+    color: var(--ja-yellow);
+  }
+
+  /* Quick actions */
+
+  .action-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .action-card {
+    display: block;
+    padding: 16px;
+    border: 1px solid var(--ja-border);
+    background: var(--ja-surface-2);
+    border-radius: 12px;
+    text-decoration: none !important;
+    transition: 0.18s ease;
+  }
+
+  .action-card:hover {
+    background: var(--ja-surface-3);
+    border-color: #36445a;
+    transform: translateY(-1px);
+  }
+
+  .action-icon {
+    font-size: 18px;
+    margin-bottom: 10px;
+  }
+
+  .action-title {
+    color: var(--ja-text);
+    font-size: 12px;
+    font-weight: 750;
+  }
+
+  .action-description {
+    color: var(--ja-muted);
+    font-size: 10px;
+    margin-top: 4px;
+  }
+
+  /* Footer */
+
+  .dashboard-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--ja-muted);
+    font-size: 10px;
+    padding: 6px 2px;
+  }
+
+  .live-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .live-indicator span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--ja-green);
+  }
+
+  /* Responsive */
+
+  @media (max-width: 1100px) {
+    .stats-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .main-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 700px) {
+    .dashboard-shell {
+      padding: 18px;
+    }
+
+    .dashboard-header {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .header-actions {
+      width: 100%;
+    }
+
+    .header-actions .ja-btn {
+      flex: 1;
+    }
+
+    .stats-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .config-list,
+    .action-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .status-banner {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+  }
+</style>
+{% endblock %} {% block content %}
+<div class="dashboard-shell">
+  <div class="dashboard-container">
+    <div class="dashboard-header">
+      <div>
+        <div class="dashboard-eyebrow">Automation Control Center</div>
+        <h1 class="dashboard-title">JobAgent Dashboard</h1>
+        <p class="dashboard-subtitle">
+          Monitor applications, runs, questions and automation activity.
+        </p>
+      </div>
+
+      <div class="header-actions">
+        <form
+          method="post"
+          action="{% url 'admin:configs_agentrun_dashboard_start' %}"
+          style="margin: 0"
+        >
+          {% csrf_token %}
+
+          <button type="submit" class="ja-btn ja-btn-primary">
+            ▶ Start LinkedIn Agent
+          </button>
+        </form>
+
+        <a
+          href="{% url 'admin:configs_jobagentconfig_change' 1 %}"
+          class="ja-btn ja-btn-secondary"
+        >
+          Configuration
+        </a>
+
+        <a
+          href="{% url 'admin:configs_agentrun_changelist' %}"
+          class="ja-btn ja-btn-secondary"
+        >
+          Agent Runs
+        </a>
+      </div>
+    </div>
+
+    <!-- STATUS -->
+
+    <div class="status-banner">
+      <div class="status-left">
+        <div id="status-dot" class="status-dot idle"></div>
+
+        <div>
+          <div id="agent-status" class="status-title">
+            Checking agent status...
+          </div>
+
+          <div id="agent-status-subtitle" class="status-subtitle">
+            Loading live runtime information
+          </div>
+        </div>
+      </div>
+
+      <div id="current-run" class="status-run">No active run</div>
+    </div>
+
+    <!-- STATS -->
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Applications Today</div>
+        <div id="applications-today" class="stat-value">—</div>
+        <div class="stat-note">Application records created today</div>
+      </div>
+
+      <div class="stat-card stat-success">
+        <div class="stat-label">Successful</div>
+        <div id="successful-today" class="stat-value">—</div>
+        <div class="stat-note">Confirmed applications</div>
+      </div>
+
+      <div class="stat-card stat-failed">
+        <div class="stat-label">Failed</div>
+        <div id="failed-today" class="stat-value">—</div>
+        <div class="stat-note">Applications requiring attention</div>
+      </div>
+
+      <div class="stat-card stat-pending">
+        <div class="stat-label">Pending Questions</div>
+        <div id="pending-hitl" class="stat-value">—</div>
+        <div class="stat-note">Waiting for your response</div>
+      </div>
+    </div>
+
+    <!-- MAIN -->
+
+    <div class="main-grid">
+      <!-- Configuration -->
+
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">Active Configuration</h2>
+            <div class="panel-description">
+              Current settings used by the agent.
+            </div>
+          </div>
+
+          <a
+            href="{% url 'admin:configs_jobagentconfig_change' 1 %}"
+            class="ja-btn ja-btn-secondary"
+          >
+            Edit
+          </a>
+        </div>
+
+        <div class="panel-body">
+          <div class="config-list">
+            <div class="config-item">
+              <div class="config-item-label">Location</div>
+              <div id="cfg-location" class="config-item-value">—</div>
+            </div>
+
+            <div class="config-item">
+              <div class="config-item-label">Remote Only</div>
+              <div id="cfg-remote" class="config-item-value">—</div>
+            </div>
+
+            <div class="config-item">
+              <div class="config-item-label">Easy Apply Only</div>
+              <div id="cfg-easy-apply" class="config-item-value">—</div>
+            </div>
+
+            <div class="config-item">
+              <div class="config-item-label">Auto Submit</div>
+              <div id="cfg-auto-submit" class="config-item-value">—</div>
+            </div>
+
+            <div class="config-item">
+              <div class="config-item-label">Max Applications / Run</div>
+              <div id="cfg-max-applications" class="config-item-value">—</div>
+            </div>
+
+            <div class="config-item">
+              <div class="config-item-label">Max Attempts / Run</div>
+              <div id="cfg-max-attempts" class="config-item-value">—</div>
+            </div>
+          </div>
+
+          <div style="margin-top: 18px">
+            <div class="config-item-label">Search Keywords</div>
+            <div id="cfg-keywords" class="tag-row"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Recent Runs -->
+
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">Recent Runs</h2>
+            <div class="panel-description">Latest JobAgent executions.</div>
+          </div>
+
+          <a
+            href="{% url 'admin:configs_agentrun_changelist' %}"
+            class="ja-btn ja-btn-secondary"
+          >
+            View All
+          </a>
+        </div>
+
+        <div id="recent-runs" class="runs-list">
+          <div style="padding: 25px; color: #8c98aa; font-size: 12px">
+            Loading runs...
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- QUICK ACTIONS -->
+
+    <section class="panel" style="margin-bottom: 18px">
+      <div class="panel-header">
+        <div>
+          <h2 class="panel-title">Quick Access</h2>
+          <div class="panel-description">
+            Jump directly into the operational areas.
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-body">
+        <div class="action-grid">
+          <a
+            href="{% url 'admin:configs_jobagentconfig_change' 1 %}"
+            class="action-card"
+          >
+            <div class="action-icon">⚙</div>
+            <div class="action-title">Agent Configuration</div>
+            <div class="action-description">
+              Search filters, limits and automation settings.
+            </div>
+          </a>
+
+          <a
+            href="{% url 'admin:configs_agentrun_changelist' %}"
+            class="action-card"
+          >
+            <div class="action-icon">▶</div>
+            <div class="action-title">Agent Runs</div>
+            <div class="action-description">
+              Start, inspect and manage execution runs.
+            </div>
+          </a>
+
+          <a
+            href="{% url 'admin:configs_processedjob_changelist' %}"
+            class="action-card"
+          >
+            <div class="action-icon">◎</div>
+            <div class="action-title">Processed Jobs</div>
+            <div class="action-description">
+              Review discovered and processed jobs.
+            </div>
+          </a>
+
+          <a
+            href="{% url 'admin:applications_application_changelist' %}"
+            class="action-card"
+          >
+            <div class="action-icon">✓</div>
+            <div class="action-title">Applications</div>
+            <div class="action-description">
+              Inspect application records and outcomes.
+            </div>
+          </a>
+
+          <a
+            href="{% url 'admin:configs_agenterror_changelist' %}"
+            class="action-card"
+          >
+            <div class="action-icon">!</div>
+            <div class="action-title">Errors</div>
+            <div class="action-description">
+              Investigate failures and runtime problems.
+            </div>
+          </a>
+
+          <a href="/admin/" class="action-card">
+            <div class="action-icon">⌂</div>
+            <div class="action-title">Admin Home</div>
+            <div class="action-description">
+              Open the standard Django administration.
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div class="dashboard-footer">
+      <div>JobAgent · Django Admin</div>
+
+      <div class="live-indicator">
+        <span></span>
+        Live data
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %} {% block extrahead %} {{ block.super }}
+
+<script defer>
+  document.addEventListener("DOMContentLoaded", function () {
+    const overviewUrl = "{% url 'admin:configs_agentrun_dashboard_overview' %}"
+
+    const recentRunsUrl =
+      "{% url 'admin:configs_agentrun_dashboard_recent_runs' %}"
+
+    function setText(id, value) {
+      const el = document.getElementById(id)
+
+      if (el) {
+        el.textContent = value === null || value === undefined ? "—" : value
+      }
+    }
+
+    function setBoolean(id, value) {
+      setText(id, value ? "Enabled" : "Disabled")
+    }
+
+    function loadOverview() {
+      fetch(overviewUrl, {
+        credentials: "same-origin",
+        headers: {
+          "X-Requested-With": "XMLHttpRequest",
+        },
+      })
+        .then(function (response) {
+          if (!response.ok) {
+            throw new Error("Overview request failed")
+          }
+
+          return response.json()
+        })
+        .then(function (data) {
+          const running = data.agent_status === "RUNNING"
+
+          const dot = document.getElementById("status-dot")
+
+          if (dot) {
+            dot.classList.toggle("idle", !running)
+          }
+
+          setText(
+            "agent-status",
+            running ? "Agent is running" : "Agent is idle",
+          )
+
+          setText(
+            "agent-status-subtitle",
+            running
+              ? "JobAgent is actively processing jobs."
+              : "No active JobAgent execution.",
+          )
+
+          if (data.current_run) {
+            setText(
+              "current-run",
+              "Run #" + data.current_run.id + " · " + data.current_run.status,
+            )
+          } else {
+            setText("current-run", "No active run")
+          }
+
+          setText("applications-today", data.applications_today)
+
+          setText("successful-today", data.successful_today)
+
+          setText("failed-today", data.failed_today)
+
+          setText("pending-hitl", data.pending_hitl)
+
+          /*
+           * The existing overview endpoint currently returns runtime
+           * metrics. Configuration values are loaded separately below.
+           */
+        })
+        .catch(function (error) {
+          console.error("JobAgent overview:", error)
+
+          setText("agent-status", "Dashboard unavailable")
+        })
+    }
+
+    function loadRuns() {
+      fetch(recentRunsUrl, {
+        credentials: "same-origin",
+        headers: {
+          "X-Requested-With": "XMLHttpRequest",
+        },
+      })
+        .then(function (response) {
+          if (!response.ok) {
+            throw new Error("Recent runs request failed")
+          }
+
+          return response.json()
+        })
+        .then(function (data) {
+          const container = document.getElementById("recent-runs")
+
+          if (!container) {
+            return
+          }
+
+          const runs = Array.isArray(data) ? data : data.runs || []
+
+          if (!runs.length) {
+            container.innerHTML =
+              '<div style="padding:25px;color:#8c98aa;font-size:12px;">' +
+              "No runs yet." +
+              "</div>"
+
+            return
+          }
+
+          container.innerHTML = runs
+            .map(function (run) {
+              const status = String(run.status || "").toLowerCase()
+
+              let statusClass = "run-badge"
+
+              if (status === "running") {
+                statusClass += " run-running"
+              } else if (status === "completed") {
+                statusClass += " run-completed"
+              } else if (status === "failed") {
+                statusClass += " run-failed"
+              } else if (status === "stopping") {
+                statusClass += " run-stopping"
+              }
+
+              const duration = run.duration_display || "—"
+
+              const board = Array.isArray(run.requested_boards)
+                ? run.requested_boards.join(", ")
+                : "linkedin"
+
+              return `
+                        <div class="run-row">
+
+                            <div class="run-id">
+                                #${run.id}
+                            </div>
+
+                            <div>
+                                <div class="run-main-title">
+                                    ${escapeHtml(board)}
+                                </div>
+
+                                <div class="run-meta">
+                                    Duration:
+                                    ${escapeHtml(duration)}
+                                </div>
+                            </div>
+
+                            <div class="${statusClass}">
+                                ${escapeHtml(
+                                  run.status_display || run.status || "Unknown",
+                                )}
+                            </div>
+
+                        </div>
+                    `
+            })
+            .join("")
+        })
+        .catch(function (error) {
+          console.error("JobAgent recent runs:", error)
+
+          const container = document.getElementById("recent-runs")
+
+          if (container) {
+            container.innerHTML =
+              '<div style="padding:25px;color:#f05252;font-size:12px;">' +
+              "Unable to load recent runs." +
+              "</div>"
+          }
+        })
+    }
+
+    function loadConfig() {
+      /*
+       * Read the active singleton configuration.
+       * This endpoint is already part of the Django app.
+       */
+
+      fetch("/api/config/search", {
+        credentials: "same-origin",
+        headers: {
+          "X-Requested-With": "XMLHttpRequest",
+        },
+      })
+        .then(function (response) {
+          if (!response.ok) {
+            throw new Error("Config request failed")
+          }
+
+          return response.json()
+        })
+        .then(function (data) {
+          setText("cfg-location", data.location)
+
+          setBoolean("cfg-remote", data.remote_only)
+
+          setBoolean("cfg-easy-apply", data.easy_apply_only)
+
+          setBoolean("cfg-auto-submit", data.auto_submit)
+
+          setText("cfg-max-applications", data.max_applications_per_run)
+
+          setText("cfg-max-attempts", data.max_attempts_per_run)
+
+          const keywords = Array.isArray(data.keywords) ? data.keywords : []
+
+          const keywordsEl = document.getElementById("cfg-keywords")
+
+          if (keywordsEl) {
+            if (!keywords.length) {
+              keywordsEl.innerHTML =
+                '<span class="tag">No keywords configured</span>'
+            } else {
+              keywordsEl.innerHTML = keywords
+                .map(function (keyword) {
+                  return `
+                                <span class="tag">
+                                    ${escapeHtml(keyword)}
+                                </span>
+                            `
+                })
+                .join("")
+            }
+          }
+        })
+        .catch(function (error) {
+          console.error("JobAgent config:", error)
+        })
+    }
+
+    function escapeHtml(value) {
+      return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;")
+    }
+
+    loadOverview()
+    loadRuns()
+    loadConfig()
+
+    /*
+     * Keep dashboard live while the agent runs.
+     */
+    setInterval(loadOverview, 5000)
+    setInterval(loadRuns, 10000)
+  })
+</script>
+{% endblock %}

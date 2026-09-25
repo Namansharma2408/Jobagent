@@ -3,28 +3,42 @@
 Provides shared functions for both the application runner and the Telegram
 webhook so that pending question creation, answer handling, and application
 state management are consistent across both code paths.
+
+The JobAgent itself is synchronous, but some Django execution environments
+may have an asyncio event loop active on the main thread. Django protects
+synchronous ORM access from running directly in that context.
+
+To keep the existing synchronous API intact, ORM/database work is moved to a
+dedicated worker thread whenever an event loop is active in the calling thread.
 """
 
 from __future__ import annotations
 
+import asyncio
 import json
 import secrets
 import string
+import threading
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
-from django.db import transaction
+from typing import Callable, TypeVar
+
+from django.db import IntegrityError, close_old_connections, transaction
 from django.utils import timezone
 
 from apps.applications.models import Application
 from apps.notifications.models import PendingUserQuestion
 
 
+
+T = TypeVar("T")
+
+
 @dataclass
 class ResumeCheckpoint:
-    """A safe checkpoint for resuming application execution after HITL.
+    """Safe checkpoint for resuming application execution after HITL.
 
-    Do NOT serialize live Playwright objects.  Store only serializable
-    data that the worker can use to reopen the application at the right
-    page/form and fill the newly-available answer.
+    Never serialize live Playwright objects.
     """
 
     application_id: int
@@ -35,19 +49,71 @@ class ResumeCheckpoint:
     status: str | None = None
 
 
-def mark_application_ready_to_resume(application_id: int) -> None:
-    """Mark an application as READY_TO_RESUME after a HITL question is answered.
+# ============================================================
+# DATABASE EXECUTION HELPERS
+# ============================================================
 
-    This is called by the Telegram webhook (or poll) after a user's answer
-    has been validated and stored in the PendingUserQuestion model.
 
-    The application state is set to ``"ready_to_resume"`` so that the
-    worker can pick up the application and continue execution from the
-    saved checkpoint.
+def _run_db_operation(func: Callable[[], T]) -> T:
+    """Run a synchronous Django ORM operation safely.
 
-    Args:
-        application_id: The ID of the application to mark ready.
+    Normally the operation runs directly in the current thread.
+
+    When an asyncio event loop is active in the current thread, the operation
+    is moved to a dedicated worker thread so Django's async-safety protection
+    does not raise SynchronousOnlyOperation.
+
+    The public service API remains fully synchronous.
     """
+
+    try:
+        loop = asyncio.get_running_loop()
+    except RuntimeError:
+        loop = None
+
+    if loop is None or not loop.is_running():
+        # Phase 2 item 15: Django may still raise
+        # SynchronousOnlyOperation when called inside an asgiref async
+        # context without a running loop in this thread. Try direct
+        # first, fall back to a worker thread on that exact error.
+        try:
+            return func()
+        except Exception as exc:
+            from django.core.exceptions import SynchronousOnlyOperation
+
+            if not isinstance(exc, SynchronousOnlyOperation):
+                raise
+            print(
+                "[services] CODE=DB_ASYNC_CONTEXT "
+                "SynchronousOnlyOperation without running loop; "
+                "retrying in worker thread."
+            )
+
+    print(
+        "[services] Active asyncio event loop detected; "
+        "running Django ORM operation in worker thread."
+    )
+
+    def _worker() -> T:
+        close_old_connections()
+        try:
+            return func()
+        finally:
+            close_old_connections()
+
+    with ThreadPoolExecutor(max_workers=1, thread_name_prefix="django-db") as pool:
+        future = pool.submit(_worker)
+        return future.result()
+
+
+# ============================================================
+# INTERNAL DATABASE IMPLEMENTATIONS
+# ============================================================
+
+
+def _mark_application_ready_to_resume_db(application_id: int) -> None:
+    """Database implementation for mark_application_ready_to_resume()."""
+
     try:
         application = Application.objects.get(id=application_id)
         application.status = "ready_to_resume"
@@ -56,29 +122,161 @@ def mark_application_ready_to_resume(application_id: int) -> None:
         pass
 
 
-def mark_application_waiting_for_user(application_id: int) -> None:
-    """Mark an application as WAITING_FOR_USER when a HITL question is presented.
+def _mark_application_waiting_for_user_db(application_id: int) -> None:
+    """Database implementation for mark_application_waiting_for_user()."""
 
-    This should be called within the same transaction that creates the
-    ``PendingUserQuestion``.  The application state is set to
-    ``"waiting_for_user"`` so that the automation knows it must pause and
-    await human input.
-
-    Transaction ordering (per the requirements):
-        1. DB state/checkpoint persisted (PendingUserQuestion created).
-        2. application becomes WAITING_FOR_USER.
-        3. transaction commits.
-        4. Telegram notification is sent (outside this function).
-
-    Args:
-        application_id: The ID of the application to mark waiting.
-    """
     try:
         application = Application.objects.get(id=application_id)
         application.status = "waiting_for_user"
         application.save(update_fields=["status", "updated_at"])
     except Application.DoesNotExist:
         pass
+
+
+def _request_user_answer_db(
+    application_id: int,
+    question_token: str,
+    question_text: str,
+    answer_type: str,
+    options: list | None = None,
+    application_question_field_id: str | None = None,
+) -> PendingUserQuestion:
+    """Database implementation for request_user_answer()."""
+
+    import logging
+    import re
+
+    _log = logging.getLogger(__name__)
+
+    # Phase 2 item 14: NEVER pass a scanner hash (20-hex form field_id)
+    # as the `application_question_id` FK (int PK). A hash string here
+    # raised `ValueError: Field 'id' expected a number` 84x in logs.
+    # Resolve hash -> real PK via (application_id, field_id), else None.
+    resolved_question_pk: int | None = None
+    if application_question_field_id is not None:
+        raw = str(application_question_field_id).strip()
+        if re.fullmatch(r"[0-9]+", raw):
+            resolved_question_pk = int(raw)
+        elif raw:
+            _log.warning(
+                "DB_ID_TYPE_MISMATCH CODE=DB_ID_TYPE_MISMATCH "
+                f"got form field hash {raw!r}; resolving via "
+                "(application_id, field_id) lookup instead of FK assignment"
+            )
+            try:
+                from apps.applications.models import ApplicationQuestion
+
+                row = (
+                    ApplicationQuestion.objects.filter(
+                        application_id=application_id, field_id=raw
+                    )
+                    .order_by("-id")
+                    .first()
+                )
+                resolved_question_pk = row.id if row is not None else None
+            except Exception as exc:
+                _log.warning(
+                    "DB_ID_TYPE_MISMATCH CODE=DB_ID_TYPE_MISMATCH "
+                    f"lookup failed: {type(exc).__name__}: {exc}; storing NULL FK"
+                )
+                resolved_question_pk = None
+
+    with transaction.atomic():
+        pending_question = PendingUserQuestion.objects.create(
+            application_id=application_id,
+            question_token=question_token,
+            question=question_text,
+            answer_type=answer_type,
+            options_json=json.dumps(options) if options else None,
+            status=PendingUserQuestion.Status.PENDING,
+            channel="telegram",
+            application_question_id=resolved_question_pk,
+        )
+
+        # IMPORTANT:
+        # Call the private DB function here rather than the public wrapper.
+        # This keeps both operations inside the SAME transaction and SAME
+        # database connection/thread.
+        _mark_application_waiting_for_user_db(application_id)
+
+    return pending_question
+
+
+def _handle_user_answer_db(
+    pending_question: PendingUserQuestion,
+    raw_answer: str,
+) -> Application:
+    """Database implementation for handle_user_answer()."""
+
+    # Phase 2: normalize the NEW answer, not the stale stored value.
+    # The old code read normalized_answer before the atomic block and
+    # wrote the stale empty string back, losing the user's reply.
+    raw_text = (raw_answer or "").strip()
+    try:
+        answer_type = str(getattr(pending_question, "answer_type", "text") or "text").lower()
+    except Exception:
+        answer_type = "text"
+    if answer_type == "boolean":
+        lowered = raw_text.lower()
+        if lowered in {"yes", "y", "true", "1", "agree"}:
+            normalized_answer = "yes"
+        elif lowered in {"no", "n", "false", "0", "disagree"}:
+            normalized_answer = "no"
+        else:
+            normalized_answer = raw_text
+    else:
+        normalized_answer = " ".join(raw_text.split())
+
+    with transaction.atomic():
+        pending_question.raw_user_answer = raw_answer
+        pending_question.normalized_answer = normalized_answer
+        pending_question.answered_at = timezone.now()
+        pending_question.status = PendingUserQuestion.Status.ANSWERED
+
+        pending_question.save(
+            update_fields=[
+                "raw_user_answer",
+                "normalized_answer",
+                "answered_at",
+                "status",
+            ],
+        )
+
+        application = Application.objects.get(
+            id=pending_question.application_id,
+        )
+
+        application.status = "ready_to_resume"
+
+        application.save(
+            update_fields=[
+                "status",
+                "updated_at",
+            ],
+        )
+
+    return application
+
+
+# ============================================================
+# SYNCHRONOUS DJANGO SERVICES
+# ============================================================
+
+
+def mark_application_ready_to_resume(application_id: int) -> None:
+    """Mark an application as READY_TO_RESUME."""
+
+    _run_db_operation(
+        lambda: _mark_application_ready_to_resume_db(application_id)
+    )
+
+
+def mark_application_waiting_for_user(application_id: int) -> None:
+    """Mark an application as WAITING_FOR_USER."""
+
+    _run_db_operation(
+        lambda: _mark_application_waiting_for_user_db(application_id)
+    )
 
 
 def request_user_answer(
@@ -89,48 +287,55 @@ def request_user_answer(
     options: list | None = None,
     application_question_field_id: str | None = None,
 ) -> PendingUserQuestion:
-    """Create a pending user question and mark the application as WAITING_FOR_USER.
+    """Create a pending HITL question.
 
-    Transaction ordering:
-        1. DB state/checkpoint persisted (PendingUserQuestion created).
-        2. application becomes WAITING_FOR_USER.
-        3. transaction commits.
-        4. Telegram notification is sent (outside this function).
+    This function intentionally remains synchronous because the existing
+    application agent calls it synchronously.
 
-    Both the application execution path and the Telegram webhook should use
-    this service so that state management is consistent.
-
-    Args:
-        application_id: The ID of the application owning the question.
-        question_token: A stable token (e.g. ``Q-8F32A1``) for the user to
-            reply with.
-        question_text: The exact question text as presented to the user.
-        answer_type: One of the ``AnswerType`` choices (text, integer, boolean,
-            single_choice, multi_choice, date, duration).
-        options: Optional list of choice strings (for single_choice / multi_choice).
-        application_question_field_id: Optional identifier of the form field.
-
-    Returns:
-        The created ``PendingUserQuestion`` instance.
-
-    Raises:
-        django.db.IntegrityError: if the token collides (caller retries).
+    When called while an asyncio event loop is active, the Django ORM work
+    automatically runs in a dedicated worker thread.
     """
-    with transaction.atomic():
-        pending_question = PendingUserQuestion.objects.create(
+
+    # Diagnostic logging retained so we can verify the environment.
+    try:
+        loop = asyncio.get_running_loop()
+
+        print("[DEBUG] ========================================")
+        print("[DEBUG] ACTIVE EVENT LOOP:", loop)
+        print("[DEBUG] LOOP CLASS:", type(loop))
+        print("[DEBUG] THREAD:", threading.current_thread().name)
+        print("[DEBUG] THREAD ID:", threading.get_ident())
+
+        try:
+            task = asyncio.current_task()
+            print("[DEBUG] CURRENT TASK:", task)
+
+            if task is not None:
+                print("[DEBUG] TASK COROUTINE:", task.get_coro())
+                print("[DEBUG] TASK NAME:", task.get_name())
+
+                print("[DEBUG] TASK STACK:")
+                for frame in task.get_stack():
+                    print(
+                        f"  {frame.f_code.co_filename}:"
+                        f"{frame.f_lineno} in {frame.f_code.co_name}"
+                    )
+        except Exception as exc:
+            print("[DEBUG] TASK INSPECTION ERROR:", exc)
+
+    except RuntimeError:
+        print("[DEBUG] NO ACTIVE EVENT LOOP")
+
+    return _run_db_operation(
+        lambda: _request_user_answer_db(
             application_id=application_id,
             question_token=question_token,
-            question=question_text,
+            question_text=question_text,
             answer_type=answer_type,
-            options_json=json.dumps(options) if options else None,
-            status=PendingUserQuestion.Status.PENDING,
-            channel="telegram",
-            application_question_id=application_question_field_id,
+            options=options,
+            application_question_field_id=application_question_field_id,
         )
-
-        mark_application_waiting_for_user(application_id)
-
-    return pending_question
+    )
 
 
 def request_user_answer_auto_token(
@@ -142,17 +347,15 @@ def request_user_answer_auto_token(
     *,
     max_retries: int = 5,
 ) -> PendingUserQuestion:
-    """Create a pending question, generating a collision-safe token.
-
-    Retries with a fresh token on unique-constraint collision so two
-    concurrent HITL requests can never produce duplicate pending questions.
-    """
-    from django.db import IntegrityError
+    """Create a pending question with a collision-safe token."""
 
     last_exc: Exception | None = None
+
+    alphabet = string.ascii_uppercase + string.digits
+
     for _ in range(max_retries):
-        alphabet = string.ascii_uppercase + string.digits
         token = f"Q-{''.join(secrets.choice(alphabet) for _ in range(6))}"
+
         try:
             return request_user_answer(
                 application_id=application_id,
@@ -164,66 +367,30 @@ def request_user_answer_auto_token(
             )
         except IntegrityError as exc:
             last_exc = exc
-            continue
-    raise last_exc  # type: ignore[misc]
+
+    if last_exc is not None:
+        raise last_exc
+
+    raise RuntimeError(
+        "Failed to create pending user question after retries."
+    )
 
 
 def handle_user_answer(
     pending_question: PendingUserQuestion,
     raw_answer: str,
 ) -> Application:
-    """Process a user answer for a pending question.
+    """Persist an answer and mark the application READY_TO_RESUME.
 
-    Transaction ordering:
-        1. validate/authenticate (performed by Telegram webhook before call)
-        2. persist raw + normalized answer (already stored on the question)
-        3. mark PendingUserQuestion ANSWERED
-        4. update candidate/application-scoped truth (handled at higher level)
-        5. mark application READY_TO_RESUME
-        6. create resume task / checkpoint (via ResumeCheckpoint)
-        7. commit
-        8. worker performs resume
+    This remains a synchronous public API.
 
-    The ``raw_answer`` is the user's exact reply.  The ``normalized_answer``
-    is already set on the ``PendingUserQuestion`` by the caller (the webhook
-    or poll command) via ``_normalize_stored_answer``.
-
-    Args:
-        pending_question: The ``PendingUserQuestion`` that was answered.
-        raw_answer: The user's exact answer as received (preserved as source of
-            truth).
-
-    Returns:
-        The updated ``Application`` instance, now in ``ready_to_resume`` state.
+    When called while an asyncio event loop is active, all Django ORM work is
+    executed in a dedicated worker thread.
     """
-    normalized_answer = pending_question.normalized_answer or ""
 
-    with transaction.atomic():
-        # 3. Mark pending question as answered
-        pending_question.raw_user_answer = raw_answer
-        pending_question.normalized_answer = normalized_answer
-        pending_question.answered_at = timezone.now()
-        pending_question.status = PendingUserQuestion.Status.ANSWERED
-        pending_question.save(
-            update_fields=[
-                "raw_user_answer",
-                "normalized_answer",
-                "answered_at",
-                "status",
-            ],
+    return _run_db_operation(
+        lambda: _handle_user_answer_db(
+            pending_question=pending_question,
+            raw_answer=raw_answer,
         )
-
-        # 5. Mark application ready to resume
-        application = Application.objects.get(
-            id=pending_question.application_id,
-        )
-        application.status = "ready_to_resume"
-        application.save(update_fields=["status", "updated_at"])
-
-        # 4. Update candidate truth only when the answer is a stable candidate fact.
-        #    This is intentionally left to the caller / higher-level logic.
-        #    Do NOT automatically promote application-specific answers into
-        #    permanent candidate truth (Ollama may normalize/interpret, but the
-        #    user's actual response remains the source).
-
-    return application
+    )

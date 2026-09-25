@@ -5,6 +5,7 @@ import re
 
 from playwright.sync_api import Page
 
+from apps.applications.easy_apply import find_submit_button, get_open_dialog
 from apps.browser.state import WorkflowState
 
 from apps.core.logging import get_logger, log_security_event
@@ -24,7 +25,8 @@ SECURITY_TERMS = (
 
 CHALLENGE_INDICATORS = (
     "captcha",
-    "verify",
+    "verify it's you",
+    "verification required",
     "human verification",
     "check the box",
     "select all",
@@ -37,7 +39,6 @@ CHALLENGE_INDICATORS = (
     "hcaptcha",
     "turnstile",
 )
-
 
 def _body_text(page: Page) -> str:
     try:
@@ -244,18 +245,49 @@ def has_application_fields(page: Page) -> bool:
 
 
 def is_review_page(page: Page) -> bool:
-    body = _body_text(page)
+    """
+    Return True only when the active application dialog contains
+    a genuine final "Submit Application" control.
+    """
+    try:
+        dialog = get_open_dialog(page)
 
-    review_terms = (
-        "review your application",
-        "review application",
-        "review and submit",
-        "check your application",
-    )
+        if dialog is None:
+            return False
 
-    return any(term in body for term in review_terms)
+        submit = find_submit_button(page)
 
+        if submit is None:
+            return False
 
+        try:
+            text = (
+                submit.inner_text(timeout=1000) or ""
+            ).strip().lower()
+        except Exception:
+            text = ""
+
+        try:
+            aria = (
+                submit.get_attribute("aria-label") or ""
+            ).strip().lower()
+        except Exception:
+            aria = ""
+
+        # Only the actual final submission control counts.
+        return (
+            text == "submit application"
+            or "submit application" in text
+            or "submit application" in aria
+        )
+
+    except Exception as exc:
+        logger.debug(
+            f"Review page detection error: {type(exc).__name__}: {exc}"
+        )
+        return False
+    
+    
 def is_submitted(page: Page) -> bool:
     body = _body_text(page)
 
@@ -263,13 +295,14 @@ def is_submitted(page: Page) -> bool:
         "application submitted",
         "your application was submitted",
         "application has been submitted",
-        "you've applied",
-        "you have applied",
+        "application successfully submitted",
     )
 
-    return any(term in body for term in submitted_terms)
-
-
+    return any(
+        term in body
+        for term in submitted_terms
+    )
+    
 def detect_state(
     page: Page,
     previous_state: WorkflowState | None = None,

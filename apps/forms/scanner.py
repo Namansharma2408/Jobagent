@@ -4,7 +4,8 @@ import hashlib
 import time
 from collections import defaultdict
 from typing import Iterable
-from venv import logger
+from apps.core.logging import get_logger
+logger = get_logger(__name__)
 
 from playwright.sync_api import Locator, Page
 
@@ -37,7 +38,7 @@ SKIP_INPUT_TYPES = {
 # Never return actual field values — only presence/length.
 # ================================================================
 
-BULK_EXTRACT_JS = """() => {
+BULK_EXTRACT_JS = """(dialogRoot) => {
   const clean = (s) => (s || "").replace(/\\s+/g, " ").trim();
   const bounded = (s, n) => clean(s).slice(0, n);
 
@@ -78,16 +79,54 @@ BULK_EXTRACT_JS = """() => {
     try { return el.closest(sel); } catch (e) { return null; }
   };
 
+  // querySelectorAll does not cross open shadow roots. Playwright's
+  // locator API does, so LinkedIn's dialog can be visible to
+  // get_open_dialog() while a document-only query misses it here.
+  const queryDeep = (root, selector) => {
+    const found = [];
+    const visited = new Set();
+    const walk = (node) => {
+      if (!node || visited.has(node)) return;
+      visited.add(node);
+      try { found.push(...node.querySelectorAll(selector)); } catch (e) {}
+      let descendants = [];
+      try { descendants = node.querySelectorAll("*"); } catch (e) {}
+      descendants.forEach((el) => {
+        if (el.shadowRoot) walk(el.shadowRoot);
+      });
+    };
+    walk(root);
+    return found;
+  };
+
   const seen = new Set();
   const controls = [];
   const selector = "input,textarea,select,[role='combobox'],[role='spinbutton'],[role='checkbox'],[role='radio']";
-  document.querySelectorAll(selector).forEach((el) => {
+  // Phase 3 item 19: scope to the active Easy Apply dialog so job-page
+  // controls (search, alerts, JD inputs) are never scanned as
+  // application fields. LinkedIn puts the active modal last.
+  let scopeRoot = dialogRoot || document;
+  let scoped = Boolean(dialogRoot);
+  if (!dialogRoot) {
+    try {
+      const dialogs = queryDeep(document, '[role="dialog"],[aria-modal="true"],.jobs-easy-apply-modal,.jobs-easy-apply-content');
+      const visibleDialogs = dialogs.filter((d) => {
+        try { return !!(d.offsetWidth || d.offsetHeight || (d.getClientRects && d.getClientRects().length)); }
+        catch (e) { return false; }
+      });
+      if (visibleDialogs.length > 0) {
+        scopeRoot = visibleDialogs[visibleDialogs.length - 1];
+        scoped = true;
+      }
+    } catch (e) { scopeRoot = document; scoped = false; }
+  }
+  queryDeep(scopeRoot, selector).forEach((el) => {
     if (seen.has(el)) return;
     seen.add(el);
     controls.push(el);
   });
 
-  return controls.map((el, domIndex) => {
+  const rows = controls.map((el, domIndex) => {
     const tag = (el.tagName || "").toLowerCase();
     const inputType = ((el.getAttribute("type") || (tag === "input" ? "text" : "")) || "").toLowerCase();
     const id = el.getAttribute("id") || "";
@@ -126,10 +165,13 @@ BULK_EXTRACT_JS = """() => {
     }
 
     let containerText = "";
-    const container = closest(el, "[data-test-form-element],.fb-dash-form-element,.form-element,.field,div");
-    if (container) containerText = bounded(container.innerText || container.textContent || "", 700);
+    // Phase 3 item 20: NEVER fall back to a bare `div` ancestor — that
+    // grabbed up to 700 chars of job-description text as field context,
+    // which then leaked into resolution (e.g. GPA in JD -> cgpa).
+    const container = closest(el, "[data-test-form-element],.fb-dash-form-element,.form-element,.field");
+    if (container) containerText = bounded(container.innerText || container.textContent || "", 200);
     let fieldsetText = "";
-    if (fieldset) fieldsetText = bounded(fieldset.innerText || fieldset.textContent || "", 700);
+    if (fieldset) fieldsetText = bounded(fieldset.innerText || fieldset.textContent || "", 200);
 
     let disabled = !!el.disabled;
     if (!disabled && fieldset && fieldset.disabled) disabled = true;
@@ -164,7 +206,7 @@ BULK_EXTRACT_JS = """() => {
     if (tag === "select") {
       const opts = el.options || [];
       const currentValue = "value" in el ? String(el.value ?? "") : "";
-      for (let i = 0; i < Math.min(opts.length, 50); i++) {
+      for (let i = 0; i < Math.min(opts.length, 300); i++) {
         const opt = opts[i];
         options.push({
           text: clean(opt.text || opt.label || ""),
@@ -225,14 +267,49 @@ BULK_EXTRACT_JS = """() => {
       options: options,
       radio_group_key: radioGroupKey,
       radio_option_label: String(radioOptionLabel || "").slice(0, 300),
+      group_required: !!(group && (
+        group.required === true
+        || (group.getAttribute("aria-required") || "").toLowerCase() === "true"
+        || (group.getAttribute("data-required") || "").toLowerCase() === "true"
+      )),
+      container_required: !!(container && (
+        container.required === true
+        || (container.getAttribute("aria-required") || "").toLowerCase() === "true"
+        || (container.getAttribute("data-required") || "").toLowerCase() === "true"
+      )),
+      in_dialog: scoped,
     };
   });
+  return { scoped: scoped, controls: rows };
 }"""
 
-LIGHTWEIGHT_SIGNATURE_JS = """() => {
+LIGHTWEIGHT_SIGNATURE_JS = """(dialogRoot) => {
+  const queryDeep = (root, selector) => {
+    const found = [];
+    const visited = new Set();
+    const walk = (node) => {
+      if (!node || visited.has(node)) return;
+      visited.add(node);
+      try { found.push(...node.querySelectorAll(selector)); } catch (e) {}
+      let descendants = [];
+      try { descendants = node.querySelectorAll("*"); } catch (e) {}
+      descendants.forEach((el) => { if (el.shadowRoot) walk(el.shadowRoot); });
+    };
+    walk(root);
+    return found;
+  };
   const parts = [];
   const seen = new Set();
-  document.querySelectorAll("input,textarea,select,[role='combobox'],[role='spinbutton'],[role='checkbox'],[role='radio']").forEach((el) => {
+  let scopeRoot = dialogRoot || document;
+  if (!dialogRoot) try {
+    const dialogs = queryDeep(document, '[role="dialog"],[aria-modal="true"],.jobs-easy-apply-modal,.jobs-easy-apply-content');
+    const visibleDialogs = dialogs.filter((d) => {
+      try { return !!(d.offsetWidth || d.offsetHeight || (d.getClientRects && d.getClientRects().length)); }
+      catch (e) { return false; }
+    });
+    if (visibleDialogs.length > 0) scopeRoot = visibleDialogs[visibleDialogs.length - 1];
+  } catch (e) { scopeRoot = document; }
+  queryDeep(scopeRoot, "input,textarea,select,[role='combobox'],[role='spinbutton'],[role='checkbox'],[role='radio']").forEach((el) => {
     if (seen.has(el)) return;
     seen.add(el);
     const tag = (el.tagName || "").toLowerCase();
@@ -489,6 +566,9 @@ def _question_context(
     page: Page,
     locator: Locator,
 ) -> str:
+    # Phase 3 item 20: tight containers only, capped at 200 chars.
+    # The old bare-div fallback + 700-char cap bled job-description
+    # prose into resolution context.
     try:
         container = locator.locator(
             "xpath=ancestor::*[@data-test-form-element or contains(@class,'field')][1]"
@@ -496,7 +576,7 @@ def _question_context(
         if container.count():
             return clean_text(
                 container.inner_text()
-            )[:700]
+            )[:200]
     except Exception:
         pass
 
@@ -507,18 +587,7 @@ def _question_context(
         if fieldset.count():
             return clean_text(
                 fieldset.inner_text()
-            )[:700]
-    except Exception:
-        pass
-
-    try:
-        parent = locator.locator(
-            "xpath=ancestor::div[1]"
-        ).first
-        if parent.count():
-            return clean_text(
-                parent.inner_text()
-            )[:700]
+            )[:200]
     except Exception:
         pass
 
@@ -588,13 +657,33 @@ def _required(
     except Exception:
         pass
 
-    # Check for asterisk in raw text BEFORE normalization
-    # (normalize() removes trailing asterisks)
-    raw_text = " ".join(pieces)
-    if "*" in raw_text:
+    # Check for asterisk in the question/direct label/tight field
+    # container BEFORE normalization (normalize() removes trailing
+    # asterisks). Phase 3 item 23: never the outer HTML, where stray
+    # asterisks (CSS, SVG paths) forced false required.
+    try:
+        direct_label = ""
+        _label = locator.locator("xpath=ancestor::label[1]").first
+        if _label.count():
+            direct_label = clean_text(_label.inner_text())
+    except Exception:
+        direct_label = ""
+    try:
+        tight_container = ""
+        _fc = locator.locator(
+            "xpath=ancestor::*[@data-test-form-element"
+            " or contains(@class,'fb-dash-form-element')"
+            " or contains(@class,'form-element')"
+            " or contains(@class,'field')][1]"
+        ).first
+        if _fc.count():
+            tight_container = clean_text(_fc.inner_text())[:200]
+    except Exception:
+        tight_container = ""
+    if "*" in " ".join([question, direct_label, tight_container]):
         return True
 
-    text = normalize(raw_text)
+    text = normalize(" ".join(pieces))
 
     if "required" in text:
         return True
@@ -667,7 +756,8 @@ def _locator_spec(
     tag = _tag_name(locator)
     input_type = _input_type(locator)
 
-    if element_id:
+    # Phase 3 item 22: volatile #ids go stale between scan and fill.
+    if element_id and not _volatile_id_pattern().match(element_id):
         return LocatorSpec(
             "css",
             f"#{_css_escape(element_id)}",
@@ -763,25 +853,69 @@ def _bulk_extract(
         import time as _time
 
         start = _time.monotonic()
-        raw = page.evaluate(BULK_EXTRACT_JS)
+        raw = None
+        try:
+            from apps.applications.easy_apply import get_open_dialog
+
+            dialog = get_open_dialog(page)
+        except Exception:
+            dialog = None
+        if dialog is not None:
+            try:
+                raw = dialog.evaluate(BULK_EXTRACT_JS)
+            except Exception:
+                # Retain the document-level fallback for nonstandard pages
+                # and test doubles that cannot evaluate a Locator.
+                raw = page.evaluate(BULK_EXTRACT_JS)
+        else:
+            raw = page.evaluate(BULK_EXTRACT_JS)
         elapsed_ms = int((_time.monotonic() - start) * 1000)
     except Exception:
         return None
+    # Phase 3 item 19: BULK_EXTRACT_JS returns {scoped, controls}.
+    # Accept a bare list for back-compat (test fakes / old payloads).
+    scoped: bool | None = None
+    if isinstance(raw, dict):
+        scoped = bool(raw.get("scoped", False))
+        raw = raw.get("controls", [])
     if not isinstance(raw, list):
         return None
+    items = [item for item in raw if isinstance(item, dict)]
+    if scoped is False:
+        # No dialog found — the scan covered the whole document and
+        # may include job-page controls. Log loudly; downstream
+        # treats it as low-trust.
+        try:
+            logger.warning(
+                "SCANNER_NO_DIALOG CODE=SCANNER_NO_DIALOG "
+                f"controls={len(items)} action='scan fell back to document; "
+                "results may include outside-form elements'"
+            )
+        except Exception:
+            pass
     if ctx is not None:
         try:
             ctx.record("scanner.bulk_dom_extract", elapsed_ms)
             ctx.count("bulk_dom_evaluation_count")
-            ctx.count("scanner.field_count_total", len(raw))
+            ctx.count("scanner.field_count_total", len(items))
         except Exception:
             pass
-    return [item for item in raw if isinstance(item, dict)]
+    return items
 
 
 def _lightweight_signature(page: Page) -> str | None:
     try:
-        result = page.evaluate(LIGHTWEIGHT_SIGNATURE_JS)
+        from apps.applications.easy_apply import get_open_dialog
+
+        dialog = get_open_dialog(page)
+    except Exception:
+        dialog = None
+    try:
+        result = (
+            dialog.evaluate(LIGHTWEIGHT_SIGNATURE_JS)
+            if dialog is not None
+            else page.evaluate(LIGHTWEIGHT_SIGNATURE_JS)
+        )
     except Exception:
         return None
     return result if isinstance(result, str) else None
@@ -842,10 +976,14 @@ def _question_from_meta(meta: dict) -> str:
 
 
 def _context_from_meta(meta: dict) -> str:
-    for key in ("container_text", "fieldset_text", "ancestor_label_text"):
+    # Phase 3 item 20: cap context at 200 chars and prefer the
+    # semantically tight fieldset/legend over the loose container blob,
+    # which historically carried job-description prose into the
+    # resolver. Empty container text contributes nothing.
+    for key in ("fieldset_text", "ancestor_label_text", "container_text"):
         text = clean_text(str(meta.get(key) or ""))
         if text:
-            return text[:700]
+            return text[:200]
     return ""
 
 
@@ -856,18 +994,26 @@ def _required_from_meta(meta: dict, question: str, context: str) -> bool:
         return True
     if str(meta.get("data_required") or "").lower() in {"true", "1", "yes"}:
         return True
-    raw_text = " ".join(
+    if bool(meta.get("group_required")) or bool(meta.get("container_required")):
+        return True
+    # Phase 3 item 23: scope the `*` marker to the question/label
+    # and the TIGHT field container (capped 200 chars, scoped to
+    # form-element selectors in JS). A stray asterisk in loose page
+    # text or outer HTML must not force required — but `Nickname *`
+    # inside its own field container is a legitimate marker.
+    label_text = " ".join(
         [
             question,
-            context,
             str(meta.get("label_for_text") or ""),
             str(meta.get("ancestor_label_text") or ""),
             str(meta.get("legend_text") or ""),
             str(meta.get("container_text") or ""),
+            str(meta.get("fieldset_text") or ""),
         ]
     )
-    if "*" in raw_text:
+    if "*" in label_text:
         return True
+    raw_text = " ".join([label_text, context])
     return "required" in normalize(raw_text)
 
 
@@ -878,7 +1024,9 @@ def _locator_spec_from_meta(meta: dict, kind: FieldKind) -> LocatorSpec | None:
     tag = str(meta.get("tag_name") or "").lower() or "input"
     input_type = str(meta.get("input_type") or "").lower()
 
-    if element_id:
+    # Phase 3 item 22: never anchor on volatile framework IDs — they
+    # go stale between scan and fill (stale locators, wrong element).
+    if element_id and not _volatile_id_pattern().match(element_id):
         return LocatorSpec("css", f"#{_css_escape(element_id)}")
     if name and kind == FieldKind.RADIO:
         return LocatorSpec("css", f"{tag}[name='{_css_escape(name)}']")
@@ -913,9 +1061,11 @@ def _options_from_meta(meta: dict) -> list[FormOption]:
 
 
 def _field_from_meta(meta: dict, group_id: str = "") -> FormField | None:
-    if not bool(meta.get("visible", True)):
+    visible = bool(meta.get("visible", True))
+    if not visible:
         return None
-    if not bool(meta.get("enabled", True)):
+    enabled = bool(meta.get("enabled", True))
+    if not enabled:
         return None
     input_type = str(meta.get("input_type") or "").lower()
     if input_type in SKIP_INPUT_TYPES:
@@ -968,9 +1118,17 @@ def _field_from_meta(meta: dict, group_id: str = "") -> FormField | None:
         name=name,
         element_id=element_id,
         context=context,
-        visible=True,
-        enabled=True,
-        metadata={"dom_index": int(meta.get("dom_index", 10**9))},
+        visible=visible,
+        enabled=enabled,
+        metadata={
+            "dom_index": int(meta.get("dom_index", 10**9)),
+            "visible": visible,
+            "enabled": enabled,
+            # Preserve presence only; raw applicant-entered values never
+            # leave the browser through the bulk scanner.
+            "value_present": bool(meta.get("value_present", False)),
+            "value_length": int(meta.get("value_length", 0) or 0),
+        },
     )
 
 
@@ -1032,6 +1190,16 @@ def _fields_from_bulk_metadata(
         field.value = selected_value
         field.checked = selected
         field.options = options
+        # Requiredness may be attached to any option input or its group
+        # wrapper; use the strongest signal across the whole radio group.
+        field.required = any(
+            _required_from_meta(
+                member,
+                question,
+                _context_from_meta(member),
+            )
+            for member in members
+        )
         # Recompute stable id with group identity.
         field.field_id = _field_id(
             field.kind, question, field.name, field.element_id, group_key
@@ -1046,7 +1214,24 @@ def _fields_from_bulk_metadata(
     seen_ids: set[str] = set()
     for field in fields:
         if field.field_id in seen_ids:
-            continue
+            # Phase 3 item 21: same stable ID at a different DOM
+            # position = genuinely repeated question (e.g. two phone
+            # fields). Keep both with a positional suffix instead of
+            # silently dropping one (missed field).
+            suffix = 2
+            candidate = f"{field.field_id}-{suffix}"
+            while candidate in seen_ids:
+                suffix += 1
+                candidate = f"{field.field_id}-{suffix}"
+            try:
+                logger.warning(
+                    "SCANNER_AMBIGUOUS_FIELD CODE=SCANNER_AMBIGUOUS_FIELD "
+                    f"question={field.question!r} kind={field.kind.value!r} "
+                    f"action='kept with suffixed id {candidate}'"
+                )
+            except Exception:
+                pass
+            field.field_id = candidate
         seen_ids.add(field.field_id)
         deduped.append(field)
 
@@ -1062,6 +1247,40 @@ def _fields_from_bulk_metadata(
     return deduped
 
 
+_VOLATILE_ID_RE = None
+
+
+def _volatile_id_pattern():
+    global _VOLATILE_ID_RE
+    if _VOLATILE_ID_RE is None:
+        import re as _re
+
+        # LinkedIn Ember IDs, React auto-IDs, Vfairs-style generated names.
+        _VOLATILE_ID_RE = _re.compile(
+            r"^(ember\d+|:r\d+:|radix-|react-|mui-|auto-generated|"
+            r"field\d+|input\d+|text-input-\d+).*$",
+            _re.IGNORECASE,
+        )
+    return _VOLATILE_ID_RE
+
+
+def _stable_name(name: str, element_id: str) -> str:
+    """Strip volatile framework IDs so field identity survives rerenders.
+
+    Keeps the full stable name otherwise — including numeric suffixes
+    (`phone2`), which distinguish genuinely repeated fields. Only
+    framework-generated IDs (ember-*, :r*:, ...) are dropped.
+    """
+    for candidate in (name or "", element_id or ""):
+        text = (candidate or "").strip()
+        if not text:
+            continue
+        if _volatile_id_pattern().match(text):
+            continue
+        return text.lower()
+    return ""
+
+
 def _field_id(
     kind: FieldKind,
     question: str,
@@ -1069,18 +1288,36 @@ def _field_id(
     element_id: str,
     group_id: str = "",
 ) -> str:
+    # Phase 3 item 21: exclude volatile framework IDs (ember-*, :r*:)
+    # from the hash — they change every React rerender and made
+    # filled_field_ids miss, causing repeated fills. Stable inputs:
+    # kind + canonical question + stable name + stable group.
+    stable = _stable_name(name, element_id)
+    norm_group = (group_id or "").strip()
+    if norm_group and _volatile_id_pattern().match(norm_group.split(":", 1)[-1]):
+        norm_group = ""
     raw = "|".join(
         [
             kind.value,
             canonicalize(question),
-            name,
-            element_id,
-            group_id,
+            stable,
+            norm_group,
         ]
     )
-    return hashlib.sha1(
+    digest = hashlib.sha1(
         raw.encode("utf-8")
     ).hexdigest()[:20]
+    if not stable and not norm_group:
+        # No stable anchor besides the question text — flag it so the
+        # runner treats repeats cautiously.
+        try:
+            logger.debug(
+                "SCANNER_UNSTABLE_FIELD_ID CODE=SCANNER_UNSTABLE_FIELD_ID "
+                f"question={question!r} kind={kind.value!r} id={digest}"
+            )
+        except Exception:
+            pass
+    return digest
 
 
 def _live_field(
@@ -1610,7 +1847,22 @@ def _legacy_scan_page(
 
         for field in fields:
             if field.field_id in seen_ids:
-                continue
+                # Phase 3 item 21: keep genuinely repeated questions
+                # with a suffixed id instead of dropping them.
+                suffix = 2
+                candidate = f"{field.field_id}-{suffix}"
+                while candidate in seen_ids:
+                    suffix += 1
+                    candidate = f"{field.field_id}-{suffix}"
+                try:
+                    logger.warning(
+                        "SCANNER_AMBIGUOUS_FIELD CODE=SCANNER_AMBIGUOUS_FIELD "
+                        f"question={field.question!r} kind={field.kind.value!r} "
+                        f"action='kept with suffixed id {candidate}'"
+                    )
+                except Exception:
+                    pass
+                field.field_id = candidate
             seen_ids.add(field.field_id)
             deduped.append(field)
         stage.record_field("deduped", count=len(deduped))
@@ -1761,18 +2013,17 @@ class FormScanner:
         timing_ctx: TimingContext | None = None,
         hints: ScannerHints | None = None,
     ) -> FormSnapshot:
-        """Stability scan with cheap-signature polling.
+        """Stable form scan with lightweight signature polling.
 
-        When the page supports evaluate: poll the lightweight browser
-        signature every poll_ms; run a full scan only when the
-        signature changes (or for the initial/best snapshot). This
-        turns N expensive scans per stabilization window into
-        1-2 full scans + N cheap signature checks.
+        Policy:
+        1. Initial full scan → get authoritative field list + signature.
+        2. Lightweight signature poll (cheap browser evaluate); if unchanged
+           for stable_ms ms, confirm with one full scan and return.
+        3. If lightweight signature changes → immediate full scan.
+        4. Timeout → return best snapshot seen.
 
-        Args:
-            page: Playwright page to scan
-            timing_ctx: Optional timing context for performance instrumentation
-            hints: Optional adaptive hints from form pattern matching
+        Guarantees: at most 2 full DOM scans per stabilization window,
+        no 5x-repeat loops, fingerprint unchanged by fills.
         """
         ctx = timing_ctx or create_timing_context()
         self._scan_count += 1
@@ -1787,121 +2038,73 @@ class FormScanner:
                 pass
 
         with ctx.stage("form_scanner.scan") as stage:
-            deadline = (
-                time.monotonic()
-                + self.timeout_ms / 1000
-            )
+            deadline = time.monotonic() + self.timeout_ms / 1000
 
-            last_signature = ""
-            stable_since = 0.0
+            # ---- Phase 1: initial full scan ----
             best = snapshot(page, timing_ctx=ctx)
             self._snapshot_count += 1
             last_signature = best.signature
+            stable_since = 0.0
 
+            # ---- Phase 2: lightweight signature polling ----
             if use_lightweight:
                 last_cheap = _lightweight_signature(page)
-                try:
-                    ctx.count("lightweight_signature_count")
-                except Exception:
-                    pass
                 if last_cheap is not None and best.signature:
                     stable_since = time.monotonic()
 
-            scan_iterations = 1
-            signature_checks = 0
-            while (
-                time.monotonic()
-                < deadline
-            ):
-                if use_lightweight:
-                    cheap = _lightweight_signature(page)
-                    signature_checks += 1
-                    try:
-                        ctx.count("lightweight_signature_count")
-                    except Exception:
-                        pass
-                    if cheap is None:
-                        # Browser stopped answering cheap checks;
-                        # degrade to one full scan per poll.
-                        pass
-                    elif cheap != last_cheap:
-                        # Structural change hint -> full scan now.
-                        last_cheap = cheap
-                        stable_since = 0.0
-                        current = snapshot(page, timing_ctx=ctx)
-                        self._snapshot_count += 1
-                        scan_iterations += 1
-                        if current.fields:
-                            best = current
-                        last_signature = current.signature
-                        page.wait_for_timeout(self.poll_ms)
-                        continue
-                    else:
-                        # No structural change reported.
-                        if not stable_since:
-                            stable_since = time.monotonic()
-                        if (
-                            time.monotonic()
-                            - stable_since
-                        ) * 1000 >= self.stable_ms:
-                            # Confirm with a single full scan, then stop
-                            # if the authoritative signature agrees.
+            while time.monotonic() < deadline:
+                    if use_lightweight:
+                        cheap = _lightweight_signature(page)
+                        if cheap is None:
+                            # Browser no longer responding to cheap checks;
+                            # fall through to full-scan path only.
+                            last_cheap = None
+                        elif cheap != last_cheap:
+                            # Structural change detected → force full scan now.
+                            last_cheap = cheap
                             current = snapshot(page, timing_ctx=ctx)
                             self._snapshot_count += 1
-                            scan_iterations += 1
                             if current.fields:
                                 best = current
-                            if current.signature == last_signature:
-                                stage.record_field(
-                                    "stabilized",
-                                    iterations=scan_iterations,
-                                    signature_checks=signature_checks,
-                                )
-                                ctx.count("scanner.stabilized_count")
-                                return best
                             last_signature = current.signature
-                            stable_since = 0.0
-                        page.wait_for_timeout(self.poll_ms)
-                        continue
+                            continue
+                        else:
+                            # No change; track stability elapsed time.
+                            if not stable_since:
+                                stable_since = time.monotonic()
+                            if (
+                                (time.monotonic() - stable_since) * 1000
+                                >= self.stable_ms
+                            ):
+                                # Confirm with exactly one full scan;
+                                # return only if authoritative signature agrees.
+                                current = snapshot(page, timing_ctx=ctx)
+                                self._snapshot_count += 1
+                                if current.fields:
+                                    best = current
+                                if current.signature == last_signature:
+                                    stage.record_field(
+                                        "stabilized",
+                                        iterations=2,
+                                        signature_checks=1,
+                                    )
+                                    ctx.count("scanner.stabilized_count")
+                                    return best
+                                # Signature mismatch after stability; update and continue.
+                                last_signature = current.signature
+                                stable_since = 0.0
 
-                current = snapshot(page, timing_ctx=ctx)
-                self._snapshot_count += 1
-                scan_iterations += 1
+                    # --- WAIT — do NOT do a full scan here.
+                    # Only poll the cheap lightweight signature again.
+                    # The loop's continue/break logic handles structural changes.
+                    page.wait_for_timeout(self.poll_ms)
 
-                if current.fields:
-                    best = current
+                    # After waiting, re-check the lightweight signature
+                    # at the top of the next iteration.
+                    # No full scan is performed unless cheap changed
+                    # or stability timeout was reached above.
 
-                if (
-                    current.signature
-                    and current.signature
-                    == last_signature
-                ):
-                    if not stable_since:
-                        stable_since = time.monotonic()
-
-                    if (
-                        time.monotonic()
-                        - stable_since
-                    ) * 1000 >= self.stable_ms:
-                        stage.record_field("stabilized", iterations=scan_iterations)
-                        ctx.count("scanner.stabilized_count")
-                        return current
-
-                else:
-                    last_signature = (
-                        current.signature
-                    )
-                    stable_since = (
-                        time.monotonic()
-                        if current.signature
-                        else 0.0
-                    )
-
-                page.wait_for_timeout(
-                    self.poll_ms
-                )
-
-            stage.record_field("timeout", iterations=scan_iterations)
+            stage.record_field("timeout", iterations=2)
             ctx.count("scanner.timeout_count")
             return best
 

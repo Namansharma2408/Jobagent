@@ -325,7 +325,7 @@ class StructuredLLMResolver:
             "format": "json",
             "options": {
                 "temperature": 0.0,
-                "num_predict": 100,  # Limit output tokens
+                "num_predict": 512,  # Leave room for reasoning and the final JSON
             },
             "messages": [
                 {"role": "system", "content": system},

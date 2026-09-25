@@ -1,7 +1,11 @@
 from __future__ import annotations
 
+import logging
+
 from .executor import NO, YES, FormExecutor
 from .models import FieldKind, FormField
+
+logger = logging.getLogger(__name__)
 
 
 def _norm(value: object) -> str:
@@ -37,7 +41,7 @@ class FormVerifier:
         expected: str,
         timing_ctx=None,
     ) -> bool:
-
+        """Phase 0 item 7: log expected vs actual (masked) on every verify."""
         ctx = timing_ctx
         stage = None
         if ctx is not None:
@@ -47,7 +51,21 @@ class FormVerifier:
             except Exception:
                 stage = None
         try:
-            return self._verify_inner(page, field, expected, ctx)
+            ok = self._verify_inner(page, field, expected, ctx)
+            try:
+                from apps.observability.pii import mask_value as _mv
+
+                _h = getattr(field, "question", "")
+                logger.log(
+                    logging.INFO if ok else logging.WARNING,
+                    f"VERIFY CODE={'VERIFY_OK' if ok else 'VERIFY_VALUE_MISMATCH'} "
+                    f"question={field.question!r} kind={field.kind.value!r} "
+                    f"expected={_mv(expected, field_hint=_h)!r} "
+                    f"result={'pass' if ok else 'fail'}",
+                )
+            except Exception:
+                pass
+            return ok
         finally:
             if stage is not None:
                 try:
@@ -109,13 +127,10 @@ class FormVerifier:
                 if target == actual_label:
                     return True
 
-                # Normalized containment
-                if target and (
-                    target in actual_label
-                    or actual_label in target
-                ):
-                    return True
-
+                # Phase 1 item 11: strict equality only. Substring
+                # containment (`target in actual`) let `no` verify
+                # against `notice period` and `India` against
+                # `British Indian Ocean Territory`.
                 # Compare against the original field options.
                 for option in field.options:
 
@@ -138,6 +153,19 @@ class FormVerifier:
                             == option_label
                         )
 
+                try:
+                    from apps.observability.pii import mask_value as _mv0
+
+                    _h0 = getattr(field, "question", "")
+                    logger.warning(
+                        f"VERIFY_SELECT_MISMATCH CODE=VERIFY_SELECT_MISMATCH "
+                        f"question={field.question!r} "
+                        f"expected={_mv0(expected, field_hint=_h0)!r} "
+                        f"actual_label={_mv0(actual_label, field_hint=_h0)!r} "
+                        f"result=fail"
+                    )
+                except Exception:
+                    pass
                 return False
 
             # ============================================================
@@ -221,13 +249,24 @@ class FormVerifier:
 
                                 if (
                                     label_text == target
-                                    or target in label_text
                                 ):
                                     return True
 
                     except Exception:
                         continue
 
+                try:
+                    from apps.observability.pii import mask_value as _mv
+
+                    _h = getattr(field, "question", "")
+                    logger.warning(
+                        f"VERIFY_RADIO_MISMATCH CODE=VERIFY_RADIO_MISMATCH "
+                        f"question={field.question!r} "
+                        f"expected={_mv(expected, field_hint=_h)!r} "
+                        f"result=fail"
+                    )
+                except Exception:
+                    pass
                 return False
 
             # ============================================================
@@ -259,12 +298,7 @@ class FormVerifier:
                 if actual == target:
                     return True
 
-                if (
-                    target
-                    and target in actual
-                ):
-                    return True
-
+                # Phase 1 item 11: no substring pass (`target in actual`).
                 try:
 
                     selected = page.locator(
@@ -286,13 +320,24 @@ class FormVerifier:
 
                         if (
                             text == target
-                            or target in text
                         ):
                             return True
 
                 except Exception:
                     pass
 
+                try:
+                    from apps.observability.pii import mask_value as _mv2
+
+                    _h2 = getattr(field, "question", "")
+                    logger.warning(
+                        f"VERIFY_COMBOBOX_MISMATCH CODE=VERIFY_COMBOBOX_MISMATCH "
+                        f"question={field.question!r} "
+                        f"expected={_mv2(expected, field_hint=_h2)!r} "
+                        f"actual={_mv2(actual, field_hint=_h2)!r} result=fail"
+                    )
+                except Exception:
+                    pass
                 return False
 
             # ============================================================

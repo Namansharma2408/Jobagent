@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated_at": "2026-09-12T07:45:48.385087+00:00",
+  "updated_at": "2026-09-25T20:22:14Z",
   "answers": {
     "full_name": {
       "canonical": "full_name",
@@ -10542,15 +10542,15 @@
       "status": "needs_resolution",
       "suggested_answer": "",
       "confidence": 0.0,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-09-05T20:03:55Z",
-      "last_seen": "2026-09-05T20:03:55Z",
+      "last_seen": "2026-09-25T20:22:14Z",
       "variants": [
         "What is your level of proficiency in English?"
       ],
       "metadata": {
         "kind": "select",
-        "reason": "Ollama could not provide a safe answer.",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
         "options": [
           "Select an option",
           "None",
@@ -10566,15 +10566,15 @@
       "status": "needs_resolution",
       "suggested_answer": "",
       "confidence": 0.0,
-      "times_seen": 13,
+      "times_seen": 16,
       "first_seen": "2026-09-06T07:01:46Z",
-      "last_seen": "2026-09-06T07:24:36Z",
+      "last_seen": "2026-09-25T18:19:58Z",
       "variants": [
         "Phone country code"
       ],
       "metadata": {
         "kind": "select",
-        "reason": "Ollama could not provide a safe answer.",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
         "options": [
           "Andorra (+376)",
           "United Arab Emirates (+971)",
@@ -10644,6 +10644,60 @@
       "metadata": {
         "kind": "text",
         "reason": "Ollama could not provide a safe answer.",
+        "options": []
+      }
+    },
+    "how_many_years_of_hospitals_and_health_care_experience_do_you_currently_have": {
+      "canonical": "how_many_years_of_hospitals_and_health_care_experience_do_you_currently_have",
+      "question": "How many years of Hospitals and Health Care experience do you currently have?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-09-16T09:51:37Z",
+      "last_seen": "2026-09-16T09:51:37Z",
+      "variants": [
+        "How many years of Hospitals and Health Care experience do you currently have?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: Ollama request failed: RuntimeError: Ollama returned an empty response",
+        "options": []
+      }
+    },
+    "which_of_the_following_have_you_worked_with_rest_apis_linux_sql_docker_kubernetes_kafka_cloud_microservices_networking_security_apis_integrations": {
+      "canonical": "which_of_the_following_have_you_worked_with_rest_apis_linux_sql_docker_kubernetes_kafka_cloud_microservices_networking_security_apis_integrations",
+      "question": "Which of the following have you worked with? REST APIs Linux SQL Docker Kubernetes Kafka Cloud Microservices Networking Security APIs/integrations",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-09-25T20:19:52Z",
+      "last_seen": "2026-09-25T20:19:52Z",
+      "variants": [
+        "Which of the following have you worked with? REST APIs Linux SQL Docker Kubernetes Kafka Cloud Microservices Networking Security APIs/integrations"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "which_cybersecurity_technologies_have_you_worked_with_armis_crowdstrike_microsoft_defender_palo_alto_tenable_qualys_rapid7_wiz_claroty_nozomi_splunk_servicenow_secops_none": {
+      "canonical": "which_cybersecurity_technologies_have_you_worked_with_armis_crowdstrike_microsoft_defender_palo_alto_tenable_qualys_rapid7_wiz_claroty_nozomi_splunk_servicenow_secops_none",
+      "question": "Which cybersecurity technologies have you worked with? Armis CrowdStrike Microsoft Defender Palo Alto Tenable Qualys Rapid7 Wiz Claroty Nozomi Splunk ServiceNow SecOps None",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-09-25T20:20:06Z",
+      "last_seen": "2026-09-25T20:20:06Z",
+      "variants": [
+        "Which cybersecurity technologies have you worked with? Armis CrowdStrike Microsoft Defender Palo Alto Tenable Qualys Rapid7 Wiz Claroty Nozomi Splunk ServiceNow SecOps None"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
         "options": []
       }
     }

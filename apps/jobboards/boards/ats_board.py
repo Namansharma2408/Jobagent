@@ -75,6 +75,7 @@ class ATSBoard(JobBoard):
                 self.external_applications
             ),
             max_steps=self.ctx.max_agent_steps,
+            send_hitl_notifications=not self.ctx.dry_run,
         )
 
         result = agent.run(job)

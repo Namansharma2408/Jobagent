@@ -606,7 +606,7 @@ def main() -> int:
                 "",
             ),
             job_types=search_config.get(
-                "job_type",
+                "job_types",
                 [],
             ),
             min_salary=search_config.get(

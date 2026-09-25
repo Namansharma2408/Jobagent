@@ -56,12 +56,11 @@ INSTALLED_APPS = [
     "apps.jobboards",
     "apps.outreach",
     "apps.llm",
-    # Dashboard layer (ported FastAPI surface + Jinja2 UI)
+    # Django Admin API layer
     "apps.core",
     "apps.runs",
     "apps.configs",
     "apps.analytics",
-    "apps.dashboard",
 ]
 
 MIDDLEWARE = [

@@ -1,5 +1,15 @@
-2026/09/09-09:20:26.105 13902e Reusing MANIFEST /home/naman/CodeFiles/Jobagent/data/browser_profile/Default/Local Storage/leveldb/MANIFEST-000001
-2026/09/09-09:20:26.107 13902e Recovering log #30
-2026/09/09-09:20:26.107 13902e Reusing old log /home/naman/CodeFiles/Jobagent/data/browser_profile/Default/Local Storage/leveldb/000030.log 
-2026/09/09-09:21:08.855 13902e Level-0 table #34: started
-2026/09/09-09:21:08.857 13902e Level-0 table #34: 16278 bytes OK
+2026/09/25-20:18:34.507 51b04 Reusing MANIFEST /home/naman/CodeFiles/Jobagent/data/browser_profile/Default/Local Storage/leveldb/MANIFEST-000001
+2026/09/25-20:18:34.509 51b04 Recovering log #83
+2026/09/25-20:18:34.509 51b04 Reusing old log /home/naman/CodeFiles/Jobagent/data/browser_profile/Default/Local Storage/leveldb/000083.log 
+2026/09/25-20:21:08.007 51b07 Level-0 table #87: started
+2026/09/25-20:21:08.010 51b07 Level-0 table #87: 13360 bytes OK
+2026/09/25-20:21:08.013 51b07 Delete type=0 #83
+2026/09/25-20:21:08.014 51b04 Compacting 4@0 + 1@1 files
+2026/09/25-20:21:08.016 51b04 Generated table #88@0: 87 keys, 14482 bytes
+2026/09/25-20:21:08.016 51b04 Compacted 4@0 + 1@1 files => 14482 bytes
+2026/09/25-20:21:08.018 51b04 compacted to: files[ 0 1 0 0 0 0 0 ]
+2026/09/25-20:21:08.018 51b04 Delete type=2 #81
+2026/09/25-20:21:08.018 51b04 Delete type=2 #84
+2026/09/25-20:21:08.018 51b04 Delete type=2 #78
+2026/09/25-20:21:08.018 51b04 Delete type=2 #87
+2026/09/25-20:21:08.018 51b04 Delete type=2 #75

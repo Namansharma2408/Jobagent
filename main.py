@@ -1,5 +1,8 @@
 from __future__ import annotations
-
+import os
+os.environ.setdefault("DJANGO_SETTINGS_MODULE", "jobagent_django.settings")
+import django
+django.setup()
 import argparse
 import json
 import random
@@ -37,43 +40,16 @@ from apps.jobboards.remote_filter import (
     check_job_remote,
 )
 
-from apps.core.constants import validate_config, DEFAULT_CONFIG
 from apps.core.queue_health import get_queue_health_tracker, reset_queue_health_tracker
 from apps.core.resource_monitor import get_resource_monitor
-
-
-CONFIG_DIR = Path("config")
-
+from apps.configs.services import (
+    get_search_config,
+    validate_search_config,
+    get_career_pages,
+    record_keyword_result,
+)
 
 load_dotenv()
-
-
-def load_json(path: Path) -> dict:
-
-    if not path.exists():
-
-        print(
-            f"[main] Missing config file: {path}"
-        )
-
-        sys.exit(1)
-
-    try:
-        return json.loads(
-            path.read_text(
-                encoding="utf-8"
-            )
-        )
-
-    except json.JSONDecodeError as exc:
-
-        print(
-            f"[main] Invalid JSON: {path}"
-        )
-
-        print(exc)
-
-        sys.exit(1)
 
 
 def parse_args():
@@ -263,6 +239,27 @@ def _limit_reached(
 
     return applied >= cap
 
+def load_json(path: Path) -> dict:
+    """Load a JSON object from disk."""
+    try:
+        with path.open("r", encoding="utf-8") as file:
+            data = json.load(file)
+    except FileNotFoundError as exc:
+        raise RuntimeError(
+            f"JSON file not found: {path}"
+        ) from exc
+    except json.JSONDecodeError as exc:
+        raise RuntimeError(
+            f"Invalid JSON in {path}: {exc}"
+        ) from exc
+
+    if not isinstance(data, dict):
+        raise RuntimeError(
+            f"Expected JSON object in {path}"
+        )
+
+    return data
+
 
 def _resolve_auto_submit(args, search_config: dict) -> bool:
     """Decide whether final submission is permitted.
@@ -321,25 +318,27 @@ def run_board(
     confirmed_count: int = 0,
     attempted_count: int = 0,
 ) -> int | tuple[int, int]:
-    """
-    Run jobs on a board.
 
-    Backward compatible: if max_applications is provided, it is used as max_attempts.
-    New signature uses target_confirmed and max_attempts separately.
-    """
-    # Backward compatibility
     backward_compat = (
         max_applications is not None
         and target_confirmed is None
         and max_attempts is None
     )
+
     if backward_compat:
         max_attempts = max_applications
-        target_confirmed = max_applications  # old behavior: stop after N applied
+        target_confirmed = max_applications
     elif target_confirmed is None:
-        target_confirmed = search_config.get("target_confirmed_applications", 10)
+        target_confirmed = search_config.get(
+            "target_confirmed_applications",
+            10,
+        )
+
     if max_attempts is None:
-        max_attempts = search_config.get("max_attempts_per_run", 15)
+        max_attempts = search_config.get(
+            "max_attempts_per_run",
+            15,
+        )
 
     board = get_board(board_name)(ctx)
 
@@ -349,23 +348,28 @@ def run_board(
     status_counts: dict[str, int] = {}
     company_counts: dict[str, int] = {}
 
-    # Queue health tracking
     queue_tracker = get_queue_health_tracker()
 
     def _tally(status: str, company: str = "") -> None:
         status_counts[status] = status_counts.get(status, 0) + 1
+
         if company:
-            key = " ".join(str(company).split()).lower()[:120]
+            key = " ".join(
+                str(company).split()
+            ).lower()[:120]
+
             if key:
-                company_counts[key] = company_counts.get(key, 0) + 1
+                company_counts[key] = (
+                    company_counts.get(key, 0) + 1
+                )
+
         queue_tracker.record_result(status)
 
     try:
-
         board.login()
 
-        # Create keyword scheduler for this board run (load persisted state)
         from apps.jobboards.search import KeywordScheduler
+
         keyword_scheduler = KeywordScheduler.load()
 
         stream_kwargs = _filter_stream_kwargs(
@@ -373,27 +377,49 @@ def run_board(
             {
                 "keywords": search_config["keywords"],
                 "location": search_config["location"],
-                "job_types": search_config.get("job_type", []),
-                "min_salary": search_config.get("min_salary", 0),
+                "job_types": search_config.get(
+                    "job_types",
+                    [],
+                ),
+                "min_salary": search_config.get(
+                    "min_salary",
+                    0,
+                ),
                 "max_pages_per_keyword": search_config.get(
-                    "max_pages_per_keyword", 3,
+                    "max_pages_per_keyword",
+                    1,
+                ),
+                "remote_only": search_config.get(
+                    "remote_only",
+                    True,
                 ),
                 "experience_levels": search_config.get(
-                    "experience_levels", None,
+                    "experience_levels",
+                    None,
                 ),
-                "date_posted": search_config.get("date_posted", None),
+                "date_posted": search_config.get(
+                    "date_posted",
+                    None,
+                ),
                 "workplace_types": search_config.get(
-                    "workplace_types", None,
+                    "workplace_types",
+                    None,
                 ),
-                "industries": search_config.get("industries", None),
+                "industries": search_config.get(
+                    "industries",
+                    None,
+                ),
                 "easy_apply_only": search_config.get(
-                    "easy_apply_only", False,
+                    "easy_apply_only",
+                    True,
                 ),
                 "max_jobs_per_company": search_config.get(
-                    "max_jobs_per_company", None,
+                    "max_jobs_per_company",
+                    None,
                 ),
                 "max_jobs_to_discover": search_config.get(
-                    "max_jobs_to_discover", None,
+                    "max_jobs_to_discover",
+                    None,
                 ),
                 "keyword_scheduler": keyword_scheduler,
             },
@@ -401,32 +427,36 @@ def run_board(
 
         for job in board.stream_jobs(**stream_kwargs):
 
-            if max_attempts is not None and attempted_count + applied_this_run >= max_attempts:
+            if (
+                max_attempts is not None
+                and attempted_count + applied_this_run >= max_attempts
+            ):
                 print(
                     f"[main] {board_name}: "
                     "max attempts reached."
                 )
                 break
 
-            if confirmed_count + confirmed_this_run >= target_confirmed:
+            if (
+                target_confirmed is not None
+                and confirmed_count + confirmed_this_run
+                >= target_confirmed
+            ):
                 print(
                     f"[main] {board_name}: "
                     "target confirmed reached."
                 )
                 break
 
-            if logger.already_processed(
-                job.job_id
-            ):
-
+            if logger.already_processed(job.job_id):
                 print(
                     f"[main] Already processed: "
                     f"{job.title}"
                 )
-
                 continue
 
             discovered += 1
+
             queue_tracker.mark_queued()
             queue_tracker.mark_started()
 
@@ -435,54 +465,63 @@ def run_board(
                 f"{job.title}"
             )
 
-            # ------------------------------------------------
-            # Remote-only gate (defense in depth).
-            # Boards already filter, but every job is
-            # re-checked here before any application.
-            # ------------------------------------------------
+            # Only enforce the remote gate when the Admin config
+            # explicitly enables remote_only.
+            if search_config.get("remote_only", True):
+                try:
+                    check_job_remote(
+                        title=getattr(
+                            job,
+                            "title",
+                            "",
+                        ),
+                        location=getattr(
+                            job,
+                            "location",
+                            "",
+                        ),
+                        source=board_name,
+                    )
+
+                except RemoteOnlyRejection as rejection:
+                    print(
+                        f"[main] REJECTED: "
+                        f"{rejection}"
+                    )
+
+                    logger.record(
+                        job_id=job.job_id,
+                        title=job.title,
+                        company=job.company,
+                        status="rejected_non_remote",
+                        note=str(rejection),
+                        application_type=board_name,
+                        application_url=job.url,
+                        search_keyword=getattr(
+                            job,
+                            "search_keyword",
+                            "",
+                        ),
+                        location=getattr(
+                            job,
+                            "location",
+                            "",
+                        ),
+                        salary_text=getattr(
+                            job,
+                            "salary_text",
+                            "",
+                        ),
+                    )
+
+                    _tally(
+                        "rejected_non_remote",
+                        job.company,
+                    )
+
+                    continue
 
             try:
-
-                check_job_remote(
-                    title=getattr(
-                        job,
-                        "title",
-                        "",
-                    ),
-                    location=getattr(
-                        job,
-                        "location",
-                        "",
-                    ),
-                    source=board_name,
-                )
-
-            except RemoteOnlyRejection as rejection:
-
-                print(
-                    f"[main] REJECTED: "
-                    f"{rejection}"
-                )
-
-                logger.record(
-                    job_id=job.job_id,
-                    title=job.title,
-                    company=job.company,
-                    status="rejected_non_remote",
-                    note=str(rejection),
-                    application_type=board_name,
-                    application_url=job.url,
-                    search_keyword=getattr(job, "search_keyword", ""),
-                    location=getattr(job, "location", ""),
-                    salary_text=getattr(job, "salary_text", ""),
-                )
-
-                _tally("rejected_non_remote", job.company)
-
-                continue
-
-            try:
-
                 result = board.apply_to_job(job)
 
                 print(
@@ -502,22 +541,41 @@ def run_board(
                         result.application_url
                         or job.url
                     ),
-                    search_keyword=getattr(job, "search_keyword", ""),
-                    location=getattr(job, "location", ""),
-                    salary_text=getattr(job, "salary_text", ""),
+                    search_keyword=getattr(
+                        job,
+                        "search_keyword",
+                        "",
+                    ),
+                    location=getattr(
+                        job,
+                        "location",
+                        "",
+                    ),
+                    salary_text=getattr(
+                        job,
+                        "salary_text",
+                        "",
+                    ),
                 )
 
-                _tally(result.status, job.company)
+                _tally(
+                    result.status,
+                    job.company,
+                )
 
                 applied_this_run += 1
-                if getattr(result, "confirmed", False):
+
+                if getattr(
+                    result,
+                    "confirmed",
+                    False,
+                ):
                     confirmed_this_run += 1
 
             except KeyboardInterrupt:
                 raise
 
             except Exception as exc:
-
                 print(
                     "[main] Agent error: "
                     f"{type(exc).__name__}: {exc}"
@@ -531,31 +589,42 @@ def run_board(
                     note=str(exc),
                     application_type=board_name,
                     application_url=job.url,
-                    search_keyword=getattr(job, "search_keyword", ""),
-                    location=getattr(job, "location", ""),
-                    salary_text=getattr(job, "salary_text", ""),
+                    search_keyword=getattr(
+                        job,
+                        "search_keyword",
+                        "",
+                    ),
+                    location=getattr(
+                        job,
+                        "location",
+                        "",
+                    ),
+                    salary_text=getattr(
+                        job,
+                        "salary_text",
+                        "",
+                    ),
                 )
 
-                _tally("failed", job.company)
+                _tally(
+                    "failed",
+                    job.company,
+                )
 
-            delay = random.uniform(
-                2.0,
-                5.0,
+            time.sleep(
+                random.uniform(2.0, 5.0)
             )
-            time.sleep(delay)
 
     except KeyboardInterrupt:
         raise
 
     except Exception as exc:
-
         print(
             f"[main] Board {board_name} failed: "
             f"{type(exc).__name__}: {exc}"
         )
 
     finally:
-
         board.stop()
 
     print(
@@ -566,28 +635,64 @@ def run_board(
         f"statuses={status_counts} "
         f"companies={len(company_counts)}"
     )
+
     if company_counts:
         top = sorted(
             company_counts.items(),
             key=lambda item: item[1],
             reverse=True,
         )[:10]
-        print(f"[main] {board_name} top companies: {top}")
 
-    # Persist keyword scheduler state
+        print(
+            f"[main] {board_name} top companies: "
+            f"{top}"
+        )
+
     keyword_scheduler.save()
 
-    # Backward compatibility: return int when called with old signature
+    # Phase 2 item 15: keyword-result persistence must never kill the
+    # batch. A Django SynchronousOnlyOperation here previously ended
+    # 13 runs without END OF BATCH. Log CODE=DB_ASYNC_CONTEXT and
+    # continue — job results are already tallied above.
+    for keyword, stats in (
+        keyword_scheduler.keyword_stats.items()
+    ):
+        if stats.times_used > 0:
+            try:
+                record_keyword_result(
+                    keyword,
+                    stats.new_jobs,
+                    stats.duplicate_jobs,
+                )
+            except Exception as exc:
+                print(
+                    "[main] CODE=DB_ASYNC_CONTEXT "
+                    f"record_keyword_result failed for {keyword!r}: "
+                    f"{type(exc).__name__}: {exc}; continuing batch"
+                )
+                try:
+                    from apps.observability.code_stats import record as _record
+
+                    _record("DB_ASYNC_CONTEXT")
+                except Exception:
+                    pass
+
     if backward_compat:
         return applied_this_run
-    return applied_this_run, confirmed_this_run, discovered, status_counts
 
+    return (
+        applied_this_run,
+        confirmed_this_run,
+        discovered,
+        status_counts,
+    )
 
 def run_career_pages(
     ctx: BoardContext,
     search_config: dict,
     logger: AppliedJobsLogger,
     max_applications: int,
+    career_urls: list[str] | None = None,
     only_url: str | None = None,
 ) -> int:
 
@@ -601,7 +706,13 @@ def run_career_pages(
         ),
     )
 
-    if only_url:
+    # If career_urls is provided, override the agent's load_pages method
+    if career_urls:
+        def _load_db_pages() -> list[str]:
+            return career_urls
+
+        agent.load_pages = _load_db_pages
+    elif only_url:
 
         original_load = agent.load_pages
 
@@ -837,14 +948,20 @@ def main():
 
     args = parse_args()
 
+    # ------------------------------------------------------------
+    # Standalone authentication mode
+    # ------------------------------------------------------------
     if args.auth_login or args.auth_signup:
 
         profile = load_json(
-            CONFIG_DIR / "profile.json"
+            Path("config") / "profile.json"
         )
 
         sys.exit(run_auth(args))
 
+    # ------------------------------------------------------------
+    # Daily monitoring mode
+    # ------------------------------------------------------------
     if args.monitor:
 
         from apps.jobboards.daily_runner import run_daily_monitor
@@ -863,44 +980,77 @@ def main():
 
         return
 
-    profile = load_json(
-        CONFIG_DIR / "profile.json"
-    )
+    # ------------------------------------------------------------
+    # Load canonical configuration from Django database
+    # ------------------------------------------------------------
+    search_config = get_search_config()
 
-    search_config = load_json(
-        CONFIG_DIR / "search_config.json"
-    )
-
-    # Validate configuration at startup
+    # ------------------------------------------------------------
+    # Validate configuration
+    # ------------------------------------------------------------
     try:
-        validate_config(search_config)
-    except ValueError as exc:
-        print(f"[main] Configuration error: {exc}")
+        validate_search_config(search_config)
+    except Exception as exc:
+        print(
+            f"[main] Configuration error: "
+            f"{type(exc).__name__}: {exc}"
+        )
         sys.exit(1)
+
+    # ------------------------------------------------------------
+    # Load user profile
+    # ------------------------------------------------------------
+    profile = load_json(
+        Path("config") / "profile.json"
+    )
 
     logger = AppliedJobsLogger()
 
-    target_confirmed = search_config.get("target_confirmed_applications", 10)
-    max_attempts = search_config.get("max_attempts_per_run", 15)
+    # ------------------------------------------------------------
+    # Application limits
+    # ------------------------------------------------------------
+    target_confirmed = search_config.get(
+        "target_confirmed_applications",
+        10,
+    )
 
+    max_attempts = search_config.get(
+        "max_attempts_per_run",
+        15,
+    )
+
+    # CLI --limit overrides the database max_attempts_per_run.
     if args.limit is not None:
+
         if args.limit == 0:
             max_attempts = None  # unlimited
+
         else:
             max_attempts = args.limit
 
     print(
-        f"[main] Target confirmed: {target_confirmed} | "
-        f"Max attempts: {max_attempts if max_attempts else 'UNLIMITED'}"
+        f"[main] Target confirmed: "
+        f"{target_confirmed} | "
+        f"Max attempts: "
+        f"{max_attempts if max_attempts is not None else 'UNLIMITED'}"
     )
 
+    # ------------------------------------------------------------
+    # Boards
+    # ------------------------------------------------------------
     board_names = [
         name.strip().lower()
         for name in args.boards.split(",")
         if name.strip()
     ]
 
-    auto_submit = _resolve_auto_submit(args, search_config)
+    # ------------------------------------------------------------
+    # Submission mode
+    # ------------------------------------------------------------
+    auto_submit = _resolve_auto_submit(
+        args,
+        search_config,
+    )
 
     if getattr(args, "dry_run", False):
         print(
@@ -908,18 +1058,27 @@ def main():
             "(discover/scan/fill/validate only)."
         )
 
+    # ------------------------------------------------------------
+    # Agent limits
+    # ------------------------------------------------------------
     max_steps = search_config.get(
         "max_agent_steps_per_job",
         20,
     )
 
+    # ------------------------------------------------------------
+    # Browser authentication
+    # ------------------------------------------------------------
     auth = LinkedInAuth(
         headless=args.headless
     )
 
-    # Initialize monitoring
+    # ------------------------------------------------------------
+    # Runtime monitoring
+    # ------------------------------------------------------------
     queue_tracker = get_queue_health_tracker()
     queue_tracker.reset()
+
     resource_monitor = get_resource_monitor()
     resource_monitor.set_baseline()
 
@@ -930,9 +1089,11 @@ def main():
         ctx = BoardContext(
             context=auth.context,
             profile=profile,
+            search_config=search_config,
             headless=args.headless,
             auto_submit=auto_submit,
             max_agent_steps=max_steps,
+            dry_run=getattr(args, "dry_run", False),
         )
 
         confirmed_count = 0
@@ -940,17 +1101,28 @@ def main():
         total_discovered = 0
         total_status_counts: dict[str, int] = {}
 
+        # ========================================================
+        # Board runs
+        # ========================================================
+
         for board_name in board_names:
 
-            if max_attempts is not None and attempted_count >= max_attempts:
+            # Stop when maximum attempts are exhausted.
+            if (
+                max_attempts is not None
+                and attempted_count >= max_attempts
+            ):
                 print(
-                    f"[main] Max attempts ({max_attempts}) reached."
+                    f"[main] Max attempts "
+                    f"({max_attempts}) reached."
                 )
                 break
 
+            # Stop when target confirmed applications are reached.
             if confirmed_count >= target_confirmed:
                 print(
-                    f"[main] Target confirmed ({target_confirmed}) reached."
+                    f"[main] Target confirmed "
+                    f"({target_confirmed}) reached."
                 )
                 break
 
@@ -959,58 +1131,144 @@ def main():
                 f"{board_name} ==="
             )
 
-            applied = run_board(
+            remaining_attempts = (
+                max_attempts - attempted_count
+                if max_attempts is not None
+                else None
+            )
+
+            remaining_confirmed = (
+                target_confirmed - confirmed_count
+            )
+
+            result = run_board(
                 board_name=board_name,
                 ctx=ctx,
                 search_config=search_config,
                 logger=logger,
-                target_confirmed=target_confirmed - confirmed_count,
-                max_attempts=(
-                    max_attempts - attempted_count
-                    if max_attempts is not None
-                    else None
-                ),
+                target_confirmed=remaining_confirmed,
+                max_attempts=remaining_attempts,
                 confirmed_count=confirmed_count,
                 attempted_count=attempted_count,
             )
 
-            # run_board returns (applied_count, confirmed_count_increment, discovered, status_counts)
-            if isinstance(applied, tuple) and len(applied) >= 4:
-                attempted_this_run, confirmed_this_run, discovered_this_run, status_counts_this_run = applied
-            elif isinstance(applied, tuple):
-                attempted_this_run, confirmed_this_run = applied
+            # ----------------------------------------------------
+            # Normalize run_board() result
+            # ----------------------------------------------------
+
+            if (
+                isinstance(result, tuple)
+                and len(result) >= 4
+            ):
+                (
+                    attempted_this_run,
+                    confirmed_this_run,
+                    discovered_this_run,
+                    status_counts_this_run,
+                ) = result
+
+            elif isinstance(result, tuple):
+
+                (
+                    attempted_this_run,
+                    confirmed_this_run,
+                ) = result
+
                 discovered_this_run = 0
                 status_counts_this_run = {}
+
             else:
-                attempted_this_run = applied
-                confirmed_this_run = 1 if applied > 0 else 0
+
+                attempted_this_run = result
+                confirmed_this_run = (
+                    1
+                    if result > 0
+                    else 0
+                )
                 discovered_this_run = 0
                 status_counts_this_run = {}
+
+            # ----------------------------------------------------
+            # Update global run counters
+            # ----------------------------------------------------
 
             attempted_count += attempted_this_run
             confirmed_count += confirmed_this_run
             total_discovered += discovered_this_run
-            for status, count in status_counts_this_run.items():
-                total_status_counts[status] = total_status_counts.get(status, 0) + count
 
-        if (
+            for status, count in (
+                status_counts_this_run.items()
+            ):
+                total_status_counts[status] = (
+                    total_status_counts.get(status, 0)
+                    + count
+                )
+
+        # ========================================================
+        # Career pages
+        # ========================================================
+
+        remaining_attempts = (
+            max_attempts - attempted_count
+            if max_attempts is not None
+            else None
+        )
+
+        remaining_confirmed = (
+            target_confirmed - confirmed_count
+        )
+
+        should_run_career_pages = (
             (args.career_pages or args.career_url)
-            and not _limit_reached(0, remaining)
-        ):
+            and (
+                remaining_attempts is None
+                or remaining_attempts > 0
+            )
+            and remaining_confirmed > 0
+        )
+
+        if should_run_career_pages:
 
             print(
                 "\n[main] === Career pages ==="
             )
 
-            applied = run_career_pages(
-                ctx=ctx,
-                search_config=search_config,
-                logger=logger,
-                max_applications=remaining,
-                only_url=args.career_url,
-            )
+            career_urls: list[str] = []
 
-            remaining -= applied
+            if args.career_url:
+                career_urls = [args.career_url]
+
+            elif args.career_pages:
+                career_urls = get_career_pages()
+
+            if career_urls:
+
+                career_limit = (
+                    remaining_attempts
+                    if remaining_attempts is not None
+                    else remaining_confirmed
+                )
+
+                applied = run_career_pages(
+                    ctx=ctx,
+                    search_config=search_config,
+                    logger=logger,
+                    max_applications=career_limit,
+                    career_urls=career_urls,
+                )
+
+                attempted_count += applied
+
+                # Career page applications are counted as attempts.
+                remaining_attempts = (
+                    max_attempts - attempted_count
+                    if max_attempts is not None
+                    else None
+                )
+
+        # ========================================================
+        # LinkedIn outreach
+        # ========================================================
 
         if args.outreach:
 
@@ -1026,10 +1284,30 @@ def main():
                 search_config=search_config,
             )
 
+        # ========================================================
+        # Final runtime summary
+        # ========================================================
+
         print(
-            f"[main] Applied this run: "
+            f"[main] Application attempts this run: "
             f"{attempted_count}"
         )
+
+        print(
+            f"[main] Confirmed applications: "
+            f"{confirmed_count}"
+        )
+
+        print(
+            f"[main] Jobs discovered: "
+            f"{total_discovered}"
+        )
+
+        print(
+            f"[main] Status counts: "
+            f"{total_status_counts}"
+        )
+
         print(
             f"[main] Totals: "
             f"{logger.stats()}"
@@ -1042,11 +1320,22 @@ def main():
         except Exception:
             pass
 
-    # Generate final batch report
+    # ============================================================
+    # Final batch report
+    # ============================================================
+
     _print_batch_report(
         target_confirmed=target_confirmed,
-        max_attempts=max_attempts if max_attempts is not None else "UNLIMITED",
-        dry_run=getattr(args, "dry_run", False),
+        max_attempts=(
+            max_attempts
+            if max_attempts is not None
+            else "UNLIMITED"
+        ),
+        dry_run=getattr(
+            args,
+            "dry_run",
+            False,
+        ),
         auto_submit=auto_submit,
         logger=logger,
         search_config=search_config,
@@ -1055,9 +1344,10 @@ def main():
         current_run_attempted=attempted_count,
         current_run_confirmed=confirmed_count,
         current_run_discovered=total_discovered,
+        current_run_statuses=dict(total_status_counts),
     )
-
-
+    
+    
 def _print_batch_report(
     target_confirmed: int,
     max_attempts: int | str,
@@ -1070,6 +1360,7 @@ def _print_batch_report(
     current_run_attempted: int = 0,
     current_run_confirmed: int = 0,
     current_run_discovered: int = 0,
+    current_run_statuses: dict | None = None,
 ) -> None:
     """Print comprehensive batch execution report."""
     print("\n" + "=" * 60)
@@ -1101,6 +1392,7 @@ def _print_batch_report(
     # Execution stats (current run)
     attempted = current_run_attempted
     confirmed = current_run_confirmed
+    statuses = dict(current_run_statuses or {})
     print("\nExecution (Current Run):")
     print(f"  attempted: {attempted}")
     print(f"  form_opened: N/A")
@@ -1109,10 +1401,29 @@ def _print_batch_report(
     print(f"  submit_attempted: N/A")
     print(f"  submitted: N/A")
     print(f"  confirmed: {confirmed}")
-    print(f"  needs_review: N/A")
-    print(f"  failed: N/A")
-    print(f"  skipped: N/A")
-    print(f"  blocked: N/A")
+    # Phase 6 item 36: distinguish terminal statuses from the
+    # current-run counts (previously all "N/A", hiding the
+    # applied vs needs_review vs failed split).
+    print(f"  applied: {statuses.get('applied', 0)}")
+    print(f"  needs_review: {statuses.get('needs_review', 0)}")
+    print(f"  failed: {statuses.get('failed', 0)}")
+    print(f"  skipped: {statuses.get('skipped', 0)}")
+    print(f"  blocked: {statuses.get('blocked', 0)}")
+    _other_statuses = {
+        key: value
+        for key, value in sorted(statuses.items())
+        if key
+        not in {
+            "applied",
+            "needs_review",
+            "failed",
+            "skipped",
+            "blocked",
+        }
+        and value
+    }
+    for key, value in _other_statuses.items():
+        print(f"  {key}: {value}")
 
     # Application methods
     print("\nApplication Methods (Current Run):")
@@ -1216,20 +1527,38 @@ def _print_batch_report(
         print(f"  context_trend: {rm_trend['context_trend']}")
         print(f"  thread_trend: {rm_trend['thread_trend']}")
 
-    # Percentages
+    # Percentages — Phase 6 item 35. Previously these divided
+    # HISTORICAL cumulative sqlite counts by CURRENT-run attempted,
+    # producing impossible rates (needs_review 300%, failure 130%).
+    # All rates below use current-run numerators over current-run
+    # attempted, so each stays within [0, 100%].
     if attempted > 0:
-        print("\nPercentages:")
-        confirmation_rate = confirmed / attempted
-        validation_rate = stats.get("validated", 0) / attempted
-        submission_rate = stats.get("submitted", 0) / max(1, stats.get("submit_attempted", 1))
-        needs_review_rate = stats.get("needs_review", 0) / attempted
-        failure_rate = stats.get("failed", 0) / attempted
+        print("\nPercentages (Current Run):")
+        confirmation_rate = min(1.0, confirmed / attempted)
+        applied_rate = min(1.0, statuses.get("applied", 0) / attempted)
+        needs_review_rate = min(1.0, statuses.get("needs_review", 0) / attempted)
+        failure_rate = min(1.0, statuses.get("failed", 0) / attempted)
 
         print(f"  confirmation_rate: {confirmation_rate:.2%}")
-        print(f"  validation_rate: {validation_rate:.2%}")
-        print(f"  submission_rate: {submission_rate:.2%}")
+        print(f"  applied_rate: {applied_rate:.2%}")
         print(f"  needs_review_rate: {needs_review_rate:.2%}")
         print(f"  failure_rate: {failure_rate:.2%}")
+
+    # Error summary by CODE — Phase 6 item 37. In-process counts of
+    # every CODE= emission this run (see apps/observability/code_stats).
+    # Recurring failures are visible here without grepping logs.
+    try:
+        from apps.observability.code_stats import summary as _code_summary
+
+        _codes = _code_summary()
+    except Exception:
+        _codes = {}
+    print("\nError Summary by CODE (Current Run):")
+    if _codes:
+        for _code, _count in _codes.items():
+            print(f"  {_code}: {_count}")
+    else:
+        print("  None")
 
     print("\n" + "=" * 60)
     print("=== END OF BATCH REPORT ===")
