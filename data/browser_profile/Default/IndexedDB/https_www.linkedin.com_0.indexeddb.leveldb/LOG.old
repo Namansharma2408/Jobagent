@@ -1,3 +1,3 @@
-2026/09/25-18:44:15.539 4729c Reusing MANIFEST /home/naman/CodeFiles/Jobagent/data/browser_profile/Default/IndexedDB/https_www.linkedin.com_0.indexeddb.leveldb/MANIFEST-000001
-2026/09/25-18:44:15.539 4729c Recovering log #3
-2026/09/25-18:44:15.561 4729c Reusing old log /home/naman/CodeFiles/Jobagent/data/browser_profile/Default/IndexedDB/https_www.linkedin.com_0.indexeddb.leveldb/000003.log 
+2026/10/14-02:14:05.345 87f Reusing MANIFEST /home/naman/CodeFiles/Jobagent/data/browser_profile/Default/IndexedDB/https_www.linkedin.com_0.indexeddb.leveldb/MANIFEST-000001
+2026/10/14-02:14:05.346 87f Recovering log #3
+2026/10/14-02:14:05.354 87f Reusing old log /home/naman/CodeFiles/Jobagent/data/browser_profile/Default/IndexedDB/https_www.linkedin.com_0.indexeddb.leveldb/000003.log 

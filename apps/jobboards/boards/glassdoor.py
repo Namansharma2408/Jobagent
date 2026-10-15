@@ -1403,6 +1403,7 @@ class GlassdoorBoard(JobBoard):
                             title=job.title,
                             location=job.location,
                             source="glassdoor",
+                            enabled=self.ctx.search_config.get("remote_only"),
                         )
 
                     except Exception as rejection:

@@ -89,7 +89,7 @@ class TestVerifyApplicationFormLoaded:
             tag="div",
             attrs={"role": "dialog"},
             children={
-                "input": [input_elem],
+                "input:not([type='hidden'])": [input_elem],
                 "div": [FakeElement(tag="div", text="Easy Apply")],
             },
         )
@@ -104,6 +104,30 @@ class TestVerifyApplicationFormLoaded:
         )
         agent = self._make_agent(page)
         assert agent._verify_application_form_loaded() is True
+
+    def test_ignores_visible_fields_outside_active_dialog(self):
+        """Search/filter inputs on the page do not make the modal ready."""
+        page_input = FakeElement(
+            tag="input",
+            attrs={"type": "text", "aria-label": "Search jobs"},
+            visible=True,
+        )
+        dialog = FakeElement(
+            tag="div",
+            attrs={"role": "dialog"},
+            children={"div": [FakeElement(tag="div", text="Easy Apply")]},
+        )
+        page = FakePage(
+            elements={
+                "[role='dialog']": [dialog],
+                "dialog[open], div[role='dialog']": [dialog],
+                "input": [page_input],
+            },
+            url="https://www.linkedin.com/jobs/view/123/",
+        )
+        agent = self._make_agent(page)
+
+        assert agent._verify_application_form_loaded() is False
 
     def test_returns_false_on_transient_loading_no_fields_yet(self):
         """Transient state: dialog visible but fields not yet mounted -> False."""

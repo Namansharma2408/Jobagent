@@ -1,26 +1,9 @@
 {
   "remote_only": true,
   "keywords": [
-    "fastapi developer",
-    "django developer",
-    "python backend developer",
-    "react developer",
-    "full stack developer",
-    "devops engineer",
-    "cloud engineer",
-    "software engineer python",
-    "backend engineer python",
-    "python software engineer",
-    "full stack engineer react",
-    "frontend engineer react",
-    "typescript developer",
-    "node js developer",
-    "cloud platform engineer",
-    "platform engineer aws",
-    "site reliability engineer",
-    "machine learning engineer python",
-    "data engineer python",
-    "software development engineer"
+    "software development engineer",
+    "backend developer",
+    "frontend developer"
   ],
   "location": "India",
   "job_types": [
@@ -56,5 +39,12 @@
   "form_max_passes": 5,
   "job_open_timeout_ms": 30000,
   "dialog_open_timeout_ms": 5000,
-  "inter_job_delay_s": [2.0, 5.0]
+  "inter_job_delay_s": [
+    2.0,
+    5.0
+  ],
+  "skip_processed_jobs": true,
+  "only_unseen_jobs": true
 }
+
+

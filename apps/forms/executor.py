@@ -47,6 +47,26 @@ def _should_log_performance() -> bool:
     return os.getenv("PERFORMANCE_DEBUG", "0") not in {"0", "false", "no", "off", ""}
 
 
+def _pause(scope, page, ms: int) -> None:
+    """Bounded settle wait that works for Page and Frame scopes.
+
+    ``Frame`` has no ``wait_for_timeout``; prefer the owning page, then
+    the scope itself, then a plain sleep. Never raises.
+    """
+    for candidate in (page, scope):
+        try:
+            if candidate is not None and hasattr(candidate, "wait_for_timeout"):
+                candidate.wait_for_timeout(ms)
+                return
+        except Exception:
+            continue
+    try:
+        import time as _time
+        _time.sleep(ms / 1000.0)
+    except Exception:
+        pass
+
+
 class FormExecutor:
     """
     Apply a resolved answer to the LIVE DOM.
@@ -62,21 +82,28 @@ class FormExecutor:
 
     def _locator(
         self,
-        page: Page,
+        scope,
         field: FormField,
     ) -> Locator | None:
+        """Resolve a field locator against a Page *or* Frame scope.
+
+        Frame-anchored fields (Phase 1: iframe-hosted ATS forms) must be
+        located inside their frame — main-page locators go stale across
+        the frame boundary. Both Page and Frame expose
+        ``locator()``/``get_by_label()``.
+        """
 
         if not field.locator:
             return None
 
         try:
             if field.locator.strategy == "css":
-                locator = page.locator(
+                locator = scope.locator(
                     field.locator.value
                 )
 
             elif field.locator.strategy == "label":
-                locator = page.get_by_label(
+                locator = scope.get_by_label(
                     field.locator.value,
                     exact=False,
                 )
@@ -108,7 +135,10 @@ class FormExecutor:
         answer: str,
         timing_ctx: TimingContext | None = None,
         pre_resolved_locator: Locator | None = None,
+        scope=None,
     ) -> tuple[bool, str]:
+        """Fill one field. ``scope`` (Frame) selects the DOM scope used
+        for locators; waits still prefer ``page``. Defaults to ``page``."""
 
         ctx = timing_ctx or create_timing_context()
 
@@ -123,12 +153,13 @@ class FormExecutor:
             # LOCATOR
             # ------------------------------------------------------------
 
+            work = scope if scope is not None else page
             if pre_resolved_locator is not None:
                 locator = pre_resolved_locator
                 ctx.count("executor.locator_reused")
             else:
                 locator = self._locator(
-                    page,
+                    work,
                     field,
                 )
                 ctx.count("executor.locator_resolved")
@@ -489,7 +520,7 @@ class FormExecutor:
                 if field.kind == FieldKind.RADIO:
 
                     ok, reason = self._radio(
-                        page,
+                        work,
                         field,
                         answer,
                         timing_ctx=ctx,
@@ -529,7 +560,7 @@ class FormExecutor:
                 if field.kind == FieldKind.COMBOBOX:
 
                     ok, reason = self._combobox(
-                        page,
+                        work,
                         locator,
                         answer,
                         timing_ctx=ctx,
@@ -611,13 +642,13 @@ class FormExecutor:
                                 _stable_reads = 0
                             _last = actual
                             try:
-                                page.wait_for_timeout(100)
+                                _pause(work, page, 100)
                             except Exception:
                                 break
                         else:
                             _last = actual
                             try:
-                                page.wait_for_timeout(100)
+                                _pause(work, page, 100)
                             except Exception:
                                 break
                     else:
@@ -697,6 +728,7 @@ class FormExecutor:
             options = locator.locator("option")
             chosen_value: str | None = None
             chosen_label: str | None = None
+            chosen_has_value = False
 
             # ------------------------------------------------------------
             # Match the actual DOM options.
@@ -707,7 +739,8 @@ class FormExecutor:
 
                 try:
                     label = _norm(option.inner_text())
-                    value = _norm(option.get_attribute("value") or "")
+                    raw_value = option.get_attribute("value")
+                    value = _norm(raw_value or "")
 
                 except Exception:
                     continue
@@ -717,13 +750,15 @@ class FormExecutor:
 
                 # Exact value.
                 if target == value:
-                    chosen_value = option.get_attribute("value") or ""
+                    chosen_value = raw_value or ""
+                    chosen_has_value = raw_value is not None
                     chosen_label = option.inner_text().strip()
                     break
 
                 # Exact label.
                 if target == label:
-                    chosen_value = option.get_attribute("value") or ""
+                    chosen_value = raw_value or ""
+                    chosen_has_value = raw_value is not None
                     chosen_label = option.inner_text().strip()
                     break
 
@@ -763,6 +798,11 @@ class FormExecutor:
                         or _boundary_prefix(value, target)
                     ):
                         chosen_value = value_raw
+                        try:
+                            chosen_has_value = (
+                                option.get_attribute("value") is not None)
+                        except Exception:
+                            chosen_has_value = False
                         chosen_label = label_raw
                         break
 
@@ -770,15 +810,23 @@ class FormExecutor:
                 return (False, "select option not found")
 
             # ------------------------------------------------------------
-            # Select by actual DOM value.
+            # Select by actual DOM value — or by label when the option
+            # carries no value attribute (an empty value would select
+            # the wrong, e.g. placeholder, option).
             # ------------------------------------------------------------
 
             try:
-                locator.select_option(value=chosen_value, timeout=4000)
+                if chosen_has_value:
+                    locator.select_option(value=chosen_value, timeout=4000)
+                else:
+                    locator.select_option(label=chosen_label, timeout=4000)
 
             except Exception as first_error:
                 try:
-                    locator.select_option(label=chosen_label, timeout=4000)
+                    if chosen_has_value:
+                        locator.select_option(label=chosen_label, timeout=4000)
+                    else:
+                        locator.select_option(value=chosen_value, timeout=4000)
 
                 except Exception as second_error:
                     return (
@@ -1007,22 +1055,48 @@ class FormExecutor:
     ) -> tuple[bool, str]:
 
         ctx = timing_ctx or create_timing_context()
-        
-        with ctx.stage("executor.file") as stage:
-            path = Path(
-                str(answer or "")
-            ).expanduser()
 
-            if not path.is_file():
+        with ctx.stage("executor.file") as stage:
+            from apps.forms.upload_status import (
+                FILE_SELECTED,
+                UPLOAD_CONFIRMED,
+                UPLOAD_CONTROL_UNSUPPORTED,
+                UPLOAD_PENDING,
+                UPLOAD_REJECTED,
+                UPLOAD_UNVERIFIED,
+                check_document,
+                classify_upload,
+                collect_upload_evidence,
+            )
+
+            # Control-type guard: custom drop-zones without a real
+            # <input type=file> are unsupported (no blind retries).
+            try:
+                tag = (locator.evaluate("el => el.tagName") or "").lower()
+                type_attr = (locator.get_attribute("type") or "").lower()
+            except Exception:
+                tag, type_attr = "", ""
+            if tag != "input" or type_attr != "file":
                 return (
                     False,
-                    "file does not exist",
+                    f"CODE=EXECUTOR_UPLOAD_UNSUPPORTED {UPLOAD_CONTROL_UNSUPPORTED}: "
+                    "not an input[type=file]",
                 )
 
             try:
-                locator.set_input_files(
-                    str(path)
-                )
+                accept = locator.get_attribute("accept")
+            except Exception:
+                accept = None
+
+            ok, reason = check_document(answer, accept=accept)
+            if not ok:
+                return (False, reason)
+
+            path = Path(str(answer or "")).expanduser()
+            expected_name = path.name
+
+            try:
+                locator.set_input_files(str(path))
 
                 files = locator.evaluate(
                     """
@@ -1034,12 +1108,73 @@ class FormExecutor:
                 if not files:
                     return (
                         False,
+                        f"CODE=EXECUTOR_UPLOAD_FAILED {UPLOAD_UNVERIFIED}: "
                         "file upload verification failed",
                     )
 
+                # Async-upload settle: poll for Lever-style confirmation
+                # (.resume-upload-success / -filename / -failure) instead
+                # of claiming success from el.files alone.
+                import time as _time
+
+                evidence: dict = {}
+                status = FILE_SELECTED
+                deadline = _time.monotonic() + 3.0
+                while True:
+                    evidence = collect_upload_evidence(locator)
+                    status = classify_upload(evidence, expected_name)
+                    if status in (UPLOAD_CONFIRMED, UPLOAD_REJECTED):
+                        break
+                    if _time.monotonic() >= deadline:
+                        break
+                    try:
+                        _pause(locator, None, 250)
+                    except Exception:
+                        _time.sleep(0.25)
+                    # Re-read in case the page replaced the node.
+                    try:
+                        files = locator.evaluate(
+                            "el => Array.from(el.files || []).map(f => f.name)"
+                        )
+                        if not files:
+                            status = UPLOAD_UNVERIFIED
+                            break
+                    except Exception:
+                        break
+
+                try:
+                    stage.record_field("upload", status=status)
+                except Exception:
+                    pass
+                try:
+                    ctx.count(f"executor.upload.{status.lower()}", 1)
+                except Exception:
+                    pass
+
+                if status == UPLOAD_REJECTED:
+                    detail = str((evidence or {}).get("failure_text") or "")[:160]
+                    return (
+                        False,
+                        f"CODE=EXECUTOR_UPLOAD_REJECTED {status}: "
+                        f"{detail or 'server/UI rejected upload'}",
+                    )
+                if status == UPLOAD_CONFIRMED:
+                    return (
+                        True,
+                        f"{status}: uploaded: {len(files)} file(s)",
+                    )
+                if status == UPLOAD_PENDING:
+                    return (
+                        True,
+                        f"{status}: upload in progress: {expected_name}",
+                    )
+                # FILE_SELECTED on bare fixtures (no Lever confirmation
+                # DOM): el.files is set, no failure shown. Report as
+                # selected, not server-confirmed.
                 return (
                     True,
-                    f"uploaded: {len(files)} file(s)",
+                    f"{status}: {len(files)} file(s) selected "
+                    f"({expected_name}); UI confirmation not observed",
                 )
 
             except Exception as exc:
@@ -1147,7 +1282,7 @@ class FormExecutor:
 
             try:
                 locator.click(timeout=4000)
-                page.wait_for_timeout(150)
+                _pause(page, None, 150)
 
                 if _click_exact(_scoped_options()) and _verify_selected():
                     return (True, "combobox option selected")
@@ -1157,7 +1292,7 @@ class FormExecutor:
                     locator.fill(answer, timeout=3000)
                 except Exception:
                     pass
-                page.wait_for_timeout(200)
+                _pause(page, None, 200)
 
                 if _click_exact(_scoped_options()) and _verify_selected():
                     return (True, "combobox searched and selected")

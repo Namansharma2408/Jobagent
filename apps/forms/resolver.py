@@ -309,8 +309,6 @@ ALIASES: dict[str, tuple[str, ...]] = {
         "developer portfolio",
         "professional portfolio",
         "online portfolio",
-        "website",
-        "website url",
         "personal url",
     ),
 
@@ -359,6 +357,17 @@ ALIASES: dict[str, tuple[str, ...]] = {
         "how many years of experience",
         "how many years experience",
         "experience duration",
+        # Domain-qualified phrasings. "How many years of Software
+        # Development experience do you currently have?" does not
+        # contain the bare phrase "years of experience", so it used to
+        # miss every alias and always cost an LLM round-trip.
+        "software development experience",
+        "software development",
+        "development experience",
+        "industry experience you have",
+        "professional experience you have",
+        "work experience you have",
+        "total professional experience",
     ),
 
     # ============================================================
@@ -479,11 +488,6 @@ ALIASES: dict[str, tuple[str, ...]] = {
         "are you on notice",
         "is your notice period active",
         "notice period currently active",
-        "what is your np",
-        "what is your np?",
-        "your np",
-        "np",
-        "notice period",
     ),
     "availability": (
         "available to start",
@@ -871,6 +875,8 @@ ALIASES: dict[str, tuple[str, ...]] = {
     "referral_source": (
         "how did you hear about us",
         "how did you hear about this role",
+        "how did you hear about this job",
+        "how did you hear about this position",
         "source",
         "referral source",
         "where did you hear about us",
@@ -1001,10 +1007,76 @@ def _matches(
     return _alias_pattern(alias).search(text) is not None
 
 
+# Phase 5: EEO concepts eligible for decline-to-answer, and the
+# option-label pattern that counts as a decline choice. Optional
+# fields only; demographic answers are never inferred.
+_EEO_CONCEPTS = (
+    "gender",
+    "sex",
+    "race",
+    "ethnicity",
+    "ethnic",
+    "veteran",
+    "disability",
+    "disabled",
+    "sexual orientation",
+    "religion",
+    "pronoun",
+)
+
+_DECLINE_OPTION_RE = re.compile(
+    r"decline|prefer\s+not|do\s+not\s+wish|do\s+not\s+want\s+to\s+answer"
+    r"|choose\s+not|i\s+decline",
+    re.IGNORECASE,
+)
+
+
+def _db_fact_value(key: str) -> str | None:
+    """Canonical DB-first lookup. Returns None when unavailable/unresolved.
+
+    Never raises: resolver must fail open to the next source during
+    migrations, tests without DB, or legacy call sites.
+    """
+    try:
+        from apps.profile.aliases import canonicalize as _canon
+        from apps.profile.services import get_fact as _get_fact
+    except Exception:
+        return None
+    try:
+        fact = _get_fact("default", _canon(key))
+        if fact is None or fact.status != "active":
+            return None
+        val = fact.python_value()
+        if val is None or isinstance(val, (dict, list, tuple)):
+            return None
+        text = str(val).strip()
+        return text or None
+    except Exception:
+        return None
+
+
 def _profile_value(
     key: str,
     profile: dict[str, Any],
 ) -> str | None:
+    # Database-first single source of truth. Canonical DB wins over the
+    # legacy profile dict. When the DB layer is reachable, a missing fact
+    # stays unresolved (no stale-file fallback). Set
+    # JOBAGENT_PROFILE_LEGACY_FALLBACK=1 only for rollback diagnosis.
+    import os as _os
+
+    _db_reachable = True
+    try:
+        from apps.profile.models import ApplicantFact as _AF
+
+        _AF.objects.exists()
+    except Exception:
+        _db_reachable = False
+    db_val = _db_fact_value(key)
+    if db_val is not None:
+        return db_val
+    if _db_reachable and _os.environ.get("JOBAGENT_PROFILE_LEGACY_FALLBACK") != "1":
+        return None
     if not isinstance(profile, dict):
         return None
 
@@ -1232,6 +1304,15 @@ def _deterministic_inner(
     ):
         return None
 
+    # Identity guard: this profile has no middle name (full name is
+    # first + last only). Any question about a middle name/initial must
+    # stay unresolved — never the full name, never an LLM invention.
+    # Must run BEFORE first/last/full alias matching: "middle name"
+    # contains the word "name" and would otherwise hit the FULL NAME
+    # branch below and return "Naman Sharma" for a middle-name field.
+    if re.search(r"\bmiddle\b", text):
+        return None
+
     first = _profile_value(
         "first_name",
         profile,
@@ -1348,7 +1429,20 @@ def _deterministic_inner(
     # LAST NAME
     # ================================================================
 
-    if any(
+    # Guard: "Name (first and surname)" style questions contain the
+    # alias word but ask for the full name, not the surname alone.
+    wants_full = any(
+        marker in text
+        for marker in (
+            "first and surname",
+            "first & surname",
+            "first / surname",
+            "full name",
+            "complete name",
+        )
+    )
+
+    if not wants_full and any(
         _matches(
             text,
             alias,
@@ -1497,7 +1591,7 @@ def _deterministic_inner(
             in degree_normalized
         ):
             return "me"
-        
+
     # ================================================================
     # LINKEDIN
     # ================================================================
@@ -1590,6 +1684,54 @@ def _deterministic_inner(
             )
 
     # ================================================================
+    # NOTICE PERIOD / AVAILABILITY
+    #
+    # ALIASES already defines notice_period_days, serving_notice_period,
+    # notice_period and availability_date, but nothing read them, so
+    # these high-frequency questions ("how soon can you join", "are you
+    # serving notice") always fell through to the LLM. They are all
+    # determinable from the stored profile.
+    # ================================================================
+
+    _notice_days = _profile_value("notice_period_days", profile)
+
+    if any(
+        _matches(text, alias)
+        for alias in ALIASES.get("serving_notice_period", ())
+    ):
+        # Yes/no question: a bare "0" is not a valid answer and used to
+        # be rejected downstream, costing a full LLM round-trip.
+        _serving = _profile_value("serving_notice_period", profile)
+        if _serving:
+            return str(_serving)
+        try:
+            return "Yes" if int(float(_notice_days or 0)) > 0 else "No"
+        except (TypeError, ValueError):
+            pass
+
+    if any(
+        _matches(text, alias)
+        for alias in (
+            ALIASES.get("notice_period_days", ())
+            + ALIASES.get("notice_period", ())
+        )
+    ):
+        if _notice_days is not None:
+            # Joining-time / "how soon can you join (in days)" questions
+            # want the number, not the yes/no answer.
+            return str(_notice_days)
+
+    if any(
+        _matches(text, alias)
+        for alias in ALIASES.get("availability_date", ())
+    ):
+        _avail = profile.get("availability", {})
+        if isinstance(_avail, dict):
+            _start = _avail.get("earliest_start")
+            if _start:
+                return str(_start)
+
+    # ================================================================
     # SKILL-SPECIFIC EXPERIENCE YEARS
     # ================================================================
     # Matches questions like:
@@ -1604,7 +1746,9 @@ def _deterministic_inner(
     skill_exp = profile.get("skill_experience_years", {})
     if isinstance(skill_exp, dict) and skill_exp:
         # Check if question asks about years of experience with a specific skill
-        import re
+        # (uses the module-level `re`; no local import here — a local
+        # `import re` would shadow the module binding for the whole
+        # function and break the middle-name guard above.)
         # Pattern: "years.*experience.*with <skill>" or "experience.*with <skill>" or "<skill>.*experience"
         quantity_shaped = any(
             term in text
@@ -1629,6 +1773,27 @@ def _deterministic_inner(
             if any(term in text for term in ("year", "experience", "exp")):
                 print(f"[resolver] skill experience match: {skill} -> {years} years")
                 return str(years)
+
+    # ================================================================
+    # TOTAL YEARS OF EXPERIENCE
+    #
+    # Placed AFTER the skill-specific block on purpose: "How many years
+    # of experience do you have with Python?" must use the per-skill
+    # value (Python -> 2), not the generic total.
+    #
+    # The experience_years alias group was defined but never read, so
+    # "How many years of Software Development experience do you
+    # currently have?" — near-universal on LinkedIn Easy Apply — always
+    # hit the LLM fallback.
+    # ================================================================
+
+    if any(
+        _matches(text, alias)
+        for alias in ALIASES.get("experience_years", ())
+    ):
+        _years = _profile_value("experience_years", profile)
+        if _years is not None:
+            return str(_years)
 
     # ================================================================
     # WORK AUTHORIZATION (explicit yes/no from configured booleans)
@@ -1703,6 +1868,82 @@ def _deterministic_inner(
             mapped = _yes_no(sponsorship)
 
             return mapped if mapped is not None else sponsorship
+
+    # ================================================================
+    # EEO / DEMOGRAPHIC DECLINE-TO-ANSWER (Phase 5)
+    #
+    # Optional demographic fields follow the applicant's configured
+    # preference: when ``application_preferences.
+    # decline_demographic_questions`` is true and the control offers a
+    # decline-style option, answer with that option's label. Never
+    # infer demographic answers; when the preference is off (or no
+    # decline option exists) leave the field unanswered. Required
+    # demographic fields without a valid answer stay unresolved and
+    # block readiness downstream.
+    # ================================================================
+
+    if not field.required:
+        try:
+            _prefs = profile.get("application_preferences", {})
+            _decline = bool(
+                _prefs.get("decline_demographic_questions", False))
+        except Exception:
+            _decline = False
+        if _decline and any(
+            concept in text
+            for concept in _EEO_CONCEPTS
+        ):
+            for _opt in (field.options or []):
+                _label = str(
+                    getattr(_opt, "label", "") or "") or str(
+                    getattr(_opt, "value", "") or "")
+                if _label and _DECLINE_OPTION_RE.search(_label):
+                    return _label
+
+    # ================================================================
+    # CONSENT / ATTESTATION POLICIES (Phase 5)
+    #
+    # Legal declarations are answered ONLY from explicit per-question
+    # entries in ``profile["consent_policies"]`` keyed by the field's
+    # canonical question. Anything without an approved policy stays
+    # unresolved (never guessed, never LLM-filled).
+    # ================================================================
+
+    try:
+        _policies = profile.get("consent_policies", {})
+    except Exception:
+        _policies = None
+    if isinstance(_policies, dict) and _policies:
+        _policy_answer = _policies.get(field.canonical or "")
+        if isinstance(_policy_answer, str) and _policy_answer.strip():
+            return _policy_answer.strip()
+        if isinstance(_policy_answer, bool):
+            return "yes" if _policy_answer else "no"
+
+    # ================================================================
+    # REFERRAL SOURCE FALLBACK (Phase 5)
+    #
+    # "How did you hear about this job?" maps to the applicant's
+    # stated source preference (application_preferences.job_source).
+    # The answer still passes option validation downstream — if the
+    # form does not offer that source, it is rejected to unresolved
+    # rather than forced. Never invents a per-application claim.
+    # ================================================================
+
+    if any(
+        _matches(text, alias)
+        for alias in ALIASES.get("referral_source", ())
+    ):
+        _explicit_source = _profile_value("referral_source", profile)
+        if _explicit_source:
+            return _explicit_source
+        try:
+            _prefs2 = profile.get("application_preferences", {})
+            _job_source = (_prefs2.get("job_source", "") or "").strip()
+        except Exception:
+            _job_source = ""
+        if _job_source:
+            return _job_source
 
     # ================================================================
     # GENERIC PROFILE ALIASES
@@ -2168,5 +2409,4 @@ class FormResolver:
             confidence=0.0,
             reason=reason,
         )
-        
-        
+

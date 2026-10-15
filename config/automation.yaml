@@ -1,0 +1,74 @@
+automation:
+  maxConcurrentApplications: 1
+
+application_queue:
+  min_start_interval_ms: 5000
+
+pacing:
+  filters:
+    min_ms: 2000
+    max_ms: 5000
+  jobDetails:
+    min_ms: 3000
+    max_ms: 8000
+  applicationStart:
+    min_ms: 15000
+    max_ms: 30000
+  formTransition:
+    min_ms: 1000
+    max_ms: 3000
+  uploadCompletion:
+    min_ms: 1000
+    max_ms: 2000
+  postSubmit:
+    min_ms: 2000
+    max_ms: 5000
+
+retry:
+  maxAttempts: 3
+  baseBackoffMs: 30000
+  maxBackoffMs: 1800000
+  jitterMs: 5000
+
+circuitBreaker:
+  failureThreshold: 3
+  cooldownMs: 300000
+  halfOpenRequests: 1
+
+providers:
+  linkedin:
+    requestsPerMinute: 4
+    burst: 1
+    maxConcurrentSubmissions: 1
+    autonomousSubmissionAllowed: false
+    pacingMultiplier: 2.0
+  greenhouse:
+    requestsPerMinute: 10
+    burst: 3
+    maxConcurrentSubmissions: 1
+    autonomousSubmissionAllowed: true
+  lever:
+    requestsPerMinute: 10
+    burst: 3
+    maxConcurrentSubmissions: 1
+    autonomousSubmissionAllowed: true
+  ashby:
+    requestsPerMinute: 10
+    burst: 3
+    maxConcurrentSubmissions: 1
+    autonomousSubmissionAllowed: true
+  workday:
+    requestsPerMinute: 6
+    burst: 2
+    maxConcurrentSubmissions: 1
+    autonomousSubmissionAllowed: true
+  google_forms:
+    requestsPerMinute: 8
+    burst: 2
+    maxConcurrentSubmissions: 1
+    autonomousSubmissionAllowed: true
+  wellfound:
+    requestsPerMinute: 6
+    burst: 2
+    maxConcurrentSubmissions: 1
+    autonomousSubmissionAllowed: false

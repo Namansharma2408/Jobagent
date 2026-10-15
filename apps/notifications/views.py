@@ -9,9 +9,9 @@ from .webhook import telegram_webhook
 
 
 urlpatterns = [
-    # Telegram inbound webhook
+    # Telegram inbound webhook (full path /api/webhooks/telegram/).
     path(
-        "webhooks/telegram/",
+        "telegram/",
         telegram_webhook,
         name="telegram-webhook",
     ),

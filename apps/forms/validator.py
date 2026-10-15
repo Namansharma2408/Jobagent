@@ -161,6 +161,24 @@ class FormValidator:
 
             if not path.is_file():
                 return False, f"resolved file path does not exist: {path}"
+            import os as _os
+
+            try:
+                if not _os.access(str(path), _os.R_OK):
+                    return False, f"resolved file not readable: {path}"
+            except Exception:
+                return False, f"resolved file not readable: {path}"
+            ext = path.suffix.lower().lstrip(".")
+            if ext not in {"pdf", "doc", "docx", "txt", "rtf"}:
+                return False, f"unsupported document extension: .{ext or '(none)'}"
+            try:
+                size = path.stat().st_size
+            except OSError:
+                return False, f"resolved file size unreadable: {path}"
+            if size == 0:
+                return False, f"resolved file is empty: {path}"
+            if size > 10 * 1024 * 1024:
+                return False, f"resolved file exceeds size limit: {size}"
 
             return True, "valid file path"
 
@@ -300,6 +318,55 @@ class FormValidator:
         )
 
         return valid
+
+    def readiness_report(
+        self,
+        fields: list[FormField],
+        filled_ids: set[str] | None = None,
+        errors: list[dict] | None = None,
+    ) -> dict:
+        """Submission-readiness evidence (Phase 7/9).
+
+        A form is NOT validated merely because no visible error was
+        found: readiness requires every required field satisfied
+        (answered + value-verified where the scanner can observe it),
+        zero blocking errors, and zero unsupported required controls.
+        Optional unresolved fields are reported but never block.
+        """
+        filled = filled_ids or set()
+        required = [f for f in fields if f.required]
+        required_unresolved, breakdown = self.unresolved(fields)
+        unsupported_required = [
+            f.question for f in required
+            if (f.metadata or {}).get("unsupported")
+        ]
+        verified = sum(
+            1 for f in required
+            if (f.metadata or {}).get("verified_filled"))
+        answered = sum(
+            1 for f in required
+            if f.field_id in filled
+            or str(f.value or "").strip()
+            or f.checked)
+        blocking_errors = [e for e in (errors or []) if e]
+        ready = (
+            not required_unresolved
+            and not unsupported_required
+            and not blocking_errors
+        )
+        return {
+            "required_detected": len(required),
+            "required_answered": answered,
+            "required_verified": verified,
+            "required_unresolved": [f.question for f in required_unresolved],
+            "optional_unresolved": int(
+                breakdown.get(self.OPTIONAL_UNRESOLVED, 0)),
+            "values_verified": verified,
+            "validation_errors": blocking_errors,
+            "unsupported_required": unsupported_required,
+            "breakdown": dict(breakdown),
+            "ready": bool(ready),
+        }
 
     def unresolved(
         self,

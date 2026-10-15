@@ -1445,6 +1445,7 @@ class NaukriBoard(JobBoard):
                             title=job.title,
                             location=job.location,
                             source="naukri",
+                            enabled=self.ctx.search_config.get("remote_only"),
                         )
 
                     except Exception as rejection:

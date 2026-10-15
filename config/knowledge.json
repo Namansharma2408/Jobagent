@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated_at": "2026-09-25T20:22:14Z",
+  "updated_at": "2026-10-13T04:54:40Z",
   "answers": {
     "full_name": {
       "canonical": "full_name",
@@ -22,26 +22,14 @@
     },
     "first_name": {
       "canonical": "first_name",
-      "question": "What is your first name? | Related wording: first name; first-name; given name; given-name; firstname; first; forename; fore name; personal name; candidate first name",
+      "question": "First name",
       "answer": "Naman",
-      "source": "profile",
+      "source": "user",
       "confidence": 1.0,
-      "semantic_key": "first_name",
+      "updated_at": "2026-09-26T19:45:54Z",
+      "metadata": {},
       "answer_status": "answered",
-      "semantic_terms": [
-        "first_name",
-        "first name",
-        "What is your first name?",
-        "first-name",
-        "given name",
-        "given-name",
-        "firstname",
-        "first",
-        "forename",
-        "fore name",
-        "personal name",
-        "candidate first name"
-      ]
+      "semantic_key": "first_name"
     },
     "last_name": {
       "canonical": "last_name",
@@ -105,98 +93,93 @@
     },
     "start_date": {
       "canonical": "start_date",
-      "question": "When can you start?",
-      "answer": "2026-08-25",
-      "source": "profile",
+      "question": "start_date",
+      "answer": "Immediately",
+      "source": "user",
       "confidence": 1.0,
-      "semantic_key": "start_date",
+      "updated_at": "2026-09-26T19:45:54Z",
+      "metadata": {
+        "kind": "date",
+        "options": []
+      },
       "answer_status": "answered",
-      "semantic_terms": [
-        "start_date",
-        "start date",
-        "When can you start?",
-        "earliest start date",
-        "available from",
-        "joining date",
-        "when can you start"
-      ]
+      "semantic_key": "start_date"
     },
     "email": {
       "canonical": "email",
-      "question": "What is your email address? | Related wording: email; e-mail; email address; e-mail address; email id; e-mail id; mail id; mail address; electronic mail; contact email",
+      "question": "Email",
       "answer": "namansharma.techwork@gmail.com",
-      "source": "profile",
+      "source": "user",
       "confidence": 1.0,
-      "semantic_key": "email",
+      "updated_at": "2026-09-26T19:45:54Z",
+      "metadata": {},
       "answer_status": "answered",
-      "semantic_terms": [
-        "email",
-        "What is your email address?",
-        "e-mail",
-        "email address",
-        "e-mail address",
-        "email id",
-        "e-mail id",
-        "mail id",
-        "mail address",
-        "electronic mail",
-        "contact email"
-      ],
-      "category": "references",
-      "aliases": [
-        "What is your work preference?",
-        "What is your top location preference?"
-      ],
-      "keywords": [
-        "preference",
-        "top",
-        "location",
-        "provide",
-        "three",
-        "references",
-        "who",
-        "may",
-        "contact",
-        "least",
-        "one",
-        "which",
-        "either",
-        "current",
-        "former",
-        "supervisor",
-        "name",
-        "email",
-        "address",
-        "phone"
-      ],
-      "question_metadata": {
-        "frequency": 6,
-        "required_count": 6,
-        "optional_count": 0
-      }
+      "semantic_key": "email"
     },
     "phone_country_code": {
       "canonical": "phone_country_code",
-      "question": "What is your phone country code? | Related wording: phone country code; country code; phone country; mobile country code; mobile phone country code; telephone country code; telephone code; country calling code; calling code; international dialing code",
-      "answer": "+91",
-      "source": "profile",
+      "question": "Phone country code",
+      "answer": "India (+91)",
+      "source": "user",
       "confidence": 1.0,
-      "semantic_key": "phone_country_code",
+      "updated_at": "2026-09-26T19:45:54Z",
+      "metadata": {
+        "kind": "select",
+        "options": [
+          "Andorra (+376)",
+          "United Arab Emirates (+971)",
+          "Afghanistan (+93)",
+          "Antigua & Barbuda (+1)",
+          "Anguilla (+1)",
+          "Albania (+355)",
+          "Armenia (+374)",
+          "Angola (+244)",
+          "Antarctica (+0)",
+          "Argentina (+54)",
+          "American Samoa (+1)",
+          "Austria (+43)",
+          "Australia (+61)",
+          "Aruba (+297)",
+          "Åland Islands (+358)",
+          "Azerbaijan (+994)",
+          "Bosnia & Herzegovina (+387)",
+          "Barbados (+1)",
+          "Bangladesh (+880)",
+          "Belgium (+32)",
+          "Burkina Faso (+226)",
+          "Bulgaria (+359)",
+          "Bahrain (+973)",
+          "Burundi (+257)",
+          "Benin (+229)",
+          "St. Barthélemy (+590)",
+          "Bermuda (+1)",
+          "Brunei (+673)",
+          "Bolivia (+591)",
+          "Caribbean Netherlands (+599)",
+          "Brazil (+55)",
+          "Bahamas (+1)",
+          "Bhutan (+975)",
+          "Bouvet Island (+0)",
+          "Botswana (+267)",
+          "Belarus (+375)",
+          "Belize (+501)",
+          "Canada (+1)",
+          "Cocos (Keeling) Islands (+61)",
+          "Congo - Kinshasa (+243)",
+          "Central African Republic (+236)",
+          "Congo - Brazzaville (+242)",
+          "Switzerland (+41)",
+          "Côte d’Ivoire (+225)",
+          "Cook Islands (+682)",
+          "Chile (+56)",
+          "Cameroon (+237)",
+          "China (+86)",
+          "Colombia (+57)",
+          "Costa Rica (+506)"
+        ]
+      },
       "answer_status": "answered",
-      "semantic_terms": [
-        "phone_country_code",
-        "phone country code",
-        "What is your phone country code?",
-        "country code",
-        "phone country",
-        "mobile country code",
-        "mobile phone country code",
-        "telephone country code",
-        "telephone code",
-        "country calling code",
-        "calling code",
-        "international dialing code"
-      ]
+      "semantic_key": "phone_country_code"
     },
     "phone": {
       "canonical": "phone",
@@ -9473,24 +9456,21 @@
     },
     "work_mode": {
       "canonical": "work_mode",
-      "question": "Preferred work mode | Related wording: work mode; preferred work mode; work arrangement preference; remote hybrid onsite preference",
-      "answer": "Remote",
-      "source": "profile",
+      "question": "work mode",
+      "answer": "Fully remote",
+      "source": "user",
       "confidence": 1.0,
-      "semantic_key": "work_mode",
+      "updated_at": "2026-09-26T19:45:54Z",
+      "metadata": {
+        "kind": "radio",
+        "options": [
+          "Fully remote",
+          "Hybrid",
+          "On-site"
+        ]
+      },
       "answer_status": "answered",
-      "semantic_terms": [
-        "work_mode",
-        "work mode",
-        "Preferred work mode",
-        "preferred work mode",
-        "what is your preferred work mode",
-        "work arrangement",
-        "work arrangement preference",
-        "remote hybrid onsite",
-        "remote or onsite",
-        "do you prefer remote work"
-      ]
+      "semantic_key": "work_mode"
     },
     "primary_language": {
       "canonical": "primary_language",
@@ -9889,6 +9869,318 @@
       "metadata": {},
       "answer_status": "answered",
       "semantic_key": "how_do_you_pronounce_your_name_e_g_an_na_or_ah_na"
+    },
+    "what_is_your_level_of_proficiency_in_english": {
+      "canonical": "what_is_your_level_of_proficiency_in_english",
+      "question": "What is your level of proficiency in English?",
+      "answer": "Professional",
+      "source": "user",
+      "confidence": 1.0,
+      "updated_at": "2026-09-26T19:45:54Z",
+      "metadata": {},
+      "answer_status": "answered",
+      "semantic_key": "what_is_your_level_of_proficiency_in_english"
+    },
+    "email_address": {
+      "canonical": "email_address",
+      "question": "Email address",
+      "answer": "namansharma.techwork@gmail.com",
+      "source": "user",
+      "confidence": 1.0,
+      "updated_at": "2026-09-26T19:45:54Z",
+      "metadata": {},
+      "answer_status": "answered",
+      "semantic_key": "email_address"
+    },
+    "how_many_years_of_work_experience_do_you_have_in_design_and_maintain_scalable_etl_elt_pipelines_and_data_workflows": {
+      "canonical": "how_many_years_of_work_experience_do_you_have_in_design_and_maintain_scalable_etl_elt_pipelines_and_data_workflows",
+      "question": "How many years of work experience do you have in Design and maintain scalable ETL/ELT pipelines and data workflows",
+      "answer": "1",
+      "source": "user",
+      "confidence": 1.0,
+      "updated_at": "2026-09-26T19:45:54Z",
+      "metadata": {},
+      "answer_status": "answered",
+      "semantic_key": "how_many_years_of_work_experience_do_you_have_in_design_and_maintain_scalable_etl_elt_pipelines_and_data_workflows"
+    },
+    "how_many_years_of_work_experience_do_you_have_with_postgresql": {
+      "canonical": "how_many_years_of_work_experience_do_you_have_with_postgresql",
+      "question": "How many years of work experience do you have with PostgreSQL?",
+      "answer": "1",
+      "source": "user",
+      "confidence": 1.0,
+      "updated_at": "2026-09-26T19:45:54Z",
+      "metadata": {},
+      "answer_status": "answered",
+      "semantic_key": "how_many_years_of_work_experience_do_you_have_with_postgresql"
+    },
+    "how_many_years_of_work_experience_do_you_have_with_spring_framework": {
+      "canonical": "how_many_years_of_work_experience_do_you_have_with_spring_framework",
+      "question": "How many years of work experience do you have with Spring Framework?",
+      "answer": "0",
+      "source": "user",
+      "confidence": 1.0,
+      "updated_at": "2026-09-26T19:45:54Z",
+      "metadata": {},
+      "answer_status": "answered",
+      "semantic_key": "how_many_years_of_work_experience_do_you_have_with_spring_framework"
+    },
+    "which_of_the_following_have_you_worked_with_rest_apis_linux_sql_docker_kubernetes_kafka_cloud_microservices_networking_security_apis_integrations": {
+      "canonical": "which_of_the_following_have_you_worked_with_rest_apis_linux_sql_docker_kubernetes_kafka_cloud_microservices_networking_security_apis_integrations",
+      "question": "Which of the following have you worked with? REST APIs Linux SQL Docker Kubernetes Kafka Cloud Microservices Networking Security APIs/integrations",
+      "answer": "REST APIs, Linux, Docker, SQL, Cloud",
+      "source": "user",
+      "confidence": 1.0,
+      "updated_at": "2026-09-26T19:45:54Z",
+      "metadata": {
+        "kind": "text",
+        "options": []
+      },
+      "answer_status": "answered",
+      "semantic_key": "which_of_the_following_have_you_worked_with_rest_apis_linux_sql_docker_kubernetes_kafka_cloud_microservices_networking_security_apis_integrations"
+    },
+    "accept_terms": {
+      "canonical": "accept_terms",
+      "question": "Accept terms?",
+      "answer": "Yes",
+      "source": "user",
+      "confidence": 1.0,
+      "updated_at": "2026-09-26T19:45:54Z",
+      "metadata": {},
+      "answer_status": "answered",
+      "semantic_key": "accept_terms"
+    },
+    "choose_languages": {
+      "canonical": "choose_languages",
+      "question": "Choose languages?",
+      "answer": "Python",
+      "source": "user",
+      "confidence": 1.0,
+      "updated_at": "2026-09-26T19:45:54Z",
+      "metadata": {},
+      "answer_status": "answered",
+      "semantic_key": "choose_languages"
+    },
+    "how_many_years_of_work_experience_do_you_have_with_databases": {
+      "canonical": "how_many_years_of_work_experience_do_you_have_with_databases",
+      "question": "How many years of work experience do you have with Databases?",
+      "answer": "2",
+      "source": "user",
+      "confidence": 1.0,
+      "updated_at": "2026-09-26T19:45:54Z",
+      "metadata": {},
+      "answer_status": "answered",
+      "semantic_key": "how_many_years_of_work_experience_do_you_have_with_databases"
+    },
+    "how_many_years_of_work_experience_do_you_have_with_javascript": {
+      "canonical": "how_many_years_of_work_experience_do_you_have_with_javascript",
+      "question": "How many years of work experience do you have with JavaScript?",
+      "answer": "2",
+      "source": "user",
+      "confidence": 1.0,
+      "updated_at": "2026-09-26T19:45:54Z",
+      "metadata": {},
+      "answer_status": "answered",
+      "semantic_key": "how_many_years_of_work_experience_do_you_have_with_javascript"
+    },
+    "how_many_years_of_work_experience_do_you_have_with_python_programming_language": {
+      "canonical": "how_many_years_of_work_experience_do_you_have_with_python_programming_language",
+      "question": "How many years of work experience do you have with Python (Programming Language)?",
+      "answer": "2",
+      "source": "user",
+      "confidence": 1.0,
+      "updated_at": "2026-09-26T19:45:54Z",
+      "metadata": {},
+      "answer_status": "answered",
+      "semantic_key": "how_many_years_of_work_experience_do_you_have_with_python_programming_language"
+    },
+    "what_is_your_name": {
+      "canonical": "what_is_your_name",
+      "question": "What is your name?",
+      "answer": "Naman Sharma",
+      "source": "user",
+      "confidence": 1.0,
+      "updated_at": "2026-09-26T19:45:54Z",
+      "metadata": {},
+      "answer_status": "answered",
+      "semantic_key": "what_is_your_name"
+    },
+    "years_of_experience": {
+      "canonical": "years_of_experience",
+      "question": "Years of experience?",
+      "answer": "2",
+      "source": "user",
+      "confidence": 1.0,
+      "updated_at": "2026-09-26T19:45:54Z",
+      "metadata": {},
+      "answer_status": "answered",
+      "semantic_key": "years_of_experience"
+    },
+    "how_many_references_are_you_providing": {
+      "canonical": "how_many_references_are_you_providing",
+      "question": "How many references are you providing?",
+      "answer": "0",
+      "source": "user",
+      "confidence": 1.0,
+      "updated_at": "2026-09-26T19:45:54Z",
+      "metadata": {
+        "kind": "widget",
+        "options": []
+      },
+      "answer_status": "answered",
+      "semantic_key": "how_many_references_are_you_providing"
+    },
+    "preferred_location": {
+      "canonical": "preferred_location",
+      "question": "Preferred Location",
+      "answer": "Bangalore, Gurugram, Hyderabad",
+      "source": "user",
+      "confidence": 1.0,
+      "updated_at": "2026-09-26T19:45:54Z",
+      "metadata": {
+        "kind": "text",
+        "options": []
+      },
+      "answer_status": "answered",
+      "semantic_key": "preferred_location"
+    },
+    "how_many_years_of_hospitals_and_health_care_experience_do_you_currently_have": {
+      "canonical": "how_many_years_of_hospitals_and_health_care_experience_do_you_currently_have",
+      "question": "How many years of Hospitals and Health Care experience do you currently have?",
+      "answer": "0",
+      "source": "user",
+      "confidence": 1.0,
+      "updated_at": "2026-09-26T19:45:54Z",
+      "metadata": {
+        "kind": "text",
+        "options": []
+      },
+      "answer_status": "answered",
+      "semantic_key": "how_many_years_of_hospitals_and_health_care_experience_do_you_currently_have"
+    },
+    "please_provide_a_valid_and_up_to_date_linkedin_profile_url_that_clearly_reflects_your_professional_experience_technical_skills_and_employment_history_relevant_to_the_job_example_format_https_www_linkedin_com_in_yourprofile_applications_with": {
+      "canonical": "please_provide_a_valid_and_up_to_date_linkedin_profile_url_that_clearly_reflects_your_professional_experience_technical_skills_and_employment_history_relevant_to_the_job_example_format_https_www_linkedin_com_in_yourprofile_applications_with",
+      "question": "Please provide a valid and up-to-date LinkedIn profile URL that clearly reflects your professional experience, technical skills, and employment history relevant to the job. Example format: https://www.linkedin.com/in/yourprofile Applications with incomplete, inactive, or non-professional LinkedIn",
+      "answer": "https://www.linkedin.com/in/naman-sharma-3b40b83a7/",
+      "source": "user",
+      "confidence": 1.0,
+      "updated_at": "2026-09-26T19:45:54Z",
+      "metadata": {
+        "kind": "text",
+        "options": []
+      },
+      "answer_status": "answered",
+      "semantic_key": "please_provide_a_valid_and_up_to_date_linkedin_profile_url_that_clearly_reflects_your_professional_experience_technical_skills_and_employment_history_relevant_to_the_job_example_format_https_www_linkedin_com_in_yourprofile_applications_with"
+    },
+    "precisely_is_empowering_every_employee_with_ai_to_unlock_new_ways_of_working_learning_and_innovating_this_question_is_to_help_us_understand_the_extent_of_your_knowledge_and_use_with_ai_tools_in_your_current_job_please_select_one_of_the_belo": {
+      "canonical": "precisely_is_empowering_every_employee_with_ai_to_unlock_new_ways_of_working_learning_and_innovating_this_question_is_to_help_us_understand_the_extent_of_your_knowledge_and_use_with_ai_tools_in_your_current_job_please_select_one_of_the_belo",
+      "question": "Precisely is empowering every employee with AI to unlock new ways of working, learning, and innovating. This question is to help us understand the extent of your knowledge and use with AI tools in your current job. Please select one of the below that best describes you.",
+      "answer": "Moderately – I occasionally use AI tools to assist with tasks or increase efficiency",
+      "source": "user",
+      "confidence": 1.0,
+      "updated_at": "2026-09-26T19:45:54Z",
+      "metadata": {},
+      "answer_status": "answered",
+      "semantic_key": "precisely_is_empowering_every_employee_with_ai_to_unlock_new_ways_of_working_learning_and_innovating_this_question_is_to_help_us_understand_the_extent_of_your_knowledge_and_use_with_ai_tools_in_your_current_job_please_select_one_of_the_belo"
+    },
+    "have_you_completed_the_following_level_of_education_bachelor_s_degree": {
+      "canonical": "have_you_completed_the_following_level_of_education_bachelor_s_degree",
+      "question": "Have you completed the following level of education: Bachelor's Degree?",
+      "answer": "Yes",
+      "source": "user",
+      "confidence": 1.0,
+      "semantic_key": "have_you_completed_the_following_level_of_education_bachelor_s_degree",
+      "answer_status": "answered",
+      "category": "education",
+      "technology": null,
+      "keywords": [
+        "bachelor",
+        "degree",
+        "education",
+        "completed",
+        "level",
+        "qualification"
+      ],
+      "aliases": [
+        "Have you completed the following level of education: Bachelors Degree?",
+        "Have you completed the following level of education: Bachelor Degree?",
+        "Have you completed the following level of education: B.Tech?",
+        "Do you have a completed Bachelor's Degree?",
+        "Have you completed a Bachelor's degree?",
+        "Bachelor's Degree Completed?"
+      ],
+      "semantic_terms": [
+        "have_you_completed_the_following_level_of_education_bachelor_s_degree",
+        "Have you completed the following level of education: Bachelor's Degree?",
+        "Have you completed the following level of education: Bachelors Degree?",
+        "Have you completed the following level of education: Bachelor Degree?",
+        "Have you completed the following level of education: B.Tech?",
+        "Do you have a completed Bachelor's Degree?",
+        "Have you completed a Bachelor's degree?",
+        "Bachelor's Degree Completed?"
+      ],
+      "metadata": {
+        "kind": "boolean",
+        "field_type": "checkbox",
+        "always_answer": true,
+        "aliases": [
+          "Have you completed the following level of education: Bachelors Degree?",
+          "Have you completed the following level of education: Bachelor Degree?",
+          "Have you completed the following level of education: B.Tech?",
+          "Do you have a completed Bachelor's Degree?",
+          "Have you completed a Bachelor's degree?",
+          "Bachelor's Degree Completed?"
+        ],
+        "category": "education"
+      }
+    },
+    "english_eng": {
+      "canonical": "english_eng",
+      "question": "English (ENG)",
+      "answer": "yes",
+      "source": "ollama",
+      "confidence": 1.0,
+      "updated_at": "2026-10-08T21:00:58Z",
+      "metadata": {
+        "kind": "checkbox",
+        "options": []
+      }
+    },
+    "spanish_spa": {
+      "canonical": "spanish_spa",
+      "question": "Spanish (SPA)",
+      "answer": "yes",
+      "source": "ollama",
+      "confidence": 1.0,
+      "updated_at": "2026-10-08T21:02:05Z",
+      "metadata": {
+        "kind": "checkbox",
+        "options": []
+      }
+    },
+    "french_fra": {
+      "canonical": "french_fra",
+      "question": "French (FRA)",
+      "answer": "yes",
+      "source": "ollama",
+      "confidence": 1.0,
+      "updated_at": "2026-10-08T21:02:22Z",
+      "metadata": {
+        "kind": "checkbox",
+        "options": []
+      }
+    },
+    "german_deu": {
+      "canonical": "german_deu",
+      "question": "German (DEU)",
+      "answer": "yes",
+      "source": "ollama",
+      "confidence": 1.0,
+      "updated_at": "2026-10-08T21:03:29Z",
+      "metadata": {
+        "kind": "checkbox",
+        "options": []
+      }
     }
   },
   "unknown_questions": {
@@ -9944,28 +10236,6 @@
         "kind": "widget",
         "reason": "The candidate's information is incomplete or incomplete, as the required fields are not provided.",
         "options": []
-      }
-    },
-    "work_mode": {
-      "canonical": "work_mode",
-      "question": "work mode",
-      "status": "needs_resolution",
-      "suggested_answer": "",
-      "confidence": 0.0,
-      "times_seen": 42,
-      "first_seen": "2026-08-22T05:57:15Z",
-      "last_seen": "2026-08-22T07:32:31Z",
-      "variants": [
-        "work mode"
-      ],
-      "metadata": {
-        "kind": "radio",
-        "reason": "The candidate's work preferences are provided in the candidate_profile, but the required field is 'work mode', which is a radio option. The candidate has selected 'Fully remote', but the field is required. However, the candidate's response is not provided in the candidate_profile, so it cannot be determined.",
-        "options": [
-          "Fully remote",
-          "Hybrid",
-          "On-site"
-        ]
       }
     },
     "likert_0": {
@@ -10384,42 +10654,6 @@
         ]
       }
     },
-    "how_many_references_are_you_providing": {
-      "canonical": "how_many_references_are_you_providing",
-      "question": "How many references are you providing?",
-      "status": "needs_resolution",
-      "suggested_answer": "",
-      "confidence": 0.0,
-      "times_seen": 38,
-      "first_seen": "2026-08-22T06:04:44Z",
-      "last_seen": "2026-08-22T09:36:02Z",
-      "variants": [
-        "How many references are you providing?"
-      ],
-      "metadata": {
-        "kind": "widget",
-        "reason": "The question is not directly addressed in the candidate profile.",
-        "options": []
-      }
-    },
-    "start_date": {
-      "canonical": "start_date",
-      "question": "start_date",
-      "status": "needs_resolution",
-      "suggested_answer": "",
-      "confidence": 0.0,
-      "times_seen": 2,
-      "first_seen": "2026-08-22T06:20:22Z",
-      "last_seen": "2026-08-22T06:21:06Z",
-      "variants": [
-        "start_date"
-      ],
-      "metadata": {
-        "kind": "date",
-        "reason": "No explicit start date provided in the candidate profile.",
-        "options": []
-      }
-    },
     "confirm_password": {
       "canonical": "confirm_password",
       "question": "confirm_password",
@@ -10485,15 +10719,15 @@
       "status": "needs_resolution",
       "suggested_answer": "",
       "confidence": 0.0,
-      "times_seen": 2,
+      "times_seen": 5,
       "first_seen": "2026-08-30T18:54:07Z",
-      "last_seen": "2026-08-30T18:54:22Z",
+      "last_seen": "2026-10-13T04:49:01Z",
       "variants": [
         "Please select your total additional months of experience:"
       ],
       "metadata": {
         "kind": "select",
-        "reason": "Ollama could not provide a safe answer.",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
         "options": [
           "Select an option",
           "0 month",
@@ -10536,21 +10770,153 @@
         ]
       }
     },
-    "what_is_your_level_of_proficiency_in_english": {
-      "canonical": "what_is_your_level_of_proficiency_in_english",
-      "question": "What is your level of proficiency in English?",
+    "which_cybersecurity_technologies_have_you_worked_with_armis_crowdstrike_microsoft_defender_palo_alto_tenable_qualys_rapid7_wiz_claroty_nozomi_splunk_servicenow_secops_none": {
+      "canonical": "which_cybersecurity_technologies_have_you_worked_with_armis_crowdstrike_microsoft_defender_palo_alto_tenable_qualys_rapid7_wiz_claroty_nozomi_splunk_servicenow_secops_none",
+      "question": "Which cybersecurity technologies have you worked with? Armis CrowdStrike Microsoft Defender Palo Alto Tenable Qualys Rapid7 Wiz Claroty Nozomi Splunk ServiceNow SecOps None",
       "status": "needs_resolution",
       "suggested_answer": "",
       "confidence": 0.0,
-      "times_seen": 2,
-      "first_seen": "2026-09-05T20:03:55Z",
-      "last_seen": "2026-09-25T20:22:14Z",
+      "times_seen": 4,
+      "first_seen": "2026-09-25T20:20:06Z",
+      "last_seen": "2026-09-26T18:54:15Z",
       "variants": [
-        "What is your level of proficiency in English?"
+        "Which cybersecurity technologies have you worked with? Armis CrowdStrike Microsoft Defender Palo Alto Tenable Qualys Rapid7 Wiz Claroty Nozomi Splunk ServiceNow SecOps None"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "for_all_u_s_candidates_federal_law_requires_employees_to_show_proof_of_legal_eligibility_to_work_in_the_united_states_are_you_authorized_to_work_in_the_united_states_if_you_are_an_international_candidate_please_mark_yes": {
+      "canonical": "for_all_u_s_candidates_federal_law_requires_employees_to_show_proof_of_legal_eligibility_to_work_in_the_united_states_are_you_authorized_to_work_in_the_united_states_if_you_are_an_international_candidate_please_mark_yes",
+      "question": "For all U.S. candidates, Federal law requires employees to show proof of legal eligibility to work in the United States. Are you authorized to work in the United States? (***If you are an international candidate please mark YES***)",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-09-26T19:57:26Z",
+      "last_seen": "2026-09-26T19:57:26Z",
+      "variants": [
+        "For all U.S. candidates, Federal law requires employees to show proof of legal eligibility to work in the United States. Are you authorized to work in the United States? (***If you are an international candidate please mark YES***)"
+      ],
+      "metadata": {
+        "kind": "radio",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": [
+          "on",
+          "on"
+        ]
+      }
+    },
+    "are_you_legally_authorized_to_work_in_the_united_states_without_requiring_current_or_future_visa_sponsorship_if_you_are_an_international_candidate_please_mark_yes": {
+      "canonical": "are_you_legally_authorized_to_work_in_the_united_states_without_requiring_current_or_future_visa_sponsorship_if_you_are_an_international_candidate_please_mark_yes",
+      "question": "Are you legally authorized to work in the United States without requiring current or future visa sponsorship? (***If you are an international candidate please mark YES***)",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-09-26T19:57:55Z",
+      "last_seen": "2026-09-26T19:57:55Z",
+      "variants": [
+        "Are you legally authorized to work in the United States without requiring current or future visa sponsorship? (***If you are an international candidate please mark YES***)"
+      ],
+      "metadata": {
+        "kind": "radio",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": [
+          "on",
+          "on"
+        ]
+      }
+    },
+    "which_industries_have_you_supported_as_a_software_engineer": {
+      "canonical": "which_industries_have_you_supported_as_a_software_engineer",
+      "question": "Which industries have you supported as a Software Engineer?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-09-26T19:57:55Z",
+      "last_seen": "2026-09-26T19:57:55Z",
+      "variants": [
+        "Which industries have you supported as a Software Engineer?"
+      ],
+      "metadata": {
+        "kind": "textarea",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": []
+      }
+    },
+    "do_you_have_experience_working_in_fintech_banking_1_none_2_yes_worked_in_fintech_banking_3_yes_worked_on_fis_fiserv_or_jackhenry_cores_4_both_2_3": {
+      "canonical": "do_you_have_experience_working_in_fintech_banking_1_none_2_yes_worked_in_fintech_banking_3_yes_worked_on_fis_fiserv_or_jackhenry_cores_4_both_2_3",
+      "question": "Do you have experience working in Fintech/Banking? 1) None 2) Yes, worked in Fintech/Banking 3) Yes, worked on FIS, Fiserv, or JackHenry cores 4) Both 2 & 3",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-01T00:46:34Z",
+      "last_seen": "2026-10-01T00:46:34Z",
+      "variants": [
+        "Do you have experience working in Fintech/Banking? 1) None 2) Yes, worked in Fintech/Banking 3) Yes, worked on FIS, Fiserv, or JackHenry cores 4) Both 2 & 3"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": []
+      }
+    },
+    "how_many_years_of_software_development_experience_do_you_currently_have": {
+      "canonical": "how_many_years_of_software_development_experience_do_you_currently_have",
+      "question": "How many years of Software Development experience do you currently have?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-01T00:47:39Z",
+      "last_seen": "2026-10-01T00:47:39Z",
+      "variants": [
+        "How many years of Software Development experience do you currently have?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "how_many_years_of_information_technology_experience_do_you_currently_have": {
+      "canonical": "how_many_years_of_information_technology_experience_do_you_currently_have",
+      "question": "How many years of Information Technology experience do you currently have?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 3,
+      "first_seen": "2026-10-01T00:48:06Z",
+      "last_seen": "2026-10-13T04:40:23Z",
+      "variants": [
+        "How many years of Information Technology experience do you currently have?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "what_is_your_level_of_proficiency_in_tamil": {
+      "canonical": "what_is_your_level_of_proficiency_in_tamil",
+      "question": "What is your level of proficiency in Tamil?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-01T01:00:25Z",
+      "last_seen": "2026-10-01T01:00:25Z",
+      "variants": [
+        "What is your level of proficiency in Tamil?"
       ],
       "metadata": {
         "kind": "select",
-        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "reason": "UNRESOLVED after 3 attempts: Ollama request failed: RuntimeError: Ollama returned an empty response",
         "options": [
           "Select an option",
           "None",
@@ -10560,122 +10926,17 @@
         ]
       }
     },
-    "phone_country_code": {
-      "canonical": "phone_country_code",
-      "question": "Phone country code",
-      "status": "needs_resolution",
-      "suggested_answer": "",
-      "confidence": 0.0,
-      "times_seen": 16,
-      "first_seen": "2026-09-06T07:01:46Z",
-      "last_seen": "2026-09-25T18:19:58Z",
-      "variants": [
-        "Phone country code"
-      ],
-      "metadata": {
-        "kind": "select",
-        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
-        "options": [
-          "Andorra (+376)",
-          "United Arab Emirates (+971)",
-          "Afghanistan (+93)",
-          "Antigua & Barbuda (+1)",
-          "Anguilla (+1)",
-          "Albania (+355)",
-          "Armenia (+374)",
-          "Angola (+244)",
-          "Antarctica (+0)",
-          "Argentina (+54)",
-          "American Samoa (+1)",
-          "Austria (+43)",
-          "Australia (+61)",
-          "Aruba (+297)",
-          "Åland Islands (+358)",
-          "Azerbaijan (+994)",
-          "Bosnia & Herzegovina (+387)",
-          "Barbados (+1)",
-          "Bangladesh (+880)",
-          "Belgium (+32)",
-          "Burkina Faso (+226)",
-          "Bulgaria (+359)",
-          "Bahrain (+973)",
-          "Burundi (+257)",
-          "Benin (+229)",
-          "St. Barthélemy (+590)",
-          "Bermuda (+1)",
-          "Brunei (+673)",
-          "Bolivia (+591)",
-          "Caribbean Netherlands (+599)",
-          "Brazil (+55)",
-          "Bahamas (+1)",
-          "Bhutan (+975)",
-          "Bouvet Island (+0)",
-          "Botswana (+267)",
-          "Belarus (+375)",
-          "Belize (+501)",
-          "Canada (+1)",
-          "Cocos (Keeling) Islands (+61)",
-          "Congo - Kinshasa (+243)",
-          "Central African Republic (+236)",
-          "Congo - Brazzaville (+242)",
-          "Switzerland (+41)",
-          "Côte d’Ivoire (+225)",
-          "Cook Islands (+682)",
-          "Chile (+56)",
-          "Cameroon (+237)",
-          "China (+86)",
-          "Colombia (+57)",
-          "Costa Rica (+506)"
-        ]
-      }
-    },
-    "preferred_location": {
-      "canonical": "preferred_location",
-      "question": "Preferred Location",
+    "on_a_scale_of_1_10_how_would_you_rate_your_expertise_in_nodejs": {
+      "canonical": "on_a_scale_of_1_10_how_would_you_rate_your_expertise_in_nodejs",
+      "question": "On a scale of 1–10, how would you rate your expertise in Nodejs?",
       "status": "needs_resolution",
       "suggested_answer": "",
       "confidence": 0.0,
       "times_seen": 1,
-      "first_seen": "2026-09-06T07:13:31Z",
-      "last_seen": "2026-09-06T07:13:31Z",
+      "first_seen": "2026-10-01T01:26:21Z",
+      "last_seen": "2026-10-01T01:26:21Z",
       "variants": [
-        "Preferred Location"
-      ],
-      "metadata": {
-        "kind": "text",
-        "reason": "Ollama could not provide a safe answer.",
-        "options": []
-      }
-    },
-    "how_many_years_of_hospitals_and_health_care_experience_do_you_currently_have": {
-      "canonical": "how_many_years_of_hospitals_and_health_care_experience_do_you_currently_have",
-      "question": "How many years of Hospitals and Health Care experience do you currently have?",
-      "status": "needs_resolution",
-      "suggested_answer": "",
-      "confidence": 0.0,
-      "times_seen": 1,
-      "first_seen": "2026-09-16T09:51:37Z",
-      "last_seen": "2026-09-16T09:51:37Z",
-      "variants": [
-        "How many years of Hospitals and Health Care experience do you currently have?"
-      ],
-      "metadata": {
-        "kind": "text",
-        "reason": "UNRESOLVED after 3 attempts: Ollama request failed: RuntimeError: Ollama returned an empty response",
-        "options": []
-      }
-    },
-    "which_of_the_following_have_you_worked_with_rest_apis_linux_sql_docker_kubernetes_kafka_cloud_microservices_networking_security_apis_integrations": {
-      "canonical": "which_of_the_following_have_you_worked_with_rest_apis_linux_sql_docker_kubernetes_kafka_cloud_microservices_networking_security_apis_integrations",
-      "question": "Which of the following have you worked with? REST APIs Linux SQL Docker Kubernetes Kafka Cloud Microservices Networking Security APIs/integrations",
-      "status": "needs_resolution",
-      "suggested_answer": "",
-      "confidence": 0.0,
-      "times_seen": 1,
-      "first_seen": "2026-09-25T20:19:52Z",
-      "last_seen": "2026-09-25T20:19:52Z",
-      "variants": [
-        "Which of the following have you worked with? REST APIs Linux SQL Docker Kubernetes Kafka Cloud Microservices Networking Security APIs/integrations"
+        "On a scale of 1–10, how would you rate your expertise in Nodejs?"
       ],
       "metadata": {
         "kind": "text",
@@ -10683,17 +10944,3014 @@
         "options": []
       }
     },
-    "which_cybersecurity_technologies_have_you_worked_with_armis_crowdstrike_microsoft_defender_palo_alto_tenable_qualys_rapid7_wiz_claroty_nozomi_splunk_servicenow_secops_none": {
-      "canonical": "which_cybersecurity_technologies_have_you_worked_with_armis_crowdstrike_microsoft_defender_palo_alto_tenable_qualys_rapid7_wiz_claroty_nozomi_splunk_servicenow_secops_none",
-      "question": "Which cybersecurity technologies have you worked with? Armis CrowdStrike Microsoft Defender Palo Alto Tenable Qualys Rapid7 Wiz Claroty Nozomi Splunk ServiceNow SecOps None",
+    "on_a_scale_of_1_10_how_would_you_rate_your_expertise_in_reactjs": {
+      "canonical": "on_a_scale_of_1_10_how_would_you_rate_your_expertise_in_reactjs",
+      "question": "On a scale of 1–10, how would you rate your expertise in Reactjs?",
       "status": "needs_resolution",
       "suggested_answer": "",
       "confidence": 0.0,
       "times_seen": 1,
-      "first_seen": "2026-09-25T20:20:06Z",
-      "last_seen": "2026-09-25T20:20:06Z",
+      "first_seen": "2026-10-01T01:27:00Z",
+      "last_seen": "2026-10-01T01:27:00Z",
       "variants": [
-        "Which cybersecurity technologies have you worked with? Armis CrowdStrike Microsoft Defender Palo Alto Tenable Qualys Rapid7 Wiz Claroty Nozomi Splunk ServiceNow SecOps None"
+        "On a scale of 1–10, how would you rate your expertise in Reactjs?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "how_many_projects_from_scratch_have_you_built": {
+      "canonical": "how_many_projects_from_scratch_have_you_built",
+      "question": "How many projects from scratch have you built?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-01T01:27:00Z",
+      "last_seen": "2026-10-01T01:27:00Z",
+      "variants": [
+        "How many projects from scratch have you built?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": []
+      }
+    },
+    "if_selected_how_soon_can_you_join_in_days": {
+      "canonical": "if_selected_how_soon_can_you_join_in_days",
+      "question": "If selected, how soon can you join?(in days)",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-01T01:27:01Z",
+      "last_seen": "2026-10-01T01:27:01Z",
+      "variants": [
+        "If selected, how soon can you join?(in days)"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": []
+      }
+    },
+    "describe_your_hands_on_experience_working_with_lovable_and_the_applications_you_ve_built_or_worked_on": {
+      "canonical": "describe_your_hands_on_experience_working_with_lovable_and_the_applications_you_ve_built_or_worked_on",
+      "question": "Describe your hands-on experience working with Lovable and the applications you’ve built or worked on.",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-01T02:00:48Z",
+      "last_seen": "2026-10-01T02:00:48Z",
+      "variants": [
+        "Describe your hands-on experience working with Lovable and the applications you’ve built or worked on."
+      ],
+      "metadata": {
+        "kind": "textarea",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "describe_your_experience_with_supabase_including_the_backend_functionality_databases_or_authentication_systems_you_ve_worked_with": {
+      "canonical": "describe_your_experience_with_supabase_including_the_backend_functionality_databases_or_authentication_systems_you_ve_worked_with",
+      "question": "Describe your experience with Supabase, including the backend functionality, databases, or authentication systems you’ve worked with.",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-01T02:01:00Z",
+      "last_seen": "2026-10-01T02:01:00Z",
+      "variants": [
+        "Describe your experience with Supabase, including the backend functionality, databases, or authentication systems you’ve worked with."
+      ],
+      "metadata": {
+        "kind": "textarea",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "describe_your_experience_taking_over_troubleshooting_or_completing_an_existing_application_that_was_partially_built_what_were_you_responsible_for": {
+      "canonical": "describe_your_experience_taking_over_troubleshooting_or_completing_an_existing_application_that_was_partially_built_what_were_you_responsible_for",
+      "question": "Describe your experience taking over, troubleshooting, or completing an existing application that was partially built. What were you responsible for?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-01T02:01:12Z",
+      "last_seen": "2026-10-01T02:01:12Z",
+      "variants": [
+        "Describe your experience taking over, troubleshooting, or completing an existing application that was partially built. What were you responsible for?"
+      ],
+      "metadata": {
+        "kind": "textarea",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": []
+      }
+    },
+    "what_is_the_square_root_of_289": {
+      "canonical": "what_is_the_square_root_of_289",
+      "question": "What is the square root of 289?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-01T02:02:23Z",
+      "last_seen": "2026-10-01T02:02:23Z",
+      "variants": [
+        "What is the square root of 289?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "what_is_your_expected_monthly_salary": {
+      "canonical": "what_is_your_expected_monthly_salary",
+      "question": "What is your expected monthly salary?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-01T02:02:47Z",
+      "last_seen": "2026-10-01T02:02:47Z",
+      "variants": [
+        "What is your expected monthly salary?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "how_many_fullstack_web_applications_have_you_built": {
+      "canonical": "how_many_fullstack_web_applications_have_you_built",
+      "question": "How many fullstack web applications have you built?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-01T02:02:57Z",
+      "last_seen": "2026-10-01T02:02:57Z",
+      "variants": [
+        "How many fullstack web applications have you built?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "what_is_your_current_annual_ctc_in_lpa": {
+      "canonical": "what_is_your_current_annual_ctc_in_lpa",
+      "question": "What is your current annual CTC in LPA?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-01T02:03:27Z",
+      "last_seen": "2026-10-01T02:03:27Z",
+      "variants": [
+        "What is your current annual CTC in LPA?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "what_is_your_expected_annual_ctc_in_lpa": {
+      "canonical": "what_is_your_expected_annual_ctc_in_lpa",
+      "question": "What is your expected annual CTC in LPA?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-01T02:03:37Z",
+      "last_seen": "2026-10-01T02:03:37Z",
+      "variants": [
+        "What is your expected annual CTC in LPA?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "what_is_your_expected_hourly_rate_more_affordable_candidates_will_be_prioritized": {
+      "canonical": "what_is_your_expected_hourly_rate_more_affordable_candidates_will_be_prioritized",
+      "question": "What is your expected hourly rate? More affordable candidates will be prioritized.",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-01T02:07:31Z",
+      "last_seen": "2026-10-01T02:07:31Z",
+      "variants": [
+        "What is your expected hourly rate? More affordable candidates will be prioritized."
+      ],
+      "metadata": {
+        "kind": "textarea",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "how_many_years_of_exp_you_are_having_as_a_technical_ai_evaluation_specialist": {
+      "canonical": "how_many_years_of_exp_you_are_having_as_a_technical_ai_evaluation_specialist",
+      "question": "How many years of exp you are having as a Technical AI Evaluation Specialist?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 2,
+      "first_seen": "2026-10-01T02:08:03Z",
+      "last_seen": "2026-10-01T02:08:14Z",
+      "variants": [
+        "How many years of exp you are having as a Technical AI Evaluation Specialist?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "how_many_years_of_hands_on_experience_do_you_have_with_axiom_development_and_implementation": {
+      "canonical": "how_many_years_of_hands_on_experience_do_you_have_with_axiom_development_and_implementation",
+      "question": "How many years of hands-on experience do you have with Axiom development and implementation?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-01T02:09:06Z",
+      "last_seen": "2026-10-01T02:09:06Z",
+      "variants": [
+        "How many years of hands-on experience do you have with Axiom development and implementation?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "when_can_you_start_the_new_project_in_days": {
+      "canonical": "when_can_you_start_the_new_project_in_days",
+      "question": "When can you start the new project? (in days)",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-01T02:10:04Z",
+      "last_seen": "2026-10-01T02:10:04Z",
+      "variants": [
+        "When can you start the new project? (in days)"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: Ollama request failed: RuntimeError: Ollama returned an empty response",
+        "options": []
+      }
+    },
+    "what_is_your_expected_monthly_rate_for_this_project_in_lakhs_for_eg_if_it_is_1_lakh_kindly_put_1": {
+      "canonical": "what_is_your_expected_monthly_rate_for_this_project_in_lakhs_for_eg_if_it_is_1_lakh_kindly_put_1",
+      "question": "What is your expected monthly rate for this project in lakhs? (For eg., if it is 1 lakh, kindly put 1)",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-01T02:10:04Z",
+      "last_seen": "2026-10-01T02:10:04Z",
+      "variants": [
+        "What is your expected monthly rate for this project in lakhs? (For eg., if it is 1 lakh, kindly put 1)"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": []
+      }
+    },
+    "what_is_your_current_location": {
+      "canonical": "what_is_your_current_location",
+      "question": "What is your current location?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-01T02:14:17Z",
+      "last_seen": "2026-10-01T02:14:17Z",
+      "variants": [
+        "What is your current location?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "how_many_years_of_hands_on_experience_do_you_have_working_with_gen_ai": {
+      "canonical": "how_many_years_of_hands_on_experience_do_you_have_working_with_gen_ai",
+      "question": "How many years of hands-on experience do you have working with Gen AI?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-01T02:23:12Z",
+      "last_seen": "2026-10-01T02:23:12Z",
+      "variants": [
+        "How many years of hands-on experience do you have working with Gen AI?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "passout_year": {
+      "canonical": "passout_year",
+      "question": "Passout Year",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-02T20:27:44Z",
+      "last_seen": "2026-10-02T20:27:44Z",
+      "variants": [
+        "Passout Year"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "available_internship_duration_in_months": {
+      "canonical": "available_internship_duration_in_months",
+      "question": "Available Internship Duration (in months)",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-02T20:27:56Z",
+      "last_seen": "2026-10-02T20:27:56Z",
+      "variants": [
+        "Available Internship Duration (in months)"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "this_is_a_python_only_role_we_are_not_considering_candidates_that_come_with_a_different_language_background_how_would_you_rate_yourself_on_python_on_1_10": {
+      "canonical": "this_is_a_python_only_role_we_are_not_considering_candidates_that_come_with_a_different_language_background_how_would_you_rate_yourself_on_python_on_1_10",
+      "question": "This is a Python ONLY role. We are not considering candidates that come with a different language background, how would you rate yourself on Python on 1-10?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-02T20:53:50Z",
+      "last_seen": "2026-10-02T20:53:50Z",
+      "variants": [
+        "This is a Python ONLY role. We are not considering candidates that come with a different language background, how would you rate yourself on Python on 1-10?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "how_soon_you_can_join_in_days": {
+      "canonical": "how_soon_you_can_join_in_days",
+      "question": "How soon you can join (in Days)?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-02T21:08:27Z",
+      "last_seen": "2026-10-02T21:08:27Z",
+      "variants": [
+        "How soon you can join (in Days)?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "how_many_years_of_hands_on_ai_architecture_experience_do_you_have_do_not_include_internship": {
+      "canonical": "how_many_years_of_hands_on_ai_architecture_experience_do_you_have_do_not_include_internship",
+      "question": "How many years of hands on AI architecture experience do you have (do not include internship)?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-02T21:13:23Z",
+      "last_seen": "2026-10-02T21:13:23Z",
+      "variants": [
+        "How many years of hands on AI architecture experience do you have (do not include internship)?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "please_rate_yourself_out_of_5_in_data_structures_and_algorithm": {
+      "canonical": "please_rate_yourself_out_of_5_in_data_structures_and_algorithm",
+      "question": "Please rate yourself out of 5 in Data Structures and Algorithm.",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-02T21:15:41Z",
+      "last_seen": "2026-10-02T21:15:41Z",
+      "variants": [
+        "Please rate yourself out of 5 in Data Structures and Algorithm."
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "please_rate_your_coding_skills_out_of_5": {
+      "canonical": "please_rate_your_coding_skills_out_of_5",
+      "question": "Please rate your coding skills out of 5.",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-02T21:15:50Z",
+      "last_seen": "2026-10-02T21:15:50Z",
+      "variants": [
+        "Please rate your coding skills out of 5."
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "rate_your_english_speaking_skills_out_of_5_a_screening_call_would_be_conducted_so_rate_accordingly": {
+      "canonical": "rate_your_english_speaking_skills_out_of_5_a_screening_call_would_be_conducted_so_rate_accordingly",
+      "question": "Rate your English speaking skills out of 5. A screening call would be conducted, so rate accordingly.",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-02T21:15:50Z",
+      "last_seen": "2026-10-02T21:15:50Z",
+      "variants": [
+        "Rate your English speaking skills out of 5. A screening call would be conducted, so rate accordingly."
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": []
+      }
+    },
+    "please_rate_yourself_out_of_5_in_system_design": {
+      "canonical": "please_rate_yourself_out_of_5_in_system_design",
+      "question": "Please rate yourself out of 5 in System Design.",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-02T21:15:50Z",
+      "last_seen": "2026-10-02T21:15:50Z",
+      "variants": [
+        "Please rate yourself out of 5 in System Design."
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": []
+      }
+    },
+    "how_many_years_of_eperience_have_you_got_in_data_engineering": {
+      "canonical": "how_many_years_of_eperience_have_you_got_in_data_engineering",
+      "question": "How many years of Eperience have you got in data engineering?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-03T17:05:48Z",
+      "last_seen": "2026-10-03T17:05:48Z",
+      "variants": [
+        "How many years of Eperience have you got in data engineering?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "whats_your_cctc": {
+      "canonical": "whats_your_cctc",
+      "question": "Whats Your CCTC?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-03T17:06:56Z",
+      "last_seen": "2026-10-03T17:06:56Z",
+      "variants": [
+        "Whats Your CCTC?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "whats_your_ectc": {
+      "canonical": "whats_your_ectc",
+      "question": "Whats Your ECTC?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-03T17:07:08Z",
+      "last_seen": "2026-10-03T17:07:08Z",
+      "variants": [
+        "Whats Your ECTC?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "what_is_your_ctc_requirement": {
+      "canonical": "what_is_your_ctc_requirement",
+      "question": "What is your CTC requirement?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-03T17:07:44Z",
+      "last_seen": "2026-10-03T17:07:44Z",
+      "variants": [
+        "What is your CTC requirement?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "how_many_years_of_hands_on_experience_do_you_have_in_apex_lwc_soql_sosl_and_salesforce_flows": {
+      "canonical": "how_many_years_of_hands_on_experience_do_you_have_in_apex_lwc_soql_sosl_and_salesforce_flows",
+      "question": "How many years of hands-on experience do you have in Apex, LWC, SOQL/SOSL, and Salesforce Flows?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-04T13:29:25Z",
+      "last_seen": "2026-10-04T13:29:25Z",
+      "variants": [
+        "How many years of hands-on experience do you have in Apex, LWC, SOQL/SOSL, and Salesforce Flows?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "how_many_years_of_hands_on_experience_do_you_have_with_salesforce_experience_cloud_and_external_user_solutions": {
+      "canonical": "how_many_years_of_hands_on_experience_do_you_have_with_salesforce_experience_cloud_and_external_user_solutions",
+      "question": "How many years of hands-on experience do you have with Salesforce Experience Cloud and external-user solutions?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-04T13:29:35Z",
+      "last_seen": "2026-10-04T13:29:35Z",
+      "variants": [
+        "How many years of hands-on experience do you have with Salesforce Experience Cloud and external-user solutions?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "how_many_years_of_hands_on_experience_do_you_have_with_rest_soap_integrations_and_asynchronous_apex_batch_queueable_scheduled_future": {
+      "canonical": "how_many_years_of_hands_on_experience_do_you_have_with_rest_soap_integrations_and_asynchronous_apex_batch_queueable_scheduled_future",
+      "question": "How many years of hands-on experience do you have with REST/SOAP integrations and Asynchronous Apex (Batch, Queueable, Scheduled, Future)?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-04T13:29:56Z",
+      "last_seen": "2026-10-04T13:29:56Z",
+      "variants": [
+        "How many years of hands-on experience do you have with REST/SOAP integrations and Asynchronous Apex (Batch, Queueable, Scheduled, Future)?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "what_four_hour_block_can_you_consistently_work_monday_to_friday_ist_include_your_current_work_or_study_commitments": {
+      "canonical": "what_four_hour_block_can_you_consistently_work_monday_to_friday_ist_include_your_current_work_or_study_commitments",
+      "question": "What four-hour block can you consistently work Monday to Friday (IST)? Include your current work or study commitments.",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-04T13:30:27Z",
+      "last_seen": "2026-10-04T13:30:27Z",
+      "variants": [
+        "What four-hour block can you consistently work Monday to Friday (IST)? Include your current work or study commitments."
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "what_is_your_expected_monthly_pay_in_inr_for_20_hours_per_week": {
+      "canonical": "what_is_your_expected_monthly_pay_in_inr_for_20_hours_per_week",
+      "question": "What is your expected monthly pay in INR for 20 hours per week?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-04T13:31:08Z",
+      "last_seen": "2026-10-04T13:31:08Z",
+      "variants": [
+        "What is your expected monthly pay in INR for 20 hours per week?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "how_many_years_of_hands_on_experience_do_you_have_with_nvidia_jetson_jetpack_platforms": {
+      "canonical": "how_many_years_of_hands_on_experience_do_you_have_with_nvidia_jetson_jetpack_platforms",
+      "question": "How many years of hands-on experience do you have with NVIDIA Jetson / JetPack platforms?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-04T13:36:14Z",
+      "last_seen": "2026-10-04T13:36:14Z",
+      "variants": [
+        "How many years of hands-on experience do you have with NVIDIA Jetson / JetPack platforms?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "how_many_years_of_hands_on_experience_do_you_have_working_with_low_level_hardware_interfaces_such_as_i2c_gpio_uart_spi_or_gmsl": {
+      "canonical": "how_many_years_of_hands_on_experience_do_you_have_working_with_low_level_hardware_interfaces_such_as_i2c_gpio_uart_spi_or_gmsl",
+      "question": "How many years of hands-on experience do you have working with low-level hardware interfaces such as I2C, GPIO, UART, SPI, or GMSL?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-04T13:36:23Z",
+      "last_seen": "2026-10-04T13:36:23Z",
+      "variants": [
+        "How many years of hands-on experience do you have working with low-level hardware interfaces such as I2C, GPIO, UART, SPI, or GMSL?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "how_many_years_of_dft_experience_do_you_have": {
+      "canonical": "how_many_years_of_dft_experience_do_you_have",
+      "question": "How many years of DFT Experience do you have?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-04T13:38:42Z",
+      "last_seen": "2026-10-04T13:38:42Z",
+      "variants": [
+        "How many years of DFT Experience do you have?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "how_many_years_of_quality_assurance_experience_do_you_currently_have": {
+      "canonical": "how_many_years_of_quality_assurance_experience_do_you_currently_have",
+      "question": "How many years of Quality Assurance experience do you currently have?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-04T13:39:40Z",
+      "last_seen": "2026-10-04T13:39:40Z",
+      "variants": [
+        "How many years of Quality Assurance experience do you currently have?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "how_may_experience_do_you_have_in_ml_pipelines_and_ml_code": {
+      "canonical": "how_may_experience_do_you_have_in_ml_pipelines_and_ml_code",
+      "question": "How may experience do you have in ML Pipelines and ML Code?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-04T13:43:34Z",
+      "last_seen": "2026-10-04T13:43:34Z",
+      "variants": [
+        "How may experience do you have in ML Pipelines and ML Code?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "how_soon_you_can_join_us": {
+      "canonical": "how_soon_you_can_join_us",
+      "question": "How soon you can join us?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-04T14:36:36Z",
+      "last_seen": "2026-10-04T14:36:36Z",
+      "variants": [
+        "How soon you can join us?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "quel_est_votre_niveau_en_anglais": {
+      "canonical": "quel_est_votre_niveau_en_anglais",
+      "question": "Quel est votre niveau en Anglais ?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-04T14:37:32Z",
+      "last_seen": "2026-10-04T14:37:32Z",
+      "variants": [
+        "Quel est votre niveau en Anglais ?"
+      ],
+      "metadata": {
+        "kind": "select",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": [
+          "Select an option",
+          "Inexistant",
+          "Conversationnel",
+          "Professionnel",
+          "Natif ou bilingue"
+        ]
+      }
+    },
+    "overall_years_of_experience": {
+      "canonical": "overall_years_of_experience",
+      "question": "Overall years of Experience",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 3,
+      "first_seen": "2026-10-04T17:43:08Z",
+      "last_seen": "2026-10-04T17:43:29Z",
+      "variants": [
+        "Overall years of Experience"
+      ],
+      "metadata": {
+        "kind": "select",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": [
+          "Select an option",
+          "0-3 Years",
+          "3-5 Years",
+          "5-8 Years",
+          "8-10 Years",
+          "10+ Years"
+        ]
+      }
+    },
+    "current_location": {
+      "canonical": "current_location",
+      "question": "Current Location",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 28,
+      "first_seen": "2026-10-04T17:43:26Z",
+      "last_seen": "2026-10-09T02:26:34Z",
+      "variants": [
+        "Current Location",
+        "Current location ✱"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": []
+      }
+    },
+    "have_you_deployed_any_ai_powered_full_stack_applications_to_a_cloud_environment_such_as_azure_aws_or_gcp": {
+      "canonical": "have_you_deployed_any_ai_powered_full_stack_applications_to_a_cloud_environment_such_as_azure_aws_or_gcp",
+      "question": "Have you deployed any AI-powered full-stack applications to a cloud environment such as Azure, AWS, or GCP?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-04T17:44:07Z",
+      "last_seen": "2026-10-04T17:44:07Z",
+      "variants": [
+        "Have you deployed any AI-powered full-stack applications to a cloud environment such as Azure, AWS, or GCP?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "location_city": {
+      "canonical": "location_city",
+      "question": "Location (City)",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 17,
+      "first_seen": "2026-10-08T20:47:45Z",
+      "last_seen": "2026-10-12T20:41:21Z",
+      "variants": [
+        "Location (City)"
+      ],
+      "metadata": {
+        "kind": "combobox",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": []
+      }
+    },
+    "how_did_you_hear_about_this_position": {
+      "canonical": "how_did_you_hear_about_this_position",
+      "question": "How did you hear about this position?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 6,
+      "first_seen": "2026-10-08T20:47:59Z",
+      "last_seen": "2026-10-08T20:54:59Z",
+      "variants": [
+        "How did you hear about this position?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": []
+      }
+    },
+    "what_experience_do_you_have_that_aligns_with_what_we_re_looking_for_in_this_role": {
+      "canonical": "what_experience_do_you_have_that_aligns_with_what_we_re_looking_for_in_this_role",
+      "question": "What experience do you have that aligns with what we're looking for in this role?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 13,
+      "first_seen": "2026-10-08T20:48:25Z",
+      "last_seen": "2026-10-12T20:41:21Z",
+      "variants": [
+        "What experience do you have that aligns with what we're looking for in this role?"
+      ],
+      "metadata": {
+        "kind": "textarea",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": []
+      }
+    },
+    "describe_your_hands_on_experience_with_coding_agents_what_are_you_opinionated_about_where_do_they_shine_and_where_do_you_insist_on_deterministic_code_or_human_judgment": {
+      "canonical": "describe_your_hands_on_experience_with_coding_agents_what_are_you_opinionated_about_where_do_they_shine_and_where_do_you_insist_on_deterministic_code_or_human_judgment",
+      "question": "Describe your hands-on experience with coding agents. What are you opinionated about? Where do they shine, and where do you insist on deterministic code or human judgment?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 13,
+      "first_seen": "2026-10-08T20:48:25Z",
+      "last_seen": "2026-10-12T20:41:21Z",
+      "variants": [
+        "Describe your hands-on experience with coding agents. What are you opinionated about? Where do they shine, and where do you insist on deterministic code or human judgment?"
+      ],
+      "metadata": {
+        "kind": "textarea",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": []
+      }
+    },
+    "have_you_designed_and_shipped_a_multi_step_agentic_system_that_included_production_controls_for_reliability_observability_latency_and_cost": {
+      "canonical": "have_you_designed_and_shipped_a_multi_step_agentic_system_that_included_production_controls_for_reliability_observability_latency_and_cost",
+      "question": "Have you designed and shipped a multi-step agentic system that included production controls for reliability, observability, latency, and cost?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 13,
+      "first_seen": "2026-10-08T20:48:25Z",
+      "last_seen": "2026-10-12T20:41:21Z",
+      "variants": [
+        "Have you designed and shipped a multi-step agentic system that included production controls for reliability, observability, latency, and cost?"
+      ],
+      "metadata": {
+        "kind": "combobox",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": []
+      }
+    },
+    "have_you_personally_built_evaluated_and_operated_a_machine_learning_model_or_ml_powered_system_in_a_production_environment": {
+      "canonical": "have_you_personally_built_evaluated_and_operated_a_machine_learning_model_or_ml_powered_system_in_a_production_environment",
+      "question": "Have you personally built, evaluated, and operated a machine learning model or ML-powered system in a production environment?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 13,
+      "first_seen": "2026-10-08T20:48:26Z",
+      "last_seen": "2026-10-12T20:41:21Z",
+      "variants": [
+        "Have you personally built, evaluated, and operated a machine learning model or ML-powered system in a production environment?"
+      ],
+      "metadata": {
+        "kind": "combobox",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": []
+      }
+    },
+    "what_about_this_role_and_sourcegraph_as_a_company_aligns_with_what_you_re_looking_for_next": {
+      "canonical": "what_about_this_role_and_sourcegraph_as_a_company_aligns_with_what_you_re_looking_for_next",
+      "question": "What about this role, and Sourcegraph as a company, aligns with what you’re looking for next?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 13,
+      "first_seen": "2026-10-08T20:48:26Z",
+      "last_seen": "2026-10-12T20:41:21Z",
+      "variants": [
+        "What about this role, and Sourcegraph as a company, aligns with what you’re looking for next?"
+      ],
+      "metadata": {
+        "kind": "textarea",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": []
+      }
+    },
+    "what_compensation_are_you_targeting": {
+      "canonical": "what_compensation_are_you_targeting",
+      "question": "What compensation are you targeting?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 13,
+      "first_seen": "2026-10-08T20:48:26Z",
+      "last_seen": "2026-10-12T20:41:21Z",
+      "variants": [
+        "What compensation are you targeting?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": []
+      }
+    },
+    "we_are_an_all_remote_team_distributed_across_the_world_what_location_city_country_zip_code_will_you_work_from_for_51_of_the_time": {
+      "canonical": "we_are_an_all_remote_team_distributed_across_the_world_what_location_city_country_zip_code_will_you_work_from_for_51_of_the_time",
+      "question": "We are an all-remote team distributed across the world. What location (city, country, zip code) will you work from for 51%+ of the time?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 13,
+      "first_seen": "2026-10-08T20:48:26Z",
+      "last_seen": "2026-10-12T20:41:21Z",
+      "variants": [
+        "We are an all-remote team distributed across the world. What location (city, country, zip code) will you work from for 51%+ of the time?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": []
+      }
+    },
+    "gender": {
+      "canonical": "gender",
+      "question": "Gender",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 13,
+      "first_seen": "2026-10-08T20:48:27Z",
+      "last_seen": "2026-10-12T20:41:21Z",
+      "variants": [
+        "Gender"
+      ],
+      "metadata": {
+        "kind": "combobox",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": []
+      }
+    },
+    "race_ethnicity_mark_all_that_apply": {
+      "canonical": "race_ethnicity_mark_all_that_apply",
+      "question": "Race/ethnicity (mark all that apply):",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 13,
+      "first_seen": "2026-10-08T20:48:27Z",
+      "last_seen": "2026-10-12T20:41:21Z",
+      "variants": [
+        "Race/ethnicity (mark all that apply):"
+      ],
+      "metadata": {
+        "kind": "combobox",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": []
+      }
+    },
+    "veteran_status": {
+      "canonical": "veteran_status",
+      "question": "Veteran Status",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 13,
+      "first_seen": "2026-10-08T20:48:27Z",
+      "last_seen": "2026-10-12T20:41:21Z",
+      "variants": [
+        "Veteran Status"
+      ],
+      "metadata": {
+        "kind": "combobox",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": []
+      }
+    },
+    "japanese_jpn": {
+      "canonical": "japanese_jpn",
+      "question": "Japanese (JPN)",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 13,
+      "first_seen": "2026-10-08T21:01:09Z",
+      "last_seen": "2026-10-09T02:26:30Z",
+      "variants": [
+        "Japanese (JPN)"
+      ],
+      "metadata": {
+        "kind": "checkbox",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": []
+      }
+    },
+    "cantonese_cant": {
+      "canonical": "cantonese_cant",
+      "question": "Cantonese (CANT)",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 13,
+      "first_seen": "2026-10-08T21:01:09Z",
+      "last_seen": "2026-10-09T02:26:30Z",
+      "variants": [
+        "Cantonese (CANT)"
+      ],
+      "metadata": {
+        "kind": "checkbox",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": []
+      }
+    },
+    "mandarin_man": {
+      "canonical": "mandarin_man",
+      "question": "Mandarin (MAN)",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 13,
+      "first_seen": "2026-10-08T21:01:09Z",
+      "last_seen": "2026-10-09T02:26:30Z",
+      "variants": [
+        "Mandarin (MAN)"
+      ],
+      "metadata": {
+        "kind": "checkbox",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": []
+      }
+    },
+    "dutch_nld": {
+      "canonical": "dutch_nld",
+      "question": "Dutch (NLD)",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 13,
+      "first_seen": "2026-10-08T21:01:09Z",
+      "last_seen": "2026-10-09T02:26:30Z",
+      "variants": [
+        "Dutch (NLD)"
+      ],
+      "metadata": {
+        "kind": "checkbox",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": []
+      }
+    },
+    "hindi_hin": {
+      "canonical": "hindi_hin",
+      "question": "Hindi (HIN)",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 13,
+      "first_seen": "2026-10-08T21:01:09Z",
+      "last_seen": "2026-10-09T02:26:31Z",
+      "variants": [
+        "Hindi (HIN)"
+      ],
+      "metadata": {
+        "kind": "checkbox",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": []
+      }
+    },
+    "arabic_ara": {
+      "canonical": "arabic_ara",
+      "question": "Arabic (ARA)",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 13,
+      "first_seen": "2026-10-08T21:01:09Z",
+      "last_seen": "2026-10-09T02:26:31Z",
+      "variants": [
+        "Arabic (ARA)"
+      ],
+      "metadata": {
+        "kind": "checkbox",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": []
+      }
+    },
+    "danish_dan": {
+      "canonical": "danish_dan",
+      "question": "Danish (DAN)",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 13,
+      "first_seen": "2026-10-08T21:01:09Z",
+      "last_seen": "2026-10-09T02:26:31Z",
+      "variants": [
+        "Danish (DAN)"
+      ],
+      "metadata": {
+        "kind": "checkbox",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": []
+      }
+    },
+    "turkish_tur": {
+      "canonical": "turkish_tur",
+      "question": "Turkish (TUR)",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 13,
+      "first_seen": "2026-10-08T21:01:09Z",
+      "last_seen": "2026-10-09T02:26:31Z",
+      "variants": [
+        "Turkish (TUR)"
+      ],
+      "metadata": {
+        "kind": "checkbox",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": []
+      }
+    },
+    "portuguese_por": {
+      "canonical": "portuguese_por",
+      "question": "Portuguese (POR)",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 13,
+      "first_seen": "2026-10-08T21:01:09Z",
+      "last_seen": "2026-10-09T02:26:31Z",
+      "variants": [
+        "Portuguese (POR)"
+      ],
+      "metadata": {
+        "kind": "checkbox",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": []
+      }
+    },
+    "hebrew_heb": {
+      "canonical": "hebrew_heb",
+      "question": "Hebrew (HEB)",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 13,
+      "first_seen": "2026-10-08T21:01:09Z",
+      "last_seen": "2026-10-09T02:26:31Z",
+      "variants": [
+        "Hebrew (HEB)"
+      ],
+      "metadata": {
+        "kind": "checkbox",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": []
+      }
+    },
+    "swedish_swe": {
+      "canonical": "swedish_swe",
+      "question": "Swedish (SWE)",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 13,
+      "first_seen": "2026-10-08T21:01:09Z",
+      "last_seen": "2026-10-09T02:26:31Z",
+      "variants": [
+        "Swedish (SWE)"
+      ],
+      "metadata": {
+        "kind": "checkbox",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": []
+      }
+    },
+    "norwegian_nor": {
+      "canonical": "norwegian_nor",
+      "question": "Norwegian (NOR)",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 13,
+      "first_seen": "2026-10-08T21:01:09Z",
+      "last_seen": "2026-10-09T02:26:31Z",
+      "variants": [
+        "Norwegian (NOR)"
+      ],
+      "metadata": {
+        "kind": "checkbox",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": []
+      }
+    },
+    "italian_ita": {
+      "canonical": "italian_ita",
+      "question": "Italian (ITA)",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 13,
+      "first_seen": "2026-10-08T21:01:09Z",
+      "last_seen": "2026-10-09T02:26:31Z",
+      "variants": [
+        "Italian (ITA)"
+      ],
+      "metadata": {
+        "kind": "checkbox",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": []
+      }
+    },
+    "vietnamese_vie": {
+      "canonical": "vietnamese_vie",
+      "question": "Vietnamese (VIE)",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 13,
+      "first_seen": "2026-10-08T21:01:09Z",
+      "last_seen": "2026-10-09T02:26:31Z",
+      "variants": [
+        "Vietnamese (VIE)"
+      ],
+      "metadata": {
+        "kind": "checkbox",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": []
+      }
+    },
+    "tagalog_tgl": {
+      "canonical": "tagalog_tgl",
+      "question": "Tagalog (TGL)",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 13,
+      "first_seen": "2026-10-08T21:01:09Z",
+      "last_seen": "2026-10-09T02:26:31Z",
+      "variants": [
+        "Tagalog (TGL)"
+      ],
+      "metadata": {
+        "kind": "checkbox",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": []
+      }
+    },
+    "khmer_khm": {
+      "canonical": "khmer_khm",
+      "question": "Khmer (KHM)",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 13,
+      "first_seen": "2026-10-08T21:01:09Z",
+      "last_seen": "2026-10-09T02:26:31Z",
+      "variants": [
+        "Khmer (KHM)"
+      ],
+      "metadata": {
+        "kind": "checkbox",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": []
+      }
+    },
+    "hmong_hmn": {
+      "canonical": "hmong_hmn",
+      "question": "Hmong (HMN)",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 13,
+      "first_seen": "2026-10-08T21:01:09Z",
+      "last_seen": "2026-10-09T02:26:31Z",
+      "variants": [
+        "Hmong (HMN)"
+      ],
+      "metadata": {
+        "kind": "checkbox",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": []
+      }
+    },
+    "telugu_tel": {
+      "canonical": "telugu_tel",
+      "question": "Telugu (TEL)",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 13,
+      "first_seen": "2026-10-08T21:01:09Z",
+      "last_seen": "2026-10-09T02:26:31Z",
+      "variants": [
+        "Telugu (TEL)"
+      ],
+      "metadata": {
+        "kind": "checkbox",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": []
+      }
+    },
+    "bengali_bne": {
+      "canonical": "bengali_bne",
+      "question": "Bengali (BNE)",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 13,
+      "first_seen": "2026-10-08T21:01:09Z",
+      "last_seen": "2026-10-09T02:26:31Z",
+      "variants": [
+        "Bengali (BNE)"
+      ],
+      "metadata": {
+        "kind": "checkbox",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": []
+      }
+    },
+    "marathi_mar": {
+      "canonical": "marathi_mar",
+      "question": "Marathi (MAR)",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 13,
+      "first_seen": "2026-10-08T21:01:09Z",
+      "last_seen": "2026-10-09T02:26:31Z",
+      "variants": [
+        "Marathi (MAR)"
+      ],
+      "metadata": {
+        "kind": "checkbox",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": []
+      }
+    },
+    "urdu_urd": {
+      "canonical": "urdu_urd",
+      "question": "Urdu (URD)",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 13,
+      "first_seen": "2026-10-08T21:01:09Z",
+      "last_seen": "2026-10-09T02:26:31Z",
+      "variants": [
+        "Urdu (URD)"
+      ],
+      "metadata": {
+        "kind": "checkbox",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": []
+      }
+    },
+    "gujarati_guj": {
+      "canonical": "gujarati_guj",
+      "question": "Gujarati (GUJ)",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 13,
+      "first_seen": "2026-10-08T21:01:09Z",
+      "last_seen": "2026-10-09T02:26:31Z",
+      "variants": [
+        "Gujarati (GUJ)"
+      ],
+      "metadata": {
+        "kind": "checkbox",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": []
+      }
+    },
+    "lithuanian_lit": {
+      "canonical": "lithuanian_lit",
+      "question": "Lithuanian (LIT)",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 13,
+      "first_seen": "2026-10-08T21:01:09Z",
+      "last_seen": "2026-10-09T02:26:31Z",
+      "variants": [
+        "Lithuanian (LIT)"
+      ],
+      "metadata": {
+        "kind": "checkbox",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": []
+      }
+    },
+    "korean_kor": {
+      "canonical": "korean_kor",
+      "question": "Korean (KOR)",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 13,
+      "first_seen": "2026-10-08T21:01:09Z",
+      "last_seen": "2026-10-09T02:26:31Z",
+      "variants": [
+        "Korean (KOR)"
+      ],
+      "metadata": {
+        "kind": "checkbox",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": []
+      }
+    },
+    "american_sign_language_asl": {
+      "canonical": "american_sign_language_asl",
+      "question": "American Sign Language (ASL)",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 13,
+      "first_seen": "2026-10-08T21:01:09Z",
+      "last_seen": "2026-10-09T02:26:31Z",
+      "variants": [
+        "American Sign Language (ASL)"
+      ],
+      "metadata": {
+        "kind": "checkbox",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": []
+      }
+    },
+    "british_sign_language_bsl": {
+      "canonical": "british_sign_language_bsl",
+      "question": "British Sign Language (BSL)",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 13,
+      "first_seen": "2026-10-08T21:01:09Z",
+      "last_seen": "2026-10-09T02:26:31Z",
+      "variants": [
+        "British Sign Language (BSL)"
+      ],
+      "metadata": {
+        "kind": "checkbox",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": []
+      }
+    },
+    "choose_not_to_disclose": {
+      "canonical": "choose_not_to_disclose",
+      "question": "Choose not to disclose",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 13,
+      "first_seen": "2026-10-08T21:01:09Z",
+      "last_seen": "2026-10-09T02:26:31Z",
+      "variants": [
+        "Choose not to disclose"
+      ],
+      "metadata": {
+        "kind": "checkbox",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": []
+      }
+    },
+    "polish": {
+      "canonical": "polish",
+      "question": "Polish",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 13,
+      "first_seen": "2026-10-08T21:01:09Z",
+      "last_seen": "2026-10-09T02:26:31Z",
+      "variants": [
+        "Polish"
+      ],
+      "metadata": {
+        "kind": "checkbox",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": []
+      }
+    },
+    "other": {
+      "canonical": "other",
+      "question": "Other",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 13,
+      "first_seen": "2026-10-08T21:01:09Z",
+      "last_seen": "2026-10-09T02:26:31Z",
+      "variants": [
+        "Other"
+      ],
+      "metadata": {
+        "kind": "checkbox",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": []
+      }
+    },
+    "yes": {
+      "canonical": "yes",
+      "question": "Yes",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 118,
+      "first_seen": "2026-10-08T21:01:09Z",
+      "last_seen": "2026-10-09T02:26:34Z",
+      "variants": [
+        "Yes"
+      ],
+      "metadata": {
+        "kind": "radio",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": [
+          "Yes",
+          "No"
+        ]
+      }
+    },
+    "cards_3da58b41_acf5_40a1_945e_c7f047ef8050_field0": {
+      "canonical": "cards_3da58b41_acf5_40a1_945e_c7f047ef8050_field0",
+      "question": "cards[3da58b41-acf5-40a1-945e-c7f047ef8050][field0]",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 25,
+      "first_seen": "2026-10-08T21:01:09Z",
+      "last_seen": "2026-10-09T02:26:34Z",
+      "variants": [
+        "cards[3da58b41-acf5-40a1-945e-c7f047ef8050][field0]"
+      ],
+      "metadata": {
+        "kind": "select",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": [
+          "Click Here (If you encounter an issue, make sure your browser is updated and try clearing cache & cookies)",
+          "Aalborg University",
+          "Aalto University",
+          "Aarhus University",
+          "Abdullah Gul University",
+          "Abertay University",
+          "Aberystwyth University",
+          "Abilene Christian University",
+          "Abo Akademi University",
+          "Abubakar Tafawa Balewa University",
+          "Academy of Art University",
+          "Academy of Economic Studies of Moldova",
+          "Academy of Fine Arts in Warsaw",
+          "Academy of Information Technology",
+          "Academy of Technology - AOT",
+          "Acharya Nagarjuna University",
+          "Adam Mickiewicz University in Poznan",
+          "Adams State College",
+          "Adana Science and Technology University",
+          "Addis Ababa Institute of Technology",
+          "Addis Ababa University",
+          "Adelphi University",
+          "Adi Shankara Institute of Engineering and Technology",
+          "Adina Institute of Science and Technology - AIST",
+          "Adiyaman University",
+          "Adnan Menderes University",
+          "Adolfo Ibanez University",
+          "African Leadership College, Mauritius",
+          "African Leadership University, Rwanda",
+          "African University of Science and Technology",
+          "Afyon Kocatepe University",
+          "AGH University of Science and Technology",
+          "Agro ParisTech",
+          "Ahmadu Bello University",
+          "Ahmedabad University",
+          "Ahmet Yesevi University",
+          "Aiken Technical College",
+          "Ain Shams University",
+          "Air Force Institute of Technology",
+          "Air University",
+          "Aix-Marseille University",
+          "Ajay Kumar Garg Engineering College",
+          "Akdeniz University",
+          "Aksaray University",
+          "Al Akhawayn University",
+          "Al Falah University",
+          "Al-Balqa Applied University",
+          "Ala-Too International University",
+          "Alabama A&M University",
+          "Alabama State University",
+          "Alagappa Chettiar College of Engineering and Technology",
+          "Albany College of Pharmacy & Health Sciences",
+          "Albany State University",
+          "Albion College",
+          "Albright College",
+          "Alcorn State University",
+          "Alderson Broaddus University",
+          "Aleppo University",
+          "Alexandria University",
+          "Alexandru Ioan Cuza University",
+          "Alfaisal University",
+          "Algoma University",
+          "Algonquin College",
+          "Allama Iqbal Open University",
+          "Allegheny College",
+          "Allen University",
+          "Alliance College of Engineering and Design",
+          "Alliant International University",
+          "Alma College",
+          "Alvernia University",
+          "AMA International University",
+          "AMA University",
+          "Amasya University",
+          "Amberton University",
+          "American College of Education",
+          "American InterContinental University",
+          "American International University Bangladesh - AIUB",
+          "American Military University",
+          "American Public University",
+          "American River College",
+          "American University",
+          "American University in Bulgaria",
+          "American University of Armenia",
+          "American University of Beirut",
+          "American University of Central Asia",
+          "American University of Nigeria",
+          "American University of Paris",
+          "American University of Sharjah",
+          "Amherst College",
+          "Amirkabir University of Technology",
+          "Amity University",
+          "Amrita Vishwa Vidyapeetham",
+          "Amsterdam University of Applied Sciences",
+          "An-Najah National University",
+          "Anadolu University",
+          "Anderson University",
+          "Andhra University",
+          "Andres Bello Catholic University",
+          "Andrews University",
+          "Anglia Ruskin University",
+          "Ankara Haci Bayram Veli University",
+          "Ankara University",
+          "Ankara Yildirim Beyazit University",
+          "Anna Maria College",
+          "Anna University",
+          "Antalya Akev University",
+          "Antalya International University",
+          "Antonio Jose Camacho University Institution",
+          "Appalachian State University",
+          "Aquinas College",
+          "Arab Academy for Science, Technology & Maritime Transport",
+          "Arcadia University",
+          "Argosy University",
+          "Ariel University",
+          "Aristotle University of Thessaloniki",
+          "Arizona Christian University",
+          "Arizona State University - Downtown Phoenix Campus",
+          "Arizona State University - Polytechnic Campus",
+          "Arizona State University - Tempe",
+          "Arkansas State University",
+          "Arkansas Tech University",
+          "Armstrong State University",
+          "Army Institute of Technology",
+          "Art Institute of Atlanta",
+          "Art Institute of Colorado",
+          "Art Institute of Fort Lauderdale",
+          "Art Institute of Pittsburgh",
+          "Art Institute of Salt Lake City",
+          "ArtCenter College of Design",
+          "Arts et Metiers ParisTech",
+          "Arts, Sciences and Technology University in Lebanon",
+          "Arya College of Engineering & IT",
+          "Ashesi University College",
+          "Ashford University",
+          "Ashworth College",
+          "Asia Pacific University",
+          "Asian University of Bangladesh",
+          "Assiut University",
+          "Assumption College",
+          "Aston University",
+          "Astrakhan State Technical University - ASTU",
+          "Ataturk University",
+          "Ateneo de Davao University",
+          "Ateneo de Manila University",
+          "Athabasca University",
+          "Athens State University",
+          "Athens University of Economics and Business",
+          "Athlone Institute of Technology",
+          "Atilim University",
+          "Atlantic University College",
+          "Auburn University",
+          "Auburn University - Montgomery",
+          "Auckland University of Technology",
+          "Augsburg College",
+          "Augustana College",
+          "Augustana University",
+          "Augusta State University",
+          "Aurora College",
+          "Aurora University",
+          "Aurora's Engineering College",
+          "Austin College",
+          "Austin Peay State University",
+          "Australian Catholic University",
+          "Australian National University",
+          "Autonomous University of Baja California",
+          "Autonomous University of Nuevo Leon",
+          "Autonomous University of San Luis Potosi",
+          "Ave Maria University",
+          "Averett University",
+          "Avrasya University",
+          "Azerbaijan State Oil Academy",
+          "Azerbaijan University of Languages",
+          "Azrieli College of Engineering Jerusalem",
+          "Azusa Pacific University",
+          "Babcock University",
+          "Babes-Bolyai University",
+          "Babson College",
+          "Babu Banarasi Das Northern India Institute of Technology - BBDNIIT",
+          "Baden-Wurttemberg Cooperative State University",
+          "Bahauddin Zakariya University",
+          "Bahcesehir University",
+          "Bahria University Islamabad",
+          "Baker College",
+          "Baku Engineering University",
+          "Baldwin Wallace University",
+          "Balikesir University",
+          "Ball State University",
+          "Banaras Hindu University",
+          "Bandirma Onyedi Eylul University",
+          "Bandung Institute of Technology",
+          "Bangalore University",
+          "Bangladesh University of Engineering Technology",
+          "Bangor University",
+          "Bank Street College of Education",
+          "Bansal Institute of Engineering and Technology - Lucknow",
+          "Bar Ilan University",
+          "Barcelona Graduate School of Economics - Barcelona GSE",
+          "Bard College",
+          "Barnard College",
+          "Barry University",
+          "Basaveshvara Engineering College",
+          "Bashkir State Pedagogical University",
+          "Baskent University",
+          "Bates College",
+          "Bauman Moscow State Technical University",
+          "Baylor College of Medicine",
+          "Baylor University",
+          "Beacon College",
+          "Becker College",
+          "Beihang University",
+          "Beijing Institute of Technology",
+          "Beijing Jiaotong University",
+          "Beijing University of Posts and Telecommunications",
+          "Belarusian State University",
+          "Belarusian State University of Informatics and Radioelectronics",
+          "Belfast Metropolitan College",
+          "Belgium Campus - Pretoria",
+          "Bellarmine University",
+          "Bellevue College",
+          "Bellevue University",
+          "Bells University of Technology",
+          "Belmont Abbey College",
+          "Belmont University",
+          "Beloit College",
+          "Bemidji State University",
+          "Ben-Gurion University of the Negev",
+          "Benedict College",
+          "Benedictine College",
+          "Benedictine University",
+          "Benha University",
+          "Beni Suef University",
+          "Benjamin Franklin Institute of Technology",
+          "Bennett College",
+          "Bennett University",
+          "Bennington College",
+          "Bentley University",
+          "Berea College",
+          "Berkeley College",
+          "Berklee College of Music",
+          "Bern University of Applied Sciences",
+          "Berry College",
+          "Bethany College",
+          "Bethel College",
+          "Bethel University",
+          "Bethesda University of California",
+          "Bethune-Cookman University",
+          "Beuth University of Applied Sciences Berlin",
+          "Beykent University",
+          "Bezalel Academy of Art and Design",
+          "Bhabha Institute Of Science And Technology",
+          "Bhagwant University",
+          "Bharathiar University",
+          "Bharathidasan University",
+          "Bharati Vidyapeeth’s Institute of Management Studies & Research",
+          "Bialystok University of Technology",
+          "Bielefeld University",
+          "Bilecik Seyh Edebali University",
+          "Bilkent University",
+          "Bina Nusantara University",
+          "Binghamton University",
+          "Bingol University",
+          "Binus University",
+          "Biola University",
+          "Birkbeck, University of London",
+          "Birla Institute of Technology and Science, Pilani",
+          "Birla Institute of Technology, Mesra",
+          "Birmingham City University",
+          "Birmingham-Southern College",
+          "Bitlis Eren University",
+          "Blekinge Institute of Technology",
+          "Bloomfield College",
+          "Bloomsburg University of Pennsylvania",
+          "Bluefield State University",
+          "Bluffton University",
+          "BMS Institute of Technology and Management",
+          "Bogazici University",
+          "Bogdan Petriceicu Hasdeu State University",
+          "Boise State University",
+          "Bond University",
+          "Boston College",
+          "Boston Conservatory",
+          "Boston University",
+          "Bournemouth University",
+          "Bowdoin College",
+          "Bowie State University",
+          "Bowling Green State University",
+          "BRAC University",
+          "Bradfield School of Computer Science",
+          "Bradley University",
+          "Brandeis University",
+          "Brescia University",
+          "Briar Cliff University",
+          "Briarcliffe College",
+          "Bridgewater State University",
+          "Brigham Young University - Hawaii",
+          "Brigham Young University - Idaho",
+          "Brigham Young University - Utah",
+          "British Columbia Institute of Technology",
+          "British University in Egypt",
+          "Brno University of Technology"
+        ]
+      }
+    },
+    "cards_a6197d84_549e_4a91_8bb0_6af972510013_field0": {
+      "canonical": "cards_a6197d84_549e_4a91_8bb0_6af972510013_field0",
+      "question": "cards[a6197d84-549e-4a91-8bb0-6af972510013][field0]",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 25,
+      "first_seen": "2026-10-08T21:01:09Z",
+      "last_seen": "2026-10-09T02:26:34Z",
+      "variants": [
+        "cards[a6197d84-549e-4a91-8bb0-6af972510013][field0]"
+      ],
+      "metadata": {
+        "kind": "select",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": [
+          "Select...",
+          "Agency or Non-Palantir Recruiter",
+          "America's Job Exchange",
+          "BuiltIn",
+          "Campus Ambassador",
+          "Friend or Family",
+          "Glassdoor",
+          "Hackajob",
+          "Hallo",
+          "Handshake",
+          "Job Board (Indeed, Monster, etc.)",
+          "LinkedIn",
+          "Palantir Event",
+          "Palantir Medium Blog",
+          "Palantir Recruiter",
+          "Palantir Website",
+          "Rewriting the Code",
+          "Tapia",
+          "University Job Board",
+          "University or University Organization",
+          "Other"
+        ]
+      }
+    },
+    "cards_3b373c5b_b2f7_4d2c_b330_c70733ef9f20_field0": {
+      "canonical": "cards_3b373c5b_b2f7_4d2c_b330_c70733ef9f20_field0",
+      "question": "cards[3b373c5b-b2f7-4d2c-b330-c70733ef9f20][field0]",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 16,
+      "first_seen": "2026-10-08T21:01:09Z",
+      "last_seen": "2026-10-09T02:26:34Z",
+      "variants": [
+        "cards[3b373c5b-b2f7-4d2c-b330-c70733ef9f20][field0]"
+      ],
+      "metadata": {
+        "kind": "select",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": [
+          "Select...",
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10+"
+        ]
+      }
+    },
+    "cards_eae64cf3_4389_4b68_9d89_0157c377e174_field0": {
+      "canonical": "cards_eae64cf3_4389_4b68_9d89_0157c377e174_field0",
+      "question": "cards[eae64cf3-4389-4b68-9d89-0157c377e174][field0]",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 8,
+      "first_seen": "2026-10-08T21:01:09Z",
+      "last_seen": "2026-10-09T02:26:34Z",
+      "variants": [
+        "cards[eae64cf3-4389-4b68-9d89-0157c377e174][field0]"
+      ],
+      "metadata": {
+        "kind": "textarea",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": []
+      }
+    },
+    "cards_1dd0c1f9_601c_48db_8a75_8034e0676ebf_field0": {
+      "canonical": "cards_1dd0c1f9_601c_48db_8a75_8034e0676ebf_field0",
+      "question": "cards[1dd0c1f9-601c-48db-8a75-8034e0676ebf][field0]",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 16,
+      "first_seen": "2026-10-08T21:01:09Z",
+      "last_seen": "2026-10-09T02:26:34Z",
+      "variants": [
+        "cards[1dd0c1f9-601c-48db-8a75-8034e0676ebf][field0]"
+      ],
+      "metadata": {
+        "kind": "textarea",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": []
+      }
+    },
+    "cards_1dd0c1f9_601c_48db_8a75_8034e0676ebf_field1": {
+      "canonical": "cards_1dd0c1f9_601c_48db_8a75_8034e0676ebf_field1",
+      "question": "cards[1dd0c1f9-601c-48db-8a75-8034e0676ebf][field1]",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 16,
+      "first_seen": "2026-10-08T21:01:09Z",
+      "last_seen": "2026-10-09T02:26:34Z",
+      "variants": [
+        "cards[1dd0c1f9-601c-48db-8a75-8034e0676ebf][field1]"
+      ],
+      "metadata": {
+        "kind": "textarea",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": []
+      }
+    },
+    "yes_i_consent": {
+      "canonical": "yes_i_consent",
+      "question": "Yes, I consent",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 25,
+      "first_seen": "2026-10-08T21:01:09Z",
+      "last_seen": "2026-10-09T02:26:34Z",
+      "variants": [
+        "Yes, I consent"
+      ],
+      "metadata": {
+        "kind": "radio",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": [
+          "Yes, I consent",
+          "No, I do not consent"
+        ]
+      }
+    },
+    "cards_2e144d0a_4562_46d6_9c58_297d95112437_field0": {
+      "canonical": "cards_2e144d0a_4562_46d6_9c58_297d95112437_field0",
+      "question": "cards[2e144d0a-4562-46d6-9c58-297d95112437][field0]",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 8,
+      "first_seen": "2026-10-08T22:16:22Z",
+      "last_seen": "2026-10-08T22:20:16Z",
+      "variants": [
+        "cards[2e144d0a-4562-46d6-9c58-297d95112437][field0]"
+      ],
+      "metadata": {
+        "kind": "textarea",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": []
+      }
+    },
+    "pick_date": {
+      "canonical": "pick_date",
+      "question": "Pick date...",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 20,
+      "first_seen": "2026-10-08T22:22:01Z",
+      "last_seen": "2026-10-09T02:27:44Z",
+      "variants": [
+        "Pick date..."
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "where_have_you_most_recently_worked": {
+      "canonical": "where_have_you_most_recently_worked",
+      "question": "Where have you most recently worked?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 2,
+      "first_seen": "2026-10-08T22:22:53Z",
+      "last_seen": "2026-10-08T22:23:13Z",
+      "variants": [
+        "Where have you most recently worked?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "airbnb_candidate_privacy_policy": {
+      "canonical": "airbnb_candidate_privacy_policy",
+      "question": "Airbnb Candidate Privacy Policy",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 4,
+      "first_seen": "2026-10-09T02:23:52Z",
+      "last_seen": "2026-10-12T20:39:53Z",
+      "variants": [
+        "Airbnb Candidate Privacy Policy"
+      ],
+      "metadata": {
+        "kind": "combobox",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": []
+      }
+    },
+    "are_you_currently_subject_to_any_non_compete_or_non_solicitation_agreement_that_would_impact_your_ability_to_work_at_airbnb_or_prevent_you_from_accepting_a_job_offer_from_airbnb": {
+      "canonical": "are_you_currently_subject_to_any_non_compete_or_non_solicitation_agreement_that_would_impact_your_ability_to_work_at_airbnb_or_prevent_you_from_accepting_a_job_offer_from_airbnb",
+      "question": "Are you currently subject to any non-compete or non-solicitation agreement that would impact your ability to work at Airbnb or prevent you from accepting a job offer from Airbnb?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 4,
+      "first_seen": "2026-10-09T02:23:52Z",
+      "last_seen": "2026-10-12T20:39:53Z",
+      "variants": [
+        "Are you currently subject to any non-compete or non-solicitation agreement that would impact your ability to work at Airbnb or prevent you from accepting a job offer from Airbnb?"
+      ],
+      "metadata": {
+        "kind": "combobox",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": []
+      }
+    },
+    "are_you_currently_or_have_you_ever_worked_for_airbnb_in_any_capacity_this_could_include_but_is_not_limited_to_a_full_time_employee_intern_apprentice_or_contingent_worker": {
+      "canonical": "are_you_currently_or_have_you_ever_worked_for_airbnb_in_any_capacity_this_could_include_but_is_not_limited_to_a_full_time_employee_intern_apprentice_or_contingent_worker",
+      "question": "Are you currently or have you ever worked for Airbnb in any capacity? This could include, but is not limited to, a full-time employee, intern, apprentice, or contingent worker.",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 4,
+      "first_seen": "2026-10-09T02:23:52Z",
+      "last_seen": "2026-10-12T20:39:53Z",
+      "variants": [
+        "Are you currently or have you ever worked for Airbnb in any capacity? This could include, but is not limited to, a full-time employee, intern, apprentice, or contingent worker."
+      ],
+      "metadata": {
+        "kind": "combobox",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": []
+      }
+    },
+    "candidate_ai_usage_attestation": {
+      "canonical": "candidate_ai_usage_attestation",
+      "question": "Candidate AI Usage Attestation:",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 4,
+      "first_seen": "2026-10-09T02:23:52Z",
+      "last_seen": "2026-10-12T20:39:53Z",
+      "variants": [
+        "Candidate AI Usage Attestation:"
+      ],
+      "metadata": {
+        "kind": "combobox",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": []
+      }
+    },
+    "how_many_years_of_hands_on_experience_do_you_have_developing_sapui5_openui5_and_fiori_applications": {
+      "canonical": "how_many_years_of_hands_on_experience_do_you_have_developing_sapui5_openui5_and_fiori_applications",
+      "question": "How many years of hands-on experience do you have developing SAPUI5/OpenUI5 and Fiori applications?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-09T14:04:33Z",
+      "last_seen": "2026-10-09T14:04:33Z",
+      "variants": [
+        "How many years of hands-on experience do you have developing SAPUI5/OpenUI5 and Fiori applications?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: Ollama request failed: HTTPError: HTTP Error 500: Internal Server Error",
+        "options": []
+      }
+    },
+    "rate_your_frontend_skills_on_a_scale_of_10": {
+      "canonical": "rate_your_frontend_skills_on_a_scale_of_10",
+      "question": "Rate your Frontend skills on a scale of 10",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-09T15:14:46Z",
+      "last_seen": "2026-10-09T15:14:46Z",
+      "variants": [
+        "Rate your Frontend skills on a scale of 10"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: Ollama request failed: HTTPError: HTTP Error 500: Internal Server Error",
+        "options": []
+      }
+    },
+    "rate_your_backend_skills_on_a_scale_of_10": {
+      "canonical": "rate_your_backend_skills_on_a_scale_of_10",
+      "question": "Rate your Backend skills on a scale of 10.",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-09T15:14:49Z",
+      "last_seen": "2026-10-09T15:14:49Z",
+      "variants": [
+        "Rate your Backend skills on a scale of 10."
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: Ollama request failed: HTTPError: HTTP Error 500: Internal Server Error",
+        "options": []
+      }
+    },
+    "": {
+      "canonical": "",
+      "question": "メールアドレス",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 3,
+      "first_seen": "2026-10-09T15:16:27Z",
+      "last_seen": "2026-10-09T15:16:34Z",
+      "variants": [
+        "メールアドレス",
+        "日本語のレベルはどの程度ですか?"
+      ],
+      "metadata": {
+        "kind": "select",
+        "reason": "UNRESOLVED after 3 attempts: Ollama request failed: HTTPError: HTTP Error 500: Internal Server Error",
+        "options": [
+          "Select an option",
+          "まったく使えない",
+          "日常会話レベル",
+          "ビジネスレベル",
+          "母国語またはバイリンガル"
+        ]
+      }
+    },
+    "school": {
+      "canonical": "school",
+      "question": "School",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 2,
+      "first_seen": "2026-10-09T17:12:11Z",
+      "last_seen": "2026-10-09T17:12:12Z",
+      "variants": [
+        "School"
+      ],
+      "metadata": {
+        "kind": "select",
+        "reason": "UNRESOLVED after 3 attempts: Ollama request failed: URLError: <urlopen error [Errno 111] Connection refused>",
+        "options": [
+          "Select an option",
+          "Other - Please select only if your school is not listed",
+          "Aalborg University",
+          "Aalto University",
+          "Aarhus University",
+          "Abertay University",
+          "Aberystwyth University",
+          "Abilene Christian University",
+          "Abo Akademi University",
+          "Abraham Baldwin Agricultural College",
+          "Abu Dhabi University",
+          "Academy of Art University",
+          "Acadia University",
+          "Acharya Nagarjuna University",
+          "Acupuncture and Integrative Medicine College - Berkeley",
+          "Adams State University",
+          "Adelphi University",
+          "Adrian College",
+          "Adventist University of Health Sciences",
+          "Agnes Scott College",
+          "AIB College of Business",
+          "Ain Shams University",
+          "Airlangga University",
+          "Ajou University",
+          "Al Azhar University",
+          "Al-Farabi Kazakh National University",
+          "Al-Imam Mohamed Ibn Saud Islamic University",
+          "Alabama A&M University",
+          "Alabama State University",
+          "Alaska Pacific University",
+          "Albany College of Pharmacy and Health Sciences",
+          "Albany State University",
+          "Albertus Magnus College",
+          "Albion College",
+          "Albright College",
+          "Alcorn State University",
+          "Alderson Broaddus University",
+          "Alexandria University",
+          "Alexandru Ioan Cuza University",
+          "Alfred University",
+          "Alice Lloyd College",
+          "Allegheny College",
+          "Allen College",
+          "Allen University",
+          "Alliant International University",
+          "Alma College",
+          "Alpen-Adria-Universität Klagenfurt",
+          "Alvernia University",
+          "Alverno College",
+          "Amberton University",
+          "American Academy of Art",
+          "American Indian College of the Assemblies of God",
+          "American InterContinental University",
+          "American International College",
+          "American Jewish University",
+          "American Public University System",
+          "American University",
+          "American University in Bulgaria",
+          "American University in Cairo",
+          "American University of Beirut",
+          "American University of Beirut (AUB)",
+          "American University of Paris",
+          "American University of Puerto Rico",
+          "American University of Sharjah (AUS)",
+          "Amherst College",
+          "Amridge University",
+          "Anderson University",
+          "Andrews University",
+          "Angelo State University",
+          "Anna Maria College",
+          "Antioch University",
+          "Aoyama Gakuin University",
+          "Appalachian Bible College",
+          "Appalachian State University",
+          "Aquinas College",
+          "Arcadia University",
+          "Argosy University",
+          "Aristotle University of Thessaloniki",
+          "Arizona Christian University",
+          "Arizona State University",
+          "Arizona State University - West",
+          "Arkansas Baptist College",
+          "Arkansas State University",
+          "Arkansas Tech University",
+          "Armstrong Atlantic State University",
+          "Art Academy of Cincinnati",
+          "Art Center College of Design",
+          "Art Institute of Atlanta",
+          "Art Institute of Colorado",
+          "Art Institute of Houston",
+          "Art Institute of Pittsburgh",
+          "Art Institute of Portland",
+          "Art Institute of Seattle",
+          "Asbury University",
+          "Ashford University",
+          "Ashland University",
+          "Assumption College",
+          "Aston University",
+          "Ateneo de Manila University",
+          "Athens State University",
+          "Athens University of Economy And Business",
+          "Auburn University",
+          "Auburn University - Montgomery",
+          "Auckland University of Technology",
+          "Augsburg College",
+          "Augustana College",
+          "Aurora University",
+          "Austin College",
+          "Austin Peay State University",
+          "Australian National University",
+          "Ave Maria University",
+          "Averett University",
+          "Avila University",
+          "Azusa Pacific University",
+          "Babes-Bolyai University",
+          "Babson College",
+          "Bacone College",
+          "Baker College of Flint",
+          "Baker University",
+          "Baku State University",
+          "Baldwin Wallace University",
+          "Ball State University",
+          "Bandung Institute of Technology (ITB)",
+          "Bangor University",
+          "Baptist Bible College",
+          "Baptist Bible College and Seminary",
+          "Baptist College of Florida",
+          "Baptist Memorial College of Health Sciences",
+          "Baptist Missionary Association Theological Seminary",
+          "Bar-Ilan University",
+          "Bard College",
+          "Bard College at Simon's Rock",
+          "Barnard College",
+          "Barry University",
+          "Barton College",
+          "Bastyr University",
+          "Bates College",
+          "Bauder College",
+          "Bauman Moscow State Technical University",
+          "Bay Path College",
+          "Bay State College",
+          "Bayamon Central University",
+          "Baylor University",
+          "Beacon College",
+          "Becker College",
+          "Beihang University (former BUAA)",
+          "Beijing Institute of Technology",
+          "Beijing Normal University",
+          "Belarus State University",
+          "Belarusian National Technical University",
+          "Belhaven University",
+          "Bellarmine University",
+          "Bellevue College",
+          "Bellevue University",
+          "Bellin College",
+          "Belmont Abbey College",
+          "Belmont University",
+          "Beloit College",
+          "Bemidji State University",
+          "Ben Gurion University of The Negev",
+          "Benedict College",
+          "Benedictine College",
+          "Benedictine University",
+          "Benemérita Universidad Autónoma de Puebla",
+          "Benjamin Franklin Institute of Technology",
+          "Bennett College",
+          "Bennington College",
+          "Bentley University",
+          "Berea College",
+          "Berkeley College",
+          "Berklee College of Music",
+          "Berry College",
+          "Bethany College",
+          "Bethany Lutheran College",
+          "Bethel College",
+          "Bethel University",
+          "Bethune-Cookman University",
+          "BI Norwegian Business School",
+          "Bilkent University",
+          "Binghamton University - SUNY",
+          "Biola University",
+          "Birkbeck College, University of London",
+          "Birla Institute of Technology and Science, Pilani – Goa Campus",
+          "Birmingham-Southern College",
+          "Bismarck State College",
+          "Black Hills State University",
+          "Blackburn College",
+          "Blessing-Rieman College of Nursing",
+          "Bloomfield College",
+          "Bloomsburg University of Pennsylvania",
+          "Blue Mountain College",
+          "Bluefield College",
+          "Bluefield State College",
+          "Bluffton University",
+          "Bogazici University",
+          "Bogor Agricultural University",
+          "Boise State University",
+          "Bond University",
+          "Boricua College",
+          "Boston Architectural College",
+          "Boston College",
+          "Boston Conservatory",
+          "Boston University",
+          "Bowdoin College",
+          "Bowie State University",
+          "Bowling Green State University",
+          "Bradley University",
+          "Brandeis University",
+          "Brandman University",
+          "Brazosport College",
+          "Brenau University",
+          "Brescia University",
+          "Brevard College",
+          "Brewton-Parker College",
+          "Briar Cliff University",
+          "Briarcliffe College",
+          "Bridgewater College",
+          "Bridgewater State University",
+          "Brigham Young University - Hawaii",
+          "Brigham Young University - Idaho",
+          "Brigham Young University - Provo",
+          "Brno University of Technology",
+          "Brock University",
+          "Brooks Institute of Photography",
+          "Brown University",
+          "Brunel University",
+          "Bryan College",
+          "Bryant University",
+          "Bryn Athyn College of the New Church",
+          "Bryn Mawr College",
+          "Bucknell University",
+          "Buena Vista University",
+          "Burlington College",
+          "Butler University",
+          "Cabarrus College of Health Sciences",
+          "Cabrini College",
+          "Cairn University",
+          "Cairo University",
+          "Caldwell College",
+          "California Baptist University",
+          "California College of the Arts",
+          "California Institute of Integral Studies",
+          "California Institute of Technology",
+          "California Institute of the Arts",
+          "California Lutheran University",
+          "California Maritime Academy",
+          "California Polytechnic State University - San Luis Obispo",
+          "California State Polytechnic University - Pomona",
+          "California State University - Bakersfield",
+          "California State University - Channel Islands",
+          "California State University - Chico",
+          "California State University - Dominguez Hills",
+          "California State University - East Bay",
+          "California State University - Fresno",
+          "California State University - Fullerton",
+          "California State University - Long Beach",
+          "California State University - Los Angeles",
+          "California State University - Monterey Bay",
+          "California State University - Northridge",
+          "California State University - Sacramento",
+          "California State University - San Bernardino",
+          "California State University - San Marcos",
+          "California State University - Stanislaus",
+          "California University of Pennsylvania",
+          "Calumet College of St. Joseph",
+          "Calvary Bible College and Theological Seminary",
+          "Calvin College",
+          "Cambridge College",
+          "Cameron University",
+          "Campbell University",
+          "Campbellsville University",
+          "Cañada College",
+          "Canisius College",
+          "Capella University",
+          "Capital University",
+          "Capitol College",
+          "Cardiff University",
+          "Cardinal Stritch University",
+          "Caribbean University",
+          "Carleton College",
+          "Carleton University",
+          "Carlos Albizu University",
+          "Carlow University",
+          "Carnegie Mellon University",
+          "Carroll College",
+          "Carroll University",
+          "Carson-Newman University",
+          "Carthage College",
+          "Case Western Reserve University",
+          "Castleton State College",
+          "Catania University",
+          "Catawba College",
+          "Cazenovia College",
+          "Cedar Crest College",
+          "Cedarville University",
+          "Centenary College",
+          "Centenary College of Louisiana",
+          "Central Baptist College",
+          "Central Bible College",
+          "Central Christian College"
+        ]
+      }
+    },
+    "degree": {
+      "canonical": "degree",
+      "question": "Degree",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 2,
+      "first_seen": "2026-10-09T17:12:11Z",
+      "last_seen": "2026-10-09T17:12:12Z",
+      "variants": [
+        "Degree"
+      ],
+      "metadata": {
+        "kind": "select",
+        "reason": "UNRESOLVED after 3 attempts: Ollama request failed: URLError: <urlopen error [Errno 111] Connection refused>",
+        "options": [
+          "Select an option",
+          "High School",
+          "Associate's Degree",
+          "Bachelor's Degree",
+          "Master's Degree",
+          "Master of Business Administration (M.B.A.)",
+          "Juris Doctor (J.D.)",
+          "Doctor of Medicine (M.D.)",
+          "Doctor of Philosophy (Ph.D.)",
+          "Engineer's Degree",
+          "Other"
+        ]
+      }
+    },
+    "years_of_professional_genai_llm_experience": {
+      "canonical": "years_of_professional_genai_llm_experience",
+      "question": "Years of professional GenAI/LLM experience",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-09T17:13:37Z",
+      "last_seen": "2026-10-09T17:13:37Z",
+      "variants": [
+        "Years of professional GenAI/LLM experience"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "what_is_your_expected_hourly_freelance_rate_in_your_local_currency_and_how_soon_can_you_start": {
+      "canonical": "what_is_your_expected_hourly_freelance_rate_in_your_local_currency_and_how_soon_can_you_start",
+      "question": "What is your expected hourly freelance rate in your local currency and how soon can you start?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-09T17:19:12Z",
+      "last_seen": "2026-10-09T17:19:12Z",
+      "variants": [
+        "What is your expected hourly freelance rate in your local currency and how soon can you start?"
+      ],
+      "metadata": {
+        "kind": "textarea",
+        "reason": "UNRESOLVED after 3 attempts: Ollama request failed: HTTPError: HTTP Error 500: Internal Server Error",
+        "options": []
+      }
+    },
+    "how_many_years_of_direct_experience_do_you_have_for_this_position": {
+      "canonical": "how_many_years_of_direct_experience_do_you_have_for_this_position",
+      "question": "How many years of direct experience do you have for this position?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-10T22:06:08Z",
+      "last_seen": "2026-10-10T22:06:08Z",
+      "variants": [
+        "How many years of direct experience do you have for this position?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": []
+      }
+    },
+    "what_is_your_current_most_recent_salary_inr": {
+      "canonical": "what_is_your_current_most_recent_salary_inr",
+      "question": "What is your current/most recent salary? (INR)",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-10T22:06:08Z",
+      "last_seen": "2026-10-10T22:06:08Z",
+      "variants": [
+        "What is your current/most recent salary? (INR)"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": []
+      }
+    },
+    "are_you_willing_and_able_to_go_into_the_office_2_days_per_week": {
+      "canonical": "are_you_willing_and_able_to_go_into_the_office_2_days_per_week",
+      "question": "Are you willing and able to go into the office 2 days per week?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-10T22:06:08Z",
+      "last_seen": "2026-10-10T22:06:08Z",
+      "variants": [
+        "Are you willing and able to go into the office 2 days per week?"
+      ],
+      "metadata": {
+        "kind": "select",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": [
+          "Select an option",
+          "Yes - I am close enough to the office to come in on a regular basis",
+          "No - I would need to be fully remote"
+        ]
+      }
+    },
+    "did_any_of_our_employees_inform_you_about_this_position": {
+      "canonical": "did_any_of_our_employees_inform_you_about_this_position",
+      "question": "Did any of our employees inform you about this position?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-10T22:06:08Z",
+      "last_seen": "2026-10-10T22:06:08Z",
+      "variants": [
+        "Did any of our employees inform you about this position?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": []
+      }
+    },
+    "how_many_years_of_experience_do_you_have_in_a_technical_support_application_support_product_support_or_software_support_role": {
+      "canonical": "how_many_years_of_experience_do_you_have_in_a_technical_support_application_support_product_support_or_software_support_role",
+      "question": "How many years of experience do you have in a Technical Support, Application Support, Product Support, or Software Support role?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 3,
+      "first_seen": "2026-10-10T22:09:54Z",
+      "last_seen": "2026-10-10T22:10:54Z",
+      "variants": [
+        "How many years of experience do you have in a Technical Support, Application Support, Product Support, or Software Support role?"
+      ],
+      "metadata": {
+        "kind": "select",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": [
+          "Select an option",
+          "0 - 2 years",
+          "2 - 3 years",
+          "4 - 5 years",
+          "More than 5 years"
+        ]
+      }
+    },
+    "a_customer_reports_that_a_process_that_was_working_yesterday_is_now_failing_what_would_be_your_first_step": {
+      "canonical": "a_customer_reports_that_a_process_that_was_working_yesterday_is_now_failing_what_would_be_your_first_step",
+      "question": "A customer reports that a process that was working yesterday is now failing. What would be your first step?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 3,
+      "first_seen": "2026-10-10T22:10:13Z",
+      "last_seen": "2026-10-10T22:10:54Z",
+      "variants": [
+        "A customer reports that a process that was working yesterday is now failing. What would be your first step?"
+      ],
+      "metadata": {
+        "kind": "select",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": [
+          "Select an option",
+          "A. Raise a Jira ticket immediately",
+          "B. Review logs, verify recent changes, and gather error details",
+          "C. Reinstall the application",
+          "D. Escalate directly to Engineering"
+        ]
+      }
+    },
+    "while_troubleshooting_an_issue_you_find_a_similar_closed_case_in_salesforce_that_appears_related_what_would_you_do": {
+      "canonical": "while_troubleshooting_an_issue_you_find_a_similar_closed_case_in_salesforce_that_appears_related_what_would_you_do",
+      "question": "While troubleshooting an issue, you find a similar closed case in Salesforce that appears related. What would you do?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 3,
+      "first_seen": "2026-10-10T22:10:25Z",
+      "last_seen": "2026-10-10T22:10:54Z",
+      "variants": [
+        "While troubleshooting an issue, you find a similar closed case in Salesforce that appears related. What would you do?"
+      ],
+      "metadata": {
+        "kind": "select",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": [
+          "Select an option",
+          "A. Close the new case using the previous resolution",
+          "B. Review the previous case and validate whether the same resolution applies",
+          "C. Ignore the historical case and start from scratch",
+          "D. Escalate the case immediately"
+        ]
+      }
+    },
+    "are_you_comfortable_working_in_a_hybrid_model_from_either_our_noida_or_bengaluru_office": {
+      "canonical": "are_you_comfortable_working_in_a_hybrid_model_from_either_our_noida_or_bengaluru_office",
+      "question": "Are you comfortable working in a hybrid model from either our Noida or Bengaluru office?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 3,
+      "first_seen": "2026-10-10T22:10:44Z",
+      "last_seen": "2026-10-10T22:10:54Z",
+      "variants": [
+        "Are you comfortable working in a hybrid model from either our Noida or Bengaluru office?"
+      ],
+      "metadata": {
+        "kind": "select",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": [
+          "Select an option",
+          "Yes",
+          "No",
+          "I prefer a fully remote role"
+        ]
+      }
+    },
+    "what_is_the_notice_period_you_need_to_give_to_your_current_organization_if_offered_a_position_at_precisely": {
+      "canonical": "what_is_the_notice_period_you_need_to_give_to_your_current_organization_if_offered_a_position_at_precisely",
+      "question": "What is the notice period you need to give to your current organization if offered a position at Precisely?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 3,
+      "first_seen": "2026-10-10T22:10:46Z",
+      "last_seen": "2026-10-10T22:10:54Z",
+      "variants": [
+        "What is the notice period you need to give to your current organization if offered a position at Precisely?"
+      ],
+      "metadata": {
+        "kind": "select",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": [
+          "Select an option",
+          "Immediately Available",
+          "2 weeks notice",
+          "30 days notice",
+          "60 days notice",
+          "90 days notice",
+          "Other"
+        ]
+      }
+    },
+    "based_on_your_experience_and_the_responsibilities_of_this_role_what_base_salary_range_in_local_currency_are_you_looking_for_please_do_not_enter_zero": {
+      "canonical": "based_on_your_experience_and_the_responsibilities_of_this_role_what_base_salary_range_in_local_currency_are_you_looking_for_please_do_not_enter_zero",
+      "question": "Based on your experience and the responsibilities of this role, what base salary range in local currency are you looking for? (please do not enter zero)",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 3,
+      "first_seen": "2026-10-10T22:10:46Z",
+      "last_seen": "2026-10-10T22:10:54Z",
+      "variants": [
+        "Based on your experience and the responsibilities of this role, what base salary range in local currency are you looking for? (please do not enter zero)"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": []
+      }
+    },
+    "exp_in_iam_ad_entra_id_mfa": {
+      "canonical": "exp_in_iam_ad_entra_id_mfa",
+      "question": "Exp in IAM-AD, Entra ID, MFA ?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-10T22:16:13Z",
+      "last_seen": "2026-10-10T22:16:13Z",
+      "variants": [
+        "Exp in IAM-AD, Entra ID, MFA ?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "how_many_years_of_industrial_machinery_manufacturing_experience_do_you_currently_have": {
+      "canonical": "how_many_years_of_industrial_machinery_manufacturing_experience_do_you_currently_have",
+      "question": "How many years of Industrial Machinery Manufacturing experience do you currently have?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-13T04:35:50Z",
+      "last_seen": "2026-10-13T04:35:50Z",
+      "variants": [
+        "How many years of Industrial Machinery Manufacturing experience do you currently have?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "how_many_years_of_hands_on_experience_do_you_have_building_or_integrating_ai_powered_features_automated_workflows_or_machine_learning_services_apis": {
+      "canonical": "how_many_years_of_hands_on_experience_do_you_have_building_or_integrating_ai_powered_features_automated_workflows_or_machine_learning_services_apis",
+      "question": "How many years of hands-on experience do you have building or integrating AI-powered features, automated workflows, or machine learning services/APIs?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-13T04:41:40Z",
+      "last_seen": "2026-10-13T04:41:40Z",
+      "variants": [
+        "How many years of hands-on experience do you have building or integrating AI-powered features, automated workflows, or machine learning services/APIs?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "how_many_years_of_hands_on_experience_do_you_have_working_with_cloud_platforms_containerization_and_ci_cd_pipelines": {
+      "canonical": "how_many_years_of_hands_on_experience_do_you_have_working_with_cloud_platforms_containerization_and_ci_cd_pipelines",
+      "question": "How many years of hands-on experience do you have working with cloud platforms, containerization, and CI/CD pipelines?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-13T04:41:59Z",
+      "last_seen": "2026-10-13T04:41:59Z",
+      "variants": [
+        "How many years of hands-on experience do you have working with cloud platforms, containerization, and CI/CD pipelines?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "can_you_start_immediately_and_work_40_hours_per_week_without_conflicts_from_classes_and_exams": {
+      "canonical": "can_you_start_immediately_and_work_40_hours_per_week_without_conflicts_from_classes_and_exams",
+      "question": "Can you start immediately and work 40 hours per week without conflicts from classes and exams?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-13T04:49:02Z",
+      "last_seen": "2026-10-13T04:49:02Z",
+      "variants": [
+        "Can you start immediately and work 40 hours per week without conflicts from classes and exams?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": []
+      }
+    },
+    "what_is_your_expected_monthly_stipend": {
+      "canonical": "what_is_your_expected_monthly_stipend",
+      "question": "What is your expected monthly stipend?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-13T04:49:03Z",
+      "last_seen": "2026-10-13T04:49:03Z",
+      "variants": [
+        "What is your expected monthly stipend?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": []
+      }
+    },
+    "summary": {
+      "canonical": "summary",
+      "question": "Summary",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 4,
+      "first_seen": "2026-10-13T04:51:00Z",
+      "last_seen": "2026-10-13T04:54:25Z",
+      "variants": [
+        "Summary"
+      ],
+      "metadata": {
+        "kind": "textarea",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "do_you_have_any_references_in_charger_logistics": {
+      "canonical": "do_you_have_any_references_in_charger_logistics",
+      "question": "Do you have any references in Charger Logistics?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-13T04:54:40Z",
+      "last_seen": "2026-10-13T04:54:40Z",
+      "variants": [
+        "Do you have any references in Charger Logistics?"
       ],
       "metadata": {
         "kind": "text",

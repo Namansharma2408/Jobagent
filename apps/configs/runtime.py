@@ -16,6 +16,7 @@ def get_runtime_config() -> dict[str, Any]:
     return {
         "keywords": list(config.keywords or []),
         "location": config.location or "",
+        "locations": list(getattr(config, "locations", []) or [config.location]),
 
         "job_types": list(config.job_types or []),
         "min_salary": config.min_salary or 0,
@@ -46,6 +47,10 @@ def get_runtime_config() -> dict[str, Any]:
             config.max_pages_per_keyword
         ),
 
+        "max_search_combinations_per_run": (
+            getattr(config, "max_search_combinations_per_run", 40)
+        ),
+
         "max_jobs_per_company": (
             config.max_jobs_per_company
         ),
@@ -72,6 +77,14 @@ def get_runtime_config() -> dict[str, Any]:
 
         "max_applications_per_company": (
             config.max_applications_per_company
+        ),
+
+        "skip_processed_jobs": bool(
+            getattr(config, "skip_processed_jobs", True)
+        ),
+
+        "only_unseen_jobs": bool(
+            getattr(config, "only_unseen_jobs", True)
         ),
 
         "auto_submit": bool(

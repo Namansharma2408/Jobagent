@@ -24,7 +24,7 @@ class BoardContext:
     headless: bool = False
     auto_submit: bool = False
     max_agent_steps: int = 15
-    dry_run: bool = False
+    dry_run: bool = True
     
     
 @dataclass

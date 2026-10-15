@@ -221,6 +221,9 @@ class FakeLocator:
     def count(self):
         return len(self._elements)
 
+    def all(self):
+        return list(self._elements)
+
     def nth(self, i):
         if 0 <= i < len(self._elements):
             return self._elements[i]
@@ -319,6 +322,10 @@ class FakePage:
         self.closed = False
         self.mouse = FakeMouse(self.wheels)
         self.keyboard = FakeKeyboard()
+        self._content_html = ""
+
+    def content(self):
+        return self._content_html
 
     # -- url property (mutable) ---------------------------------------
 

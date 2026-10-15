@@ -82,6 +82,98 @@ class Settings:
             "AUTO_SUBMIT_ENABLED", False
         )
     )
+    google_forms_enabled: bool = field(
+        default_factory=lambda: _env_bool(
+            "GOOGLE_FORMS_ENABLED", True
+        )
+    )
+    google_forms_workers: int = field(
+        default_factory=lambda: int(_env("GOOGLE_FORMS_WORKERS", "2"))
+    )
+    google_forms_max_attempts: int = field(
+        default_factory=lambda: int(_env("GOOGLE_FORMS_MAX_ATTEMPTS", "3"))
+    )
+    google_forms_timeout_ms: int = field(
+        default_factory=lambda: int(_env("GOOGLE_FORMS_TIMEOUT_MS", "90000"))
+    )
+    google_forms_poll_seconds: float = field(
+        default_factory=lambda: float(_env("GOOGLE_FORMS_POLL_SECONDS", "5"))
+    )
+    google_forms_headless: bool = field(
+        default_factory=lambda: _env_bool(
+            "GOOGLE_FORMS_HEADLESS", False
+        )
+    )
+    google_forms_resume_path: str = field(
+        default_factory=lambda: _env("GOOGLE_FORMS_RESUME_PATH", "")
+    )
+    google_forms_profile_dir: str = field(
+        default_factory=lambda: _env(
+            "GOOGLE_FORMS_PROFILE_DIR", "data/browser_profile_google_forms"
+        )
+    )
+    # --- Discovery / application separation (browser isolation) -----
+    application_profile_dir: str = field(
+        default_factory=lambda: _env(
+            "JOBAGENT_APPLICATION_PROFILE", "data/browser_profile"
+        )
+    )
+    discovery_profile_dir: str = field(
+        default_factory=lambda: _env(
+            "JOBAGENT_DISCOVERY_PROFILE", "data/browser_profile_discovery"
+        )
+    )
+    discovery_headless: bool = field(
+        default_factory=lambda: _env_bool("JOBAGENT_DISCOVERY_HEADLESS", True)
+    )
+    application_headless: bool = field(
+        default_factory=lambda: _env_bool("JOBAGENT_APPLICATION_HEADLESS", False)
+    )
+    discovery_proxy_server: str = field(
+        default_factory=lambda: _env("DISCOVERY_PROXY_SERVER")
+    )
+    discovery_proxy_username: str = field(
+        default_factory=lambda: _env("DISCOVERY_PROXY_USERNAME")
+    )
+    discovery_proxy_password: str = field(
+        default_factory=lambda: _env("DISCOVERY_PROXY_PASSWORD")
+    )
+    application_proxy_server: str = field(
+        default_factory=lambda: _env("APPLICATION_PROXY_SERVER")
+    )
+    application_proxy_username: str = field(
+        default_factory=lambda: _env("APPLICATION_PROXY_USERNAME")
+    )
+    application_proxy_password: str = field(
+        default_factory=lambda: _env("APPLICATION_PROXY_PASSWORD")
+    )
+    discovery_concurrency: int = field(
+        default_factory=lambda: int(_env("JOBAGENT_DISCOVERY_CONCURRENCY", "2"))
+    )
+    application_concurrency: int = field(
+        default_factory=lambda: int(_env("JOBAGENT_APPLICATION_CONCURRENCY", "1"))
+    )
+    discovery_poll_seconds: float = field(
+        default_factory=lambda: float(_env("JOBAGENT_DISCOVERY_POLL_SECONDS", "30"))
+    )
+    application_poll_seconds: float = field(
+        default_factory=lambda: float(_env("JOBAGENT_APPLICATION_POLL_SECONDS", "10"))
+    )
+    ready_score_threshold: int = field(
+        default_factory=lambda: int(_env("JOBAGENT_READY_SCORE_THRESHOLD", "75"))
+    )
+    claim_lease_seconds: int = field(
+        default_factory=lambda: int(_env("JOBAGENT_CLAIM_LEASE_SECONDS", "900"))
+    )
+    stale_job_hours: int = field(
+        default_factory=lambda: int(_env("JOBAGENT_STALE_JOB_HOURS", "168"))
+    )
+    max_queued: int = field(
+        default_factory=lambda: int(_env("JOBAGENT_MAX_QUEUED", "500"))
+    )
+    applicant_id: str = field(
+        default_factory=lambda: _env("JOBAGENT_APPLICANT_ID", "default")
+    )
     retrieval_weights: RetrievalWeights = field(
         default_factory=RetrievalWeights
     )

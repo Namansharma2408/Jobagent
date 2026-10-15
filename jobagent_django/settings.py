@@ -60,7 +60,10 @@ INSTALLED_APPS = [
     "apps.core",
     "apps.runs",
     "apps.configs",
+    "apps.discovery",
     "apps.analytics",
+    "apps.external_applications",
+    "apps.profile",
 ]
 
 MIDDLEWARE = [

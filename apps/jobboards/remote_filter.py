@@ -4,6 +4,7 @@ import json
 import re
 from functools import lru_cache
 from pathlib import Path
+from typing import Any
 
 
 CONFIG_PATH = Path("config/search_config.json")
@@ -14,12 +15,17 @@ CONFIG_PATH = Path("config/search_config.json")
 # ============================================================
 
 # Text that indicates a job CAN be done remotely.
+# ("remotely"/"everywhere" cover Wellfound's own taxonomy:
+# "Hires remotely: Everywhere", "Remote (Everywhere)".)
 REMOTE_POSITIVE = re.compile(
     r"\b("
-    r"remote"
+    r"remote(ly)?"
     r"|work\s+from\s+home"
     r"|wfh"
     r"|work\s+from\s+anywhere"
+    r"|worldwide"
+    r"|everywhere"
+    r"|distributed"
     r"|fully\s+distributed"
     r"|100%\s+remote"
     r"|remote\s+(?:first|friendly)"
@@ -98,9 +104,144 @@ PREFERENCE_QUESTION = re.compile(
     re.IGNORECASE,
 )
 
+_REMOTE_REGIONS: tuple[tuple[str, re.Pattern[str]], ...] = (
+    ("Worldwide", re.compile(r"\b(worldwide|global|anywhere in the world)\b", re.I)),
+    ("India", re.compile(r"\b(india|indian time zone|india only)\b", re.I)),
+    ("United States", re.compile(r"\b(united states|u\.s\.|usa|us|us only|us-based)\b", re.I)),
+    ("Canada", re.compile(r"\b(canada|canadian time zone|canada only)\b", re.I)),
+    ("United Kingdom", re.compile(r"\b(united kingdom|uk only|uk-based|great britain)\b", re.I)),
+    ("Europe", re.compile(r"\b(europe|european union|eu only)\b", re.I)),
+    ("EMEA", re.compile(r"\bemea\b", re.I)),
+    ("APAC", re.compile(r"\b(apac|asia[ -]?pacific)\b", re.I)),
+    ("Australia", re.compile(r"\b(australia|australian time zone)\b", re.I)),
+    ("Singapore", re.compile(r"\b(singapore|singapore only)\b", re.I)),
+    ("Japan", re.compile(r"\b(japan)\b", re.I)),
+    ("South Korea", re.compile(r"\b(south korea|korea)\b", re.I)),
+    ("New Zealand", re.compile(r"\b(new zealand)\b", re.I)),
+)
+
+_COUNTRY_ALIASES = {
+    "india": {"india"},
+    "united states": {"united states", "usa", "us"},
+    "canada": {"canada"},
+    "united kingdom": {"united kingdom", "uk", "great britain"},
+    "australia": {"australia"},
+    "singapore": {"singapore"},
+    "germany": {"germany"},
+    "netherlands": {"netherlands"},
+    "ireland": {"ireland"},
+    "france": {"france"},
+    "switzerland": {"switzerland"},
+    "sweden": {"sweden"},
+    "norway": {"norway"},
+    "denmark": {"denmark"},
+    "finland": {"finland"},
+    "japan": {"japan"},
+    "south korea": {"south korea", "korea"},
+    "new zealand": {"new zealand"},
+}
+
 
 class RemoteOnlyRejection(RuntimeError):
     """Raised when a job or question violates remote-only policy."""
+
+
+def extract_remote_region(title: str = "", location: str = "") -> tuple[bool, str]:
+    """Return explicit remote status and a region only when the listing says one.
+
+    A bare "Remote" label remains region="unspecified"; it is never treated
+    as worldwide eligibility.
+    """
+    remote = is_remote_text(f"{title or ''} {location or ''}")
+    if not remote:
+        return False, ""
+
+    # A workplace signal in the listing location is strongest. The title is
+    # only consulted for explicit geography when the location is incomplete.
+    text = f"{location or ''} {title or ''}"
+    for region, pattern in _REMOTE_REGIONS:
+        if pattern.search(text):
+            return True, region
+    return True, "unspecified"
+
+
+def authorized_work_countries(profile: dict[str, Any] | None) -> set[str]:
+    """Read only explicit country-specific work-authorization facts."""
+    if not isinstance(profile, dict):
+        return set()
+
+    explicit_status: dict[str, bool] = {}
+    country_fact = (
+        profile.get("application_preferences", {}).get(
+            "work_authorization_country"
+        )
+        if isinstance(profile.get("application_preferences"), dict)
+        else None
+    )
+    def visit(value: Any) -> None:
+        if isinstance(value, dict):
+            for key, item in value.items():
+                match = re.fullmatch(r"work_authorized_in_(.+)", str(key), re.I)
+                if match and isinstance(item, bool):
+                    country = match.group(1).replace("_", " ").casefold()
+                    explicit_status[country] = item
+                visit(item)
+        elif isinstance(value, list):
+            for item in value:
+                visit(item)
+
+    visit(profile)
+    authorized = {
+        country for country, allowed in explicit_status.items() if allowed
+    }
+    if isinstance(country_fact, str) and country_fact.strip():
+        preferred_country = country_fact.strip().casefold()
+        if explicit_status.get(preferred_country) is not False:
+            authorized.add(preferred_country)
+    return authorized
+
+
+def remote_region_is_eligible(
+    remote_region: str,
+    authorized_countries: set[str],
+) -> bool:
+    """Require a known region compatible with explicit authorization facts."""
+    region = (remote_region or "").strip().casefold()
+    countries = {value.strip().casefold() for value in authorized_countries if value}
+    if region in {"worldwide", "global"}:
+        return True
+    if region == "apac":
+        return bool(
+            countries
+            & {
+                "india", "singapore", "australia", "japan",
+                "south korea", "new zealand",
+            }
+        )
+    if region == "europe":
+        return bool(
+            countries
+            & {
+                "united kingdom", "uk", "ireland", "france", "germany",
+                "netherlands", "switzerland", "sweden", "norway",
+                "denmark", "finland", "spain", "italy",
+            }
+        )
+    if region == "emea":
+        return bool(
+            countries
+            & {
+                "united kingdom", "uk", "ireland", "france", "germany",
+                "netherlands", "switzerland", "sweden", "norway",
+                "denmark", "finland", "spain", "italy", "south africa",
+                "united arab emirates", "uae",
+            }
+        )
+    aliases = _COUNTRY_ALIASES.get(region, {region})
+    normalized_aliases = aliases | {
+        "united states of america" if region == "united states" else region
+    }
+    return bool(countries & normalized_aliases)
 
 
 # ============================================================
@@ -209,6 +350,7 @@ def check_job_remote(
     location: str = "",
     description: str = "",
     source: str = "",
+    enabled: bool | None = None,
 ) -> None:
     """
     Gatekeeper for job postings.
@@ -217,7 +359,9 @@ def check_job_remote(
     enabled and the job is not verifiably remote.
     """
 
-    if not remote_only_enabled():
+    if enabled is None:
+        enabled = remote_only_enabled()
+    if not enabled:
         return
 
     if is_remote_job(

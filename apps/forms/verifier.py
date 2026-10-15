@@ -28,9 +28,9 @@ class FormVerifier:
     def __init__(self) -> None:
         self.executor = FormExecutor()
 
-    def _locator(self, page, field: FormField):
+    def _locator(self, scope, field: FormField):
         return self.executor._locator(
-            page,
+            scope,
             field,
         )
 
@@ -40,6 +40,7 @@ class FormVerifier:
         field: FormField,
         expected: str,
         timing_ctx=None,
+        scope=None,
     ) -> bool:
         """Phase 0 item 7: log expected vs actual (masked) on every verify."""
         ctx = timing_ctx
@@ -51,7 +52,8 @@ class FormVerifier:
             except Exception:
                 stage = None
         try:
-            ok = self._verify_inner(page, field, expected, ctx)
+            work = scope if scope is not None else page
+            ok = self._verify_inner(work, field, expected, ctx)
             try:
                 from apps.observability.pii import mask_value as _mv
 
@@ -353,6 +355,30 @@ class FormVerifier:
                     """
                 )
 
+                if not files:
+                    return False
+                # When the expected value is a path, require the basename
+                # to match (presence of ANY file is not proof of the right
+                # file). Bare non-path expectations fall back to presence.
+                try:
+                    from pathlib import Path as _Path
+
+                    expected_base = _Path(
+                        str(expected or "").strip()).name.lower()
+                except Exception:
+                    expected_base = ""
+                if expected_base:
+                    try:
+                        names = [
+                            str(f or "").lower()
+                            for f in (files if isinstance(files, list) else [])
+                        ]
+                    except Exception:
+                        return False
+                    return any(
+                        n == expected_base or expected_base in n
+                        for n in names
+                    )
                 return bool(files)
 
             # ============================================================

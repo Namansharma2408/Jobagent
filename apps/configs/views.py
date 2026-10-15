@@ -61,6 +61,7 @@ def get_search_config(request: HttpRequest) -> JsonResponse:
 SEARCH_MANAGED_KEYS = [
     "keywords",
     "location",
+    "locations",
     "job_types",
     "min_salary",
     "easy_apply_only",
@@ -68,7 +69,10 @@ SEARCH_MANAGED_KEYS = [
     "auto_submit",
     "max_applications_per_run",
     "max_pages_per_keyword",
+    "max_search_combinations_per_run",
     "max_agent_steps_per_job",
+    "skip_processed_jobs",
+    "only_unseen_jobs",
 ]
 
 
@@ -88,10 +92,21 @@ def put_search_config(request: HttpRequest) -> JsonResponse:
     location = payload.get("location")
     if not isinstance(location, str):
         raise ApiError("location is required", status=400)
+    locations = payload.get(
+        "locations",
+        current.get("locations") or [location],
+    )
+    if not isinstance(locations, list) or any(
+        not isinstance(value, str) or not value.strip()
+        for value in locations
+    ):
+        raise ApiError("locations must be a list of non-empty strings", status=400)
+    locations = list(dict.fromkeys(value.strip() for value in locations)) or [location]
 
     data: dict = {
         "keywords": keywords,
         "location": location,
+        "locations": locations,
         "job_types": payload.get("job_types") or [],
         "min_salary": payload.get("min_salary", 0),
         "easy_apply_only": payload.get("easy_apply_only", True),
@@ -99,6 +114,10 @@ def put_search_config(request: HttpRequest) -> JsonResponse:
         "auto_submit": payload.get("auto_submit", True),
         "max_applications_per_run": payload.get("max_applications_per_run", 5),
         "max_pages_per_keyword": payload.get("max_pages_per_keyword", 3),
+        "max_search_combinations_per_run": payload.get(
+            "max_search_combinations_per_run",
+            current.get("max_search_combinations_per_run", 40),
+        ),
         "max_agent_steps_per_job": payload.get("max_agent_steps_per_job", 15),
     }
     # preserve keys we don't manage from the UI
@@ -159,7 +178,73 @@ def put_ats_config(request: HttpRequest) -> JsonResponse:
 @require_GET
 @api
 def get_profile(request: HttpRequest) -> JsonResponse:
-    return JsonResponse({"config": _read_json_config("profile.json")})
+    data = _read_json_config("profile.json")
+    # Database-first read-back: canonical DB values overlay the legacy file
+    # so dashboard edits are immediately visible to the application.
+    try:
+        from apps.profile.models import ApplicantFact
+
+        overlay = {}
+        for f in ApplicantFact.objects.filter(applicant_id="default", status="active"):
+            overlay[f.canonical_key] = f.python_value()
+        if overlay:
+            data = {**data, "_canonical_overlay": overlay}
+    except Exception:
+        pass
+    return JsonResponse({"config": data})
+
+
+def _sync_profile_to_canonical(payload: dict) -> dict:
+    """Dual-write dashboard profile edits into canonical DB facts."""
+    summary: dict = {"written": 0, "skipped": [], "errors": []}
+    try:
+        from apps.profile.importer import PROFILE_TYPES, flatten_profile
+        from apps.profile.services import set_fact
+        from apps.profile.validation import FactValidationError
+    except Exception as exc:
+        return {"written": 0, "skipped": [], "errors": [str(exc)]}
+    try:
+        flat = flatten_profile(payload)
+    except Exception as exc:
+        return {"written": 0, "skipped": [], "errors": [str(exc)]}
+    for key, value in flat.items():
+        if value is None or (isinstance(value, str) and value.strip() == ""):
+            summary["skipped"].append(key)
+            continue
+        short = key.rsplit(".", 1)[-1]
+        # Full-key exact types first (avoids short-name collisions such as
+        # skills.experience_years dict vs experience.total_years integer).
+        if key == "skills.experience_years":
+            vtype = "dict"
+        elif key == "skills.list":
+            vtype = "list"
+        elif key == "declarations.consent_policies":
+            vtype = "dict"
+        else:
+            vtype = PROFILE_TYPES.get(short)
+        if vtype is None:
+            vtype = "boolean" if isinstance(value, bool) else (
+                "integer" if isinstance(value, int) else (
+                    "list" if isinstance(value, list) else (
+                        "dict" if isinstance(value, dict) else "string"))
+        )
+        try:
+            set_fact(applicant_id="default", key=key, value=value, value_type=vtype,
+                     provenance="dashboard", confidence=1.0,
+                     changed_by="dashboard", reason="dashboard put_profile",
+                     allow_overwrite_verified=True)
+            summary["written"] += 1
+            try:
+                from apps.profile.services import invalidate_dependent_cache
+
+                invalidate_dependent_cache(key)
+            except Exception:
+                pass
+        except FactValidationError as exc:
+            summary["skipped"].append(key)
+        except Exception as exc:
+            summary["errors"].append(f"{key}: {exc}")
+    return summary
 
 
 @csrf_exempt
@@ -171,7 +256,11 @@ def put_profile(request: HttpRequest) -> JsonResponse:
         raise ApiError("profile must be a JSON object", status=400)
     if not payload.get("email"):
         raise ApiError("profile.email is required", status=400)
-    return _write_json_config("profile.json", payload)
+    resp = _write_json_config("profile.json", payload)
+    sync = _sync_profile_to_canonical(payload)
+    data = json.loads(resp.content.decode("utf-8")) if hasattr(resp, "content") else {}
+    data["canonical_sync"] = sync
+    return JsonResponse(data)
 
 
 # ---- career pages (career_pages.txt) ----
@@ -352,7 +441,21 @@ def upsert_knowledge(request: HttpRequest) -> JsonResponse:
         "semantic_terms": semantic_terms,
     }
     data["updated_at"] = datetime.now(timezone.utc).isoformat()
-    return _write_json_config("knowledge.json", data)
+    resp = _write_json_config("knowledge.json", data)
+    # Dual-write: dashboard knowledge edits also land in canonical DB facts.
+    try:
+        from apps.profile.aliases import canonicalize as _canon
+        from apps.profile.services import invalidate_dependent_cache, set_fact
+
+        if answer.strip():
+            set_fact(applicant_id="default", key=_canon(key), value=answer,
+                     value_type="string", provenance="dashboard", confidence=1.0,
+                     changed_by="dashboard", reason=f"knowledge upsert:{key}",
+                     allow_overwrite_verified=True)
+            invalidate_dependent_cache(key)
+    except Exception:
+        pass
+    return resp
 
 
 @csrf_exempt

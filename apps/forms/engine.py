@@ -87,7 +87,10 @@ class FormEngine:
         page: Any,
         scanner_hints: ScannerHints | None = None,
         resolver_hints: ResolverHints | None = None,
+        scope: Any = None,
     ) -> EngineResult:
+        """``scope``: optional Playwright Frame for iframe-hosted forms
+        (fields are scanned, filled, and verified inside the frame)."""
         if page is None:
             raise ValueError(
                 "FormEngine.process() requires a page"
@@ -96,7 +99,7 @@ class FormEngine:
         self.set_scanner_hints(scanner_hints)
         self.set_resolver_hints(resolver_hints)
 
-        result = self.runner.run(page)
+        result = self.runner.run(page, scope=scope)
 
         if result is None:
             raise RuntimeError(

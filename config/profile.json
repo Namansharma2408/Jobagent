@@ -181,8 +181,10 @@
     "job_source": "LinkedIn",
     "employee_referral": false,
     "interest_level": 4,
-    "interview_duration_minutes": 45
+    "interview_duration_minutes": 45,
+    "decline_demographic_questions": false
   },
+  "consent_policies": {},
   "salary_expectation": "0.0",
   "expected_hourly_rate": "0.0",
   "legal": {

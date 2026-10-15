@@ -234,6 +234,21 @@ Dashboard{% endblock %} {% block extrastyle %} {{ block.super }}
     margin-bottom: 18px;
   }
 
+  .people-form-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+  .people-field { display:flex; flex-direction:column; gap:7px; color:var(--ja-muted); font-size:12px; font-weight:650; }
+  .people-field input:not([type="checkbox"]), .people-field textarea { box-sizing:border-box; width:100%; border:1px solid var(--ja-border); border-radius:9px; padding:11px 12px; color:var(--ja-text); background:#0b1018; font:inherit; }
+  .people-field input[type="checkbox"] { width:auto; accent-color:var(--ja-blue); }
+  .people-field textarea { min-height:170px; resize:vertical; font-family:ui-monospace,monospace; font-weight:400; }
+  .people-wide { grid-column:1 / -1; }
+  .people-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; }
+  .ja-btn-live { color:#fff !important; background:#9f3434; border-color:#b74747; }
+  .people-message { min-height:20px; margin-top:12px; color:var(--ja-muted); font-size:13px; }
+  .people-message.error { color:var(--ja-red); }
+  .people-run-summary { display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin:12px 0; color:var(--ja-muted); font-size:13px; }
+  .people-log { max-height:230px; overflow:auto; white-space:pre-wrap; overflow-wrap:anywhere; padding:12px; border:1px solid var(--ja-border); border-radius:9px; background:#090d14; color:#c6d0df; font:11px/1.5 ui-monospace,monospace; }
+  .people-history { display:grid; gap:8px; margin:12px 0; }
+  .people-history-row { display:flex; justify-content:space-between; gap:12px; align-items:center; padding:10px 12px; border:1px solid var(--ja-border); border-radius:9px; color:var(--ja-muted); font-size:12px; }
+
   .panel {
     background: var(--ja-surface);
     border: 1px solid var(--ja-border);
@@ -475,6 +490,9 @@ Dashboard{% endblock %} {% block extrastyle %} {{ block.super }}
       grid-template-columns: 1fr;
     }
 
+    .people-form-grid { grid-template-columns:1fr; }
+    .people-wide { grid-column:auto; }
+
     .status-banner {
       align-items: flex-start;
       flex-direction: column;
@@ -596,38 +614,38 @@ Dashboard{% endblock %} {% block extrastyle %} {{ block.super }}
           <div class="config-list">
             <div class="config-item">
               <div class="config-item-label">Location</div>
-              <div id="cfg-location" class="config-item-value">—</div>
+              <div id="cfg-location" class="config-item-value">{{ jobagent_config.location|default:"—" }}</div>
             </div>
 
             <div class="config-item">
               <div class="config-item-label">Remote Only</div>
-              <div id="cfg-remote" class="config-item-value">—</div>
+              <div id="cfg-remote" class="config-item-value">{{ jobagent_config.remote_display|default:"—" }}</div>
             </div>
 
             <div class="config-item">
               <div class="config-item-label">Easy Apply Only</div>
-              <div id="cfg-easy-apply" class="config-item-value">—</div>
+              <div id="cfg-easy-apply" class="config-item-value">{{ jobagent_config.easy_apply_display|default:"—" }}</div>
             </div>
 
             <div class="config-item">
               <div class="config-item-label">Auto Submit</div>
-              <div id="cfg-auto-submit" class="config-item-value">—</div>
+              <div id="cfg-auto-submit" class="config-item-value">{{ jobagent_config.auto_submit_display|default:"—" }}</div>
             </div>
 
             <div class="config-item">
               <div class="config-item-label">Max Applications / Run</div>
-              <div id="cfg-max-applications" class="config-item-value">—</div>
+              <div id="cfg-max-applications" class="config-item-value">{{ jobagent_config.max_applications_per_run|default:"—" }}</div>
             </div>
 
             <div class="config-item">
               <div class="config-item-label">Max Attempts / Run</div>
-              <div id="cfg-max-attempts" class="config-item-value">—</div>
+              <div id="cfg-max-attempts" class="config-item-value">{{ jobagent_config.max_attempts_per_run|default:"—" }}</div>
             </div>
           </div>
 
           <div style="margin-top: 18px">
             <div class="config-item-label">Search Keywords</div>
-            <div id="cfg-keywords" class="tag-row"></div>
+            <div id="cfg-keywords" class="tag-row">{% if jobagent_config.keywords %}{% for keyword in jobagent_config.keywords %}<span class="tag">{{ keyword }}</span>{% endfor %}{% endif %}</div>
           </div>
         </div>
       </section>
@@ -656,6 +674,41 @@ Dashboard{% endblock %} {% block extrastyle %} {{ block.super }}
         </div>
       </section>
     </div>
+
+    <section class="panel" style="margin-bottom:18px">
+      <div class="panel-header">
+        <div>
+          <h2 class="panel-title">People Outreach</h2>
+          <div class="panel-description">Manage LinkedIn company pages, set run limits, and monitor the isolated People-page workflow.</div>
+        </div>
+        <a href="{% url 'admin:configs_agentrun_changelist' %}" class="ja-btn ja-btn-secondary">All Runs</a>
+      </div>
+      <div class="panel-body">
+        <form id="people-form" method="post" action="{% url 'admin:configs_agentrun_dashboard_people' %}">
+          {% csrf_token %}
+          <div class="people-form-grid">
+            <label class="people-field people-wide">LinkedIn company links <span>(one per line; company, home, or people page URLs)</span>
+              <textarea id="people-company-urls" name="company_urls" required placeholder="https://www.linkedin.com/company/example/"></textarea>
+            </label>
+            <label class="people-field">Companies per run<input id="people-max-companies" name="max_companies" type="number" min="1" max="100" value="5" required></label>
+            <label class="people-field">Targets per company<input id="people-max-targets" name="max_targets" type="number" min="1" max="100" value="8" required></label>
+            <label class="people-field">Profiles to inspect<input id="people-max-profiles" name="max_profiles" type="number" min="1" max="500" value="10" required></label>
+            <label class="people-field"><span>Browser</span><span><input type="checkbox" name="headless"> Run browser in background</span></label>
+          </div>
+          <div class="people-actions">
+            <button class="ja-btn ja-btn-secondary" type="submit" name="action" value="save">Save links &amp; limits</button>
+            <button class="ja-btn ja-btn-primary" type="submit" name="action" value="dry_run">Save &amp; start dry run</button>
+            <button class="ja-btn ja-btn-live" type="submit" name="action" value="live">Save &amp; start live outreach</button>
+          </div>
+          <div id="people-message" class="people-message" role="status" aria-live="polite"></div>
+        </form>
+        <div class="people-run-summary"><strong id="people-current-run">No People Outreach runs yet.</strong><span id="people-input-path"></span><button id="people-stop" class="ja-btn ja-btn-secondary" type="button" hidden>Stop run</button></div>
+        <h3 class="panel-title" style="font-size:14px">Latest run log</h3>
+        <pre id="people-log" class="people-log">No output yet.</pre>
+        <h3 class="panel-title" style="font-size:14px;margin-top:18px">Recent People Outreach runs</h3>
+        <div id="people-history" class="people-history"><span class="people-history-row">Loading…</span></div>
+      </div>
+    </section>
 
     <!-- QUICK ACTIONS -->
 
@@ -755,6 +808,7 @@ Dashboard{% endblock %} {% block extrastyle %} {{ block.super }}
 
     const recentRunsUrl =
       "{% url 'admin:configs_agentrun_dashboard_recent_runs' %}"
+    const peopleUrl = "{% url 'admin:configs_agentrun_dashboard_people' %}"
 
     function setText(id, value) {
       const el = document.getElementById(id)
@@ -821,9 +875,14 @@ Dashboard{% endblock %} {% block extrastyle %} {{ block.super }}
           setText("pending-hitl", data.pending_hitl)
 
           /*
-           * The existing overview endpoint currently returns runtime
-           * metrics. Configuration values are loaded separately below.
+           * The overview endpoint returns the active database
+           * configuration (the runtime source of truth). Apply it
+           * first; the legacy /api/config/search fetch below only
+           * fills gaps for backward compatibility.
            */
+          if (data.config) {
+            applyConfig(data.config, { overwrite: true })
+          }
         })
         .catch(function (error) {
           console.error("JobAgent overview:", error)
@@ -880,11 +939,11 @@ Dashboard{% endblock %} {% block extrastyle %} {{ block.super }}
                 statusClass += " run-stopping"
               }
 
-              const duration = run.duration_display || "—"
+              const duration = run.duration || run.duration_display || "—"
 
-              const board = Array.isArray(run.requested_boards)
+              const board = run.label || (Array.isArray(run.requested_boards)
                 ? run.requested_boards.join(", ")
-                : "linkedin"
+                : "linkedin")
 
               return `
                         <div class="run-row">
@@ -929,10 +988,95 @@ Dashboard{% endblock %} {% block extrastyle %} {{ block.super }}
         })
     }
 
+    function renderKeywords(keywords, overwrite) {
+      const keywordsEl = document.getElementById("cfg-keywords")
+
+      if (!keywordsEl) {
+        return
+      }
+
+      if (!keywords.length) {
+        // Keep any server-rendered tags unless this is the
+        // authoritative (overview) source; only show the empty
+        // state when nothing is rendered yet.
+        if (overwrite || !keywordsEl.querySelector(".tag")) {
+          keywordsEl.innerHTML =
+            '<span class="tag">No keywords configured</span>'
+        }
+      } else {
+        keywordsEl.innerHTML = keywords
+          .map(function (keyword) {
+            return `
+                                <span class="tag">
+                                    ${escapeHtml(keyword)}
+                                </span>
+                            `
+          })
+          .join("")
+      }
+    }
+
+    function applyConfig(cfg, options) {
+      const overwrite = !options || options.overwrite !== false
+
+      function setIf(id, value) {
+        const el = document.getElementById(id)
+
+        if (!el) {
+          return
+        }
+
+        if (value === null || value === undefined || value === "") {
+          return
+        }
+
+        if (!overwrite && el.textContent.trim() !== "—" && el.textContent.trim() !== "") {
+          return
+        }
+
+        el.textContent = value
+      }
+
+      function setBooleanIf(id, value) {
+        if (value === null || value === undefined) {
+          return
+        }
+
+        const el = document.getElementById(id)
+
+        if (!el) {
+          return
+        }
+
+        if (!overwrite && el.textContent.trim() !== "—" && el.textContent.trim() !== "") {
+          return
+        }
+
+        el.textContent = value ? "Enabled" : "Disabled"
+      }
+
+      cfg = cfg || {}
+
+      setIf("cfg-location", cfg.location)
+      setBooleanIf("cfg-remote", cfg.remote_only)
+      setBooleanIf("cfg-easy-apply", cfg.easy_apply_only)
+      setBooleanIf("cfg-auto-submit", cfg.auto_submit)
+      setIf("cfg-max-applications", cfg.max_applications_per_run)
+      setIf("cfg-max-attempts", cfg.max_attempts_per_run)
+
+      if (Array.isArray(cfg.keywords)) {
+        if (cfg.keywords.length || overwrite) {
+          renderKeywords(cfg.keywords, overwrite)
+        }
+      }
+    }
+
     function loadConfig() {
       /*
-       * Read the active singleton configuration.
-       * This endpoint is already part of the Django app.
+       * Legacy fallback: GET /api/config/search returns
+       * {"config": {...}} from config/search_config.json. It lacks
+       * newer keys (e.g. max_applications_per_run), so it only fills
+       * gaps left by the overview endpoint (database truth).
        */
 
       fetch("/api/config/search", {
@@ -949,41 +1093,20 @@ Dashboard{% endblock %} {% block extrastyle %} {{ block.super }}
           return response.json()
         })
         .then(function (data) {
-          setText("cfg-location", data.location)
+          // Accept both nested and flat shapes for backward compatibility.
+          const cfg = data && data.config ? data.config : data || {}
 
-          setBoolean("cfg-remote", data.remote_only)
-
-          setBoolean("cfg-easy-apply", data.easy_apply_only)
-
-          setBoolean("cfg-auto-submit", data.auto_submit)
-
-          setText("cfg-max-applications", data.max_applications_per_run)
-
-          setText("cfg-max-attempts", data.max_attempts_per_run)
-
-          const keywords = Array.isArray(data.keywords) ? data.keywords : []
-
-          const keywordsEl = document.getElementById("cfg-keywords")
-
-          if (keywordsEl) {
-            if (!keywords.length) {
-              keywordsEl.innerHTML =
-                '<span class="tag">No keywords configured</span>'
-            } else {
-              keywordsEl.innerHTML = keywords
-                .map(function (keyword) {
-                  return `
-                                <span class="tag">
-                                    ${escapeHtml(keyword)}
-                                </span>
-                            `
-                })
-                .join("")
-            }
-          }
+          applyConfig(cfg, { overwrite: false })
         })
         .catch(function (error) {
           console.error("JobAgent config:", error)
+
+          const keywordsEl = document.getElementById("cfg-keywords")
+
+          if (keywordsEl && !keywordsEl.querySelector(".tag")) {
+            keywordsEl.innerHTML =
+              '<span class="tag">Unable to load configuration.</span>'
+          }
         })
     }
 
@@ -996,15 +1119,86 @@ Dashboard{% endblock %} {% block extrastyle %} {{ block.super }}
         .replaceAll("'", "&#039;")
     }
 
+    function loadPeople() {
+      fetch(peopleUrl, { credentials: "same-origin", headers: { "X-Requested-With": "XMLHttpRequest" } })
+        .then(function (response) { if (!response.ok) throw new Error("People status request failed"); return response.json() })
+        .then(function (data) {
+          const links = document.getElementById("people-company-urls")
+          if (links && !links.value) links.value = data.company_urls || ""
+          // NOTE: leading semicolon — without it the array below would
+          // parse as member access on the previous line (ASI hazard) and
+          // kill this entire <script> block with a SyntaxError.
+          ;[
+            ["people-max-companies", data.defaults.max_companies],
+            ["people-max-targets", data.defaults.max_targets],
+            ["people-max-profiles", data.defaults.max_profiles],
+          ].forEach(function (entry) { const el = document.getElementById(entry[0]); if (el && !el.dataset.edited) el.value = entry[1] })
+          document.getElementById("people-input-path").textContent = "Links file: " + data.input_file
+          const latest = data.latest
+          const current = document.getElementById("people-current-run")
+          const stop = document.getElementById("people-stop")
+          if (latest) {
+            current.textContent = "Run #" + latest.id + " · " + latest.status + " · " + (latest.dry_run ? "dry run" : "live") + " · " + latest.companies + " companies · " + latest.started_at
+            document.getElementById("people-log").textContent = latest.log_tail || (latest.log_file ? "Waiting for log output…" : "Run is starting…")
+            stop.hidden = !latest.can_stop
+            stop.dataset.runId = latest.id
+          } else {
+            current.textContent = "No People Outreach runs yet."
+            document.getElementById("people-log").textContent = "No output yet."
+            stop.hidden = true
+          }
+          const history = document.getElementById("people-history")
+          history.replaceChildren()
+          if (!data.history.length) {
+            const empty = document.createElement("span"); empty.className = "people-history-row"; empty.textContent = "No runs yet."; history.appendChild(empty)
+          } else data.history.forEach(function (run) {
+            const row = document.createElement("div"); row.className = "people-history-row"
+            const link = document.createElement("a"); link.href = run.admin_url; link.textContent = "Run #" + run.id + " · " + run.status
+            const meta = document.createElement("span"); meta.textContent = (run.dry_run ? "Dry run" : "Live") + " · " + run.companies + " companies · " + run.started_at
+            row.append(link, meta); history.appendChild(row)
+          })
+        })
+        .catch(function (error) { console.error("People Outreach dashboard:", error) })
+    }
+
+    const peopleForm = document.getElementById("people-form")
+    if (peopleForm) {
+      peopleForm.querySelectorAll("input").forEach(function (input) { input.addEventListener("input", function () { input.dataset.edited = "1" }) })
+      peopleForm.addEventListener("submit", function (event) {
+        event.preventDefault()
+        const action = event.submitter ? event.submitter.value : "save"
+        if (action === "live" && !window.confirm("Start live outreach? This may send LinkedIn connection requests to selected people.")) return
+        const message = document.getElementById("people-message")
+        message.classList.remove("error"); message.textContent = "Saving and processing request…"
+        const formData = new FormData(peopleForm); formData.set("action", action)
+        const csrf = formData.get("csrfmiddlewaretoken")
+        fetch(peopleUrl, { method:"POST", credentials:"same-origin", headers:{"X-CSRFToken":csrf,"X-Requested-With":"XMLHttpRequest"}, body:formData })
+          .then(function (response) { return response.json().then(function (data) { if (!response.ok) throw new Error((data.errors || [data.error || "Request failed"]).join(" ")); return data }) })
+          .then(function (data) { message.textContent = data.message; loadPeople(); loadRuns() })
+          .catch(function (error) { message.textContent = error.message; message.classList.add("error") })
+      })
+    }
+
+    document.getElementById("people-stop").addEventListener("click", function (event) {
+      const button = event.currentTarget
+      const csrf = peopleForm.querySelector('[name="csrfmiddlewaretoken"]').value
+      fetch(peopleUrl + "stop/" + button.dataset.runId + "/", { method:"POST", credentials:"same-origin", headers:{"X-CSRFToken":csrf,"X-Requested-With":"XMLHttpRequest"} })
+        .then(function (response) { return response.json().then(function (data) { if (!response.ok) throw new Error(data.error || "Stop request failed"); return data }) })
+        .then(function (data) { const message = document.getElementById("people-message"); message.textContent = data.message; loadPeople() })
+        .catch(function (error) { const message = document.getElementById("people-message"); message.textContent = error.message; message.classList.add("error") })
+    })
+
     loadOverview()
     loadRuns()
     loadConfig()
+    loadPeople()
 
     /*
      * Keep dashboard live while the agent runs.
      */
     setInterval(loadOverview, 5000)
     setInterval(loadRuns, 10000)
+    setInterval(loadPeople, 5000)
   })
 </script>
 {% endblock %}

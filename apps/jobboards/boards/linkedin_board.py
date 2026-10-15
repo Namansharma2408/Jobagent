@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import asyncio
 from concurrent.futures import ThreadPoolExecutor
+from urllib.parse import urlparse
 
 from django.db import close_old_connections
 from playwright.sync_api import Page
@@ -14,6 +15,15 @@ from apps.authagent.auth_universal import (
     universal_login_fallback,
 )
 
+from apps.external_applications.detector import (
+    GOOGLE_FORMS,
+    NONE,
+    detect_application_provider,
+)
+from apps.external_applications.queue import (
+    enqueue_external_application,
+)
+
 from apps.jobboards.boards.base import (
     ApplyResult,
     BoardContext,
@@ -22,6 +32,11 @@ from apps.jobboards.boards.base import (
 )
 
 from apps.jobboards.search import stream_jobs
+from apps.jobboards.rate_limit import SourceRateLimiter
+
+from apps.core.logging import get_logger
+
+logger = get_logger(__name__)
 
 
 FEED_URL = "https://www.linkedin.com/feed/"
@@ -47,9 +62,10 @@ class LinkedInBoard(JobBoard):
         self.external_applications = bool(
             ctx.search_config.get(
                 "allow_external_applications",
-                False,
+                ctx.profile.get("allow_external_applications", False),
             )
         )
+        self._rate_limiter: SourceRateLimiter | None = None
     # ========================================================
     # Safe synchronous DB execution
     # ========================================================
@@ -235,13 +251,18 @@ class LinkedInBoard(JobBoard):
         date_posted: str | None = None,
         workplace_types: list[str] | None = None,
         industries: list[str] | None = None,
-        easy_apply_only: bool = True,
+        easy_apply_only: bool = False,
         max_jobs_per_company: int | None = None,
         max_jobs_to_discover: int | None = None,
         keyword_scheduler: "KeywordScheduler | None" = None,
+        locations: list[str] | None = None,
+        max_search_combinations_per_run: int | None = 40,
+        rate_limiter: SourceRateLimiter | None = None,
     ):
         if self.page is None:
             self.login()
+
+        self._rate_limiter = rate_limiter
 
         yield from stream_jobs(
             page=self.page,
@@ -259,6 +280,11 @@ class LinkedInBoard(JobBoard):
             max_jobs_per_company=max_jobs_per_company,
             max_jobs_to_discover=max_jobs_to_discover,
             keyword_scheduler=keyword_scheduler,
+            locations=locations,
+            max_search_combinations_per_run=(
+                max_search_combinations_per_run
+            ),
+            rate_limiter=rate_limiter,
         )
     # ========================================================
     # Application DB record
@@ -416,7 +442,39 @@ class LinkedInBoard(JobBoard):
             "[linkedin] Starting application agent..."
         )
 
-        result = agent.run(job)
+        def record_application_429(response) -> None:
+            if response.status != 429 or self._rate_limiter is None:
+                return
+            headers = getattr(response, "headers", {}) or {}
+            retry_after = next(
+                (
+                    value
+                    for key, value in headers.items()
+                    if str(key).lower() == "retry-after"
+                ),
+                None,
+            )
+            self._rate_limiter.record_response(429, retry_after)
+
+        listener_attached = False
+        if self._rate_limiter is not None and hasattr(self.page, "on"):
+            try:
+                self.page.on("response", record_application_429)
+                listener_attached = True
+            except Exception:
+                pass
+
+        try:
+            result = agent.run(job)
+        finally:
+            if listener_attached:
+                try:
+                    self.page.remove_listener(
+                        "response",
+                        record_application_429,
+                    )
+                except Exception:
+                    pass
 
         # ----------------------------------------------------
         # Synchronize Application status.
@@ -473,8 +531,107 @@ class LinkedInBoard(JobBoard):
             update_status
         )
 
+        self._maybe_enqueue_external_application(
+            application=application,
+            result=result,
+        )
+
         return ApplyResult(
             status=result.status,
             note=result.note,
             application_url=result.application_url,
         )
+
+    # ========================================================
+    # External application middleware
+    # ========================================================
+
+    def _maybe_enqueue_external_application(
+        self,
+        *,
+        application,
+        result,
+    ) -> None:
+        """Detect external apply URLs and persist them for workers.
+
+        This is intentionally minimal: persist-and-return. LinkedIn
+        never waits on the Google Forms worker, and failures here
+        never break the LinkedIn flow.
+        """
+
+        try:
+            url = (getattr(result, "external_url", "") or "").strip()
+
+            if not url:
+                candidate = (
+                    getattr(result, "application_url", "") or ""
+                ).strip()
+                if candidate and not _is_linkedin_host(candidate):
+                    url = candidate
+
+            if not url:
+                return
+
+            provider = detect_application_provider(url)
+
+            if not provider or provider == NONE:
+                return
+
+            _metric_increment("external_urls_detected")
+
+            if provider != GOOGLE_FORMS:
+                logger.info(
+                    f"[ExternalApp] External URL detected but no "
+                    f"worker for provider={provider} "
+                    f"job_id={application.id}"
+                )
+                return
+
+            _metric_increment("google_forms_detected")
+
+            created = self._run_db_operation(
+                lambda: enqueue_external_application(
+                    application_id=application.id,
+                    application_url=url,
+                    provider=GOOGLE_FORMS,
+                )
+            )
+
+            if created is not None:
+                _metric_increment("google_forms_queued")
+                logger.info(
+                    f"[ExternalApp] Google Form detected; queued "
+                    f"job_id={application.id}"
+                )
+            else:
+                logger.info(
+                    f"[ExternalApp] Duplicate external URL skipped "
+                    f"job_id={application.id}"
+                )
+
+        except Exception as exc:
+            logger.warning(
+                f"[ExternalApp] Middleware failed: "
+                f"{type(exc).__name__}: {exc}"
+            )
+
+
+def _is_linkedin_host(url: str) -> bool:
+    try:
+        host = urlparse(url).netloc.lower()
+    except Exception:
+        return True
+    return (
+        host == "linkedin.com"
+        or host.endswith(".linkedin.com")
+    )
+
+
+def _metric_increment(name: str, value: int = 1) -> None:
+    try:
+        from apps.observability.metrics import get_metrics_collector
+
+        get_metrics_collector().increment(name, value)
+    except Exception:
+        pass
+

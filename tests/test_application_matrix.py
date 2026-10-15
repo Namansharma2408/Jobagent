@@ -1089,9 +1089,27 @@ class TestStateTaxonomy:
     def test_review(self):
         from apps.browser.detector import detect_state, is_review_page
 
-        page = self._page(
-            "https://www.linkedin.com/jobs/view/1/",
-            "Please review your application before submitting.",
+        submit = FakeElement(
+            tag="button",
+            text="Submit Application",
+        )
+        dialog = FakeElement(
+            tag="div",
+            attrs={"role": "dialog"},
+            text="Review your application",
+            children={"button, [role='button']": [submit]},
+        )
+        page = FakePage(
+            elements={
+                "body": [
+                    FakeElement(
+                        tag="body",
+                        text="Please review your application before submitting.",
+                    )
+                ],
+                "dialog[open], div[role='dialog']": [dialog],
+            },
+            url="https://www.linkedin.com/jobs/view/1/",
         )
         assert is_review_page(page) is True
         from apps.browser.state import WorkflowState
@@ -1348,6 +1366,7 @@ class TestBatchIsolation:
                 search_config={
                     "keywords": ["x"],
                     "location": "India",
+                    "remote_only": False,
                 },
                 logger=logger,
                 max_applications=5,

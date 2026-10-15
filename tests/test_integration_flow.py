@@ -29,6 +29,7 @@ SEARCH_CONFIG = {
     "job_types": ["Full-time"],
     "min_salary": 0,
     "max_pages_per_keyword": 1,
+    "remote_only": False,
 }
 
 
@@ -197,9 +198,12 @@ class TestRunBoard:
         finally:
             monkeypatch.undo()
 
-        # No jobs should be recorded since KeyboardInterrupt propagates immediately
+        # The in-flight job is persisted as unknown so a restart cannot
+        # submit it again without confirming whether submit already happened.
         rows = get_logged_jobs(logger)
-        assert rows == []
+        assert len(rows) == 1
+        assert rows[0]["status"] == "unknown"
+        assert "interrupted" in rows[0]["note"]
 
     def test_board_stop_called_in_finally(
         self, tmp_path, fake_board_registered, monkeypatch
@@ -253,7 +257,8 @@ class TestRunBoard:
 
         assert applied == 0
         rows = get_logged_jobs(logger)
-        assert len(rows) == 4
+        assert {row["job_id"] for row in rows} == {"j1", "j2", "j3"}
+        assert len(rows) == 3
         for row in rows:
             assert row["status"] == "failed"
             assert "boom" in row["note"]

@@ -54,6 +54,7 @@ class ApplicationResult:
     status: str
     note: str = ""
     application_url: str = ""
+    external_url: str = ""
 
 
 # ============================================================
@@ -862,6 +863,7 @@ class DeterministicApplicationAgent:
                         f"{verdict.evidence}"
                     ),
                 )
+                result.external_url = verdict.control_href or ""
 
                 self._record_intelligence_outcome(result)
                 return result
@@ -877,6 +879,7 @@ class DeterministicApplicationAgent:
                     f"{verdict.evidence}"
                 ),
             )
+            result.external_url = verdict.control_href or ""
 
             self._record_intelligence_outcome(result)
             return result
@@ -976,8 +979,32 @@ class DeterministicApplicationAgent:
             "Easy Apply clicked and dialog confirmed open."
         )
 
-        # No 8-second readiness wait.
-        # The Easy Apply opener already verified the dialog.
+        # Wait for the modal's form controls to actually render.
+        # A fixed 8-second sleep was removed for speed, but the dialog
+        # shell appears ~35ms after the Apply click while its fields
+        # arrive later, so the scanner ran against an empty modal and
+        # gave up with "no fields detected". This polls instead of
+        # sleeping: it returns as soon as fields exist (no added cost in
+        # the common case) and is hard-bounded when they never appear.
+        try:
+            def _easy_apply_fields_ready() -> bool:
+                return has_application_fields(self.page)
+
+            _ready, _waited = self._wait_for_readiness(
+                _easy_apply_fields_ready,
+                timeout_ms=8000,
+                poll_ms=200,
+            )
+            print(
+                "[easy_apply] Field readiness wait: "
+                f"ready={_ready} waited={_waited}ms"
+            )
+        except Exception as exc:
+            print(
+                "[easy_apply] Field readiness wait failed: "
+                f"{type(exc).__name__}: {exc}"
+            )
+
         self.state = WorkflowState.APPLICATION_FORM
 
         if self.intel_context:
@@ -2215,12 +2242,19 @@ class DeterministicApplicationAgent:
             "but confirmation was not verified within %sms.",
             _timeout_ms,
         )
+        # Submit was clicked but no confirmation signal appeared. This
+        # is deliberately NOT "applied" (a click is not proof) and NOT
+        # "needs_review" (the application is not waiting on a human
+        # answer) — it is its own terminal state so a high-volume run
+        # can tell unverified submissions apart from genuine blockers.
         result = self._result(
-            "needs_review",
+            "confirmation_wait",
             (
                 "Submit was clicked "
                 "but confirmation "
-                "was not verified."
+                "was not verified "
+                f"within {_timeout_ms}ms "
+                "(SUBMISSION_UNVERIFIED)."
             ),
         )
         self._record_intelligence_outcome(result)

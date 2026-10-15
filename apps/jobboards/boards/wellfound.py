@@ -700,6 +700,7 @@ class WellfoundBoard(JobBoard):
                             title=job.title,
                             location=job.location,
                             source="wellfound",
+                            enabled=self.ctx.search_config.get("remote_only"),
                         )
 
                     except Exception as rejection:

@@ -23,6 +23,14 @@ class JobAgentConfig(models.Model):
     # Search targets
     keywords = models.JSONField(default=list, help_text="Search keywords")
     location = models.CharField(max_length=255, default="India")
+    locations = models.JSONField(
+        default=list,
+        blank=True,
+        help_text=(
+            "Locations to search. Leave empty to use the legacy location. "
+            "Only add regions where the candidate can legitimately work."
+        ),
+    )
 
     # Job filters
     job_types = models.JSONField(
@@ -61,10 +69,23 @@ class JobAgentConfig(models.Model):
 
     # Discovery strategy
     max_pages_per_keyword = models.PositiveIntegerField(default=1)
+    max_search_combinations_per_run = models.PositiveIntegerField(
+        default=40,
+        help_text="Maximum keyword × location searches in one run.",
+    )
     max_jobs_per_company = models.PositiveIntegerField(default=3)
     max_jobs_to_discover = models.PositiveIntegerField(default=200)
     prioritize_easy_apply = models.BooleanField(default=True)
     skip_processed_jobs = models.BooleanField(default=True)
+    only_unseen_jobs = models.BooleanField(
+        default=True,
+        help_text=(
+            "When True, skip ANY job_id ever recorded in "
+            "applied_jobs_tracking (any status: applied, failed, "
+            "needs_review, ...). Only never-seen jobs are attempted. "
+            "When False, retry jobs stuck in needs_review/failed."
+        ),
+    )
 
     # Application strategy
     auto_submit = models.BooleanField(default=True)
@@ -103,6 +124,7 @@ class JobAgentConfig(models.Model):
         return {
             "keywords": self.keywords,
             "location": self.location,
+            "locations": self.locations or [self.location],
             "job_types": self.job_types,
             "min_salary": self.min_salary,
             "easy_apply_only": self.easy_apply_only,
@@ -111,6 +133,9 @@ class JobAgentConfig(models.Model):
             "target_confirmed_applications": self.target_confirmed_applications,
             "max_attempts_per_run": self.max_attempts_per_run,
             "max_pages_per_keyword": self.max_pages_per_keyword,
+            "max_search_combinations_per_run": (
+                self.max_search_combinations_per_run
+            ),
             "max_agent_steps_per_job": self.max_agent_steps_per_job,
             "experience_levels": self.experience_levels,
             "date_posted": self.date_posted or None,
@@ -118,6 +143,8 @@ class JobAgentConfig(models.Model):
             "industries": self.industries,
             "max_jobs_per_company": self.max_jobs_per_company,
             "max_jobs_to_discover": self.max_jobs_to_discover,
+            "skip_processed_jobs": self.skip_processed_jobs,
+            "only_unseen_jobs": self.only_unseen_jobs,
             "confirmation_timeout_ms": 15000,
             "transition_timeout_ms": 8000,
             "llm_timeout_ms": 10000,

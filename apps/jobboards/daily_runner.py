@@ -55,6 +55,11 @@ def run_daily_monitor(
     profile = _load_json(CONFIG_DIR / "profile.json")
     search_config = _load_json(CONFIG_DIR / "search_config.json")
 
+    only_unseen = bool(search_config.get("only_unseen_jobs", True))
+    skip_processed = bool(search_config.get("skip_processed_jobs", True))
+    if only_unseen:
+        print("[daily] only_unseen_jobs=ON: skipping any seen job_id")
+
     cap = (
         max_applications
         if max_applications is not None
@@ -125,7 +130,9 @@ def run_daily_monitor(
                     print(f"[daily] application cap ({cap}) reached.")
                     break
 
-                if logger.already_processed(job.job_id):
+                if skip_processed and logger.already_processed(
+                    job.job_id, only_unseen=only_unseen
+                ):
                     continue
 
                 queue_tracker.mark_queued()
@@ -136,6 +143,7 @@ def run_daily_monitor(
                         title=job.title,
                         location=getattr(job, "location", ""),
                         source="career_monitor",
+                        enabled=search_config.get("remote_only", True),
                     )
                 except RemoteOnlyRejection as rejection:
                     print(f"[daily] REJECTED: {rejection}")

@@ -78,10 +78,8 @@ class PendingUserQuestionAdmin(admin.ModelAdmin):
                     "application_question",
                     "question",
                     "question_token",
-                    "reason",
                     "answer_type",
                     "options_json",
-                    "required",
                 ),
             },
         ),
@@ -91,7 +89,6 @@ class PendingUserQuestionAdmin(admin.ModelAdmin):
                 "fields": (
                     "status",
                     "channel",
-                    "answer",
                     "raw_user_answer",
                     "normalized_answer",
                 ),

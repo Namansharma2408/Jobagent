@@ -122,6 +122,74 @@ class TestLegacyLinkParser:
         )
 
 
+class TestCurrentDomSearchResultsLinks:
+    """Current LinkedIn DOM (Oct 2026 snapshots): obfuscated classes, no
+    data-job-id, card anchors carry ?currentJobId=<id>."""
+
+    def test_search_results_href_accepted(self):
+        job = _parse_search_link(
+            {
+                "href": "https://www.linkedin.com/jobs/search-results/?currentJobId=4475143735&trackingId=xyz",
+                "text": "Forward Deployed Engineer (Full-Stack Dev) Forward Deployed Engineer (Full-Stack Dev) Samuga • Coimbatore (On-site) You’d be a top applicant Posted 2 days ago 2 days ago",
+            },
+            "full stack",
+        )
+        assert job is not None
+        assert job.job_id == "4475143735"
+        assert job.title == "Forward Deployed Engineer (Full-Stack Dev)"
+        assert job.company == "Samuga"
+        assert job.url == "https://www.linkedin.com/jobs/view/4475143735/"
+
+    def test_verified_badge_and_company_recovered(self):
+        job = _parse_search_link(
+            {
+                "href": "https://www.linkedin.com/jobs/search-results/?currentJobId=4474851008&eBP=NON_CHARGEABLE_CHANNEL",
+                "text": "Associate Engineer - AI services (Verified job) Associate Engineer - AI services NTT DATA, Inc. • Chennai You’d be a top applicant Posted 19 hours ago 19 hours ago · Be an early applicant",
+            },
+            "ai engineer",
+        )
+        assert job is not None
+        assert job.job_id == "4474851008"
+        assert job.title == "Associate Engineer - AI services"
+        assert job.company == "NTT DATA, Inc."
+
+    def test_single_title_fallback_keeps_job(self):
+        job = _parse_search_link(
+            {
+                "href": "https://www.linkedin.com/jobs/search-results/?currentJobId=4439042198",
+                "text": "MERN Stack Developer Patch Line Technologies • Indore Posted 3 months ago 3 months ago",
+            },
+            "mern",
+        )
+        assert job is not None
+        assert job.job_id == "4439042198"
+        assert "MERN Stack Developer" in job.title
+
+    def test_unparseable_href_rejected(self):
+        assert (
+            _parse_search_link(
+                {"href": "https://www.linkedin.com/jobs/search/", "text": "X"},
+                "python",
+            )
+            is None
+        )
+
+    def test_split_doubled_card_text(self):
+        from apps.jobboards.search import _split_doubled_card_text
+
+        title, company = _split_doubled_card_text(
+            "Software Engineer (Fullstack + React Native) Software Engineer (Fullstack + React Native) Heizen • Greater Hyderabad Area Posted 3 months ago 3 months ago"
+        )
+        assert title == "Software Engineer (Fullstack + React Native)"
+        assert company == "Heizen"
+
+    def test_link_selector_covers_current_dom(self):
+        from apps.jobboards.search import JOB_LINK_SELECTOR
+
+        assert "currentJobId" in JOB_LINK_SELECTOR
+        assert "/jobs/view/" in JOB_LINK_SELECTOR
+
+
 class TestCardParsing:
     def test_full_card(self):
         job = _card_to_job(

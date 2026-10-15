@@ -17,7 +17,11 @@ from urllib.parse import (
 
 from playwright.sync_api import Page
 
-from apps.jobboards.remote_filter import check_job_remote
+from apps.jobboards.remote_filter import (
+    check_job_remote,
+    extract_remote_region,
+)
+from apps.jobboards.rate_limit import SourceRateLimiter, SourceRateLimited
 
 
 # ============================================================
@@ -37,12 +41,19 @@ SEARCH_BASE = (
 )
 
 JOB_LINK_SELECTOR = (
-    "a[href*='/jobs/view/']"
+    "a[href*='/jobs/view/'],"
+    "a[href*='currentJobId='],"
+    "a[href*='currentJobID=']"
 )
 
-# Modern LinkedIn two-pane search renders one card per result:
-#   div.job-card-container[data-job-id] with title link,
-#   company subtitle and location caption inside.
+# Modern LinkedIn two-pane search renders one card per result.
+# The markup changed over time: older DOM used
+#   div.job-card-container[data-job-id];
+# current DOM (verified Oct 2026 snapshots) uses obfuscated CSS-module
+# classes with NO data-job-id attributes, and card anchors point at
+#   /jobs/search-results/?currentJobId=<id>&...
+# so every extractor below must treat currentJobId links as first-class
+# job references, never /jobs/view/ only.
 JOB_CARD_SELECTOR = (
     "div.job-card-container[data-job-id]"
 )
@@ -66,6 +77,8 @@ class JobCard:
     parsed_salary: float | None = None
     search_keyword: str = ""
     location: str = ""
+    remote: bool = False
+    remote_region: str = ""
     # True when the search-result card itself advertises Easy Apply.
     # Used for ranking/prioritisation only; the detail page is still
     # the source of truth at application time.
@@ -371,7 +384,7 @@ def build_search_url(
     # Job type
     # --------------------------------------------------------
     codes = [
-        JOB_TYPE_CODES[job_types]
+        JOB_TYPE_CODES[job_type]
         for job_type in job_types
         if job_type in JOB_TYPE_CODES
     ]
@@ -644,6 +657,59 @@ def _clean_title(
 # ============================================================
 
 
+def _split_doubled_card_text(
+    text: str,
+) -> tuple[str, str]:
+    """Split search-card text "Title Title Company • Location meta".
+
+    LinkedIn renders the title twice (second copy sometimes truncated),
+    then company/location/meta glued with " • ". Returns (title, company);
+    company may be "" when the text carries no repeat structure.
+    Pure function.
+    """
+    text = re.sub(
+        r"\(Verified job\)",
+        "",
+        text or "",
+        flags=re.I,
+    )
+    text = re.sub(r"\s+", " ", text).strip()
+
+    toks = text.split(" ")
+    title_toks: list[str] = []
+    rest_toks: list[str] = []
+
+    # Longest repeated token-prefix wins (handles truncated 2nd copy).
+    best_k = 0
+    best_m = 0
+    for k in range(1, len(toks) // 2 + 1):
+        m = min(k, len(toks) - k)
+        if m >= 2 and toks[:m] == toks[k:k + m]:
+            best_k, best_m = k, m
+
+    if best_k:
+        title_toks = toks[:best_k]
+        rest_toks = toks[best_k + best_m:]
+    else:
+        # No repeat structure: single title + company glued together,
+        # separable only at the " • " boundary.
+        head = text.split(" • ")[0].strip()
+        return head, ""
+
+    title = " ".join(title_toks).split(" • ")[0].strip()
+    rest = " ".join(rest_toks)
+    company = rest.split(" • ")[0].strip()
+    # Cut company at known meta markers.
+    company = re.split(
+        r"You'?d be a top applicant|Posted |Be an early applicant|"
+        r"Easy Apply|Actively hiring|Promoted|Applicants",
+        company,
+        maxsplit=1,
+        flags=re.I,
+    )[0].strip(" ,·-|")
+    return title, company[:160]
+
+
 def _parse_search_link(
     link: dict[str, str],
     keyword: str,
@@ -654,10 +720,8 @@ def _parse_search_link(
         "",
     )
 
-    # Only direct LinkedIn job links.
-    if "/jobs/view/" not in href:
-        return None
-
+    # Accept direct /jobs/view/<id> links AND search-results links
+    # carrying ?currentJobId=<id> (current LinkedIn DOM).
     job_id = _job_id_from_href(
         href
     )
@@ -676,6 +740,11 @@ def _parse_search_link(
 
     if not text:
         return None
+
+    # Search-results anchors pack "Title Title Company • Location meta"
+    # into one string. Recover title AND company from the repeat structure.
+    title_raw, company_guess = _split_doubled_card_text(text)
+    text = title_raw.split(" • ")[0].strip()
 
     title = _clean_title(
         text
@@ -701,8 +770,10 @@ def _parse_search_link(
     )
 
     # We intentionally do not derive company from arbitrary
-    # search-link text.
-    company = ""
+    # search-link text — except the structured "Title Title Company"
+    # repeat LinkedIn itself renders (see _split_doubled_card_text),
+    # which carries the company explicitly.
+    company = _clean_company(company_guess)
 
     return JobCard(
         job_id=job_id,
@@ -763,11 +834,21 @@ def _card_to_job(
 
     title = _clean_title(card.get("title", ""))
 
+    # Live card titles append LinkedIn trust badges as text
+    # ("Data Engineer with verification").
+    title = re.sub(
+        r"\s+with verification\s*$",
+        "",
+        title,
+        flags=re.I,
+    ).strip()
+
     if not title:
         return None
 
     company = _clean_company(card.get("company", ""))
     location = re.sub(r"\s+", " ", card.get("location", "") or "").strip()[:160]
+    remote, remote_region = extract_remote_region(title, location)
     footer = (card.get("footer") or "").lower()
 
     salary_match = re.search(
@@ -795,6 +876,8 @@ def _card_to_job(
         parsed_salary=parse_salary(salary_text),
         search_keyword=keyword,
         location=location,
+        remote=remote,
+        remote_region=remote_region,
         list_easy_apply=("easy apply" in footer),
     )
 
@@ -921,7 +1004,9 @@ def _extract_job_links(
                 or ""
             )
 
-            if "/jobs/view/" not in href:
+            # Accept anything carrying a parseable job id
+            # (/jobs/view/<id> or ?currentJobId=<id>).
+            if not _job_id_from_href(href):
                 continue
 
             text = (
@@ -999,6 +1084,7 @@ def _goto_search(
     *,
     timeout_ms: int = 30_000,
     settle_ms: int = 1_500,
+    rate_limiter: SourceRateLimiter | None = None,
 ) -> bool:
     """
     Navigate to a LinkedIn search page.
@@ -1023,15 +1109,22 @@ def _goto_search(
         "[search] navigating..."
     )
 
+    response = None
+    if rate_limiter:
+        rate_limiter.before_request()
+
     try:
 
-        page.goto(
+        response = page.goto(
             url,
             wait_until="commit",
             timeout=timeout_ms,
         )
 
     except Exception as exc:
+
+        if isinstance(exc, SourceRateLimited):
+            raise
 
         # Phase 5 item 32: classify network failures explicitly so
         # outages (ERR_INTERNET_DISCONNECTED storms) are distinguishable
@@ -1090,6 +1183,25 @@ def _goto_search(
             "continuing despite timeout."
         )
 
+    if rate_limiter and response is not None:
+        status = getattr(response, "status", None)
+        headers = getattr(response, "headers", {}) or {}
+        retry_after = next(
+            (
+                value
+                for key, value in headers.items()
+                if str(key).lower() == "retry-after"
+            ),
+            None,
+        )
+        rate_limiter.record_response(status, retry_after)
+        if status == 429:
+            backoff_until = rate_limiter.stats().get("backoff_until") or 0
+            raise SourceRateLimited(
+                rate_limiter.source,
+                max(0.0, float(backoff_until) - time.time()),
+            )
+
     # Let React start rendering.
     try:
         page.wait_for_timeout(
@@ -1133,7 +1245,8 @@ def _wait_for_search_results(
     Wait until LinkedIn has rendered the search results.
 
     We wait for job-card containers first (the two-pane list) and
-    fall back to direct /jobs/view/ links (detail pane / legacy).
+    fall back to direct job links (/jobs/view/<id> or
+    ?currentJobId=<id>; detail pane / current DOM).
     Performs small scrolls to trigger lazy-loading if results
     aren't appearing yet.
     """
@@ -1224,6 +1337,7 @@ def _restore_search_page(
     page: Page,
     search_url: str,
     page_number: int,
+    rate_limiter: SourceRateLimiter | None = None,
 ) -> bool:
     """
     Restore the search page after processing a job.
@@ -1236,6 +1350,7 @@ def _restore_search_page(
         search_url,
         timeout_ms=30_000,
         settle_ms=1_000,
+        rate_limiter=rate_limiter,
     ):
         return False
 
@@ -1289,6 +1404,8 @@ def _find_results_scroll_container(
             """() => {
               const card = document.querySelector(
                 "div.job-card-container[data-job-id]"
+              ) || document.querySelector(
+                "a[href*='currentJobId='],a[href*='/jobs/view/']"
               );
               if (!card) return null;
               let el = card.parentElement;
@@ -1393,6 +1510,7 @@ def _collect_ids(
 @dataclass
 class QueryTelemetry:
     keyword: str
+    location: str = ""
     raw: int = 0
     new: int = 0
     duplicates: int = 0
@@ -1408,6 +1526,7 @@ def _log_telemetry(
     print(
         "[search-telemetry] "
         f"query={tel.keyword!r} "
+        f"location={tel.location!r} "
         f"raw={tel.raw} new={tel.new} "
         f"duplicates={tel.duplicates} "
         f"companies={tel.unique_companies} "
@@ -1461,6 +1580,7 @@ def _accept_candidate(
                 title=job.title,
                 location=job.location,
                 source="linkedin",
+                enabled=remote_only,
             )
         except Exception as rejection:
             tel.rejected_non_remote += 1
@@ -1500,7 +1620,8 @@ def _collect_candidates(
     """Extract every candidate JobCard currently rendered.
 
     Job-card containers first (title/company/location), then bare
-    /jobs/view/ links as a fallback for ids the cards missed.
+    job links (/jobs/view/<id> or ?currentJobId=<id>) as a fallback
+    for ids the cards missed.
     """
     candidates: list[JobCard] = []
     found_ids: set[str] = set()
@@ -1543,6 +1664,9 @@ def stream_jobs(
     max_jobs_per_company: int | None = None,
     max_jobs_to_discover: int | None = None,
     keyword_scheduler: "KeywordScheduler | None" = None,
+    locations: list[str] | None = None,
+    max_search_combinations_per_run: int | None = 40,
+    rate_limiter: SourceRateLimiter | None = None,
 ) -> Iterator[JobCard]:
 
     seen: set[str] = set()
@@ -1552,21 +1676,86 @@ def stream_jobs(
     if keyword_scheduler is None:
         keyword_scheduler = KeywordScheduler()
 
-    remaining_keywords = list(keywords)
-
-    while remaining_keywords:
-        keyword = keyword_scheduler.select_next_keyword(
-            remaining_keywords
+    search_locations = list(
+        dict.fromkeys(
+            value.strip()
+            for value in (locations or [location])
+            if isinstance(value, str) and value.strip()
         )
-        remaining_keywords.remove(keyword)
+    ) or [location]
+    query_pairs = {
+        f"{keyword}\u241f{search_location}": (keyword, search_location)
+        for search_location in search_locations
+        for keyword in keywords
+    }
+    remaining_queries = list(query_pairs)
 
-        tel = QueryTelemetry(keyword=keyword)
+    # Cycle the keyword list instead of running it once. A single pass
+    # exhausts every keyword in a few hundred jobs, which ends the
+    # generator and silently stops a long batch well before its attempt
+    # cap. Re-running keywords surfaces fresh postings (LinkedIn results
+    # churn) and keeps a high-volume run fed until max_jobs_to_discover
+    # or the caller's own limit stops it. `seen` still dedupes within
+    # the run, and the caller's applied-tracking skips job_ids already
+    # recorded in previous runs.
+    #
+    # Stops after MAX_BARREN_KEYWORDS consecutive keywords that yield
+    # nothing new, so a saturated keyword set terminates instead of
+    # looping forever.
+    MAX_BARREN_KEYWORDS = 15
+    barren_keywords = 0
+    pass_number = 0
+    combinations_processed = 0
+    combination_cap = (
+        max_search_combinations_per_run
+        if max_search_combinations_per_run
+        and max_search_combinations_per_run > 0
+        else None
+    )
+
+    while remaining_queries or (
+        barren_keywords < MAX_BARREN_KEYWORDS
+        and (
+            max_jobs_to_discover is None
+            or discovered_total < max_jobs_to_discover
+        )
+        and (
+            combination_cap is None
+            or combinations_processed < combination_cap
+        )
+    ):
+        if combination_cap is not None and combinations_processed >= combination_cap:
+            print(
+                "[search] Search-combination cap reached: "
+                f"{combinations_processed}/{combination_cap}"
+            )
+            return
+
+        if not remaining_queries:
+            pass_number += 1
+            print(
+                f"[search] Search-combination pool exhausted; "
+                f"starting discovery pass {pass_number} "
+                f"(discovered so far: {discovered_total})"
+            )
+            remaining_queries = list(query_pairs)
+            if not remaining_queries:
+                return
+
+        pass_start_discovered = discovered_total
+
+        query_key = keyword_scheduler.select_next_keyword(remaining_queries)
+        remaining_queries.remove(query_key)
+        keyword, search_location = query_pairs[query_key]
+        combinations_processed += 1
+
+        tel = QueryTelemetry(keyword=keyword, location=search_location)
         empty_pages_in_a_row = 0
 
         new_jobs_this_keyword = 0
         duplicate_jobs_this_keyword = 0
 
-        print(f"\n[search] {keyword}")
+        print(f"\n[search] {keyword} × {search_location}")
 
         for page_number in range(
             1,
@@ -1587,7 +1776,7 @@ def stream_jobs(
 
             search_url = build_search_url(
                 keyword,
-                location,
+                search_location,
                 job_types,
                 easy_apply_only,
                 min_salary=min_salary,
@@ -1624,7 +1813,11 @@ def stream_jobs(
                     except Exception:
                         pass
 
-                if not _goto_search(page, search_url):
+                if not _goto_search(
+                    page,
+                    search_url,
+                    rate_limiter=rate_limiter,
+                ):
                     print("[search] navigation failed.")
                     continue
 
@@ -1757,6 +1950,7 @@ def stream_jobs(
                     page,
                     search_url,
                     page_number,
+                    rate_limiter=rate_limiter,
                 )
 
                 if not restored:
@@ -1873,6 +2067,7 @@ def stream_jobs(
                         page,
                         search_url,
                         page_number,
+                        rate_limiter=rate_limiter,
                     )
 
                     if not restored:
@@ -1886,7 +2081,15 @@ def stream_jobs(
         duplicate_jobs_this_keyword = tel.duplicates
 
         keyword_scheduler.record_keyword_result(
-            keyword,
+            query_key,
             new_jobs_this_keyword,
             duplicate_jobs_this_keyword,
         )
+
+        # A keyword that produced nothing new counts toward the barren
+        # budget; any new job resets it. This is what eventually stops
+        # discovery against a saturated keyword set.
+        if discovered_total == pass_start_discovered:
+            barren_keywords += 1
+        else:
+            barren_keywords = 0

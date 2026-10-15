@@ -106,11 +106,23 @@ def validate_search_config(config: dict[str, Any]) -> None:
         )
 
     location = config.get("location")
-
-    if not location:
+    locations = config.get("locations")
+    if locations is None:
+        locations = [location] if location else []
+    if not isinstance(locations, list) or any(
+        not isinstance(value, str) or not value.strip()
+        for value in locations
+    ):
+        raise ConfigurationError("locations must be a list of non-empty strings.")
+    locations = list(dict.fromkeys(value.strip() for value in locations))
+    if not locations:
         raise ConfigurationError(
-            "Search location is required."
+            "At least one search location is required."
         )
+    config["locations"] = locations
+    # Keep older board adapters working; the matrix-aware LinkedIn path
+    # consumes locations directly.
+    config["location"] = location.strip() if isinstance(location, str) and location.strip() else locations[0]
 
     # ------------------------------------------------------------
     # Job types
@@ -167,6 +179,7 @@ def validate_search_config(config: dict[str, Any]) -> None:
 
     for field in [
         "max_pages_per_keyword",
+        "max_search_combinations_per_run",
         "max_applications_per_run",
         "max_applications_per_day",
         "max_applications_per_company",
@@ -220,6 +233,7 @@ def validate_search_config(config: dict[str, Any]) -> None:
         "auto_submit",
         "prioritize_easy_apply",
         "skip_processed_jobs",
+        "only_unseen_jobs",
         "telegram_enabled",
         "pause_on_unresolved_question",
         "use_telegram_hitl",
@@ -271,6 +285,7 @@ def migrate_from_json() -> JobAgentConfig:
 
     config.keywords = data.get("keywords", [])
     config.location = data.get("location", "India")
+    config.locations = data.get("locations") or [config.location]
 
     config.job_types = data.get(
         "job_types",
@@ -293,6 +308,10 @@ def migrate_from_json() -> JobAgentConfig:
         "max_pages_per_keyword",
         1,
     )
+    config.max_search_combinations_per_run = data.get(
+        "max_search_combinations_per_run",
+        40,
+    )
     config.max_jobs_per_company = data.get(
         "max_jobs_per_company",
         3,
@@ -307,6 +326,10 @@ def migrate_from_json() -> JobAgentConfig:
     )
     config.skip_processed_jobs = data.get(
         "skip_processed_jobs",
+        True,
+    )
+    config.only_unseen_jobs = data.get(
+        "only_unseen_jobs",
         True,
     )
 

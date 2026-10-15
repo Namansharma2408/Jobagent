@@ -1,10 +1,12 @@
 from __future__ import annotations
 
 import json
+import hashlib
 import threading
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 import sqlite3
 
@@ -34,6 +36,10 @@ class SQLiteAppliedJobsLogger:
                         note TEXT,
                         application_type TEXT,
                         application_url TEXT,
+                        canonical_url TEXT NOT NULL DEFAULT '',
+                        identity_fingerprint TEXT NOT NULL DEFAULT '',
+                        remote INTEGER NOT NULL DEFAULT 0,
+                        remote_region TEXT NOT NULL DEFAULT '',
                         search_keyword TEXT,
                         location TEXT,
                         salary_text TEXT,
@@ -49,18 +55,254 @@ class SQLiteAppliedJobsLogger:
                     CREATE INDEX IF NOT EXISTS idx_applied_jobs_company
                     ON applied_jobs_tracking(company)
                 """)
+                columns = {
+                    row[1]
+                    for row in conn.execute(
+                        "PRAGMA table_info(applied_jobs_tracking)"
+                    ).fetchall()
+                }
+                for name, definition in (
+                    ("canonical_url", "TEXT NOT NULL DEFAULT ''"),
+                    ("identity_fingerprint", "TEXT NOT NULL DEFAULT ''"),
+                    ("remote", "INTEGER NOT NULL DEFAULT 0"),
+                    ("remote_region", "TEXT NOT NULL DEFAULT ''"),
+                ):
+                    if name not in columns:
+                        conn.execute(
+                            f"ALTER TABLE applied_jobs_tracking "
+                            f"ADD COLUMN {name} {definition}"
+                        )
+                conn.execute(
+                    "CREATE INDEX IF NOT EXISTS idx_applied_jobs_canonical_url "
+                    "ON applied_jobs_tracking(canonical_url)"
+                )
+                conn.execute(
+                    "CREATE INDEX IF NOT EXISTS idx_applied_jobs_identity "
+                    "ON applied_jobs_tracking(identity_fingerprint)"
+                )
+                legacy_rows = conn.execute(
+                    """
+                    SELECT job_id, title, company, location, application_url
+                    FROM applied_jobs_tracking
+                    WHERE canonical_url = '' OR identity_fingerprint = ''
+                    """
+                ).fetchall()
+                for job_id, title, company, location, application_url in legacy_rows:
+                    conn.execute(
+                        """
+                        UPDATE applied_jobs_tracking
+                        SET canonical_url = CASE WHEN canonical_url = '' THEN ? ELSE canonical_url END,
+                            identity_fingerprint = CASE
+                                WHEN identity_fingerprint = '' THEN ?
+                                ELSE identity_fingerprint END
+                        WHERE job_id = ?
+                        """,
+                        (
+                            self._canonical_url(application_url or ""),
+                            self._identity_fingerprint(
+                                company or "", title or "", location or ""
+                            ),
+                            job_id,
+                        ),
+                    )
                 conn.commit()
             finally:
                 conn.close()
 
-    def already_processed(self, job_id: str) -> bool:
-        """Return True only when a job reached a terminal state."""
+    @staticmethod
+    def _canonical_url(url: str) -> str:
+        if not url:
+            return ""
+        try:
+            parts = urlsplit(url.strip())
+            if not parts.scheme or not parts.netloc:
+                return ""
+            query = [
+                (key, value)
+                for key, value in parse_qsl(parts.query, keep_blank_values=True)
+                if not key.lower().startswith("utm_")
+                and key.lower() not in {"trk", "ref", "source", "trackingid"}
+            ]
+            path = parts.path.rstrip("/") or "/"
+            return urlunsplit(
+                (
+                    parts.scheme.lower(),
+                    parts.netloc.lower(),
+                    path,
+                    urlencode(sorted(query)),
+                    "",
+                )
+            )
+        except Exception:
+            return ""
+
+    @staticmethod
+    def _identity_fingerprint(company: str, title: str, location: str) -> str:
+        values = [" ".join(str(value or "").casefold().split()) for value in (company, title, location)]
+        if not all(values):
+            return ""
+        return hashlib.sha256("|".join(values).encode("utf-8")).hexdigest()
+
+    def claim(
+        self,
+        *,
+        job_id: str,
+        title: str,
+        company: str,
+        application_type: str,
+        application_url: str,
+        search_keyword: str = "",
+        location: str = "",
+        salary_text: str = "",
+        remote: bool = False,
+        remote_region: str = "",
+        only_unseen: bool = True,
+    ) -> bool:
+        """Atomically queue a never-submitted identity before opening its form.
+
+        A pending claim survives process/browser crashes, preventing a restart
+        from resubmitting a job whose final submission may have succeeded.
+        """
+        now = datetime.now(timezone.utc).isoformat()
+        job_id = str(job_id)
+        canonical_url = self._canonical_url(application_url)
+        fingerprint = self._identity_fingerprint(company, title, location)
+        with self._lock:
+            conn = sqlite3.connect(self.db_path, timeout=10)
+            try:
+                conn.execute("BEGIN IMMEDIATE")
+                row = conn.execute(
+                    """
+                    SELECT job_id, status
+                    FROM applied_jobs_tracking
+                    WHERE job_id = ?
+                       OR (? != '' AND canonical_url = ?)
+                       OR (? != '' AND identity_fingerprint = ?)
+                    ORDER BY CASE WHEN job_id = ? THEN 0 ELSE 1 END
+                    LIMIT 1
+                    """,
+                    (
+                        job_id,
+                        canonical_url,
+                        canonical_url,
+                        fingerprint,
+                        fingerprint,
+                        job_id,
+                    ),
+                ).fetchone()
+
+                retryable = {"failed", "needs_review"}
+                if row:
+                    same_job = str(row[0]) == job_id
+                    if not (
+                        same_job
+                        and not only_unseen
+                        and row[1] in retryable
+                    ):
+                        conn.rollback()
+                        return False
+
+                conn.execute(
+                    """
+                    INSERT INTO applied_jobs_tracking (
+                        job_id, title, company, status, note,
+                        application_type, application_url, canonical_url,
+                        identity_fingerprint, remote, remote_region,
+                        search_keyword, location, salary_text,
+                        created_at, updated_at
+                    ) VALUES (?, ?, ?, 'queued', '', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    ON CONFLICT(job_id) DO UPDATE SET
+                        title = excluded.title,
+                        company = excluded.company,
+                        status = 'queued',
+                        note = '',
+                        application_type = excluded.application_type,
+                        application_url = excluded.application_url,
+                        canonical_url = excluded.canonical_url,
+                        identity_fingerprint = excluded.identity_fingerprint,
+                        remote = excluded.remote,
+                        remote_region = excluded.remote_region,
+                        search_keyword = excluded.search_keyword,
+                        location = excluded.location,
+                        salary_text = excluded.salary_text,
+                        updated_at = excluded.updated_at
+                    """,
+                    (
+                        job_id, title, company, application_type,
+                        application_url, canonical_url, fingerprint,
+                        int(remote), remote_region, search_keyword, location,
+                        salary_text, now, now,
+                    ),
+                )
+                conn.commit()
+                return True
+            except Exception:
+                conn.rollback()
+                raise
+            finally:
+                conn.close()
+
+    def mark_processing(self, job_id: str) -> None:
+        with self._lock:
+            conn = sqlite3.connect(self.db_path)
+            try:
+                conn.execute(
+                    "UPDATE applied_jobs_tracking "
+                    "SET status = 'processing', updated_at = ? WHERE job_id = ?",
+                    (datetime.now(timezone.utc).isoformat(), str(job_id)),
+                )
+                conn.commit()
+            finally:
+                conn.close()
+
+    def ever_seen(self, job_id: str) -> bool:
+        """Return True when job_id exists in ANY status.
+
+        This is the strict 'never seen before' check backing the
+        only_unseen_jobs feature: applied, failed, needs_review,
+        skipped, blocked, etc. all count as seen.
+        """
+        with self._lock:
+            conn = sqlite3.connect(self.db_path)
+            try:
+                cursor = conn.execute(
+                    """
+                    SELECT 1
+                    FROM applied_jobs_tracking
+                    WHERE job_id = ?
+                    """,
+                    (str(job_id),),
+                )
+
+                return cursor.fetchone() is not None
+            finally:
+                conn.close()
+
+    def already_processed(
+        self, job_id: str, only_unseen: bool = False
+    ) -> bool:
+        """Return True when a job should be skipped.
+
+        Default (only_unseen=False): legacy behaviour — True only
+        when a job reached a terminal state.
+        With only_unseen=True: True for ANY recorded status, i.e.
+        only never-seen jobs are attempted.
+        """
+        if only_unseen:
+            return self.ever_seen(job_id)
+
         terminal_statuses = (
             "applied",
             "skipped",
             "blocked",
             "rejected_non_remote",
             "unavailable",
+            # Submit was clicked but confirmation never appeared. The
+            # application may well have gone through, so it must never be
+            # auto-submitted a second time.
+            "confirmation_wait",
+            "queued",
+            "processing",
         )
 
         with self._lock:
@@ -122,18 +364,24 @@ class SQLiteAppliedJobsLogger:
         search_keyword: str = "",
         location: str = "",
         salary_text: str = "",
+        remote: bool = False,
+        remote_region: str = "",
     ) -> None:
         """Record a job application attempt."""
         now = datetime.now(timezone.utc).isoformat()
+        canonical_url = self._canonical_url(application_url)
+        fingerprint = self._identity_fingerprint(company, title, location)
         with self._lock:
             conn = sqlite3.connect(self.db_path)
             try:
                 conn.execute("""
                     INSERT INTO applied_jobs_tracking (
                         job_id, title, company, status, note,
-                        application_type, application_url, search_keyword,
-                        location, salary_text, created_at, updated_at
-                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                        application_type, application_url, canonical_url,
+                        identity_fingerprint, remote, remote_region,
+                        search_keyword, location, salary_text, created_at,
+                        updated_at
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                     ON CONFLICT(job_id) DO UPDATE SET
                         title = excluded.title,
                         company = excluded.company,
@@ -141,13 +389,24 @@ class SQLiteAppliedJobsLogger:
                         note = excluded.note,
                         application_type = excluded.application_type,
                         application_url = excluded.application_url,
+                        canonical_url = CASE
+                            WHEN applied_jobs_tracking.canonical_url = ''
+                            THEN excluded.canonical_url
+                            ELSE applied_jobs_tracking.canonical_url END,
+                        identity_fingerprint = CASE
+                            WHEN applied_jobs_tracking.identity_fingerprint = ''
+                            THEN excluded.identity_fingerprint
+                            ELSE applied_jobs_tracking.identity_fingerprint END,
+                        remote = excluded.remote,
+                        remote_region = excluded.remote_region,
                         search_keyword = excluded.search_keyword,
                         location = excluded.location,
                         salary_text = excluded.salary_text,
                         updated_at = excluded.updated_at
                 """, (
                     str(job_id), title, company, status, note,
-                    application_type, application_url, search_keyword,
+                    application_type, application_url, canonical_url,
+                    fingerprint, int(remote), remote_region, search_keyword,
                     location, salary_text, now, now
                 ))
                 conn.commit()
@@ -258,9 +517,25 @@ class AppliedJobsLogger:
             # No JSON migration needed for tests
             self._migrated = True
 
-    def already_processed(self, job_id: str) -> bool:
+    def already_processed(
+        self, job_id: str, only_unseen: bool = False
+    ) -> bool:
         self._ensure_migrated()
-        return self.sqlite_logger.already_processed(job_id)
+        return self.sqlite_logger.already_processed(
+            job_id, only_unseen=only_unseen
+        )
+
+    def claim(self, **kwargs: Any) -> bool:
+        self._ensure_migrated()
+        return self.sqlite_logger.claim(**kwargs)
+
+    def mark_processing(self, job_id: str) -> None:
+        self._ensure_migrated()
+        self.sqlite_logger.mark_processing(job_id)
+
+    def ever_seen(self, job_id: str) -> bool:
+        self._ensure_migrated()
+        return self.sqlite_logger.ever_seen(job_id)
 
     def record(
         self,
@@ -274,6 +549,8 @@ class AppliedJobsLogger:
         search_keyword: str = "",
         location: str = "",
         salary_text: str = "",
+        remote: bool = False,
+        remote_region: str = "",
     ) -> None:
         self._ensure_migrated()
         self.sqlite_logger.record(
@@ -287,6 +564,8 @@ class AppliedJobsLogger:
             search_keyword=search_keyword,
             location=location,
             salary_text=salary_text,
+            remote=remote,
+            remote_region=remote_region,
         )
 
     def stats(self) -> dict[str, int]:

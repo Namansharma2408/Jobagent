@@ -7,7 +7,42 @@ from typing import Iterable
 from apps.core.logging import get_logger
 logger = get_logger(__name__)
 
-from playwright.sync_api import Locator, Page
+from playwright.sync_api import Frame, Locator, Page
+
+# ---------------------------------------------------------------------------
+# Frame classification (Phase 1: Greenhouse iframe application forms).
+#
+# Application forms are sometimes embedded in a same-embed-origin iframe
+# (e.g. job-boards.greenhouse.io inside a customer career page) while
+# CAPTCHA/challenge widgets live in their own frames. These must never be
+# confused: challenge frames are recorded, never treated as form sources.
+# ---------------------------------------------------------------------------
+
+CHALLENGE_FRAME_PATTERNS = (
+    "hcaptcha",
+    "recaptcha",
+    "arkose",
+    "datadome",
+    "kasada",
+    "perimeterx",
+    "cloudflare-challenge",
+    "challenge-platform",
+    "funcaptcha",
+)
+
+
+def classify_frame_url(url: str) -> str:
+    """Classify a frame URL as 'challenge' | 'empty' | 'candidate'.
+
+    Pure string function — trivially unit-testable without a browser.
+    """
+    lowered = (url or "").lower()
+    if not lowered or lowered == "about:blank":
+        return "empty"
+    for pattern in CHALLENGE_FRAME_PATTERNS:
+        if pattern in lowered:
+            return "challenge"
+    return "candidate"
 
 from .models import (
     FieldKind,
@@ -238,6 +273,11 @@ BULK_EXTRACT_JS = """(dialogRoot) => {
       dom_index: domIndex,
       tag_name: tag,
       input_type: inputType,
+      // Raw type attribute ("" when absent). Locator specs must only
+      // pin [type='...'] when the attribute really exists — inputs
+      // without a type attribute default to text but do NOT match
+      // [type='text'] in CSS.
+      type_attr: (el.getAttribute && el.getAttribute("type")) || "",
       id: id,
       name: name,
       value_attr: (el.getAttribute("value") || "").slice(0, 300),
@@ -258,6 +298,7 @@ BULK_EXTRACT_JS = """(dialogRoot) => {
       value_present: valuePresent,
       value_length: valueLength,
       autocomplete: autocomplete.slice(0, 100),
+      accept: (el.getAttribute && el.getAttribute("accept")) || "",
       label_for_text: labelForText.slice(0, 500),
       ancestor_label_text: ancestorLabelText.slice(0, 500),
       legend_text: legendText.slice(0, 500),
@@ -839,6 +880,28 @@ def _has_page_evaluate(page: Page) -> bool:
     return callable(getattr(page, "evaluate", None))
 
 
+def _document_scope_extract(page: Page) -> object:
+    """Run the bulk extractor over the whole document explicitly.
+
+    Passing ``document.documentElement`` as the scope root disables the
+    in-JS "last visible dialog" auto-scope. This is the shared
+    document-scope fallback (Phase 2: Lever dialog blindness) used by both
+    the production scanner and exploration — one algorithm, not two.
+    """
+    return page.evaluate(f"({BULK_EXTRACT_JS})(document.documentElement)")
+
+
+def _parse_bulk_raw(raw: object) -> tuple[list[dict], bool | None]:
+    """Split a bulk-extract payload into (items, scoped flag)."""
+    scoped: bool | None = None
+    if isinstance(raw, dict):
+        scoped = bool(raw.get("scoped", False))
+        raw = raw.get("controls", [])
+    if not isinstance(raw, list):
+        return [], scoped
+    return [item for item in raw if isinstance(item, dict)], scoped
+
+
 def _bulk_extract(
     page: Page,
     timing_ctx: TimingContext | None = None,
@@ -847,6 +910,12 @@ def _bulk_extract(
 
     Returns None when the page does not support evaluate (e.g. test
     fakes) so callers fall back to the legacy per-field path.
+
+    Scope policy (Phase 2): prefer the open application dialog; when the
+    dialog-scoped extraction yields zero controls while the dialog exists
+    (dialog-blind pages such as Lever modals, where the locator resolves
+    to a nested/empty subtree), fall back to an explicit document-scope
+    extraction instead of reporting an empty form.
     """
     ctx = timing_ctx
     try:
@@ -854,6 +923,7 @@ def _bulk_extract(
 
         start = _time.monotonic()
         raw = None
+        used_document_fallback = False
         try:
             from apps.applications.easy_apply import get_open_dialog
 
@@ -866,7 +936,17 @@ def _bulk_extract(
             except Exception:
                 # Retain the document-level fallback for nonstandard pages
                 # and test doubles that cannot evaluate a Locator.
-                raw = page.evaluate(BULK_EXTRACT_JS)
+                raw = None
+            items, _scoped = _parse_bulk_raw(raw) if raw is not None else ([], None)
+            if not items:
+                # Dialog scope is blind (nested/wrong dialog subtree, or a
+                # dialog the in-JS heuristics cannot see into). Fall back
+                # to the full document rather than an empty form.
+                try:
+                    raw = _document_scope_extract(page)
+                    used_document_fallback = True
+                except Exception:
+                    pass
         else:
             raw = page.evaluate(BULK_EXTRACT_JS)
         elapsed_ms = int((_time.monotonic() - start) * 1000)
@@ -874,14 +954,31 @@ def _bulk_extract(
         return None
     # Phase 3 item 19: BULK_EXTRACT_JS returns {scoped, controls}.
     # Accept a bare list for back-compat (test fakes / old payloads).
-    scoped: bool | None = None
-    if isinstance(raw, dict):
-        scoped = bool(raw.get("scoped", False))
-        raw = raw.get("controls", [])
-    if not isinstance(raw, list):
+    items, scoped = _parse_bulk_raw(raw)
+    if raw is not None and not isinstance(raw, (dict, list)):
         return None
-    items = [item for item in raw if isinstance(item, dict)]
+    if dialog is not None:
+        _bulk_extract.last_scope = (
+            "dialog_fallback" if used_document_fallback else "dialog")
+    else:
+        _bulk_extract.last_scope = "document" if scoped is False else "auto"
+    if used_document_fallback:
+        try:
+            logger.warning(
+                "SCANNER_DIALOG_BLIND_FALLBACK "
+                "CODE=SCANNER_DIALOG_BLIND_FALLBACK "
+                f"controls={len(items)} action='dialog scope empty; "
+                "rescanned full document'"
+            )
+        except Exception:
+            pass
+        if ctx is not None:
+            try:
+                ctx.count("scanner.dialog_blind_fallback", 1)
+            except Exception:
+                pass
     if scoped is False:
+    # (scoped/items already parsed above via _parse_bulk_raw.)
         # No dialog found — the scan covered the whole document and
         # may include job-page controls. Log loudly; downstream
         # treats it as low-trust.
@@ -901,6 +998,118 @@ def _bulk_extract(
         except Exception:
             pass
     return items
+
+
+_bulk_extract.last_scope = "unknown"
+
+
+_FRAME_CONTROL_COUNT_JS = """() => {
+  try {
+    return document.querySelectorAll(
+      "input,textarea,select,[role='combobox'],[role='spinbutton'],"
+      + "[role='checkbox'],[role='radio']").length;
+  } catch (e) { return -1; }
+}"""
+
+
+def count_frame_controls(frame: Frame) -> int:
+    """Bounded control count for one frame (-1 when inaccessible)."""
+    try:
+        value = frame.evaluate(_FRAME_CONTROL_COUNT_JS)
+        return int(value) if isinstance(value, (int, float)) else -1
+    except Exception:
+        return -1
+
+
+def frame_provenance(frame: Frame) -> dict[str, str]:
+    """Origin/host/name provenance for diagnostics (no content)."""
+    try:
+        url = frame.url or ""
+    except Exception:
+        url = ""
+    try:
+        name = frame.name or ""
+    except Exception:
+        name = ""
+    host = ""
+    try:
+        from urllib.parse import urlparse as _urlparse
+        host = _urlparse(url).hostname or ""
+    except Exception:
+        host = ""
+    return {"url": url[:500], "host": host[:200], "name": name[:120]}
+
+
+def find_application_frame(page: Page) -> Frame | None:
+    """Return the richest non-challenge frame, or None.
+
+    Challenge/CAPTCHA frames (hcaptcha/recaptcha/...) are excluded by
+    URL classification and can never be selected. Main-page forms are
+    NOT handled here — this is only for iframe-hosted application forms
+    (Phase 1: Greenhouse ``job-boards.greenhouse.io`` embeds).
+    """
+    try:
+        frames = page.frames
+    except Exception:
+        return None
+    best: Frame | None = None
+    best_count = 0
+    for frame in frames:
+        try:
+            if frame == page.main_frame:
+                continue
+        except Exception:
+            pass
+        try:
+            url = frame.url or ""
+        except Exception:
+            continue
+        if classify_frame_url(url) != "candidate":
+            continue
+        count = count_frame_controls(frame)
+        if count > best_count:
+            best, best_count = frame, count
+    return best
+
+
+def scan_frame(
+    frame: Frame,
+    timing_ctx: TimingContext | None = None,
+) -> FormSnapshot:
+    """Scan an iframe-hosted application form (Phase 1).
+
+    Uses the shared bulk extractor + normalizer so frame fields get the
+    same label/required/kind/question treatment as main-page fields.
+    Frame provenance (url/host/name) is stored on every field's metadata.
+    Never call this with a challenge/CAPTCHA frame — use
+    :func:`find_application_frame` for selection.
+    """
+    import time as _time
+
+    ctx = timing_ctx or create_timing_context()
+    provenance = frame_provenance(frame)
+    try:
+        raw = frame.evaluate(f"({BULK_EXTRACT_JS})(null)")
+    except Exception:
+        return FormSnapshot(fields=[], signature="", timestamp=_time.time())
+    items, _scoped = _parse_bulk_raw(raw)
+    with ctx.stage("scanner.frame_field_object_creation"):
+        fields = _fields_from_bulk_metadata(items, timing_ctx=ctx)
+    for field in fields:
+        try:
+            field.metadata["frame_url"] = provenance["url"]
+            field.metadata["frame_host"] = provenance["host"]
+            field.metadata["frame_name"] = provenance["name"]
+        except Exception:
+            pass
+    snap = FormSnapshot(
+        fields=fields,
+        signature=_signature(fields),
+        timestamp=_time.time(),
+    )
+    snap.scope = "frame"  # type: ignore[attr-defined]
+    snap.frame = provenance  # type: ignore[attr-defined]
+    return snap
 
 
 def _lightweight_signature(page: Page) -> str | None:
@@ -1031,10 +1240,14 @@ def _locator_spec_from_meta(meta: dict, kind: FieldKind) -> LocatorSpec | None:
     if name and kind == FieldKind.RADIO:
         return LocatorSpec("css", f"{tag}[name='{_css_escape(name)}']")
     if name:
-        if input_type:
+        # Only pin [type='...'] when the attribute exists in the DOM;
+        # typeless <input> elements are text by default but never match
+        # an explicit [type='text'] selector.
+        type_attr = clean_text(str(meta.get("type_attr") or ""))
+        if type_attr:
             return LocatorSpec(
                 "css",
-                f"{tag}[name='{_css_escape(name)}'][type='{_css_escape(input_type)}']",
+                f"{tag}[name='{_css_escape(name)}'][type='{_css_escape(type_attr)}']",
             )
         return LocatorSpec("css", f"{tag}[name='{_css_escape(name)}']")
     if aria:
@@ -1128,6 +1341,7 @@ def _field_from_meta(meta: dict, group_id: str = "") -> FormField | None:
             # leave the browser through the bulk scanner.
             "value_present": bool(meta.get("value_present", False)),
             "value_length": int(meta.get("value_length", 0) or 0),
+            "accept": clean_text(str(meta.get("accept") or ""))[:200],
         },
     )
 
@@ -1928,11 +2142,16 @@ def snapshot(
         except Exception:
             pass
 
-    return FormSnapshot(
+    snap = FormSnapshot(
         fields=fields,
         signature=sig,
         timestamp=time.monotonic(),
     )
+    try:
+        snap.scope = _bulk_extract.last_scope  # type: ignore[attr-defined]
+    except Exception:
+        pass
+    return snap
 
 
 def summarize(

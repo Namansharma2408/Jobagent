@@ -285,6 +285,19 @@ class TestLinkedInBoardUnit:
             url="https://linkedin.com/jobs/view/42",
         )
 
+        application = SimpleNamespace(
+            id=42,
+            company="Acme",
+            role="Backend Dev",
+            status="",
+            save=lambda **_kwargs: None,
+        )
+        monkeypatch.setattr(
+            board,
+            "_get_or_create_application",
+            lambda _job: application,
+        )
+
         result = board.apply_to_job(job)
 
         assert result.status == "applied"

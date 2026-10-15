@@ -515,8 +515,42 @@ class StructuredLLMResolver:
     ) -> str | None:
         """Check if answer contradicts known profile facts."""
         question_lower = field.question.lower()
-        answer_lower = answer.lower()
-        
+        answer_lower = answer.lower().strip()
+        answer_norm = " ".join(answer_lower.split())
+
+        # Identity contradictions: first/last/full names come from a
+        # single source of truth. Any LLM deviation (Test/Applicant, a
+        # swapped surname, a fabricated middle name) is a hallucination.
+        if re.search(r"\bmiddle\b", question_lower):
+            # The profile has no middle name: ANY non-empty answer here
+            # is invented. Reject it so the field stays unresolved.
+            if answer_norm:
+                return (
+                    "profile has no middle name but LLM answered "
+                    f"{answer!r}"
+                )
+        if re.search(r"\bfirst\b.*\bname\b|\bgiven\b.*\bname\b|\bforename\b|\bfirstname\b", question_lower):
+            expected = str(profile.get("first_name") or "").strip().lower()
+            if expected and answer_norm != " ".join(expected.split()):
+                return (
+                    f"profile first_name={profile.get('first_name')!r} "
+                    f"but LLM answer={answer!r}"
+                )
+        elif re.search(r"\blast\b.*\bname\b|\bfamily\b.*\bname\b|\bsurname\b|\blastname\b", question_lower):
+            expected = str(profile.get("last_name") or "").strip().lower()
+            if expected and answer_norm != " ".join(expected.split()):
+                return (
+                    f"profile last_name={profile.get('last_name')!r} "
+                    f"but LLM answer={answer!r}"
+                )
+        elif re.search(r"\bfull\b.*\bname\b|\byour\b.*\bname\b|^name$", question_lower):
+            expected = str(profile.get("name") or "").strip().lower()
+            if expected and answer_norm != " ".join(expected.split()):
+                return (
+                    f"profile full name={profile.get('name')!r} "
+                    f"but LLM answer={answer!r}"
+                )
+
         # Work authorization contradictions
         if "authoriz" in question_lower:
             work_auth = profile.get("work_authorized") or profile.get("legal", {}).get("work_authorized_in_india")

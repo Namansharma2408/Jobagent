@@ -803,13 +803,19 @@ def open_easy_apply(
     _ready = False
     while _time.monotonic() < _deadline:
         try:
-            if (
-                dialog.locator(
-                    "input, textarea, select, [role='combobox'], button"
-                ).count()
-                > 0
-            ):
-                _ready = True
+            for selector in (
+                "input:not([type='hidden']), textarea, select, "
+                "[role='combobox'], [role='spinbutton'], "
+                "[role='checkbox'], [role='radio']"
+            ).split(", "):
+                controls = dialog.locator(selector)
+                for index in range(controls.count()):
+                    if controls.nth(index).is_visible():
+                        _ready = True
+                        break
+                if _ready:
+                    break
+            if _ready:
                 break
         except Exception:
             break
@@ -821,7 +827,7 @@ def open_easy_apply(
     if not _ready:
         logger.warning(
             "[easy_apply] CODE=DIALOG_OPEN_TIMEOUT Dialog verified "
-            "but no interactive controls rendered within %sms; "
+            "but no visible form fields rendered within %sms; "
             "proceeding to scan (empty form routes to HITL).",
             _ready_timeout,
         )

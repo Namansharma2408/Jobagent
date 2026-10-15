@@ -1,0 +1,39 @@
+# LinkedIn company People-page campaign configuration.
+# All values are overridable in code via PeopleCampaignConfig.
+
+company_input_file: data/data/people_campaign_companies.txt
+max_targets_per_company: 500
+max_companies_per_run: 5
+max_profiles_to_visit_per_run: 10000
+max_load_attempts: 6
+scrolls_per_load: 2
+scroll_pixels: 1500
+page_settle_ms: 800
+provider: linkedin
+enabled: true
+dry_run: true
+review_mode: true
+connection_send_without_note: true
+log_path: data/people_outreach_log.json
+
+# Role classification (People Outreach only). The deterministic keyword
+# rules are authoritative. Default mode is rules_only: no model client is
+# created, no connection is opened, and nothing is downloaded, so ordinary
+# campaigns work fully offline. Opt into the local-model fallback with
+# classifier_mode: rules_then_local_model (or PEOPLE_CLASSIFIER_MODE /
+# legacy PEOPLE_ZERO_SHOT_ENABLED=1). The model only resolves profiles the
+# rules cannot classify and can never override deterministic safety vetoes.
+# Env overrides: PEOPLE_CLASSIFIER_MODE / PEOPLE_LOCAL_MODEL /
+# PEOPLE_LOCAL_MODEL_HOST / PEOPLE_LOCAL_MODEL_TIMEOUT_S /
+# PEOPLE_LOCAL_MODEL_MIN_CONFIDENCE / PEOPLE_AMBIGUOUS_REQUIRES_REVIEW.
+classifier_mode: rules_only
+local_model_name: qwen3:1.7b
+local_model_host: http://127.0.0.1:11434
+local_model_timeout_s: 10.0
+local_model_min_confidence: 0.70
+ambiguous_requires_review: true
+
+pacing:
+  connect: { min_ms: 4000, max_ms: 9000 }
+  profile_navigation: { min_ms: 2000, max_ms: 5000 }
+  people_scroll: { min_ms: 800, max_ms: 1800 }

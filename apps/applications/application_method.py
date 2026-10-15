@@ -270,7 +270,9 @@ def detect_application_method(
 
     last_body = ""
 
-    while time.monotonic() < deadline:
+    first_iteration = True
+    while first_iteration or time.monotonic() < deadline:
+        first_iteration = False
         try:
             last_body = (
                 page.locator("body")
@@ -297,7 +299,7 @@ def detect_application_method(
 
         try:
             controls = page.locator(
-                "button, a, [role='button']"
+                "button, a[href], [role='button']"
             )
 
             count = controls.count()
@@ -315,6 +317,8 @@ def detect_application_method(
                 text = ""
                 aria = ""
                 title = ""
+                tag = ""
+                role = ""
 
                 try:
                     text = control.inner_text(timeout=500) or ""
@@ -337,6 +341,17 @@ def detect_application_method(
                 except Exception:
                     pass
 
+                try:
+                    tag = str(
+                        control.evaluate("el => el.tagName.toLowerCase()")
+                    ).lower()
+                except Exception:
+                    pass
+                try:
+                    role = (control.get_attribute("role") or "").lower()
+                except Exception:
+                    pass
+
                 combined = " ".join(
                     part.strip()
                     for part in (text, aria, title)
@@ -352,7 +367,7 @@ def detect_application_method(
                 # Do NOT require exact text equality because LinkedIn
                 # may add extra words to aria-label/title.
                 # -------------------------------------------------
-                if (
+                if (tag == "button" or role == "button") and (
                     "easy apply" in normalized
                     or "easy-apply" in normalized
                 ):
@@ -375,7 +390,7 @@ def detect_application_method(
 
         try:
             controls = page.locator(
-                "button, a, [role='button']"
+                "button, a[href], [role='button']"
             )
 
             count = controls.count()
@@ -392,6 +407,7 @@ def detect_application_method(
                 text = ""
                 aria = ""
                 title = ""
+                tag = ""
 
                 try:
                     text = control.inner_text(timeout=500) or ""
@@ -411,6 +427,13 @@ def detect_application_method(
                         control.get_attribute("title")
                         or ""
                     )
+                except Exception:
+                    pass
+
+                try:
+                    tag = str(
+                        control.evaluate("el => el.tagName.toLowerCase()")
+                    ).lower()
                 except Exception:
                     pass
 
@@ -436,7 +459,7 @@ def detect_application_method(
                     or "responses managed off linkedin" in normalized
                 )
 
-                if explicit_external:
+                if tag == "a" and explicit_external:
                     return MethodVerdict(
                         method=EXTERNAL_APPLY,
                         evidence=(
@@ -453,6 +476,9 @@ def detect_application_method(
         # -----------------------------------------------------
         # Give LinkedIn another rendering opportunity.
         # -----------------------------------------------------
+        if time.monotonic() >= deadline:
+            break
+
         try:
             page.wait_for_timeout(500)
         except Exception:

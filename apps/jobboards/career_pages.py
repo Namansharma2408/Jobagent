@@ -820,6 +820,7 @@ class CareerPageAgent:
                         "location",
                         "",
                     ),
+                    enabled=self.ctx.search_config.get("remote_only"),
                     description=page_text[
                         :4000
                     ],

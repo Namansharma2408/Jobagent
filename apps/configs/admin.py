@@ -54,6 +54,80 @@ def _repo_root() -> Path:
     return Path(__file__).resolve().parents[2]
 
 
+def _people_input_path() -> Path:
+    from apps.outreach.people_config import get_people_campaign_config
+
+    configured = Path(get_people_campaign_config(refresh=True).company_input_file)
+    return configured if configured.is_absolute() else _repo_root() / configured
+
+
+def _people_form_data(data):
+    from apps.outreach.people_parser import normalize_company_url
+
+    raw_lines = data.get("company_urls", "").splitlines()
+    urls, seen, errors = [], set(), []
+    for line_no, raw in enumerate(raw_lines, start=1):
+        value = raw.strip()
+        if not value or value.startswith("#"):
+            continue
+        try:
+            normalized = normalize_company_url(value)
+        except ValueError as exc:
+            errors.append(f"Line {line_no}: {exc}")
+            continue
+        if normalized not in seen:
+            urls.append(normalized)
+            seen.add(normalized)
+    limits = {}
+    for field, minimum, maximum in (
+        ("max_companies", 1, 100),
+        ("max_targets", 1, 100),
+        ("max_profiles", 1, 500),
+    ):
+        try:
+            value = int(data.get(field, ""))
+            if not minimum <= value <= maximum:
+                raise ValueError
+            limits[field] = value
+        except (TypeError, ValueError):
+            errors.append(f"{field.replace('_', ' ').title()} must be {minimum}–{maximum}.")
+    if len(urls) > 100:
+        errors.append("A maximum of 100 company links can be saved at once.")
+    if not urls:
+        errors.append("Add at least one valid LinkedIn company URL.")
+    return urls, limits, errors
+
+
+def _save_people_urls(urls) -> Path:
+    path = _people_input_path()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_name(path.name + ".tmp")
+    temporary.write_text("\n".join(urls) + "\n", encoding="utf-8")
+    temporary.replace(path)
+    return path
+
+
+def _people_dashboard_settings_path() -> Path:
+    return _repo_root() / "data" / "people_outreach_dashboard.json"
+
+
+def _save_people_dashboard_settings(limits) -> None:
+    path = _people_dashboard_settings_path()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_name(path.name + ".tmp")
+    temporary.write_text(json.dumps(limits, indent=2) + "\n", encoding="utf-8")
+    temporary.replace(path)
+
+
+def _read_log_tail(path: Path, max_bytes: int = 32_768) -> str:
+    with path.open("rb") as log_file:
+        log_file.seek(0, os.SEEK_END)
+        size = log_file.tell()
+        log_file.seek(max(0, size - max_bytes))
+        chunk = log_file.read(max_bytes)
+    return "\n".join(chunk.decode("utf-8", errors="replace").splitlines()[-80:])
+
+
 def _log_path(run_id: int) -> Path:
     from apps.core.layout import LOGS_DIR
 
@@ -71,6 +145,14 @@ def _build_run_command(run: AgentRun) -> list[str]:
     Search configuration itself is read by main.py from the canonical
     Django-backed configuration.
     """
+
+    if run.config_snapshot and run.config_snapshot.get("mode") == "people_outreach":
+        command = [sys.executable, "-u", "main.py", "--people-outreach"]
+        if run.headless:
+            command.append("--headless")
+        if run.config_snapshot.get("dry_run", True):
+            command.append("--dry-run")
+        return command
 
     boards = run.requested_boards or ["linkedin"]
 
@@ -137,6 +219,17 @@ def _start_agent_process(run_id: int) -> None:
             **os.environ,
             "PYTHONUNBUFFERED": "1",
         }
+
+        snapshot = run.config_snapshot or {}
+        if snapshot.get("mode") == "people_outreach":
+            environment.update({
+                "PEOPLE_COMPANY_INPUT_FILE": str(snapshot["company_input_file"]),
+                "PEOPLE_MAX_COMPANIES_PER_RUN": str(snapshot["max_companies_per_run"]),
+                "PEOPLE_MAX_TARGETS_PER_COMPANY": str(snapshot["max_targets_per_company"]),
+                "PEOPLE_MAX_PROFILES_TO_VISIT_PER_RUN": str(snapshot["max_profiles_to_visit_per_run"]),
+                "PEOPLE_DRY_RUN": "1" if snapshot.get("dry_run", True) else "0",
+                "PEOPLE_REVIEW_MODE": "1" if snapshot.get("review_mode", True) else "0",
+            })
 
         with open(
             log_path,
@@ -228,8 +321,11 @@ def _launch_run(run: AgentRun) -> bool:
     with ADMIN_RUNNER.lock:
 
         if (
-            ADMIN_RUNNER.process is not None
-            and ADMIN_RUNNER.process.poll() is None
+            ADMIN_RUNNER.run_id is not None
+            and (
+                ADMIN_RUNNER.process is None
+                or ADMIN_RUNNER.process.poll() is None
+            )
         ):
             return False
 
@@ -301,10 +397,12 @@ class JobAgentConfigAdmin(admin.ModelAdmin):
                 "fields": (
                     "keywords",
                     "location",
+                    "locations",
                 ),
                 "description": (
-                    "The agent searches every enabled keyword against "
-                    "this location."
+                    "The agent searches keyword × location combinations. "
+                    "Add only locations where the candidate can legally "
+                    "work; an empty list uses the legacy location."
                 ),
             },
         ),
@@ -333,13 +431,18 @@ class JobAgentConfigAdmin(admin.ModelAdmin):
             {
                 "fields": (
                     "max_pages_per_keyword",
+                    "max_search_combinations_per_run",
                     "max_jobs_per_company",
                     "max_jobs_to_discover",
                     "prioritize_easy_apply",
                     "skip_processed_jobs",
+                    "only_unseen_jobs",
                 ),
                 "description": (
-                    "Controls how aggressively the agent discovers jobs."
+                    "Controls how aggressively the agent discovers jobs. "
+                    "only_unseen_jobs=True skips ANY job_id ever seen "
+                    "(any status) so each run fills only fresh jobs; "
+                    "set False to retry needs_review/failed jobs."
                 ),
             },
         ),
@@ -471,11 +574,11 @@ class SearchKeywordAdmin(admin.ModelAdmin):
     )
     def unique_ratio(self, obj):
 
-        ratio = obj.unique_job_ratio
+        ratio = obj.unique_job_ratio or 0.0
 
         return format_html(
-            '<span style="font-weight:600;">{:.1%}</span>',
-            ratio,
+            '<span style="font-weight:600;">{}</span>',
+            f"{ratio:.1%}",
         )
 
     @admin.action(
@@ -897,6 +1000,16 @@ class AgentRunAdmin(admin.ModelAdmin):
                 ),
                 name="configs_agentrun_dashboard_recent_runs",
             ),
+            path(
+                "dashboard/people/",
+                self.admin_site.admin_view(self.dashboard_people_view),
+                name="configs_agentrun_dashboard_people",
+            ),
+            path(
+                "dashboard/people/stop/<int:object_id>/",
+                self.admin_site.admin_view(self.dashboard_people_stop_view),
+                name="configs_agentrun_dashboard_people_stop",
+            ),
         ]
 
         return custom + urls
@@ -1119,7 +1232,9 @@ class AgentRunAdmin(admin.ModelAdmin):
                     status=ProcessedJob.Status.SKIPPED,
                 ).count(),
 
-                # Current LinkedIn configuration
+                # Current LinkedIn configuration (database singleton is
+                # the runtime source of truth; the dashboard renders
+                # these values directly).
                 "config": {
                     "easy_apply_only": config.easy_apply_only,
                     "remote_only": config.remote_only,
@@ -1131,6 +1246,8 @@ class AgentRunAdmin(admin.ModelAdmin):
                         config.max_attempts_per_run
                     ),
                     "location": config.location,
+                    "locations": config.locations or [config.location],
+                    "keywords": config.keywords or [],
                 },
             }
         )
@@ -1174,6 +1291,7 @@ class AgentRunAdmin(admin.ModelAdmin):
             data.append(
                 {
                     "id": run.id,
+                    "label": "People Outreach" if (run.config_snapshot or {}).get("mode") == "people_outreach" else ", ".join(run.requested_boards or ["linkedin"]),
                     "status": run.status,
                     "status_display": run.get_status_display(),
                     "status_color": status_color,
@@ -1198,6 +1316,117 @@ class AgentRunAdmin(admin.ModelAdmin):
                 "runs": data,
             }
         )
+
+    def dashboard_people_view(self, request):
+        """Load People Outreach dashboard data, save links, or start a run."""
+        if request.method == "GET":
+            from apps.outreach.people_config import get_people_campaign_config
+            path = _people_input_path()
+            try:
+                links = path.read_text(encoding="utf-8") if path.exists() else ""
+            except OSError:
+                links = ""
+            config = get_people_campaign_config(refresh=True)
+            defaults = {
+                "max_companies": config.max_companies_per_run,
+                "max_targets": config.max_targets_per_company,
+                "max_profiles": config.max_profiles_to_visit_per_run,
+            }
+            try:
+                stored = json.loads(_people_dashboard_settings_path().read_text(encoding="utf-8"))
+                defaults.update({key: int(stored[key]) for key in defaults if key in stored})
+            except (OSError, ValueError, TypeError):
+                pass
+            runs = AgentRun.objects.filter(
+                config_snapshot__mode="people_outreach"
+            ).order_by("-started_at")[:8]
+            latest = None
+            history = []
+            for run in runs:
+                row = {
+                    "id": run.pk,
+                    "status": run.status,
+                    "started_at": run.started_at.strftime("%d %b %Y, %H:%M"),
+                    "dry_run": (run.config_snapshot or {}).get("dry_run", True),
+                    "companies": len((run.config_snapshot or {}).get("companies", [])),
+                    "log_file": run.log_file,
+                    "admin_url": reverse("admin:configs_agentrun_change", args=[run.pk]),
+                    "can_stop": run.status in {AgentRun.Status.RUNNING, AgentRun.Status.STOPPING},
+                }
+                history.append(row)
+                if latest is None:
+                    latest = dict(row)
+                    latest["log_tail"] = ""
+                    if run.log_file:
+                        log_path = (_repo_root() / "logs" / Path(run.log_file).name).resolve()
+                        try:
+                            if log_path.parent == (_repo_root() / "logs").resolve():
+                                latest["log_tail"] = _read_log_tail(log_path)
+                        except OSError:
+                            pass
+            return JsonResponse({
+                "company_urls": links,
+                "input_file": str(path.relative_to(_repo_root())) if path.is_relative_to(_repo_root()) else str(path),
+                "defaults": defaults,
+                "latest": latest,
+                "history": history,
+            })
+
+        if request.method != "POST":
+            return JsonResponse({"error": "Use GET or POST."}, status=405)
+        urls, limits, errors = _people_form_data(request.POST)
+        action = request.POST.get("action", "save")
+        if action not in {"save", "dry_run", "live"}:
+            errors.append("Unknown action.")
+        if errors:
+            return JsonResponse({"errors": errors}, status=400)
+        try:
+            path = _save_people_urls(urls)
+            _save_people_dashboard_settings(limits)
+        except OSError as exc:
+            return JsonResponse({"errors": [f"Could not save company links: {exc}"]}, status=500)
+        if action == "save":
+            return JsonResponse({"ok": True, "count": len(urls), "message": f"Saved {len(urls)} company links."})
+
+        dry_run = action == "dry_run"
+        run = AgentRun.objects.create(
+            status=AgentRun.Status.IDLE,
+            requested_boards=[],
+            headless=request.POST.get("headless") == "on",
+            auto_submit=False,
+            career_pages_enabled=False,
+            career_url="",
+            outreach_enabled=False,
+            config_snapshot={
+                "mode": "people_outreach",
+                "companies": urls,
+                "company_input_file": str(path),
+                "max_companies_per_run": limits["max_companies"],
+                "max_targets_per_company": limits["max_targets"],
+                "max_profiles_to_visit_per_run": limits["max_profiles"],
+                "dry_run": dry_run,
+                "review_mode": dry_run,
+            },
+        )
+        if not _launch_run(run):
+            run.delete()
+            return JsonResponse({"errors": ["Another JobAgent run is already active. Wait for it to finish before starting People Outreach."]}, status=409)
+        return JsonResponse({"ok": True, "run_id": run.pk, "dry_run": dry_run, "message": f"People Outreach run #{run.pk} started ({'dry run' if dry_run else 'live'})."})
+
+    def dashboard_people_stop_view(self, request, object_id):
+        if request.method != "POST":
+            return JsonResponse({"error": "POST required."}, status=405)
+        run = self.get_object(request, object_id)
+        if run is None or (run.config_snapshot or {}).get("mode") != "people_outreach":
+            return JsonResponse({"error": "People Outreach run not found."}, status=404)
+        with ADMIN_RUNNER.lock:
+            process = ADMIN_RUNNER.process
+            if process is None or ADMIN_RUNNER.run_id != run.pk or process.poll() is not None:
+                return JsonResponse({"error": "This run is no longer active."}, status=409)
+            run.status = AgentRun.Status.STOPPING
+            run.save(update_fields=["status"])
+            process.terminate()
+        return JsonResponse({"ok": True, "message": f"Stop requested for run #{run.pk}."})
         
     def start_new_run_view(self, request):
         """Create a fresh run from current configuration and start it."""

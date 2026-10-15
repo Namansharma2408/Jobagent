@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import logging
 import re
+import json
 from dataclasses import dataclass
 from typing import Any
 
@@ -35,6 +36,119 @@ import hashlib
 def _should_log_performance() -> bool:
     """Check if performance logging is enabled."""
     return os.getenv("PERFORMANCE_DEBUG", "0") not in {"0", "false", "no", "off", ""}
+
+
+# ------------------------------------------------------------------
+# Unanswered-question collection
+# ------------------------------------------------------------------
+#
+# Every question the agent cannot answer confidently is appended here so
+# the user can answer them in one pass later. Deduplicated by question
+# text (case/spacing insensitive) and capped at MAX_PENDING_RECORDS
+# entries, keeping the file small and fast to append to. Rewriting the
+# dedup index on every append would cost more than it saves at run
+# speed, so it is rebuilt in memory on the first append of the process
+# and maintained from there.
+
+PENDING_QUESTIONS_PATH = os.getenv(
+    "PENDING_QUESTIONS_FILE",
+    "data/pending_questions.jsonl",
+)
+
+MAX_PENDING_RECORDS = 5000
+
+_pending_seen: set[str] | None = None
+
+
+def _pending_key(question: str) -> str:
+    return " ".join(str(question or "").lower().split())
+
+
+def _load_pending_seen() -> set[str]:
+    global _pending_seen
+    if _pending_seen is not None:
+        return _pending_seen
+
+    keys: set[str] = set()
+
+    try:
+        if os.path.isfile(PENDING_QUESTIONS_PATH):
+            with open(
+                PENDING_QUESTIONS_PATH,
+                "r",
+                encoding="utf-8",
+            ) as handle:
+                for line in handle:
+                    line = line.strip()
+                    if not line:
+                        continue
+                    try:
+                        record = json.loads(line)
+                    except (ValueError, TypeError):
+                        continue
+                    key = _pending_key(record.get("question", ""))
+                    if key:
+                        keys.add(key)
+    except Exception as exc:
+        print(
+            "[pending] index load failed: "
+            f"{type(exc).__name__}: {exc}"
+        )
+
+    _pending_seen = keys
+    return keys
+
+
+def _append_pending_question(
+    question: str,
+    kind: str,
+    reason: str,
+    options: list[str] | None = None,
+) -> None:
+    """Append one unanswered question to the pending-questions file."""
+
+    import json
+
+    question = str(question or "").strip()
+    if not question:
+        return
+
+    seen = _load_pending_seen()
+    key = _pending_key(question)
+
+    if key in seen:
+        return
+
+    if len(seen) >= MAX_PENDING_RECORDS:
+        return
+
+    directory = os.path.dirname(PENDING_QUESTIONS_PATH)
+    if directory:
+        os.makedirs(directory, exist_ok=True)
+
+    with open(
+        PENDING_QUESTIONS_PATH,
+        "a",
+        encoding="utf-8",
+    ) as handle:
+        handle.write(
+            json.dumps(
+                {
+                    "question": question,
+                    "kind": kind,
+                    "reason": reason,
+                    "options": options or [],
+                    "first_seen": time.strftime(
+                        "%Y-%m-%d %H:%M:%S"
+                    ),
+                },
+                ensure_ascii=False,
+            )
+            + "\n"
+        )
+        handle.flush()
+
+    seen.add(key)
 
 
 @dataclass
@@ -78,6 +192,42 @@ def _unresolved_signature(
         "||".join(parts).encode("utf-8")
     ).hexdigest()
     
+def _is_middle_name_question(field) -> bool:
+    """True for any middle-name/initial question.
+
+    The applicant profile has no middle name, so these questions must
+    never be answered — not from cache, not from deterministic aliases
+    ("middle name" contains the word "name"), and never from the LLM.
+    """
+    try:
+        text = f"{getattr(field, 'question', '') or ''} {getattr(field, 'context', '') or ''}".lower()
+    except Exception:
+        return False
+    return bool(re.search(r"\bmiddle\b", text))
+
+
+def _is_identity_question(field) -> bool:
+    """True for first/last/full/middle name identity questions.
+
+    Identity answers are single-source-of-truth profile facts. A stale
+    cross-run cache must never outrank live deterministic resolution
+    for these fields (a poisoned cache once returned Test/Applicant).
+    """
+    try:
+        text = f"{getattr(field, 'question', '') or ''} {getattr(field, 'context', '') or ''}".lower()
+    except Exception:
+        return False
+    if re.search(r"\bmiddle\b", text):
+        return True
+    return bool(re.search(
+        r"\bfirst\b.*\bname\b|\blast\b.*\bname\b|\bfull\b.*\bname\b"
+        r"|\bgiven\b.*\bname\b|\bfamily\b.*\bname\b|\bsurname\b"
+        r"|\bforename\b|\bfirstname\b|\blastname\b"
+        r"|\byour\b.*\bname\b|^name$",
+        text,
+    ))
+
+
 class DynamicFormRunner:
     """
     Stable scan -> resolve -> validate -> execute -> rescan loop.
@@ -110,11 +260,20 @@ class DynamicFormRunner:
         ollama_model: str = "qwen3.5:2b",
         max_passes: int = 5,
         resolver_hints: Any = None,
+        verified_cache_path: Any = None,
     ) -> None:
 
         if not isinstance(profile, dict):
             raise TypeError("DynamicFormRunner.profile must be dict")
 
+        # Database-first: canonical DB values overlay the passed-in dict so
+        # stale file edits cannot affect runtime behavior.
+        try:
+            from apps.profile.adapter import overlay_canonical as _overlay
+
+            profile = _overlay(profile)
+        except Exception:
+            pass
         self.profile = profile
         self.knowledge = KnowledgeStore(knowledge_path)
         self.scanner = FormScanner()
@@ -133,6 +292,19 @@ class DynamicFormRunner:
         # LLM response cache for this application run
         # Key: normalized question + field kind + options signature
         self._llm_cache: dict[str, Resolution] = {}
+        # Cross-run verified-answer cache (Phase 8). All cache access
+        # is exception-guarded: telemetry/cache failures must never
+        # break application-state persistence.
+        try:
+            from apps.knowledge.resolution.answer_cache import (
+                AnswerCache as _AnswerCache)
+            if verified_cache_path is not None:
+                from pathlib import Path as _Path
+                self._verified_cache = _AnswerCache(path=_Path(verified_cache_path))
+            else:
+                self._verified_cache = _AnswerCache()
+        except Exception:
+            self._verified_cache = None
 
         # Track scan reasons for observability
         self._scan_reasons: list[str] = []
@@ -186,6 +358,85 @@ class DynamicFormRunner:
         key = self._llm_cache_key(field)
         self._llm_cache[key] = resolution
 
+    # -- verified-answer cache (Phase 8) --------------------------------
+    @staticmethod
+    def _cache_options_sig(field: FormField) -> tuple:
+        try:
+            return tuple(sorted(
+                str(o.label or o.value or "").strip()
+                for o in (field.options or []))[:30])
+        except Exception:
+            return ()
+
+    def _get_verified_answer(self, field: FormField) -> Resolution | None:
+        """Cross-run cache lookup. Returns a Resolution preserving the
+        original answer source (traceable provenance), or None."""
+        try:
+            cache = self._verified_cache
+            if cache is None:
+                return None
+            entry = cache.get(
+                field.question or "",
+                kind=getattr(field.kind, "value", ""),
+                options=self._cache_options_sig(field),
+            )
+            if not entry or entry.get("answer") is None:
+                return None
+            try:
+                source = ResolutionSource(str(entry.get("provider", "")))
+            except Exception:
+                source = ResolutionSource.KNOWLEDGE
+            return Resolution(
+                answer=str(entry["answer"]),
+                source=source,
+                confidence=float(entry.get("confidence", 0.9)),
+                reason=f"verified_cache_hit:{entry.get('provider', '?')}",
+            )
+        except Exception:
+            return None
+
+    def _store_verified_answer(self, field: FormField,
+                               resolution: Resolution) -> None:
+        """Persist a live-verified answer for future runs. Sensitive
+        questions and low-confidence answers are refused by the cache."""
+        try:
+            cache = self._verified_cache
+            if cache is None or resolution.answer is None:
+                return
+            # Never persist a middle-name answer: the profile has no
+            # middle name, so any stored value is either the full name
+            # misfire or an LLM invention. Persisting it re-poisons
+            # every future run for the exact question wording.
+            if _is_middle_name_question(field):
+                return
+            # Never persist an identity answer that contradicts live
+            # deterministic truth (e.g. a test-harness fake profile
+            # writing Test/Applicant into the production cache).
+            if _is_identity_question(field):
+                try:
+                    truth = self.resolver.deterministic(field)
+                except Exception:
+                    truth = None
+                if truth is not None and str(truth).strip() != str(resolution.answer).strip():
+                    logger.warning(
+                        "refusing to cache identity answer %r for %r "
+                        "(deterministic truth is %r)",
+                        resolution.answer, field.question, truth,
+                    )
+                    return
+            cache.put(
+                question=field.question or "",
+                canonical=getattr(field, "canonical", None),
+                answer=resolution.answer,
+                confidence=float(resolution.confidence or 0.0),
+                provider=getattr(resolution.source, "value",
+                                 str(resolution.source)),
+                kind=getattr(field.kind, "value", ""),
+                options=self._cache_options_sig(field),
+            )
+        except Exception:
+            pass
+
     # ================================================================
     # Phase 9: Enhanced Resolution Pipeline
     # ================================================================
@@ -199,16 +450,41 @@ class DynamicFormRunner:
         """
         Enhanced resolution pipeline:
 
-        LEVEL 0: Cache hit
-        LEVEL 1: Country/country-code deterministic (NEW)
-        LEVEL 2: Profile-direct deterministic (existing)
-        LEVEL 3: Knowledge exact match (existing)
-        LEVEL 4: Option-aware deterministic (NEW - for select/radio with known profile)
-        LEVEL 5: LLM fallback with structured pipeline (NEW)
-        LEVEL 6: Strict validation (NEW)
+        LEVEL 1: Country/country-code deterministic
+        LEVEL 2: Profile-direct deterministic
+        LEVEL 3: Knowledge exact match
+        LEVEL 4: Option-aware deterministic
+        LEVEL 0: Verified/LLM cache (only when deterministic misses;
+            never for identity questions where live truth exists)
+        LEVEL 5: LLM fallback with structured pipeline (never for
+            middle-name questions: the profile has no middle name)
+        LEVEL 6: Strict validation
         """
 
         ctx = timing_ctx or create_timing_context()
+
+        # Identity guard: middle-name questions are never answerable.
+        # Short-circuit before classification, cache, deterministic, or
+        # LLM so no layer can invent a value ("Naman Sharma" full-name
+        # misfire or a hallucinated initial).
+        if _is_middle_name_question(field):
+            try:
+                ctx.count("resolver.middle_name_refused", 1)
+            except Exception:
+                pass
+            if field.required and not is_optional:
+                return Resolution(
+                    answer=None,
+                    source=ResolutionSource.NONE,
+                    confidence=0.0,
+                    reason="middle name not in profile; left for applicant (HITL)",
+                )
+            return Resolution(
+                answer=None,
+                source=ResolutionSource.NONE,
+                confidence=0.0,
+                reason="optional field has no trusted answer",
+            )
 
         # Classify the question
         classification = self.classifier.classify(field, self.profile)
@@ -235,14 +511,6 @@ class DynamicFormRunner:
         # Update context builder with current timing context
         self.context_builder.timing_ctx = ctx
 
-        # LEVEL 0: Check LLM cache first (for required fields that previously used LLM)
-        if field.required and not is_optional:
-            cached = self._get_cached_llm(field)
-            if cached is not None:
-                if _should_log_performance():
-                    print(f"[form] LLM cache hit for {field.question!r}")
-                return cached
-
         # LEVEL 1: Country/country-code deterministic resolution
         if field.kind in (FieldKind.SELECT, FieldKind.COMBOBOX, FieldKind.RADIO):
             country_result = self.country_resolver.resolve(field)
@@ -266,7 +534,10 @@ class DynamicFormRunner:
                             f"[country_resolver] answer rejected for {field.question!r}: {reason}"
                         )
 
-        # LEVEL 2-4: Use existing resolver (deterministic + knowledge)
+        # LEVEL 2-4: Use existing resolver (deterministic + knowledge).
+        # Live profile/DB truth ALWAYS outranks the cross-run cache: a
+        # poisoned cache entry (e.g. Test/Applicant written by a
+        # test-harness fake profile) must never shadow Naman/Sharma.
         deterministic = self.resolver.resolve(field, ctx)
 
         if deterministic.answer is not None:
@@ -276,6 +547,37 @@ class DynamicFormRunner:
 
             if _should_log_performance():
                 print(f"[form] deterministic answer rejected for {field.question!r}: {reason}")
+
+        # LEVEL 0a: Verified-answer cache (Phase 8). Consulted ONLY when
+        # deterministic resolution misses. Identity questions are
+        # excluded: if live truth exists deterministic already answered;
+        # if it missed, no cached identity value is trustworthy.
+        if not _is_identity_question(field):
+            cached_entry = self._get_verified_answer(field)
+            if cached_entry is not None:
+                valid, _reason = self.validator.validate(
+                    field, cached_entry.answer)
+                if valid:
+                    try:
+                        ctx.count("resolver.verified_cache_hit", 1)
+                    except Exception:
+                        pass
+                    if _should_log_performance():
+                        print(f"[form] verified-cache hit for {field.question!r}")
+                    return cached_entry
+                try:
+                    ctx.count("resolver.verified_cache_stale", 1)
+                except Exception:
+                    pass
+
+        # LEVEL 0b: Check LLM cache first (for required fields that previously used LLM)
+        # Identity answers never come from the LLM cache.
+        if field.required and not is_optional and not _is_identity_question(field):
+            cached = self._get_cached_llm(field)
+            if cached is not None:
+                if _should_log_performance():
+                    print(f"[form] LLM cache hit for {field.question!r}")
+                return cached
 
         # LEVEL 5: LLM fallback (only for required fields)
         if field.required and not is_optional:
@@ -371,6 +673,23 @@ class DynamicFormRunner:
         except Exception as exc:
             print(f"[knowledge] record_unknown failed: {type(exc).__name__}: {exc}")
 
+        # Append unanswered questions to a flat file so they can be
+        # answered in bulk later and the affected applications refilled.
+        # Best-effort only: a write failure must never slow down or stop
+        # a high-volume run, hence the isolated try/except.
+        try:
+            _append_pending_question(
+                question=field.question,
+                kind=field.kind.value,
+                reason=reason,
+                options=[option.label for option in field.options],
+            )
+        except Exception as exc:
+            print(
+                "[pending] append failed: "
+                f"{type(exc).__name__}: {exc}"
+            )
+
     def _optional_fill_candidates(
         self,
         fields: list[FormField],
@@ -428,12 +747,84 @@ class DynamicFormRunner:
             ):
                 field.metadata["verified_filled"] = True
 
+    # -- scope helpers (Phase 1: iframe-hosted ATS forms) -----------------
+    @staticmethod
+    def _is_frame_scope(work) -> bool:
+        try:
+            from playwright.sync_api import Frame as _Frame
+            return isinstance(work, _Frame)
+        except Exception:
+            return not hasattr(work, "frames")
+
+    def _scan_scope(self, page, work, ctx, hints, reason: str):
+        """Scan the active scope: frame snapshot for frames, shared
+        scanner (with dialog-blind fallback) for pages."""
+        self._record_scan_reason(reason)
+        if self._is_frame_scope(work):
+            try:
+                return self.scanner.scan_frame(work, timing_ctx=ctx)
+            except AttributeError:
+                from apps.forms.scanner import scan_frame as _scan_frame
+                return _scan_frame(work, timing_ctx=ctx)
+        return self.scanner.scan(page, timing_ctx=ctx, hints=hints)
+
+    def _wait_for_form_ready(self, page, ctx) -> dict[str, int]:
+        """Bounded, condition-based render wait (Phase 3: Ashby CSR).
+
+        Polls for application content (form/inputs/mount signal) instead
+        of sleeping fixed durations; performs a single scroll probe for
+        lazy-mounted forms (scroll-triggered CSR), then rescans. Bounded:
+        ~3 s content poll + one scroll probe. Returns durations for
+        telemetry (navigation/render/reveal/scan stay separate).
+        """
+        import time as _time
+
+        breakdown = {"render_wait_ms": 0, "scroll_probe_ms": 0,
+                     "rescans": 0}
+        t0 = _time.monotonic()
+        try:
+            page.wait_for_function(
+                "document.querySelector('form, input, select, textarea,"
+                " [role=\"form\"], [data-testid*=\"form\" i]') !== null",
+                timeout=3000,
+            )
+        except Exception:
+            pass
+        breakdown["render_wait_ms"] = int((_time.monotonic() - t0) * 1000)
+        # Single scroll probe for lazy-mounted forms (Ashby pattern).
+        t1 = _time.monotonic()
+        try:
+            page.evaluate(
+                "window.scrollTo(0, document.body.scrollHeight);")
+            try:
+                page.wait_for_timeout(400)
+            except Exception:
+                pass
+            page.evaluate("window.scrollTo(0, 0);")
+        except Exception:
+            pass
+        breakdown["scroll_probe_ms"] = int((_time.monotonic() - t1) * 1000)
+        try:
+            ctx.record("dynamic_runner.render_wait_ms",
+                       breakdown["render_wait_ms"])
+            ctx.record("dynamic_runner.scroll_probe_ms",
+                       breakdown["scroll_probe_ms"])
+        except Exception:
+            pass
+        return breakdown
+
     def run(
         self,
         page,
         timing_ctx: TimingContext | None = None,
         scanner_hints: Any = None,
+        scope=None,
     ) -> FormRunResult:
+        """Run scan→resolve→fill→verify. ``scope`` selects the DOM scope:
+        pass a Playwright Frame for iframe-hosted forms (fields are
+        located + verified inside the frame; waits stay on ``page``).
+        When ``scope`` is None and the main page has no scannable form,
+        the richest non-challenge frame is tried automatically."""
 
         ctx = timing_ctx or create_timing_context()
 
@@ -492,15 +883,11 @@ class DynamicFormRunner:
                 # Phase 1: initial scan
                 # ----------------------------------------------------
 
-                self._record_scan_reason(
-                    "initial"
-                )
+                work = scope if scope is not None else page
+                in_frame = self._is_frame_scope(work)
 
-                final = self.scanner.scan(
-                    page,
-                    timing_ctx=ctx,
-                    hints=effective_hints,
-                )
+                final = self._scan_scope(
+                    page, work, ctx, effective_hints, "initial")
                 self._mark_verified_fields(
                     final.fields,
                     filled_field_ids,
@@ -511,29 +898,52 @@ class DynamicFormRunner:
                 )
 
                 if not final.fields:
-                    # Easy Apply can confirm its dialog before React mounts
-                    # the first form step. Give an open dialog a short,
-                    # bounded render window before declaring it fieldless.
+                    # Any provider (Easy Apply dialog, Ashby CSR shell,
+                    # lazy-mounted ATS form): bounded condition-based
+                    # render wait + one scroll probe before declaring
+                    # the page fieldless.
                     try:
                         dialog_open = is_easy_apply_dialog_open(page)
                     except Exception:
                         dialog_open = False
-                    deadline = time.monotonic() + (3.0 if dialog_open else 0.0)
-                    while not final.fields and time.monotonic() < deadline:
-                        try:
-                            page.wait_for_timeout(250)
-                        except Exception:
-                            break
-                        final = self.scanner.scan(
-                            page,
-                            timing_ctx=ctx,
-                            hints=effective_hints,
-                        )
+                    if dialog_open or not in_frame:
+                        self._wait_for_form_ready(page, ctx)
+                        final = self._scan_scope(
+                            page, work, ctx, effective_hints,
+                            "readiness")
                         self._mark_verified_fields(
                             final.fields,
                             filled_field_ids,
                         )
                         ctx.count("dynamic_runner.readiness_scan", 1)
+
+                if not final.fields and not in_frame:
+                    # No scannable form on the main page — try the
+                    # richest non-challenge frame (Phase 1: Greenhouse
+                    # iframe-hosted applications). Challenge/CAPTCHA
+                    # frames are excluded by URL classification and are
+                    # never selected here.
+                    try:
+                        from apps.forms.scanner import (
+                            find_application_frame as _find_frame)
+                        candidate = _find_frame(page)
+                    except Exception:
+                        candidate = None
+                    if candidate is not None:
+                        work = candidate
+                        in_frame = True
+                        try:
+                            ctx.count("dynamic_runner.frame_scope_selected",
+                                      1)
+                        except Exception:
+                            pass
+                        final = self._scan_scope(
+                            page, work, ctx, effective_hints,
+                            "frame_initial")
+                        self._mark_verified_fields(
+                            final.fields,
+                            filled_field_ids,
+                        )
 
                 if not final.fields:
                     return FormRunResult(
@@ -557,15 +967,9 @@ class DynamicFormRunner:
                     # LIVE SCAN
                     # ==================================================
 
-                    self._record_scan_reason(
-                        f"pass_{pass_no}_start"
-                    )
-
-                    current = self.scanner.scan(
-                        page,
-                        timing_ctx=ctx,
-                        hints=effective_hints,
-                    )
+                    current = self._scan_scope(
+                        page, work, ctx, effective_hints,
+                        f"pass_{pass_no}_start")
                     self._mark_verified_fields(
                         current.fields,
                         filled_field_ids,
@@ -812,6 +1216,7 @@ class DynamicFormRunner:
                                     field,
                                     resolution.answer,
                                     timing_ctx=ctx,
+                                    scope=(work if in_frame else None),
                                 )
                             )
 
@@ -856,6 +1261,7 @@ class DynamicFormRunner:
                                     field,
                                     resolution.answer,
                                     timing_ctx=ctx,
+                                    scope=(work if in_frame else None),
                                 )
                             )
 
@@ -895,6 +1301,11 @@ class DynamicFormRunner:
                             self._related_resolutions[
                                 field.question
                             ] = resolution.answer
+
+                            # Phase 8: persist the live-verified answer
+                            # for future runs (sensitive/low-confidence
+                            # refused inside the cache; never raises).
+                            self._store_verified_answer(field, resolution)
 
                             # ------------------------------------------------
                             # Save Ollama answers
@@ -939,15 +1350,9 @@ class DynamicFormRunner:
                     # POST-FILL RESCAN
                     # ==================================================
 
-                    self._record_scan_reason(
-                        f"pass_{pass_no}_post_fill"
-                    )
-
-                    fresh = self.scanner.scan(
-                        page,
-                        timing_ctx=ctx,
-                        hints=effective_hints,
-                    )
+                    fresh = self._scan_scope(
+                        page, work, ctx, effective_hints,
+                        f"pass_{pass_no}_post_fill")
                     self._mark_verified_fields(
                         fresh.fields,
                         filled_field_ids,
@@ -1045,15 +1450,9 @@ class DynamicFormRunner:
                 # MAX PASSES
                 # ====================================================
 
-                self._record_scan_reason(
-                    "max_passes_final"
-                )
-
-                final = self.scanner.scan(
-                    page,
-                    timing_ctx=ctx,
-                    hints=effective_hints,
-                )
+                final = self._scan_scope(
+                    page, work, ctx, effective_hints,
+                    "max_passes_final")
 
                 main_stage.record_field(
                     "total_passes",

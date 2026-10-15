@@ -1,304 +1,174 @@
-# Ollama Browser Job Agent
+# JobAgent
 
-This is a Playwright + Ollama browser agent for streaming job discovery and
-application.
+A multi-board job discovery and application agent built on Playwright,
+Django, and local LLMs (Ollama). The browser agent streams jobs
+(SEARCH → OPEN JOB → ANALYZE → APPLY → NEXT JOB) instead of collecting
+jobs first, and reasons over a semantic DOM snapshot rather than
+selector-heavy scraping.
 
-The architecture is deliberately different from a selector-heavy scraper:
-
-```text
-LinkedIn / external page
-        |
-        v
-Playwright
-        |
-        v
-semantic DOM snapshot
-        |
-        v
-Ollama planner
-        |
-        v
-structured BrowserAction JSON
-        |
-        v
-Playwright executor
-        |
-        v
-new page state
-        |
-        +----> Ollama observes again
-```
-
-The agent therefore does:
+## Architecture
 
 ```text
-SEARCH -> OPEN JOB -> ANALYZE -> APPLY -> NEXT JOB
+LinkedIn / Glassdoor / Indeed / Wellfound / ATS / career pages
+                        |
+                        v
+        apps.jobboards.boards.*  (pluggable board adapters,
+        career_pages.py, page_monitor.py, rate_limit.py)
+                        |
+                        v
+        Playwright (apps.browser) — persistent profile in
+        data/browser_profile/, semantic DOM snapshots with
+        data-agent-id targets
+                        |
+                        v
+        apps.llm.LLMRouter (small-model-first via Ollama,
+        OLLAMA_URL env) → structured BrowserAction JSON
+                        |
+                        v
+        apps.applications (easy_apply, form_resolver, form_parser,
+        harvest.py, sqlite_logger)
+                        |
+        +---------------+------------------+
+        |                                  |
+        v                                  v
+apps.knowledge (facts, resolution,   apps.external_applications
+ truth_resolver, FTS/SQLite repo,     (queue, detector, Google
+ hybrid search, answer cache)         Forms worker)
+        |
+        v
+Human-in-the-loop: apps.questions / notifications.PendingUserQuestion
+ → Telegram Bot API → webhook /api/webhooks/telegram/ → READY_TO_RESUME
+
+Tracking & ops: apps.pacing (token bucket, circuit breaker,
+ backoff, idempotency, scheduler), apps.observability (events,
+ field traces, metrics, PII scrubbing), apps.core (queue health,
+ resource monitor).
+
+Web/API: Django only (no FastAPI). Jinja2 pages + REST under
+ /api/..., admin at /admin/ (+ /admin/api/).
 ```
 
-instead of collecting all jobs first.
+### Application layer
 
-## Important design choices
+- **Server: Django only.** `jobagent_django/` + `apps/*`; no
+  FastAPI/uvicorn deployment remains.
+- **HITL transport: Telegram only.** `PendingUserQuestion` → Telegram
+  Bot API → webhook `/api/webhooks/telegram/` → answer →
+  `READY_TO_RESUME` → resume from a serializable checkpoint (never
+  live Playwright objects).
+- **LLM interface: `apps.llm.LLMRouter`** (small-model-first, Ollama
+  transport, `OLLAMA_URL` env). Defaults: `qwen3.5:9b` fast path,
+  `gpt-oss:20b` strong path.
+- **Candidate truth: candidate graph tables**
+  (`candidate_entities` / `candidate_facts` /
+  `candidate_relationships`) + `config/facts.json` fact store,
+  resolving through `apps.knowledge.truth_resolver`.
+- **Question bank: SQLite** `questions` / `question_aliases` /
+  `question_keywords`; runtime answers from `config/knowledge.json`,
+  with hybrid retrieval + answer cache in `apps.knowledge.resolution`.
+- **Application tracking: SQLite** `applied_jobs_tracking`
+  (`apps.applications.sqlite_logger`); per-application state in
+  `applications` / `application_questions`; idempotency in
+  `notifications_telegram_update`.
+- **External applications:** persisted queue in
+  `external_applications` with provider detectors and a Google Forms
+  worker (`apps.external_applications.google_forms`).
+- **Pacing & reliability:** `apps.pacing` (per-source token buckets,
+  circuit breakers, backoff, idempotency keys, scheduler),
+  `apps.core.queue_health`, `apps.core.resource_monitor`.
+- **Configs:** `.env` = secrets/runtime; `config/*.json|txt` =
+  persistent user config; database = application state.
 
-- Playwright is the only browser controller.
-- Ollama only reasons over a semantic DOM snapshot and returns one action.
-- No guessed LinkedIn CSS selector is required for the core navigation loop.
-- `data-agent-id` values are injected into the current live DOM and used as
-  action targets.
-- Candidate facts come from `config/profile.json`.
-- The model must not invent candidate information.
-- CAPTCHA/checkpoint/security challenges stop the run.
-- Final submission is disabled by default with `auto_submit=false`.
-- External applications are supported as normal browser navigation when
-  `allow_external_applications=true`.
-- Every job is logged so the agent does not repeatedly process the same job.
+### Django apps
+
+| App | Role |
+| --- | --- |
+| `apps.applications` | Application lifecycle, Easy Apply, form resolution, harvesting, SQLite job log |
+| `apps.analytics` | Analytics REST/views |
+| `apps.authagent` | LinkedIn / universal auth (`auth.py`, `auth_universal.py`) |
+| `apps.browser` | Playwright browser, DOM snapshots, validators |
+| `apps.configs` | Search config services, admin API, runtime settings |
+| `apps.core` | Shared config, logging, errors, queue health, resource monitor |
+| `apps.external_applications` | External ATS queue + Google Forms worker |
+| `apps.forms` | Form scanner/engine/executor/validator, country/phone resolvers |
+| `apps.graph` | Candidate entity/fact/relationship graph |
+| `apps.interview_bank` | Offline interview question seeding |
+| `apps.jobboards` | Board adapters (linkedin, glassdoor, indeed, wellfound, ats, naukri), career pages, daily monitor |
+| `apps.knowledge` | Facts, truth resolver, hybrid search, FTS repo, answer cache |
+| `apps.llm` | `LLMRouter` + semantic search |
+| `apps.notifications` | Telegram client, webhook, pending questions |
+| `apps.observability` | Events, metrics, field traces, health |
+| `apps.ops` | `/api/health` |
+| `apps.outreach` | LinkedIn HR outreach |
+| `apps.pacing` | Rate limits, backoff, circuit breakers, idempotency |
+| `apps.questions` | Question models, HITL API |
+| `apps.runs` | Run start/stop/status API |
 
 ## Setup
-
-Create a virtual environment:
 
 ```bash
 python3 -m venv venv
 source venv/bin/activate
 pip install -r requirements.txt
 playwright install chromium
-```
-
-Make your config files:
-
-```bash
 cp config/profile.example.json config/profile.json
 cp config/search_config.example.json config/search_config.json
 ```
 
-Edit both files.
+Put the resume at `config/resume.pdf` (or set `resume_path`).
 
-Put the resume at:
-
-```text
-config/resume.pdf
-```
-
-or change `resume_path` in the profile.
-
-## Ollama
-
-Make sure Ollama is running:
+Ollama:
 
 ```bash
 ollama serve
+ollama list          # ensure qwen3.5:9b / gpt-oss:20b (or your model) exists
 ```
 
-Then make sure the configured model exists:
+## Running
 
 ```bash
-ollama list
+python main.py --dry-run --limit 3          # safe first run
+python main.py --limit 1                    # one real application
+python main.py --boards linkedin,indeed --limit 5
+python main.py --career-pages --limit 5     # company career pages
+python main.py --monitor --scan-only        # daily watch, no applying
+python main.py --outreach                   # HR outreach mode
+python manage.py runserver                  # web/API dashboard
 ```
 
-The default model in this project is:
+Keep `"auto_submit": false` until you have inspected the agent's
+behavior. `--auto-submit` or `"auto_submit": true` enables final
+submissions.
 
-```text
-gpt-oss:20b
-```
-
-You can choose another model:
+Human-in-the-loop:
 
 ```bash
-python main.py --model your-model:tag
-```
-
-Ollama structured outputs are used with a JSON schema, so the model response
-is validated before Playwright executes it.
-
-## First run
-
-Start with:
-
-```bash
-python main.py --dry-run --limit 3
-```
-
-Then test one real application with:
-
-```bash
-python main.py --limit 1
-```
-
-Keep:
-
-```json
-"auto_submit": false
-```
-
-until you have inspected the agent's behavior.
-
-When you deliberately want the agent to perform final submissions:
-
-```json
-"auto_submit": true
-```
-
-## Architecture (post-cleanup)
-
-- **Server/application layer: Django only.** `jobagent_django/` + `apps/*`;
-  no FastAPI/uvicorn deployment remains.
-- **HITL transport: Telegram only.** `PendingUserQuestion` → Telegram Bot
-  API → webhook `/api/webhooks/telegram/` → answer → `READY_TO_RESUME` →
-  resume. Twilio/WhatsApp removed.
-- **LLM interface: `apps.llm.LLMRouter`** (small-model-first, Ollama
-  transport). `OLLAMA_URL` env configures the host.
-- **Candidate truth: candidate graph tables** (`candidate_entities` /
-  `candidate_facts` / `candidate_relationships`, migrated from
-  `profile.json` + `knowledge.json`) + `config/facts.json` fact store.
-- **Reusable question bank: SQLite** `questions` / `question_aliases` /
-  `question_keywords`; `config/knowledge.json` `answers` remains the
-  runtime answer source.
-- **Application tracking: SQLite** `applied_jobs_tracking`
-  (`apps.applications.sqlite_logger`); per-application state in
-  `applications` / `application_questions`, active human input in
-  `notifications_pending_user_question`, idempotency in
-  `notifications_telegram_update`.
-- **Configs:** `.env` = secrets/runtime; `config/*.json|txt` = persistent
-  user config; database = application state.
-- **Dashboard:** Django views + Jinja2 UI at `/`, REST at `/api/...`,
-  admin at `/admin/`.
-
-## Human-in-the-loop (Telegram)
-
-Unknown required field → `PendingUserQuestion` (token `Q-XXXXXX`,
-`WAITING_FOR_USER`) → Telegram message via `transaction.on_commit` →
-user replies `Q-XXXXXX <answer>` → webhook validates
-(`TELEGRAM_ALLOWED_USER_ID` allow-list or DB identity), checks
-`update_id` idempotency, validates answer type → `ANSWERED` →
-application `READY_TO_RESUME` → worker resumes from checkpoint
-(serializable form snapshot + field id, never live Playwright objects).
-
-```bash
-python manage.py telegram_poll          # dev/long-polling (not with webhook)
+python manage.py telegram_poll          # dev long-polling
 python manage.py check_telegram         # config check
-python manage.py send_test_telegram     # send test message
+python manage.py send_test_telegram     # test message
 ```
 
-## Search behavior
+Career page health:
 
-The searcher uses LinkedIn's current `/jobs/search-results/` route and extracts
-job IDs from both:
-
-```text
-/jobs/view/<id>/
-/jobs/search-results/?currentJobId=<id>
+```bash
+python scripts/health_check_career_pages.py --fast
+python scripts/health_check_career_pages.py --browser
 ```
-
-It converts them to direct job URLs:
-
-```text
-https://www.linkedin.com/jobs/view/<id>/
-```
-
-Jobs are yielded immediately. The main loop applies to each job before the
-search generator continues.
 
 ## Debugging
-
-Inspect any page:
 
 ```bash
 python dom-debug.py "https://www.linkedin.com/jobs/view/123456789/"
 ```
 
-Files are saved under:
-
-```text
-debug_dom/
-```
-
-The most useful files are:
-
-```text
-snapshot.json
-page.html
-visible_text.txt
-page.png
-```
-
-## Daily career page monitoring
-
-The agent can watch every company career page listed in
-`config/career_pages.txt`, remember which postings it has already
-seen (SQLite database `data/pages.db`), and automatically apply only
-to openings that appeared since the last run:
-
-```bash
-# Detect AND apply to new openings (caps from search_config.json apply)
-python main.py --monitor --headless
-
-# Detect only - never apply (safe first run)
-python main.py --monitor --scan-only --headless
-```
-
-Each run writes a JSON report under `data/reports/` and records page
-health (ok / empty / broken) plus per-page job counts in `data/pages.db`.
-
-Check that every configured page still works:
-
-```bash
-python scripts/health_check_career_pages.py --fast      # HTTP reachability
-python scripts/health_check_career_pages.py --browser   # real extraction test
-python scripts/health_check_career_pages.py             # same as --browser
-```
-
-The browser mode uses the same extractors as the application agent,
-so "OK" means postings are really discoverable, not just reachable.
-The script exits 1 when any page is broken.
-
-### Run it automatically once a day (systemd user timer)
-
-```bash
-mkdir -p ~/.config/systemd/user
-cp deploy/jobagent-monitor.service deploy/jobagent-monitor.timer \
-   ~/.config/systemd/user/
-systemctl --user daemon-reload
-systemctl --user enable --now jobagent-monitor.timer
-loginctl enable-linger $USER   # keep the timer alive when logged out
-
-systemctl --user list-timers jobagent-monitor.timer
-journalctl --user -u jobagent-monitor.service -f
-```
-
-Default schedule is 09:00 local time; edit `OnCalendar=` in the timer
-unit to change it. A cron alternative: `0 9 * * * cd /home/naman/CodeFiles/Jobagent && venv/bin/python main.py --monitor --headless >> logs/monitor.log 2>&1`.
-
-## Application modes
-
-### LinkedIn Easy Apply
-
-The model sees the live DOM, finds the Easy Apply control, opens the form,
-fills fields, advances through steps, and identifies the final submit control.
-
-### External Apply
-
-If the job has something like:
-
-```text
-Apply on company website
-```
-
-the model can follow the external link when external applications are enabled.
-
-This is intentionally not implemented as a separate Google Forms/Greenhouse/
-Workday scraper. The model observes the new page and reasons about the page
-semantically.
+Outputs under `debug_dom/` (`snapshot.json`, `page.html`,
+`visible_text.txt`, `page.png`).
 
 ## Safety
 
-Do not use the agent to bypass CAPTCHA, identity verification, or other
-security controls.
-
-Do not put your LinkedIn password in `profile.json`.
-
-The persistent browser profile lives in:
-
-```text
-data/browser_profile/
-```
-
-Keep it out of git.
+- Do not use the agent to bypass CAPTCHA, identity verification, or
+  other security controls.
+- Never put your LinkedIn password in `config/profile.json`; the
+  persistent browser profile lives in `data/browser_profile/` (keep
+  it out of git).
+- Final submission is opt-in (`auto_submit=false` by default).

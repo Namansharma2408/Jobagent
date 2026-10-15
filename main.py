@@ -6,9 +6,11 @@ django.setup()
 import argparse
 import json
 import random
+import re
 import sys
 import time
 from pathlib import Path
+from typing import cast
 
 from dotenv import load_dotenv
 
@@ -37,8 +39,13 @@ from apps.outreach.linkedin_hr import LinkedInHROutreacher
 
 from apps.jobboards.remote_filter import (
     RemoteOnlyRejection,
+    authorized_work_countries,
     check_job_remote,
+    extract_remote_region,
+    remote_region_is_eligible,
+    remote_only_enabled,
 )
+from apps.jobboards.rate_limit import SourceRateLimiter, SourceRateLimited
 
 from apps.core.queue_health import get_queue_health_tracker, reset_queue_health_tracker
 from apps.core.resource_monitor import get_resource_monitor
@@ -74,16 +81,16 @@ def parse_args():
         default=None,
         help=(
             "Max applications for this run. "
-            "0 = unlimited. Defaults to "
-            "max_applications_per_run in "
-            "search_config.json."
+            "0 removes the attempt and confirmed-success caps; "
+            "configured discovery budgets and source backoff still apply. "
+            "Defaults to max_attempts_per_run."
         ),
     )
 
     parser.add_argument(
         "--boards",
         type=str,
-        default="linkedin",
+        default=None,
         help=(
             "Comma-separated boards: "
             "linkedin,glassdoor,indeed,"
@@ -122,6 +129,97 @@ def parse_args():
     )
 
     parser.add_argument(
+        "--people-outreach",
+        action="store_true",
+        help=(
+            "Run only the isolated company People-page workflow using "
+            "config/people_campaign.yaml"
+        ),
+    )
+
+    parser.add_argument(
+        "--people-queue-status",
+        action="store_true",
+        help="Show queue status and outstanding counts",
+    )
+
+    parser.add_argument(
+        "--people-queue-list",
+        type=str,
+        default=None,
+        help="List candidates filtered by queue state "
+        "(queued, in_review, ready_for_manual_outreach, "
+        "manual_action_required, resolved, skipped, blocked, error)",
+    )
+
+    parser.add_argument(
+        "--people-gate-check",
+        action="store_true",
+        help="Check whether a new exploration run is permitted",
+    )
+
+    parser.add_argument(
+        "--people-queue-resume",
+        action="store_true",
+        help="Resume queue review and resolution",
+    )
+
+    parser.add_argument(
+        "--people-queue-batch-size",
+        type=int,
+        default=25,
+        help="Candidates per batch for --people-queue-resume (default: 25)",
+    )
+
+    parser.add_argument(
+        "--people-queue-limit",
+        type=int,
+        default=None,
+        help="Max candidates to process for --people-queue-resume "
+        "(default: all outstanding)",
+    )
+
+    parser.add_argument(
+        "--people-review",
+        type=str,
+        default=None,
+        nargs="?",
+        const="outstanding",
+        metavar="STATE",
+        help="List candidates for manual review (default: all outstanding; "
+        "or a single queue state)",
+    )
+
+    parser.add_argument(
+        "--people-resolve",
+        type=str,
+        default=None,
+        metavar="PROFILE_URL",
+        help="Mark one in-review candidate resolved (requires --people-reason)",
+    )
+
+    parser.add_argument(
+        "--people-skip",
+        type=str,
+        default=None,
+        metavar="PROFILE_URL",
+        help="Mark one in-review candidate skipped (requires --people-reason)",
+    )
+
+    parser.add_argument(
+        "--people-reason",
+        type=str,
+        default=None,
+        help="Explicit human reason for --people-resolve/--people-skip",
+    )
+
+    parser.add_argument(
+        "--people-reconcile",
+        action="store_true",
+        help="Generate a read-only reconciliation report for the most recent run",
+    )
+
+    parser.add_argument(
         "--auto-submit",
         action="store_true",
         help=(
@@ -134,9 +232,9 @@ def parse_args():
         "--dry-run",
         action="store_true",
         help=(
-            "Force dry-run mode: discover, open, scan, resolve, "
-            "fill and validate forms, but never submit. "
-            "Overrides --auto-submit and search_config auto_submit."
+            "Force dry-run mode. For job workflows, fill and validate but "
+            "never submit; for People Outreach, inspect but never connect. "
+            "Overrides configured auto-submit/dry-run settings."
         ),
     )
 
@@ -206,6 +304,99 @@ def parse_args():
         ),
     )
 
+    parser.add_argument(
+        "--only-unseen",
+        action="store_true",
+        default=None,
+        help=(
+            "Only attempt jobs never seen before "
+            "(skip ANY recorded job_id). Overrides "
+            "only_unseen_jobs in config."
+        ),
+    )
+
+    parser.add_argument(
+        "--allow-retry",
+        action="store_true",
+        default=None,
+        help=(
+            "Retry jobs stuck in needs_review/failed. "
+            "Overrides only_unseen_jobs in config."
+        ),
+    )
+
+    parser.add_argument(
+        "--wellfound-dom",
+        type=str,
+        default=None,
+        metavar="PATH",
+        help=(
+            "Run the offline Wellfound DOM bulk flow over a saved "
+            "listings HTML file."
+        ),
+    )
+
+    parser.add_argument(
+        "--wellfound-detail",
+        type=str,
+        default=None,
+        metavar="PATH",
+        help=(
+            "Saved Wellfound job-detail HTML file used for "
+            "descriptions/questions."
+        ),
+    )
+
+    parser.add_argument(
+        "--wellfound-mode",
+        type=str,
+        default="dry_run",
+        choices=("dry_run", "review", "submit"),
+        help=(
+            "Wellfound DOM mode: dry_run fills/validates only "
+            "(default), review queues manual review, submit submits."
+        ),
+    )
+
+    parser.add_argument(
+        "--wellfound-batch-size",
+        type=int,
+        default=10,
+        help="Wellfound DOM listings per batch (default: 10).",
+    )
+
+    parser.add_argument(
+        "--wellfound-limit",
+        type=int,
+        default=None,
+        help="Max Wellfound DOM listings to process (default: all).",
+    )
+
+    parser.add_argument(
+        "--wellfound-min-score",
+        type=float,
+        default=0.0,
+        help="Minimum listing score to attempt (default: 0.0).",
+    )
+
+    parser.add_argument(
+        "--wellfound-allow-partial",
+        action="store_true",
+        help=(
+            "Allow Wellfound DOM jobs whose full description could not be "
+            "extracted to proceed (default: deferred)."
+        ),
+    )
+
+    parser.add_argument(
+        "--wellfound-answers",
+        action="store_true",
+        help=(
+            "Generate grounded application answers (OpenRouter) for "
+            "each eligible Wellfound DOM job without submitting."
+        ),
+    )
+
     args = parser.parse_args()
 
     if args.auth_login and args.auth_signup:
@@ -214,6 +405,34 @@ def parse_args():
             "--auth-login and --auth-signup "
             "are mutually exclusive."
         )
+
+    if args.people_outreach:
+        conflicts = []
+        if args.outreach:
+            conflicts.append("--outreach")
+        if args.career_pages or args.career_url:
+            conflicts.append("--career-pages/--career-url")
+        if args.monitor:
+            conflicts.append("--monitor")
+        if args.auth_login or args.auth_signup:
+            conflicts.append("--auth-login/--auth-signup")
+        if args.auto_submit:
+            conflicts.append("--auto-submit")
+        if args.boards is not None:
+            conflicts.append("--boards")
+        if args.limit is not None:
+            conflicts.append("--limit")
+        if args.only_unseen is not None:
+            conflicts.append("--only-unseen")
+        if args.allow_retry is not None:
+            conflicts.append("--allow-retry")
+        if args.scan_only or args.limit_pages is not None:
+            conflicts.append("--scan-only/--limit-pages")
+        if conflicts:
+            parser.error(
+                "--people-outreach is an isolated command and cannot be "
+                "combined with " + ", ".join(conflicts)
+            )
 
     if args.limit is not None and args.limit < 0:
 
@@ -307,6 +526,39 @@ def _filter_stream_kwargs(
     }
 
 
+def _stream_board_jobs(board, kwargs: dict, board_name: str):
+    """Stream a board's jobs over its configured location dimensions.
+
+    LinkedIn's search adapter consumes the full matrix internally so its
+    query scheduler can rotate across pairs. Legacy adapters accept a single
+    role and location, so dispatch each pair under the same bounded budget.
+    """
+    if board_name == "linkedin":
+        yield from board.stream_jobs(**kwargs)
+        return
+
+    locations = kwargs.get("locations") or [kwargs.get("location", "")]
+    keywords = kwargs.get("keywords") or []
+    budget = kwargs.get("max_search_combinations_per_run")
+    search_pairs = [
+        (keyword, search_location)
+        for keyword in keywords
+        for search_location in locations
+    ]
+    if isinstance(budget, int) and budget > 0:
+        search_pairs = search_pairs[:budget]
+
+    for keyword, search_location in search_pairs:
+        local_kwargs = dict(kwargs)
+        local_kwargs.pop("locations", None)
+        local_kwargs.pop("max_search_combinations_per_run", None)
+        local_kwargs["keywords"] = [keyword]
+        local_kwargs["location"] = search_location
+        yield from board.stream_jobs(
+            **_filter_stream_kwargs(board, local_kwargs)
+        )
+
+
 def run_board(
     board_name: str,
     ctx: BoardContext,
@@ -343,10 +595,31 @@ def run_board(
     board = get_board(board_name)(ctx)
 
     applied_this_run = 0
+    attempted_jobs_this_run = 0
     confirmed_this_run = 0
     discovered = 0
+    skipped_seen = 0
     status_counts: dict[str, int] = {}
     company_counts: dict[str, int] = {}
+    application_durations: list[float] = []
+    started_at = time.monotonic()
+
+    # Unseen-only gate: when True, ANY recorded job_id (any status:
+    # applied, failed, needs_review, ...) is skipped so each run
+    # fills only fresh jobs instead of re-sticking on 1-2 poison jobs.
+    only_unseen = bool(search_config.get("only_unseen_jobs", True))
+    skip_processed = bool(search_config.get("skip_processed_jobs", True))
+    remote_only = bool(
+        search_config.get("remote_only", remote_only_enabled())
+    )
+
+    if only_unseen:
+        print(f"[main] only_unseen_jobs=ON: skipping any seen job_id")
+    else:
+        print(
+            "[main] only_unseen_jobs=OFF: retrying "
+            "needs_review/failed jobs"
+        )
 
     queue_tracker = get_queue_health_tracker()
 
@@ -367,16 +640,42 @@ def run_board(
 
     try:
         board.login()
+        source_limiter = SourceRateLimiter(
+            board_name,
+            db_path=logger.sqlite_logger.db_path,
+        )
+        if board_name != "linkedin" and board.page is not None and hasattr(
+            board.page, "on"
+        ):
+            def _record_board_429(response) -> None:
+                if getattr(response, "status", None) != 429:
+                    return
+                headers = getattr(response, "headers", {}) or {}
+                retry_after = next(
+                    (
+                        value
+                        for key, value in headers.items()
+                        if str(key).lower() == "retry-after"
+                    ),
+                    None,
+                )
+                source_limiter.record_response(429, retry_after)
+
+            board.page.on("response", _record_board_429)
 
         from apps.jobboards.search import KeywordScheduler
 
         keyword_scheduler = KeywordScheduler.load()
+        locations = search_config.get("locations") or [
+            search_config.get("location", "")
+        ]
 
         stream_kwargs = _filter_stream_kwargs(
             board,
             {
                 "keywords": search_config["keywords"],
                 "location": search_config["location"],
+                "locations": locations,
                 "job_types": search_config.get(
                     "job_types",
                     [],
@@ -391,7 +690,7 @@ def run_board(
                 ),
                 "remote_only": search_config.get(
                     "remote_only",
-                    True,
+                    remote_only,
                 ),
                 "experience_levels": search_config.get(
                     "experience_levels",
@@ -421,15 +720,27 @@ def run_board(
                     "max_jobs_to_discover",
                     None,
                 ),
+                "max_search_combinations_per_run": search_config.get(
+                    "max_search_combinations_per_run",
+                    40,
+                ),
                 "keyword_scheduler": keyword_scheduler,
             },
         )
+        if board_name == "linkedin":
+            stream_kwargs["rate_limiter"] = source_limiter
 
-        for job in board.stream_jobs(**stream_kwargs):
+        for job in _stream_board_jobs(
+            board,
+            stream_kwargs,
+            board_name,
+        ):
+            discovered += 1
+            source_limiter.ensure_available()
 
             if (
                 max_attempts is not None
-                and attempted_count + applied_this_run >= max_attempts
+                and attempted_count + attempted_jobs_this_run >= max_attempts
             ):
                 print(
                     f"[main] {board_name}: "
@@ -439,6 +750,7 @@ def run_board(
 
             if (
                 target_confirmed is not None
+                and target_confirmed > 0
                 and confirmed_count + confirmed_this_run
                 >= target_confirmed
             ):
@@ -448,14 +760,24 @@ def run_board(
                 )
                 break
 
-            if logger.already_processed(job.job_id):
-                print(
-                    f"[main] Already processed: "
-                    f"{job.title}"
-                )
+            if not skip_processed:
+                pass  # config allows re-attempting everything
+            elif logger.already_processed(
+                job.job_id, only_unseen=only_unseen
+            ):
+                skipped_seen += 1
+                if only_unseen:
+                    print(
+                        f"[main] Already seen (any status), "
+                        f"skipping unseen-only: {job.title} "
+                        f"[{job.job_id}]"
+                    )
+                else:
+                    print(
+                        f"[main] Already processed: "
+                        f"{job.title}"
+                    )
                 continue
-
-            discovered += 1
 
             queue_tracker.mark_queued()
             queue_tracker.mark_started()
@@ -465,9 +787,21 @@ def run_board(
                 f"{job.title}"
             )
 
+            remote, remote_region = extract_remote_region(
+                getattr(job, "title", ""),
+                getattr(job, "location", ""),
+            )
+            remote = bool(getattr(job, "remote", False) or remote)
+            remote_region = (
+                getattr(job, "remote_region", "")
+                or remote_region
+            )
+            job.remote = remote
+            job.remote_region = remote_region
+
             # Only enforce the remote gate when the Admin config
             # explicitly enables remote_only.
-            if search_config.get("remote_only", True):
+            if remote_only:
                 try:
                     check_job_remote(
                         title=getattr(
@@ -481,6 +815,7 @@ def run_board(
                             "",
                         ),
                         source=board_name,
+                        enabled=remote_only,
                     )
 
                 except RemoteOnlyRejection as rejection:
@@ -512,6 +847,8 @@ def run_board(
                             "salary_text",
                             "",
                         ),
+                        remote=remote,
+                        remote_region=remote_region,
                     )
 
                     _tally(
@@ -521,8 +858,68 @@ def run_board(
 
                     continue
 
+                authorized_countries = authorized_work_countries(
+                    ctx.profile
+                )
+                if remote and not remote_region_is_eligible(
+                    remote_region, authorized_countries
+                ):
+                    note = (
+                        "Remote eligibility not verified: listing region "
+                        f"{remote_region or 'unspecified'!r} does not match "
+                        "an explicit candidate work-authorization country."
+                    )
+                    print(f"[main] SKIPPED: {note}")
+                    logger.record(
+                        job_id=job.job_id,
+                        title=job.title,
+                        company=job.company,
+                        status="skipped",
+                        note=note,
+                        application_type=board_name,
+                        application_url=job.url,
+                        search_keyword=getattr(job, "search_keyword", ""),
+                        location=getattr(job, "location", ""),
+                        salary_text=getattr(job, "salary_text", ""),
+                        remote=remote,
+                        remote_region=remote_region,
+                    )
+                    _tally("skipped", job.company)
+                    continue
+
+            claimed = logger.claim(
+                job_id=job.job_id,
+                title=job.title,
+                company=job.company,
+                application_type=board_name,
+                application_url=job.url,
+                search_keyword=getattr(job, "search_keyword", ""),
+                location=getattr(job, "location", ""),
+                salary_text=getattr(job, "salary_text", ""),
+                remote=remote,
+                remote_region=remote_region,
+                only_unseen=only_unseen,
+            )
+            if not claimed:
+                skipped_seen += 1
+                _tally("duplicate", job.company)
+                print(
+                    f"[main] Duplicate identity already queued: "
+                    f"{job.title} [{job.job_id}]"
+                )
+                continue
+
             try:
-                result = board.apply_to_job(job)
+                source_limiter.before_request()
+                logger.mark_processing(job.job_id)
+                attempted_jobs_this_run += 1
+                application_started_at = time.monotonic()
+                try:
+                    result = board.apply_to_job(job)
+                finally:
+                    application_durations.append(
+                        time.monotonic() - application_started_at
+                    )
 
                 print(
                     f"[main] Result: "
@@ -556,6 +953,8 @@ def run_board(
                         "salary_text",
                         "",
                     ),
+                    remote=remote,
+                    remote_region=remote_region,
                 )
 
                 _tally(
@@ -565,14 +964,30 @@ def run_board(
 
                 applied_this_run += 1
 
-                if getattr(
-                    result,
-                    "confirmed",
-                    False,
+                if result.status == "applied" or getattr(
+                    result, "confirmed", False
                 ):
                     confirmed_this_run += 1
 
             except KeyboardInterrupt:
+                logger.record(
+                    job_id=job.job_id,
+                    title=job.title,
+                    company=job.company,
+                    status="unknown",
+                    note=(
+                        "Run interrupted during processing; final submission "
+                        "status was not verified."
+                    ),
+                    application_type=board_name,
+                    application_url=job.url,
+                    search_keyword=getattr(job, "search_keyword", ""),
+                    location=getattr(job, "location", ""),
+                    salary_text=getattr(job, "salary_text", ""),
+                    remote=remote,
+                    remote_region=remote_region,
+                )
+                _tally("unknown", job.company)
                 raise
 
             except Exception as exc:
@@ -604,6 +1019,8 @@ def run_board(
                         "salary_text",
                         "",
                     ),
+                    remote=remote,
+                    remote_region=remote_region,
                 )
 
                 _tally(
@@ -611,12 +1028,35 @@ def run_board(
                     job.company,
                 )
 
-            time.sleep(
-                random.uniform(2.0, 5.0)
+            configured_delay = search_config.get(
+                "inter_job_delay_s",
+                [2.0, 5.0],
             )
+            try:
+                delay_min, delay_max = (
+                    max(0.0, float(configured_delay[0])),
+                    max(0.0, float(configured_delay[1])),
+                )
+                if delay_max < delay_min:
+                    delay_min, delay_max = delay_max, delay_min
+            except (TypeError, ValueError, IndexError):
+                delay_min, delay_max = 2.0, 5.0
+
+            if (
+                max_attempts is None
+                or attempted_count + attempted_jobs_this_run < max_attempts
+            ) and (
+                not target_confirmed
+                or confirmed_count + confirmed_this_run < target_confirmed
+            ):
+                time.sleep(random.uniform(delay_min, delay_max))
 
     except KeyboardInterrupt:
         raise
+
+    except SourceRateLimited as exc:
+        print(f"[main] Pausing {board_name}: {exc}")
+        _tally("rate_limited")
 
     except Exception as exc:
         print(
@@ -630,11 +1070,40 @@ def run_board(
     print(
         f"[main] {board_name} summary: "
         f"discovered={discovered} "
-        f"attempted={applied_this_run} "
+        f"attempted={attempted_jobs_this_run} "
+        f"completed_with_result={applied_this_run} "
         f"confirmed={confirmed_this_run} "
         f"statuses={status_counts} "
-        f"companies={len(company_counts)}"
+        f"companies={len(company_counts)} "
+        f"skipped_seen={skipped_seen}"
     )
+    elapsed_s = max(time.monotonic() - started_at, 0.001)
+    submitted_per_hour = confirmed_this_run * 3600 / elapsed_s
+    print(
+        f"[main] {board_name} throughput: "
+        f"elapsed={elapsed_s:.1f}s "
+        f"verified_submissions_per_hour={submitted_per_hour:.2f}"
+    )
+    average_application_s = (
+        sum(application_durations) / len(application_durations)
+        if application_durations
+        else 0.0
+    )
+    print(
+        f"[main] {board_name} timing: "
+        f"avg_application_time={average_application_s:.2f}s "
+        f"measured_attempts={len(application_durations)}"
+    )
+    try:
+        source_stats = source_limiter.stats()
+        print(
+            f"[main] {board_name} rate-limit state: "
+            f"requests={source_stats['requests']} "
+            f"429={source_stats['429_count']} "
+            f"backoff_until={source_stats['backoff_until']}"
+        )
+    except Exception:
+        pass
 
     if company_counts:
         top = sorted(
@@ -648,40 +1117,63 @@ def run_board(
             f"{top}"
         )
 
+    # keyword_scheduler may never have been assigned if board.login()
+    # raised (run 32: TargetClosedError -> UnboundLocalError). Guard it.
+    try:
+        keyword_scheduler
+    except NameError:
+        keyword_scheduler = None
+
+    if keyword_scheduler is None:
+        print("[main] keyword_scheduler unavailable; skipping save")
+        if backward_compat:
+            return applied_this_run
+        return (
+            attempted_jobs_this_run,
+            confirmed_this_run,
+            discovered,
+            status_counts,
+        )
+
     keyword_scheduler.save()
 
     # Phase 2 item 15: keyword-result persistence must never kill the
     # batch. A Django SynchronousOnlyOperation here previously ended
     # 13 runs without END OF BATCH. Log CODE=DB_ASYNC_CONTEXT and
     # continue — job results are already tallied above.
-    for keyword, stats in (
-        keyword_scheduler.keyword_stats.items()
-    ):
-        if stats.times_used > 0:
-            try:
-                record_keyword_result(
-                    keyword,
-                    stats.new_jobs,
-                    stats.duplicate_jobs,
-                )
-            except Exception as exc:
-                print(
-                    "[main] CODE=DB_ASYNC_CONTEXT "
-                    f"record_keyword_result failed for {keyword!r}: "
-                    f"{type(exc).__name__}: {exc}; continuing batch"
-                )
-                try:
-                    from apps.observability.code_stats import record as _record
+    keyword_results: dict[str, list[int]] = {}
+    for query_key, stats in keyword_scheduler.keyword_stats.items():
+        if stats.times_used <= 0:
+            continue
+        # Search scheduling tracks a distinct role × location key. Keep the
+        # existing keyword admin table useful by aggregating location runs
+        # back under the role keyword.
+        keyword = query_key.split("\u241f", 1)[0]
+        totals = keyword_results.setdefault(keyword, [0, 0])
+        totals[0] += stats.new_jobs
+        totals[1] += stats.duplicate_jobs
 
-                    _record("DB_ASYNC_CONTEXT")
-                except Exception:
-                    pass
+    for keyword, (new_jobs, duplicate_jobs) in keyword_results.items():
+        try:
+            record_keyword_result(keyword, new_jobs, duplicate_jobs)
+        except Exception as exc:
+            print(
+                "[main] CODE=DB_ASYNC_CONTEXT "
+                f"record_keyword_result failed for {keyword!r}: "
+                f"{type(exc).__name__}: {exc}; continuing batch"
+            )
+            try:
+                from apps.observability.code_stats import record as _record
+
+                _record("DB_ASYNC_CONTEXT")
+            except Exception:
+                pass
 
     if backward_compat:
         return applied_this_run
 
     return (
-        applied_this_run,
+        attempted_jobs_this_run,
         confirmed_this_run,
         discovered,
         status_counts,
@@ -726,6 +1218,11 @@ def run_career_pages(
         agent.load_pages = _load_single
 
     applied = 0
+    only_unseen = bool(search_config.get("only_unseen_jobs", True))
+    skip_processed = bool(search_config.get("skip_processed_jobs", True))
+    remote_only = bool(
+        search_config.get("remote_only", remote_only_enabled())
+    )
 
     try:
 
@@ -737,8 +1234,9 @@ def run_career_pages(
             ):
                 break
 
-            if logger.already_processed(
-                job.job_id
+            if skip_processed and logger.already_processed(
+                job.job_id,
+                only_unseen=only_unseen,
             ):
                 continue
 
@@ -751,22 +1249,31 @@ def run_career_pages(
             # Remote-only gate (defense in depth).
             # ------------------------------------------------
 
+            remote, remote_region = extract_remote_region(
+                getattr(job, "title", ""),
+                getattr(job, "location", ""),
+            )
+            remote = bool(getattr(job, "remote", False) or remote)
+            remote_region = getattr(job, "remote_region", "") or remote_region
+            job.remote = remote
+            job.remote_region = remote_region
+
             try:
-
-                check_job_remote(
-                    title=getattr(
-                        job,
-                        "title",
-                        "",
-                    ),
-                    location=getattr(
-                        job,
-                        "location",
-                        "",
-                    ),
-                    source="career_page",
-                )
-
+                if remote_only:
+                    check_job_remote(
+                        title=getattr(job, "title", ""),
+                        location=getattr(job, "location", ""),
+                        source="career_page",
+                        enabled=remote_only,
+                    )
+                    if remote and not remote_region_is_eligible(
+                        remote_region,
+                        authorized_work_countries(ctx.profile),
+                    ):
+                        raise RemoteOnlyRejection(
+                            "Remote eligibility not verified for region "
+                            f"{remote_region or 'unspecified'!r}."
+                        )
             except RemoteOnlyRejection as rejection:
 
                 print(
@@ -785,12 +1292,29 @@ def run_career_pages(
                     search_keyword=getattr(job, "search_keyword", ""),
                     location=getattr(job, "location", ""),
                     salary_text=getattr(job, "salary_text", ""),
+                    remote=remote,
+                    remote_region=remote_region,
                 )
 
                 continue
 
-            try:
+            if not logger.claim(
+                job_id=job.job_id,
+                title=job.title,
+                company=job.company,
+                application_type="career_page",
+                application_url=job.url,
+                search_keyword=getattr(job, "search_keyword", ""),
+                location=getattr(job, "location", ""),
+                salary_text=getattr(job, "salary_text", ""),
+                remote=remote,
+                remote_region=remote_region,
+                only_unseen=only_unseen,
+            ):
+                continue
 
+            try:
+                logger.mark_processing(job.job_id)
                 result = agent.apply_to_job(job)
 
                 print(
@@ -813,6 +1337,8 @@ def run_career_pages(
                     search_keyword=getattr(job, "search_keyword", ""),
                     location=getattr(job, "location", ""),
                     salary_text=getattr(job, "salary_text", ""),
+                    remote=remote,
+                    remote_region=remote_region,
                 )
 
                 if result.status == "applied":
@@ -839,6 +1365,8 @@ def run_career_pages(
                     search_keyword=getattr(job, "search_keyword", ""),
                     location=getattr(job, "location", ""),
                     salary_text=getattr(job, "salary_text", ""),
+                    remote=remote,
+                    remote_region=remote_region,
                 )
 
     except KeyboardInterrupt:
@@ -896,6 +1424,727 @@ def run_outreach(
     )
 
 
+def run_people_outreach(page, *, config=None, store=None) -> dict:
+    """Run the isolated company People workflow."""
+    from apps.outreach.people_config import (
+        get_people_campaign_config,
+        load_company_urls,
+    )
+    from apps.outreach.people_workflow import CompanyPeopleWorkflow
+    from apps.outreach.people_store import PeopleCandidateStore
+
+    config = config or get_people_campaign_config(refresh=True)
+
+    if not config.enabled:
+        print("[people] People Outreach disabled by campaign config.")
+        return {
+            "companies": [],
+            "errors": ["CAMPAIGN_DISABLED"],
+            "contacted": 0,
+        }
+
+    company_urls = load_company_urls(
+        config.company_input_file
+    )
+
+    # Apply the campaign limit here as well as inside the workflow.
+    # This makes the boundary explicit at the entry point and protects
+    # against accidental over-processing if workflow internals change.
+    selected_company_urls = company_urls[
+        : config.max_companies_per_run
+    ]
+
+    print("[people] People Outreach selected")
+    print(f"[people] config_file={config.config_path}")
+    print(
+        f"[people] company_input_file={config.company_input_file}"
+    )
+    print(
+        f"[people] company_input_source={config.company_input_source}"
+    )
+    print(
+        f"[people] input_companies={len(company_urls)}"
+    )
+    print(
+        f"[people] selected_companies={len(selected_company_urls)}"
+    )
+    print(
+        f"[people] max_companies_per_run="
+        f"{config.max_companies_per_run} "
+        f"({config.max_companies_source})"
+    )
+    print(
+        f"[people] dry_run={config.dry_run} "
+        f"({config.dry_run_source})"
+    )
+    print(
+        f"[people] review_mode={config.review_mode} "
+        f"({config.review_mode_source})"
+    )
+
+    if not company_urls:
+        print(
+            "[people] Company input file contains no company URLs."
+        )
+        return {
+            "companies": [],
+            "errors": ["NO_COMPANIES"],
+            "contacted": 0,
+        }
+
+    store = store or PeopleCandidateStore()
+
+    workflow = CompanyPeopleWorkflow(
+        page=page,
+        store=store,
+        config=config,
+    )
+
+    summary = workflow.run(
+        selected_company_urls
+    )
+
+    print("[people] Company diagnostic:")
+    print(
+        "Company | People page | Employees | Targets | "
+        "Excluded | Unknown | Errors | Status"
+    )
+
+    for company in summary.get("companies", []):
+        counts = company.get(
+            "classification_counts",
+            {},
+        )
+        employees = company.get(
+            "employees",
+            [],
+        )
+        errors = company.get(
+            "errors",
+            [],
+        )
+
+        print(
+            f"{company.get('company', '')} | "
+            f"{company.get('people_page_url') or '(not reached)'} | "
+            f"{company.get('people_discovered', 0)} | "
+            f"{len(company.get('ranked', []))} | "
+            f"{counts.get('EXCLUDED', 0)} | "
+            f"{counts.get('UNKNOWN', 0)} | "
+            f"{', '.join(errors) or '-'} | "
+            f"{'OK' if not errors else 'ERROR'}"
+        )
+
+        print(
+            "  categories: "
+            + ", ".join(
+                f"{name}={count}"
+                for name, count in counts.items()
+            )
+        )
+
+        ranked_by_url = {
+            candidate["profile_url"]: candidate
+            for candidate in company.get(
+                "ranked",
+                [],
+            )
+        }
+
+        if employees:
+            print(
+                "  Name | Role evidence | Full headline | "
+                "Company association | Location | Profile URL | "
+                "Category | Score | Reason | Confidence"
+            )
+
+            for employee in employees:
+                ranked = ranked_by_url.get(
+                    employee.get("profile_url"),
+                    {},
+                )
+
+                print(
+                    "  "
+                    + " | ".join(
+                        str(value or "(missing)")
+                        for value in (
+                            employee.get("name"),
+                            employee.get("title"),
+                            employee.get("headline"),
+                            (
+                                f"{employee.get('company_name') or '(missing)'} "
+                                f"({employee.get('company_context') or 'association uncertain'})"
+                            ),
+                            employee.get("location")
+                            or "(not shown)",
+                            employee.get("profile_url"),
+                            employee.get("category"),
+                            ranked.get("score"),
+                            ranked.get("reason")
+                            or employee.get(
+                                "classification_reason"
+                            ),
+                            ranked.get("confidence")
+                            or employee.get(
+                                "classification_confidence"
+                            ),
+                        )
+                    )
+                )
+
+        if company.get("connection_states"):
+            print(
+                f"  connection states: "
+                f"{company['connection_states']}"
+            )
+
+    print(
+        f"[people] processed_companies="
+        f"{len(summary.get('companies', []))} | "
+        f"input_companies={len(company_urls)} | "
+        f"selected_companies="
+        f"{len(selected_company_urls)} | "
+        f"dry_run={config.dry_run} | "
+        f"errors={summary.get('errors', [])}"
+    )
+
+    return summary
+
+
+def run_people_outreach_command(
+    *,
+    headless: bool = False,
+    dry_run: bool = False,
+) -> int:
+    """Run People Outreach using the existing persistent LinkedIn session."""
+    from apps.outreach.people_config import (
+        get_people_campaign_config,
+    )
+    from apps.pacing.linkedin import (
+        LinkedInProtectionError,
+        assert_linkedin_allowed,
+        check_linkedin_page,
+    )
+    from dataclasses import replace
+
+    config = get_people_campaign_config(
+        refresh=True
+    )
+
+    # CLI --dry-run is an explicit safety override.
+    if dry_run:
+        config = replace(
+            config,
+            dry_run=True,
+            dry_run_source="cli",
+        )
+
+    if not config.enabled:
+        print(
+            "[people] People Outreach is disabled "
+            "by campaign config."
+        )
+        return 1
+
+    auth = LinkedInAuth(
+        headless=headless
+    )
+
+    try:
+        context = auth.start()
+
+        page = (
+            context.pages[0]
+            if context.pages
+            else context.new_page()
+        )
+
+        print(
+            "[people] Checking the existing "
+            "persistent LinkedIn session."
+        )
+
+        page.goto(
+            "https://www.linkedin.com/feed/",
+            wait_until="domcontentloaded",
+            timeout=30_000,
+        )
+
+        page.wait_for_timeout(1000)
+
+        raw_url = page.url or ""
+        current_url = raw_url.lower()
+
+        body = (
+            page.locator("body")
+            .inner_text(timeout=5_000)
+            or ""
+        )
+
+        try:
+            assert_linkedin_allowed(
+                url=current_url,
+                text=body,
+            )
+        except LinkedInProtectionError as exc:
+            event = exc.signal.event.value
+            matched = exc.signal.matched_text or ""
+            auth_state, reason = _classify_linkedin_session_state(
+                url_lower=current_url, signal_event=event
+            )
+            _log_linkedin_session_check(
+                page=page,
+                signal_event=event,
+                signal_matched=matched,
+                reason=reason,
+                auth_state=auth_state,
+            )
+            if event == "login_challenge":
+                print("AUTHENTICATION_REQUIRED")
+                return 2
+
+            print(
+                "[people] LINKEDIN_PROTECTION_STOP: "
+                f"{event}"
+            )
+            return 2
+
+        if any(
+            marker in current_url
+            for marker in (
+                "/login",
+                "/uas/",
+                "authwall",
+            )
+        ):
+            probed = check_linkedin_page(url=current_url, text=body)
+            auth_state, reason = _classify_linkedin_session_state(
+                url_lower=current_url, signal_event=probed.event.value
+            )
+            _log_linkedin_session_check(
+                page=page,
+                signal_event=probed.event.value,
+                signal_matched=probed.matched_text or "",
+                reason=reason,
+                auth_state=auth_state,
+            )
+            print("AUTHENTICATION_REQUIRED")
+            return 2
+
+        if "/feed" not in current_url:
+            probed = check_linkedin_page(url=current_url, text=body)
+            auth_state, reason = _classify_linkedin_session_state(
+                url_lower=current_url, signal_event=probed.event.value
+            )
+            _log_linkedin_session_check(
+                page=page,
+                signal_event=probed.event.value,
+                signal_matched=probed.matched_text or "",
+                reason=reason,
+                auth_state=auth_state,
+            )
+            print(
+                "AUTHENTICATION_REQUIRED "
+                f"(feed not reached: {raw_url})"
+            )
+            return 2
+
+        print(
+            "[people] Existing LinkedIn session "
+            f"available at {page.url}"
+        )
+
+        summary = run_people_outreach(
+            page,
+            config=config,
+        )
+
+        return (
+            1
+            if summary.get("errors")
+            else 0
+        )
+
+    except Exception as exc:
+        print(
+            "[people] People Outreach failed: "
+            f"{type(exc).__name__}: {exc}"
+        )
+        return 1
+
+    finally:
+        auth.stop()
+
+
+def _people_queue_status(store: PeopleCandidateStore) -> None:
+    """Show queue status and outstanding counts."""
+    summary = store.queue_counts_by_state()
+    print("Queue state counts:")
+    for state, count in sorted(summary.items()):
+        print(f"  {state}: {count}")
+
+    outstanding = store.has_outstanding_work()
+    print(f"\nOutstanding work: {'YES' if outstanding else 'NO'}")
+
+    may_start, gate_counts = store.can_start_exploration()
+    print(f"May start new exploration: {'YES' if may_start else 'NO'}")
+
+    if gate_counts:
+        print(f"Outstanding counts by state: {gate_counts}")
+
+
+def _people_queue_list(store: PeopleCandidateStore, state_filter: str | None) -> None:
+    """List candidates filtered by queue state."""
+    valid_states = {
+        "queued",
+        "classified",
+        "failed",
+        "discovered",
+        "in_review",
+        "ready_for_manual_outreach",
+        "manual_action_required",
+        "resolved",
+        "skipped",
+        "blocked",
+        "error",
+    }
+
+    if state_filter is None:
+        print("Error: --people-queue-list requires a state filter.")
+        print(f"Valid states: {', '.join(sorted(valid_states))}")
+        print("Hint: --people-review lists all outstanding work for review.")
+        return
+
+    state_lower = state_filter.lower()
+    if state_lower not in valid_states:
+        print(f"Error: '{state_filter}' is not a valid queue state.")
+        print(f"Valid states: {', '.join(sorted(valid_states))}")
+        return
+
+    candidates = store.candidates_by_status(state_lower)
+
+    if not candidates:
+        print(f"No candidates found in state '{state_lower}'.")
+        return
+
+    print(f"Candidates in state '{state_lower}' ({len(candidates)}):")
+    for c in candidates[:100]:
+        url = c.get("profile_url", "(missing)")
+        name = c.get("name", "(missing)")
+        company = c.get("company", "(missing)")
+        category = c.get("category", "(missing)")
+        score = c.get("score", "(missing)")
+        reason = c.get("reason", "(missing)")
+        print(f"  - {url} | {name} | {company} | {category} | score={score} | reason={reason}")
+    if len(candidates) > 100:
+        print(f"  ... and {len(candidates) - 100} more (refine with --people-review)")
+
+
+def _people_gate_check(store: PeopleCandidateStore) -> None:
+    """Check whether a new exploration run is permitted."""
+    may_start, gate_counts = store.can_start_exploration()
+
+    if may_start:
+        print("Exploration gate: PERMITTED - no outstanding queue work.")
+        return
+
+    print("Exploration gate: BLOCKED - outstanding queue work exists.")
+    print(f"Outstanding counts by state: {gate_counts}")
+
+    # Show detailed info
+    outstanding = store.has_outstanding_work()
+    if outstanding:
+        detail = store.get_outstanding()
+        print(f"\nOutstanding candidates ({len(detail)}):")
+        for c in detail[:10]:  # Show first 10
+            url = c.get("profile_url", "(missing)")
+            name = c.get("name", "(missing)")
+            status = c.get("status", "(missing)")
+            print(f"  - {url} | {name} | status={status}")
+
+
+def _people_queue_resume(
+    store: PeopleCandidateStore,
+    *,
+    batch_size: int = 25,
+    limit: int | None = None,
+) -> None:
+    """Resume offline processing of already-persisted candidates.
+
+    Drains ``classified``/``queued``/``failed`` rows in configurable batches
+    toward ``in_review`` for human review, using only validated state-machine
+    transitions (existing columns only -- no ``reviewed_at`` column exists or
+    is required). Each transition commits immediately so an interrupted run
+    resumes safely without losing or duplicating work. Never starts company
+    discovery, never opens a browser page, and never sends (or retries)
+    LinkedIn connection requests/messages.
+    """
+    from apps.outreach.people_workflow import process_persisted_queue
+
+    if batch_size <= 0:
+        print("Error: --people-queue-batch-size must be > 0.")
+        return
+    if limit is not None and limit <= 0:
+        print("Error: --people-queue-limit must be > 0.")
+        return
+
+    summary = process_persisted_queue(
+        store, batch_size=batch_size, limit=limit
+    )
+    print(
+        f"Queue resume: scanned={summary['scanned']} "
+        f"moved_to_review={summary['moved_to_review']} "
+        f"promoted_classified={summary['promoted_classified_to_queued']} "
+        f"requeued_failed={summary['requeued_failed_to_review']} "
+        f"batches={summary['batches']} errors={len(summary['errors'])}"
+    )
+    for item in summary["errors"][:10]:
+        print(f"  ! {item.get('profile_url')}: {item.get('error')}")
+    if len(summary["errors"]) > 10:
+        print(f"  ... and {len(summary['errors']) - 10} more errors")
+
+    # Now show status
+    _people_queue_status(store)
+
+
+def _people_review(store: PeopleCandidateStore, state_filter: str | None) -> None:
+    """List outstanding candidates for manual review (read-only)."""
+    if state_filter is None or state_filter.lower() in {"outstanding", "all"}:
+        candidates = store.get_outstanding()
+        label = "outstanding"
+    else:
+        from apps.outreach.people_store import CANDIDATE_STATUSES
+
+        state_lower = state_filter.lower()
+        if state_lower not in set(CANDIDATE_STATUSES):
+            print(f"Error: '{state_filter}' is not a valid queue state.")
+            return
+        candidates = store.candidates_by_status(state_lower)
+        label = state_lower
+    if not candidates:
+        print(f"No {label} candidates to review.")
+        may_start, _ = store.can_start_exploration()
+        print(f"May start new exploration: {'YES' if may_start else 'NO'}")
+        return
+    print(f"Candidates awaiting manual review ({label}, {len(candidates)}):")
+    for c in sorted(
+        candidates, key=lambda r: (r.get("discovered_at") or 0)
+    )[:50]:
+        print(
+            f"  - {c.get('profile_url')} | {c.get('name')} "
+            f"| {c.get('company')} | {c.get('category')} "
+            f"| score={c.get('score')} | status={c.get('status')} "
+            f"| reason={c.get('reason')}"
+        )
+    if len(candidates) > 50:
+        print(f"  ... and {len(candidates) - 50} more")
+    print("\nResolve one with:")
+    print("  python main.py --people-resolve <profile_url> --people-reason '<reason>'")
+    print("Skip one with:")
+    print("  python main.py --people-skip <profile_url> --people-reason '<reason>'")
+
+
+def _people_manual_decision(
+    store: PeopleCandidateStore, *, profile_url: str, action: str, reason: str | None
+) -> int:
+    """Apply one explicit manual resolve/skip decision."""
+    if not reason or not reason.strip():
+        print(f"Error: --people-reason is required to mark a candidate {action}.")
+        return 2
+    try:
+        if action == "resolved":
+            store.resolve_candidate(profile_url, reason=reason)
+        else:
+            store.skip_candidate(profile_url, reason=reason)
+    except KeyError as exc:
+        print(f"Error: {exc}")
+        return 1
+    except ValueError as exc:
+        print(f"Error: {exc}")
+        return 1
+    print(f"Candidate {action}: {profile_url} (reason recorded)")
+    may_start, gate_counts = store.can_start_exploration()
+    print(f"May start new exploration: {'YES' if may_start else 'NO'}")
+    if gate_counts:
+        print(f"Outstanding counts by state: {gate_counts}")
+    return 0
+
+
+# Queue resume is a module-level helper invoked directly from main().
+
+
+def _classify_linkedin_session_state(
+    *, url_lower: str, signal_event: str = ""
+) -> tuple[str, str]:
+    """Deterministic session classification; detection only, no bypass."""
+    if signal_event and signal_event != "none":
+        if signal_event == "authentication_challenge":
+            return "AUTHWALL", f"protection:{signal_event}"
+        if signal_event == "login_challenge":
+            if "checkpoint" in url_lower:
+                return "CHECKPOINT", f"protection:{signal_event} url-contains-checkpoint"
+            return "LOGIN_REQUIRED", f"protection:{signal_event}"
+        return "UNKNOWN", f"protection:{signal_event}"
+    if "authwall" in url_lower:
+        return "AUTHWALL", "url:authwall"
+    if "checkpoint" in url_lower or "/challenge/" in url_lower:
+        return "CHECKPOINT", "url:checkpoint-or-challenge"
+    if "/login" in url_lower or "/uas/" in url_lower:
+        return "LOGIN_REQUIRED", "url:login"
+    if "/feed" not in url_lower:
+        return "UNKNOWN", "feed-not-reached"
+    return "AUTHENTICATED", "feed-reached"
+
+
+def _log_linkedin_session_check(*, page, signal_event: str = "", signal_matched: str = "", reason: str = "", auth_state: str = "") -> None:
+    """Deterministic diagnostics for the startup session check. Never logs secrets."""
+    try:
+        raw_url = page.url or ""
+    except Exception:
+        raw_url = ""
+    url_lower = (raw_url or "").lower()
+    try:
+        title = page.title() or ""
+    except Exception:
+        title = "(unavailable)"
+    title = " ".join(str(title).split())[:200] or "(unavailable)"
+    has_feed = "/feed" in url_lower
+    has_login = ("/login" in url_lower) or ("/uas/" in url_lower)
+    has_authwall = "authwall" in url_lower
+    has_checkpoint = "checkpoint" in url_lower
+    if not auth_state or not reason:
+        computed_state, computed_reason = _classify_linkedin_session_state(
+            url_lower=url_lower, signal_event=signal_event or "none"
+        )
+        auth_state = auth_state or computed_state
+        reason = reason or computed_reason
+    signal_display = f"{signal_event or 'none'}:{signal_matched}" if (signal_event or signal_matched) else "none"
+    print("[people] LinkedIn session check")
+    print(f"url={raw_url or '(unavailable)'}")
+    print(f"title={title}")
+    print(f"has_feed={has_feed}")
+    print(f"has_login={has_login}")
+    print(f"has_authwall={has_authwall}")
+    print(f"has_checkpoint={has_checkpoint}")
+    print(f"signal={signal_display}")
+    print(f"auth_state={auth_state}")
+    print(f"reason={reason}")
+
+
+def run_wellfound_dom_command(args) -> int:
+    """Offline Wellfound DOM bulk run. Safe defaults: dry-run, no submit."""
+    from pathlib import Path as _Path
+
+    from apps.wellfound_dom.orchestrator import WellfoundBulkRun
+    from apps.wellfound_dom.pipeline import (
+        build_jobs_from_files,
+        generate_answers_for_jobs,
+    )
+
+    if not args.wellfound_dom or not _Path(args.wellfound_dom).exists():
+        print(f"[wellfound-dom] listings file not found: {args.wellfound_dom}")
+        return 2
+
+    search_config = get_search_config()
+    dom_cfg = search_config.get("wellfound_dom", {}) or {}
+
+    mode = args.wellfound_mode or dom_cfg.get("mode", "dry_run")
+    allow_submit = mode == "submit"
+
+    detail_paths = [
+        p.strip()
+        for p in str(args.wellfound_detail or "").split(",")
+        if p.strip()
+    ]
+    detail_paths = [p for p in detail_paths if _Path(p).exists()]
+
+    jobs, parse_stats = build_jobs_from_files(
+        listings_path=args.wellfound_dom,
+        detail_paths=detail_paths,
+        keywords=search_config.get("keywords", []),
+        limit=args.wellfound_limit,
+    )
+
+    # Answer generation needs the configured Mistral provider. Dry-run
+    # stays offline-safe: a missing key simply skips answer generation.
+    provider = None
+    if args.wellfound_answers:
+        try:
+            from apps.llm.mistral import MistralProvider
+
+            provider = MistralProvider.from_env()
+        except Exception as exc:
+            print(f"[wellfound-dom] answers disabled: {exc}")
+
+    answer_stats: dict[str, int] = {}
+    if provider is not None:
+        try:
+            answer_stats = generate_answers_for_jobs(jobs, llm_provider=provider)
+        except Exception as exc:
+            print(f"[wellfound-dom] answer generation failed: {exc}")
+
+    try:
+        run = WellfoundBulkRun(
+            mode=mode,
+            batch_size=args.wellfound_batch_size or dom_cfg.get("batch_size", 10),
+            min_score=(
+                args.wellfound_min_score
+                if args.wellfound_min_score
+                else dom_cfg.get("min_score", 35.0)
+            ),
+            per_run_limit=dom_cfg.get("max_applications_per_run", 100),
+            allow_partial=(
+                args.wellfound_allow_partial
+                or dom_cfg.get("allow_partial_description", False)
+            ),
+            allow_submit=allow_submit,
+            search_config=search_config,
+        )
+    except RuntimeError as exc:
+        # Fail-closed submit gate (automation.yaml + explicit flag).
+        print(f"[wellfound-dom] {exc}")
+        return 2
+
+    result = run.run(jobs)
+
+    summary = dict(result.get("summary", {}))
+    summary["listings"] = parse_stats.get("listings", 0)
+    summary["unique"] = parse_stats.get("unique", 0)
+    summary["descriptions_complete"] = parse_stats.get("detail_matched", 0)
+    summary["answers_generated"] = answer_stats.get("answered", 0)
+    summary["answers_unresolved"] = answer_stats.get("unresolved", 0)
+
+    print_wellfound_dom_summary(result["mode"], summary, result["files_created"])
+    failures = summary.get("failed", 0) + summary.get("unknown", 0)
+    return 1 if failures else 0
+
+
+def print_wellfound_dom_summary(
+    mode: str,
+    summary: dict,
+    files_created: list[str] | None = None,
+) -> None:
+    """Concise, single-screen run summary (stdout only)."""
+    print("\nWellfound DOM run summary (%s)" % mode)
+    print(f"  listings found: {summary.get('listings', 0)}")
+    print(f"  unique jobs: {summary.get('unique', 0)}")
+    print(f"  descriptions extracted: {summary.get('descriptions_complete', 0)}")
+    print(f"  eligible: {summary.get('eligible', 0)}")
+    print(f"  filtered: {summary.get('filtered', 0)} (deferred: {summary.get('deferred', 0)})")
+    print(f"  prepared: {summary.get('prepared', 0)}")
+    print(f"  awaiting review: {summary.get('awaiting_review', 0)}")
+    print(f"  answers generated: {summary.get('answers_generated', 0)}"
+          f" (unresolved: {summary.get('answers_unresolved', 0)})")
+    print(f"  submitted (confirmed): {summary.get('submitted', 0)}")
+    print(f"  duplicates skipped: {summary.get('duplicates', 0)}")
+    print(f"  linkedin contacts added: {summary.get('contacts_upserted', 0)}")
+    print(f"  failures: {summary.get('failed', 0)}")
+    print(f"  unknown submission states: {summary.get('unknown', 0)}")
+    for path in files_created or []:
+        print(f"  report: {path}")
+
+
 def run_auth(args) -> int:
     """
     Standalone auth mode: log in / sign up on any URL using .env
@@ -905,6 +2154,11 @@ def run_auth(args) -> int:
     url = args.auth_login or args.auth_signup
 
     signup_mode = bool(args.auth_signup)
+    signup_profile = (
+        load_json(Path("config") / "profile.json")
+        if signup_mode
+        else None
+    )
 
     pw, context = start_persistent_context(headless=args.headless)
 
@@ -917,7 +2171,7 @@ def run_auth(args) -> int:
             result = engine.signup(
                 url=url,
                 site=args.auth_site,
-                profile=profile,
+                profile=signup_profile,
             )
 
         else:
@@ -947,6 +2201,120 @@ def main():
     global profile
 
     args = parse_args()
+
+    # Offline Wellfound DOM bulk flow (dry-run by default; never submits
+    # unless --wellfound-mode submit). Returns before browser automation.
+    if args.wellfound_dom:
+        return run_wellfound_dom_command(args)
+
+    # This command returns before job configuration, board setup, limits,
+    # application logging, or the normal browser automation is initialized.
+    if args.people_outreach:
+        return run_people_outreach_command(
+            headless=args.headless,
+            dry_run=args.dry_run,
+        )
+
+    # People queue management commands (no LinkedIn session required).
+    if args.people_queue_status:
+        from apps.outreach.people_store import PeopleCandidateStore
+
+        store = PeopleCandidateStore()
+        _people_queue_status(store)
+        return 0
+
+    if args.people_queue_list is not None:
+        from apps.outreach.people_store import PeopleCandidateStore
+
+        store = PeopleCandidateStore()
+        _people_queue_list(store, args.people_queue_list)
+        return 0
+
+    if args.people_gate_check:
+        from apps.outreach.people_store import PeopleCandidateStore
+
+        store = PeopleCandidateStore()
+        _people_gate_check(store)
+        return 0
+
+    if args.people_queue_resume:
+        from apps.outreach.people_store import PeopleCandidateStore
+
+        store = PeopleCandidateStore()
+        _people_queue_resume(
+            store,
+            batch_size=args.people_queue_batch_size,
+            limit=args.people_queue_limit,
+        )
+        return 0
+
+    if args.people_review is not None:
+        from apps.outreach.people_store import PeopleCandidateStore
+
+        store = PeopleCandidateStore()
+        _people_review(store, args.people_review)
+        return 0
+
+    if args.people_resolve is not None:
+        from apps.outreach.people_store import PeopleCandidateStore
+
+        store = PeopleCandidateStore()
+        return _people_manual_decision(
+            store,
+            profile_url=args.people_resolve,
+            action="resolved",
+            reason=args.people_reason,
+        )
+
+    if args.people_skip is not None:
+        from apps.outreach.people_store import PeopleCandidateStore
+
+        store = PeopleCandidateStore()
+        return _people_manual_decision(
+            store,
+            profile_url=args.people_skip,
+            action="skipped",
+            reason=args.people_reason,
+        )
+
+    if args.people_reconcile:
+        from apps.outreach.people_store import PeopleCandidateStore
+
+        store = PeopleCandidateStore()
+        report = store.reconciliation_report()
+        print("=== People Outreach Reconciliation Report ===")
+        print(f"Total candidates in DB: {report['total_candidates_in_db']}")
+        print(f"Unique profile URLs: {report['unique_profile_urls']}")
+        print(f"Deduplication issue (duplicates): {report['deduplication_issue']}")
+        print()
+        print("Candidates by state:")
+        for state, count in sorted(report["candidates_by_state"].items()):
+            print(f"  {state}: {count}")
+        print()
+        print("Queue state counts:")
+        for state, count in sorted(report["queue_state_counts"].items()):
+            print(f"  {state}: {count}")
+        print()
+        print("Connection request results:")
+        for state, count in sorted(report["connection_request_results"].items()):
+            print(f"  {state}: {count}")
+        print()
+        print("Classification by method:")
+        for method, count in sorted(report["classification_by_method"].items()):
+            print(f"  {method}: {count}")
+        print(f"Candidates with evidence: {report['candidates_with_evidence']}")
+        print(f"Candidates with evidence hash: {report['candidates_with_evidence_hash']}")
+        print(f"Resolved and skipped: {report['resolved_and_skipped']}")
+        print(f"Outstanding (non-terminal): {report['outstanding']}")
+        print(f"Outstanding detail: {report['outstanding_detail']}")
+        print(f"Unknown outcomes: {report['unknown_outcomes']}")
+        print(f"Eligible candidates: {report['eligible_candidates']}")
+        print(
+            f"Discrepancy (eligible but unranked): "
+            f"{report['discrepancy_eligible_but_unranked']}"
+        )
+        print(f"Report timestamp: {report['report_timestamp']}")
+        return 0
 
     # ------------------------------------------------------------
     # Standalone authentication mode
@@ -984,6 +2352,13 @@ def main():
     # Load canonical configuration from Django database
     # ------------------------------------------------------------
     search_config = get_search_config()
+
+    # CLI overrides for the unseen-only gate.
+    # --only-unseen forces True, --allow-retry forces False.
+    if getattr(args, "only_unseen", False):
+        search_config["only_unseen_jobs"] = True
+    if getattr(args, "allow_retry", False):
+        search_config["only_unseen_jobs"] = False
 
     # ------------------------------------------------------------
     # Validate configuration
@@ -1024,13 +2399,16 @@ def main():
 
         if args.limit == 0:
             max_attempts = None  # unlimited
+            # --limit 0 is the explicit long-run mode: do not stop after
+            # the configured success target either.
+            target_confirmed = 0
 
         else:
             max_attempts = args.limit
 
     print(
         f"[main] Target confirmed: "
-        f"{target_confirmed} | "
+        f"{target_confirmed if target_confirmed else 'UNBOUNDED'} | "
         f"Max attempts: "
         f"{max_attempts if max_attempts is not None else 'UNLIMITED'}"
     )
@@ -1040,7 +2418,7 @@ def main():
     # ------------------------------------------------------------
     board_names = [
         name.strip().lower()
-        for name in args.boards.split(",")
+        for name in (args.boards or "linkedin").split(",")
         if name.strip()
     ]
 
@@ -1119,7 +2497,7 @@ def main():
                 break
 
             # Stop when target confirmed applications are reached.
-            if confirmed_count >= target_confirmed:
+            if target_confirmed and confirmed_count >= target_confirmed:
                 print(
                     f"[main] Target confirmed "
                     f"({target_confirmed}) reached."
@@ -1139,6 +2517,8 @@ def main():
 
             remaining_confirmed = (
                 target_confirmed - confirmed_count
+                if target_confirmed
+                else 0
             )
 
             result = run_board(
@@ -1165,7 +2545,10 @@ def main():
                     confirmed_this_run,
                     discovered_this_run,
                     status_counts_this_run,
-                ) = result
+                ) = cast(
+                    tuple[int, int, int, dict[str, int]],
+                    result,
+                )
 
             elif isinstance(result, tuple):
 
@@ -1216,6 +2599,8 @@ def main():
 
         remaining_confirmed = (
             target_confirmed - confirmed_count
+            if target_confirmed
+            else 0
         )
 
         should_run_career_pages = (
@@ -1224,7 +2609,7 @@ def main():
                 remaining_attempts is None
                 or remaining_attempts > 0
             )
-            and remaining_confirmed > 0
+            and (not target_confirmed or remaining_confirmed > 0)
         )
 
         if should_run_career_pages:
@@ -1566,4 +2951,4 @@ def _print_batch_report(
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main() or 0)

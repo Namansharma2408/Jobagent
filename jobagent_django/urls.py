@@ -20,6 +20,7 @@ urlpatterns = [
     path("api/questions", include("apps.questions.urls_api")),
     path("api/questions/", include("apps.questions.urls_api")),
     path("api/", include("apps.analytics.urls")),
+    path("api/config/", include("apps.configs.urls")),
     path("api/health", include("apps.ops.urls")),
     # Engine service management APIs
     path("api/boards/", include("apps.jobboards.urls")),

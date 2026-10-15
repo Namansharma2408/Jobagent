@@ -218,21 +218,23 @@ def has_application_fields(page: Page) -> bool:
     page to classify that page as an application form.
     """
 
-    if not has_application_dialog(page):
+    dialog = get_open_dialog(page)
+    if dialog is None:
         return False
 
     selectors = [
-        "input",
+        "input:not([type='hidden'])",
         "textarea",
         "select",
         "[role='combobox']",
+        "[role='spinbutton']",
         "[role='radio']",
         "[role='checkbox']",
     ]
 
     for selector in selectors:
         try:
-            locator = page.locator(selector)
+            locator = dialog.locator(selector)
 
             for index in range(locator.count()):
                 if locator.nth(index).is_visible():
