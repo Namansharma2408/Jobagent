@@ -169,7 +169,7 @@ modified, and ATS discovery launches no browser.
 ## Seed + commands
 
 ```bash
-python manage.py source_registry seed                       # data/job_sources_seed.json (2 greenhouse, 1 lever, 1 ashby, 1 disabled, 1 future-global placeholder)
+python manage.py source_registry seed                       # data/job_sources_seed.json (3 greenhouse, 1 lever, 1 ashby, 1 arbeitnow-disabled, 1 indeed-disabled)
 python manage.py source_registry discover --query "software engineer" --countries Germany --remote        # dry-run
 python manage.py source_registry discover --query "engineer" --write --max-results 50 --limit-sources 5  # persist
 ```

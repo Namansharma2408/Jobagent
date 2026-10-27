@@ -10,7 +10,6 @@ from __future__ import annotations
 
 import json
 from datetime import datetime, timezone
-from pathlib import Path
 
 from django.http import HttpRequest, JsonResponse
 from django.views.decorators.csrf import csrf_exempt
@@ -240,7 +239,7 @@ def _sync_profile_to_canonical(payload: dict) -> dict:
                 invalidate_dependent_cache(key)
             except Exception:
                 pass
-        except FactValidationError as exc:
+        except FactValidationError:
             summary["skipped"].append(key)
         except Exception as exc:
             summary["errors"].append(f"{key}: {exc}")

@@ -1,21 +1,19 @@
 from __future__ import annotations
 
-import threading
 import time
 from contextlib import contextmanager
-from dataclasses import dataclass, field
 from typing import Any, Callable, Generator
 
-from apps.applications.timing import TimingContext, StageTimer
-from apps.observability.context import ObservabilityContext, get_current_context, set_current_context, use_context, set_current_observability_context
+from apps.applications.timing import TimingContext
+from apps.observability.context import ObservabilityContext, get_current_context, set_current_observability_context
 from apps.observability.events import (
-    ComponentHealth, ErrorCode, ErrorSeverity, EventStatus, HealthState, ObservabilityEvent
+    ErrorCode, ErrorSeverity, EventStatus, HealthState, ObservabilityEvent
 )
-from apps.observability.metrics import MetricsCollector, get_metrics_collector, COUNTER_NAMES, METRIC_NAMES
-from apps.observability.health import HealthMonitor, get_health_monitor
-from apps.observability.summary import SummaryBuilder, AlertManager, get_alert_manager
-from apps.observability.buffer import RecentEventBuffer, get_recent_buffer, TrendAggregator, get_trend_aggregator
-from apps.observability.output import JSONReportGenerator, HumanReportGenerator, sanitize_dict
+from apps.observability.metrics import get_metrics_collector, COUNTER_NAMES, METRIC_NAMES
+from apps.observability.health import get_health_monitor
+from apps.observability.summary import SummaryBuilder, get_alert_manager
+from apps.observability.buffer import get_recent_buffer, get_trend_aggregator
+from apps.observability.output import JSONReportGenerator, HumanReportGenerator
 
 
 class ObservabilityContext:
@@ -400,7 +398,7 @@ class RunObservability:
         )
 
         # Check alerts
-        alerts = self._alert_manager.check_conditions(run_summary)
+        self._alert_manager.check_conditions(run_summary)
 
         # Add to trend aggregator
         get_trend_aggregator().add_run(run_summary)

@@ -732,7 +732,7 @@ def test_protection_signal_during_outreach_leaves_remaining_candidates(
 
     workflow = _workflow(_FakePage(protection=_protection_error()), store)
 
-    outcomes = workflow.send_connection_requests(
+    workflow.send_connection_requests(
         [
             people_workflow.RankedCandidate(
                 name="Example One",

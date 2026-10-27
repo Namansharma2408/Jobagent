@@ -293,20 +293,9 @@ class TestGlassdoorLogin:
 
 class TestIndeedSearch:
     def test_search_url_contains_encoded_keyword_and_location(self):
-        ctx = make_ctx()
-        board = indeed_mod.IndeedBoard(ctx)
-        page = FakePage()
-        board.page = page
+        board = indeed_mod.IndeedBoard(make_ctx())
+        url = board._build_search_url("data engineer", "San Francisco", 1)
 
-        list(
-            board.stream_jobs(
-                keywords=["data engineer"],
-                location="San Francisco",
-                max_pages_per_keyword=1,
-            )
-        )
-
-        url = page.history[0][0]
         assert url.startswith(indeed_mod.SEARCH_BASE + "?")
         assert "q=data%20engineer" in url
         assert "l=San%20Francisco" in url
@@ -318,7 +307,7 @@ class TestIndeedSearch:
         assert "q=qa" in url
         assert "l=Berlin" in url
 
-    def test_stream_jobs_parses_cards(self):
+    def test_extract_cards_parses_and_normalizes(self):
         link = FakeElement(
             tag="a",
             attrs={"href": "/viewjob?jk=abc123"},
@@ -333,106 +322,41 @@ class TestIndeedSearch:
                 "span[data-testid='company-name']": [company],
             },
         )
-        ctx = make_ctx(
-            elements={"div.job_seen_beacon": [card]}
-        )
-        board = indeed_mod.IndeedBoard(ctx)
+        page = FakePage(elements={"div.job_seen_beacon": [card]})
+        board = indeed_mod.IndeedBoard(make_ctx())
 
-        jobs = list(
-            board.stream_jobs(
-                keywords=["data"],
-                location="SF",
-                max_pages_per_keyword=1,
-            )
-        )
+        entries = board._extract_cards(page)
 
-        assert len(jobs) == 1
-        job = jobs[0]
-        assert job.job_id == "abc123"
+        assert len(entries) == 1
+        entry = entries[0]
+        assert entry["job_id"] == "abc123"
         # "new" badge prefix stripped, whitespace normalized
-        assert job.title == "Senior Data Engineer"
-        assert job.company == "DataCo"
-        assert job.url == "https://www.indeed.com/viewjob?jk=abc123"
+        assert entry["title"] == "Senior Data Engineer"
+        assert entry["company"] == "DataCo"
+        assert indeed_mod.normalize_job_url(
+            entry["href"], entry["job_id"]
+        ) == "https://www.indeed.com/viewjob?jk=abc123"
 
-    def test_stream_jobs_dedupes_duplicate_jk_ids(self):
-        def make_card(jk):
-            return FakeElement(
-                tag="div",
-                children={
-                    indeed_mod.LINK_SELECTOR: [
-                        FakeElement(
-                            tag="a",
-                            attrs={"href": f"/viewjob?jk={jk}"},
-                            text=f"Role {jk}",
-                        )
-                    ]
-                },
+    def test_stream_jobs_fails_closed(self):
+        # Live discovery is disabled (ToS: no authorized job-seeker API).
+        board = indeed_mod.IndeedBoard(make_ctx())
+        with pytest.raises(indeed_mod.IndeedAccessBlocked):
+            list(
+                board.stream_jobs(
+                    keywords=["x"],
+                    location="y",
+                    max_pages_per_keyword=1,
+                )
             )
-
-        ctx = make_ctx(
-            elements={
-                "div.job_seen_beacon": [
-                    make_card("same-jk"),
-                    make_card("same-jk"),
-                ]
-            }
-        )
-        board = indeed_mod.IndeedBoard(ctx)
-
-        jobs = list(
-            board.stream_jobs(
-                keywords=["x"],
-                location="y",
-                max_pages_per_keyword=1,
-            )
-        )
-
-        assert [j.job_id for j in jobs] == ["same-jk"]
 
 
 class TestIndeedApply:
-    def test_dry_run_when_submit_found_and_no_click(self):
-        apply_btn = FakeElement(tag="button", text="Apply Now")
-        submit_btn = FakeElement(tag="button", text="Submit Application")
-        body = FakeElement(tag="body", text="ordinary posting body")
-        ctx = make_ctx(
-            auto_submit=False,
-            elements={
-                "#indeedApplyButton": [apply_btn],
-                "body": [body],
-                "button, a[role='button'], input[type='submit']": [
-                    submit_btn
-                ],
-            },
-        )
-        board = indeed_mod.IndeedBoard(ctx)
-
-        result = board.apply_to_job(job_card("https://indeed/viewjob?jk=9"))
-
-        assert result.status == "dry_run"
-        assert result.note == "would submit"
-        assert apply_btn.clicks == 1
-        assert submit_btn.clicks == 0
-
-    def test_failed_when_goto_raises(self):
-        ctx = make_ctx()
-        board = indeed_mod.IndeedBoard(ctx)
-        board.page = FakePage(fail_goto=True)
-
-        result = board.apply_to_job(job_card("https://indeed/x"))
-
-        assert result.status == "failed"
-        assert "Could not open job" in result.note
-
-    def test_skipped_when_page_empty(self):
-        ctx = make_ctx()
-        board = indeed_mod.IndeedBoard(ctx)
-        ctx.context.pages.append(FakePage())
-
-        result = board.apply_to_job(job_card("https://indeed/y"))
-
-        assert result.status == "skipped"
-        assert "No apply control" in result.note
+    def test_apply_to_job_fails_closed(self):
+        # Live apply is disabled (ToS: automated Indeed Apply prohibited
+        # without express written permission).
+        board = indeed_mod.IndeedBoard(make_ctx())
+        with pytest.raises(indeed_mod.IndeedAccessBlocked):
+            board.apply_to_job(job_card("https://www.indeed.com/viewjob?jk=9"))
 
 
 # ============================================================

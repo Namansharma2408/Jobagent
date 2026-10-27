@@ -20,12 +20,10 @@ from typing import Any
 from apps.knowledge.answering_policy import (
     AnswerMode,
     AnswerProvenance,
-    LOCATION_FACTS,
     answer_location_question,
     classify_answer_mode,
     detect_sensitive,
     has_experience,
-    may_auto_submit,
     rank_projects_for_technology,
     safety_gate,
 )

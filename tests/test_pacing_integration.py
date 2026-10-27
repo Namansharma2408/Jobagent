@@ -48,7 +48,7 @@ class TestMockedATS:
         store.record_submission_started("greenhouse", "j1", "a1")
         store.mark_submitted("greenhouse", "j1", "a1", submission_id="s")
         assert store.already_submitted("greenhouse", "j1", "a1")
-        ats = MockATS([{"status": 409, "error": "duplicate"}])
+        MockATS([{"status": 409, "error": "duplicate"}])
         assert classify_error(reason="already submitted") is ErrorClass.DUPLICATE
 
     def test_network_timeout_transient(self):

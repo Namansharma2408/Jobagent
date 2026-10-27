@@ -5,7 +5,6 @@ from dataclasses import dataclass, field
 from typing import Any
 from threading import Lock
 
-from apps.core.logging import get_logger
 
 
 @dataclass

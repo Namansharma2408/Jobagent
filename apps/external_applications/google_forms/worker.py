@@ -14,7 +14,6 @@ from pathlib import Path
 from typing import Any
 
 from django.db import close_old_connections
-from django.utils import timezone
 from apps.applications.services import _run_db_operation as _orm
 
 from apps.core.config import settings
@@ -24,7 +23,6 @@ from apps.external_applications.models import ExternalApplication
 from apps.external_applications.queue import (
     claim_pending,
     mark_failed,
-    mark_skipped,
     mark_submitted,
 )
 

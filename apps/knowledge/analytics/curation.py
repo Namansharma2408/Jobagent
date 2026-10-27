@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import json
 import time
 import shutil
 from dataclasses import dataclass, field
@@ -9,14 +8,12 @@ from pathlib import Path
 from typing import Any
 
 from apps.knowledge.core import KnowledgeCore
-from apps.knowledge.analytics.deduplication import DuplicateDetector, DuplicateGroup
-from apps.knowledge.analytics.conflicts import ConflictDetector, ConflictRecord
+from apps.knowledge.analytics.deduplication import DuplicateDetector
+from apps.knowledge.analytics.conflicts import ConflictDetector
 from apps.knowledge.analytics.legacy import LegacyAnalyzer
 from apps.knowledge.analytics.quality import QualityScorer, QualityClass
-from apps.knowledge.analytics.orphans import OrphanDetector, OrphanRecord
+from apps.knowledge.analytics.orphans import OrphanDetector
 from apps.knowledge.analytics.indexes import IndexHealthChecker
-from apps.knowledge.store import KnowledgeStore
-from apps.knowledge.facts.store import FactStore
 
 
 class CurationMode(str, Enum):
@@ -468,8 +465,8 @@ class CurationEngine:
             if key not in answers:
                 continue
             entry = answers[key]
-            question = entry.get("question", "") or key
-            answer = entry.get("answer", entry.get("value", ""))
+            entry.get("question", "") or key
+            entry.get("answer", entry.get("value", ""))
             
             # Use existing migration logic
             self.core.migrate_legacy_knowledge()

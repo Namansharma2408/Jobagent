@@ -15,7 +15,6 @@ from apps.notifications.telegram_client import (
     telegram_configured,
     send_telegram_message,
     get_bot_info,
-    normalize_telegram_identifier,
 )
 import os
 
@@ -67,7 +66,7 @@ class Command(BaseCommand):
                 body=test_body,
             )
             self.stdout.write(
-                self.style.SUCCESS(f"✓ Message sent successfully.\n")
+                self.style.SUCCESS("✓ Message sent successfully.\n")
             )
             self.stdout.write(f"Message ID: {result.get('message_id')}\n")
             self.stdout.write(f"Chat ID: {result.get('chat', {}).get('id')}\n")

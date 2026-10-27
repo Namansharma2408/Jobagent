@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import logging
 import re
 import time
 from dataclasses import dataclass
@@ -12,7 +11,7 @@ from playwright.sync_api import (
     TimeoutError as PlaywrightTimeoutError,
 )
 
-from apps.core.logging import get_logger, log_security_event
+from apps.core.logging import get_logger, log_exception, log_security_event
 
 
 logger = get_logger(__name__)
@@ -533,7 +532,7 @@ def find_apply_control(
 
     for index, candidate in enumerate(candidates):
         try:
-            tag = candidate.evaluate(
+            candidate.evaluate(
                 "(el) => el.tagName.toLowerCase()"
             )
 

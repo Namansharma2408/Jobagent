@@ -25,7 +25,7 @@ import re
 import sqlite3
 import time
 from collections import defaultdict
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Iterable
@@ -330,11 +330,9 @@ def _harvest_page_fields(page: Any, app: dict[str, Any], scanner: Any) -> tuple[
             kind = f.kind.value if hasattr(f.kind, "value") else str(f.kind)
             options = [o.label for o in f.options] if f.options else []
             if not f.question.strip():
-                extraction_status = "failed"
                 raw = None
             else:
                 raw = f.question.strip()
-                extraction_status = "ok"
             unknown = _HARVEST_UNKNOWN_META.get(normalize_question(raw or ""))
             is_empty_required = bool(f.required) and not str(f.value or "").strip()
             if is_empty_required or unknown is not None:
@@ -882,15 +880,15 @@ def run_harvest(
     print("==================================================")
     print("NEEDS REVIEW HARVEST COMPLETE")
     print("==================================================")
-    print(f"Applications:")
+    print("Applications:")
     print(f"  total:       {len(apps)}")
     print(f"  processed:   {processed}")
     print(f"  failed:      {failed}")
-    print(f"Questions:")
+    print("Questions:")
     print(f"  occurrences: {sum(v['occurrences'] for v in variants)}")
     print(f"  unique:      {counters.get('unique_questions', 0)}")
     print(f"  variants:    {counters.get('question_variants', 0)}")
-    print(f"Categories:")
+    print("Categories:")
     print(f"  profile:      {counters.get('profile_questions', 0)}")
     print(f"  reusable:     {counters.get('reusable_questions', 0)}")
     print(f"  job-specific: {counters.get('job_specific_questions', 0)}")

@@ -58,4 +58,3 @@ class PageState:
     has_external_apply: bool = False
 
 # For tests that expect FormField in apps.browser.state
-from apps.forms.models import FormField

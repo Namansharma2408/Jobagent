@@ -213,6 +213,64 @@ def test_rate_limiter_persists_retry_after_and_is_source_scoped(tmp_path):
     assert indeed.stats()["429_count"] == 0
 
 
+def test_pause_source_backs_off_a_refusal_that_is_not_a_429(tmp_path):
+    """A challenge / block page is not a 429, so it needs its own path.
+
+    Without ``pause_source`` the limiter never backs off: the site
+    refuses with HTTP 200/403, ``record_response`` treats that as a
+    normal response, and the next run repeats the refusal immediately.
+    """
+    db_path = tmp_path / "jobs.sqlite3"
+    limiter = SourceRateLimiter("indeed", db_path)
+
+    limiter.before_request()
+    limiter.record_response(200, None)  # a challenge page is served as 200
+    assert limiter.stats()["backoff_until"] is None
+
+    limiter.pause_source(1800)
+
+    state = limiter.stats()
+    assert state["backoff_until"] - time.time() >= 1799
+    assert state["pause_reason"] == SourceRateLimiter.REASON_REFUSED
+    with pytest.raises(SourceRateLimited) as excinfo:
+        limiter.ensure_available()
+    assert "challenge" in str(excinfo.value).lower()
+
+
+def test_pause_source_survives_into_the_next_run(tmp_path):
+    """The cooldown is persisted, so the next invocation refuses to start."""
+    db_path = tmp_path / "jobs.sqlite3"
+    SourceRateLimiter("indeed", db_path).pause_source(1800)
+
+    next_run = SourceRateLimiter("indeed", db_path)
+    with pytest.raises(SourceRateLimited):
+        next_run.ensure_available()
+    with pytest.raises(SourceRateLimited):
+        next_run.before_request()
+
+
+def test_a_successful_response_does_not_clear_a_running_cooldown(tmp_path):
+    """The pause must survive the response that follows it."""
+    db_path = tmp_path / "jobs.sqlite3"
+    limiter = SourceRateLimiter("indeed", db_path)
+
+    limiter.pause_source(1800)
+    limiter.record_response(200, None)
+
+    assert limiter.stats()["backoff_until"] is not None
+    with pytest.raises(SourceRateLimited):
+        limiter.ensure_available()
+
+
+def test_pause_source_is_source_scoped(tmp_path):
+    db_path = tmp_path / "jobs.sqlite3"
+    SourceRateLimiter("indeed", db_path).pause_source(1800)
+
+    other = SourceRateLimiter("linkedin", db_path)
+    other.before_request()
+    assert other.stats()["backoff_until"] is None
+
+
 def test_search_429_honors_retry_after_and_does_not_retry(tmp_path):
     class RateLimitedPage(FakePage):
         def goto(self, url, wait_until="load", timeout=None):

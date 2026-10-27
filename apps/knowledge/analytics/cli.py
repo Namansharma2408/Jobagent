@@ -2,12 +2,10 @@ from __future__ import annotations
 
 import json
 import sys
-from typing import Any
 
 from apps.knowledge.core import KnowledgeCore, get_knowledge_core
-from apps.knowledge.analytics.health import KnowledgeHealthReport
-from apps.knowledge.analytics.curation import CurationMode, CurationPlan
-from apps.knowledge.analytics.maintenance import MaintenanceRunner, MaintenanceMode, MaintenanceResult
+from apps.knowledge.analytics.curation import CurationMode
+from apps.knowledge.analytics.maintenance import MaintenanceRunner, MaintenanceMode
 from apps.knowledge.analytics.snapshots import SnapshotManager
 from apps.knowledge.analytics.drift import DriftAnalyzer
 from apps.knowledge.analytics.gaps import GapAnalyzer
@@ -78,7 +76,7 @@ class KnowledgeAnalyticsCLI:
     def curate(self, mode: str = "analyze_only", dry_run: bool = True, format: str = "text") -> str:
         """Run curation."""
         try:
-            curation_mode = CurationMode(mode)
+            CurationMode(mode)
         except ValueError:
             return f"Invalid mode: {mode}. Use: analyze_only, safe_cleanup, full_curate"
         

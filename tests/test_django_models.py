@@ -30,18 +30,6 @@ pytestmark = pytest.mark.django_db
 
 class TestSchemaMapping:
     def test_all_twelve_models_are_unmanaged_with_pinned_tables(self):
-        from apps.applications.models import (
-            Application,
-            ApplicationQuestion,
-            UserQuestion,
-        )
-        from apps.graph.models import (
-            CandidateEntity,
-            CandidateFact,
-            CandidateRelationship,
-        )
-        from apps.observability.models import AuditLog, LLMRun, SystemSetting
-        from apps.questions.models import Question, QuestionAlias
 
         expected_tables = {
             "questions",
@@ -66,7 +54,6 @@ class TestSchemaMapping:
     def test_legacy_constraints_are_declared(self):
         from apps.graph.models import (
             CandidateEntity,
-            CandidateFact,
             CandidateRelationship,
         )
         from apps.applications.models import ApplicationQuestion

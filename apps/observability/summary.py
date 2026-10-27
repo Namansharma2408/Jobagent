@@ -2,13 +2,12 @@ from __future__ import annotations
 
 import threading
 import time
-from collections import defaultdict
 from dataclasses import dataclass, field
 from typing import Any
 
-from apps.observability.events import ErrorCode, ErrorSeverity, EventStatus, HealthState, ObservabilityEvent
+from apps.observability.events import ErrorCode, ErrorSeverity, HealthState, ObservabilityEvent
 from apps.observability.metrics import MetricsCollector, get_metrics_collector
-from apps.observability.health import HealthMonitor, get_health_monitor, HealthSnapshot
+from apps.observability.health import HealthMonitor, get_health_monitor
 
 
 @dataclass
@@ -268,7 +267,7 @@ class SummaryBuilder:
 
         fields_seen = counters.get("fields_seen", 0)
         fields_resolved = counters.get("fields_resolved", 0)
-        fields_unresolved = counters.get("fields_unresolved", 0)
+        counters.get("fields_unresolved", 0)
         required_resolved = counters.get("required_resolved", 0)
         required_unresolved = counters.get("required_unresolved", 0)
         llm_calls = counters.get("llm_calls", 0)

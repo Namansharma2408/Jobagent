@@ -34,7 +34,6 @@ Usage:
 
 from __future__ import annotations
 
-import logging
 import os
 import random
 import re
@@ -46,7 +45,7 @@ from urllib.parse import urlparse
 
 from playwright.sync_api import Frame, Locator, Page
 
-from apps.core.logging import get_logger, log_security_event
+from apps.core.logging import get_logger, log_exception
 
 
 logger = get_logger(__name__)
@@ -213,18 +212,33 @@ SIGNUP_ERROR_TERMS = (
     "passwords do not match",
     "password doesn't match",
 )
-SUCCESS_TERMS = (
-    "log out",
-    "logout",
+# These terms are evidence of a signed-in account, not generic page text.
+# Site-specific adapters should provide stronger verification when possible.
+AUTHENTICATED_TERMS = (
     "sign out",
     "signout",
-    "my account",
-    "your account",
-    "welcome back",
-    "check your inbox",
-    "verify your email",
-    "almost there",
+    "log out",
+    "logout",
+    "manage your account",
+    "account settings",
+    "profile settings",
+    "my profile",
 )
+
+# A pending verification step is NOT proof of authentication.
+PENDING_AUTH_TERMS = (
+    "check your inbox",
+    "check your email",
+    "verify your email",
+    "confirm your email",
+    "verify your account",
+    "email verification",
+    "almost there",
+    "account activation",
+)
+
+# Kept for signup-flow compatibility, but excludes pending verification text.
+SUCCESS_TERMS = AUTHENTICATED_TERMS + ("welcome back",)
 LOGIN_PATH_MARKERS = (
     "/login",
     "/signin",
@@ -426,46 +440,103 @@ class UniversalAuth:
         url: str | None = None,
         site: str | None = None,
     ) -> AuthResult:
-        """Authenticate on `site` (any website). Returns AuthResult."""
-        email, password = resolve_credentials(site)
+        """Log into a detected login form without guessing session success.
+
+        Credentials are resolved only after a plausible login form has been
+        found. Pages with no form are treated as already authenticated only if
+        explicit signed-in UI evidence is present.
+        """
         page = self._page(page)
         label = site or urlparse(url or page.url).netloc or "site"
-        logger.info(f"[auth-universal] logging into {label} ...")
+        logger.info("[auth-universal] checking authentication state for %s", label)
 
         if url:
             try:
                 page.goto(url, wait_until="domcontentloaded", timeout=45_000)
-                page.wait_for_timeout(1500)
             except Exception as exc:
-                logger.warning(f"[auth-universal] goto warning: {exc}")
+                logger.warning(
+                    "[auth-universal] navigation failed for %s: %s",
+                    label, type(exc).__name__,
+                )
+                return AuthResult(
+                    AuthStatus.FAILED,
+                    f"Could not navigate to the login page for {label}.",
+                    page,
+                )
+
+        blocked = self._pre_flight_checks(page)
+        if blocked:
+            return blocked
+
+        initial_text = self._visible_text(page)
+        if classify_intent(initial_text, page.url) == "signup":
+            return AuthResult(
+                AuthStatus.NO_FORM,
+                f"A signup page was detected for {label}; login was not attempted.",
+                page,
+            )
 
         frame, pw_field = self._find_password_anywhere(page)
         if frame is None:
-            # Maybe we're already logged in (no auth form present at all).
-            intent = classify_intent(self._visible_text(page), page.url)
-            if intent != "login":
+            text = self._visible_text(page)
+            if self._has_authenticated_session_evidence(page, text):
                 return AuthResult(
                     AuthStatus.ALREADY_LOGGED_IN,
-                    f"No auth form found on {label}; assuming session active.",
+                    f"Explicit signed-in UI evidence found for {label}.",
                     page,
                 )
-            # Login link may be behind a button ("Sign in" in navbar).
-            if self._click_auth_link(page, prefer="login"):
-                page.wait_for_timeout(1500)
-                frame, pw_field = self._find_password_anywhere(page)
 
-        last = AuthResult(AuthStatus.FAILED, "Not attempted.", page)
+            intent = classify_intent(text, page.url)
+            if intent == "signup":
+                return AuthResult(
+                    AuthStatus.NO_FORM,
+                    f"A signup page was detected for {label}; login was not attempted.",
+                    page,
+                )
+
+            # A visible login link may expose a modal or multi-step login form.
+            self._click_auth_link(page, prefer="login")
+            frame, pw_field = self._find_login_form_anywhere(page)
+            if frame is None:
+                self._shot(page, f"{label}-no-login-form")
+                return AuthResult(
+                    AuthStatus.NO_FORM,
+                    f"No verifiable login form or signed-in indicator found for {label}.",
+                    page,
+                )
+        elif pw_field is None:
+            # Defensive: the password finder must return a password field.
+            return AuthResult(
+                AuthStatus.NO_FORM,
+                f"A login form could not be identified reliably for {label}.",
+                page,
+            )
+
+        try:
+            email, password = resolve_credentials(site)
+        except MissingCredentials as exc:
+            return AuthResult(AuthStatus.FAILED, str(exc), page)
+
+        last = AuthResult(AuthStatus.FAILED, "Login was not attempted.", page)
         for attempt in range(1, self.max_retries + 1):
-            logger.info(f"[auth-universal] {label}: attempt {attempt}/{self.max_retries}")
+            logger.info(
+                "[auth-universal] %s: attempt %s/%s",
+                label, attempt, self.max_retries,
+            )
             status_result = self._pre_flight_checks(page)
             if status_result:
                 return status_result
 
-            frame, pw_field = self._find_password_anywhere(page)
+            frame, pw_field = self._find_login_form_anywhere(page)
             if frame is None:
+                if self._has_authenticated_session_evidence(page):
+                    return AuthResult(
+                        AuthStatus.ALREADY_LOGGED_IN,
+                        f"Explicit signed-in UI evidence found for {label}.",
+                        page,
+                    )
                 if self._click_auth_link(page, prefer="login"):
-                    page.wait_for_timeout(1200)
-                    frame, pw_field = self._find_password_anywhere(page)
+                    frame, pw_field = self._find_login_form_anywhere(page)
                 if frame is None:
                     self._shot(page, f"{label}-no-form-{attempt}")
                     return AuthResult(
@@ -476,26 +547,57 @@ class UniversalAuth:
 
             try:
                 self._fill_login_flow(frame, pw_field, email, password)
+                # A multi-step flow can replace the original identifier frame;
+                # reacquire the current password field before submitting.
+                current_frame, current_pw = self._find_password_anywhere(page)
+                if current_frame is not None and current_pw is not None:
+                    frame, pw_field = current_frame, current_pw
             except Exception as exc:
-                log_exception(logger, f"[auth-universal] fill failed: {type(exc).__name__}: {exc}", exc_info=True)
+                log_exception(
+                    logger,
+                    f"[auth-universal] fill failed: {type(exc).__name__}: {exc}",
+                    exc_info=True,
+                )
                 self._shot(page, f"{label}-fill-fail-{attempt}")
-                last = AuthResult(AuthStatus.FAILED, f"Fill failed: {exc}", page)
+                last = AuthResult(
+                    AuthStatus.FAILED,
+                    f"Could not complete the detected login form ({type(exc).__name__}).",
+                    page,
+                )
                 continue
 
             before_url = page.url
-            self._submit(frame, pw_field)
-            page.wait_for_timeout(random.randint(2500, 4000))
+            try:
+                self._submit(frame, pw_field)
+            except Exception as exc:
+                logger.warning(
+                    "[auth-universal] submit failed for %s: %s",
+                    label, type(exc).__name__,
+                )
+                last = AuthResult(
+                    AuthStatus.FAILED,
+                    f"Could not submit the login form for {label}.",
+                    page,
+                )
+                continue
+
+            try:
+                page.wait_for_load_state("domcontentloaded", timeout=10_000)
+            except Exception:
+                # SPA logins need not cause a document navigation. Verification
+                # below inspects the current state rather than assuming success.
+                pass
 
             verdict = self._verify_after_login(page, before_url)
             if verdict.status in (
                 AuthStatus.SUCCESS,
                 AuthStatus.ALREADY_LOGGED_IN,
             ):
-                logger.info(f"[auth-universal] {label}: {verdict.message}")
+                logger.info("[auth-universal] %s: %s", label, verdict.message)
                 return verdict
             last = verdict
             if verdict.status == AuthStatus.INVALID_CREDENTIALS and attempt >= 2:
-                break  # retrying wrong creds rarely helps
+                break
 
         self._shot(page, f"{label}-gave-up")
         return last
@@ -621,6 +723,48 @@ class UniversalAuth:
                 return frame, pw
         return None, None
 
+    def _find_login_form_anywhere(
+        self, page: Page
+    ) -> tuple[Frame | None, Locator | None]:
+        """Find password forms and identifier-only first steps.
+
+        Identifier-only fields are accepted only when the visible page/URL
+        looks like a login flow, avoiding accidental use of newsletter fields.
+        """
+        for frame in self._frames(page):
+            pw = self._first_visible(frame, PASSWORD_SELECTOR)
+            if pw is not None:
+                return frame, pw
+
+        intent = classify_intent(self._visible_text(page), page.url)
+        if intent != "login":
+            return None, None
+
+        for frame in self._frames(page):
+            identifier = self._find_email_like(frame)
+            if identifier is not None:
+                return frame, None
+        return None, None
+
+    @staticmethod
+    def _has_authenticated_session_evidence(page: Page, text: str | None = None) -> bool:
+        """Return True only for explicit, non-pending signed-in UI evidence."""
+        try:
+            visible = (text if text is not None else UniversalAuth._visible_text(page)).lower()
+            url = (page.url or "").lower()
+        except Exception:
+            return False
+
+        if detect_challenge_terms(visible, url):
+            return False
+        if _has_term(visible, PENDING_AUTH_TERMS):
+            return False
+        if _has_term(url, LOGIN_PATH_MARKERS):
+            return False
+        if _has_term(visible, ("please sign in", "please log in", "sign in to continue", "log in to continue")):
+            return False
+        return _has_term(visible, AUTHENTICATED_TERMS) is not None
+
     def _find_email_like(self, frame: Frame) -> Locator | None:
         for sel in EMAIL_SELECTORS:
             loc = self._first_visible(frame, sel)
@@ -735,22 +879,12 @@ class UniversalAuth:
         time.sleep(random.uniform(lo / 1000, hi / 1000))
 
     def _type_like_human(self, locator: Locator, value: str) -> None:
-        locator.click(timeout=8_000)
-        self._human_pause(150, 400)
-        # Clear existing content like a user would.
-        try:
-            locator.press("ControlOrMeta+a", timeout=3_000)
-            locator.press("Backspace", timeout=3_000)
-        except Exception:
-            try:
-                locator.fill("")
-            except Exception:
-                pass
-        try:
-            locator.type(value, delay=random.uniform(60, 140))
-        except AttributeError:  # newer Playwright renamed type->press_sequentially
-            locator.press_sequentially(value, delay=random.uniform(60, 140))
-        self._human_pause()
+        """Populate a field using standard Playwright input semantics.
+
+        The legacy method name remains for call-site compatibility. It does
+        not add randomized keystroke timing or attempt to disguise automation.
+        """
+        locator.fill(value, timeout=8_000)
 
     def _tick_checkbox_if_present(self, frame: Frame, pattern: re.Pattern) -> bool:
         boxes = frame.locator(
@@ -795,19 +929,25 @@ class UniversalAuth:
             return ""
 
     def _tick_required_agreements(self, frame: Frame) -> None:
-        # Terms/conditions checkboxes block submission - tick them.
-        self._tick_checkbox_if_present(frame, TERMS_CHECKBOX_RE)
-        # Marketing/newsletter opt-ins stay untouched on purpose.
+        """Never auto-accept legal terms, privacy policies, or consent.
 
-    def _fill_login_flow(self, frame: Frame, pw_field: Locator, email: str, password: str) -> None:
+        The method remains as a compatibility hook for existing signup code.
+        If a site requires an agreement checkbox, leave it unchecked and let
+        the operator make that decision in the visible browser.
         """
-        Supports both classic (email+password together) and multi-step
-        (email -> Next -> password) flows.
-        """
+        return None
+
+    def _fill_login_flow(
+        self,
+        frame: Frame,
+        pw_field: Locator | None,
+        email: str,
+        password: str,
+    ) -> None:
+        """Fill a detected login form, including email-first login flows."""
         email_loc = self._find_email_like(frame)
 
-        if email_loc is None and pw_field.is_visible():
-            # Password-only page (e.g. step 2 already reached): just type it.
+        if email_loc is None and pw_field is not None and pw_field.is_visible():
             self._type_like_human(pw_field, password)
             self._tick_remember_me(frame)
             return
@@ -817,10 +957,11 @@ class UniversalAuth:
 
         self._type_like_human(email_loc, email)
 
-        if not pw_field.is_visible():
-            # Multi-step flow: click Next/Continue and wait for the password.
+        if pw_field is None or not pw_field.is_visible():
             if not self._click_next_step(frame):
-                raise RuntimeError("Multi-step login: no password field appeared after identifier step.")
+                raise RuntimeError(
+                    "Multi-step login: no Next/Continue control was found."
+                )
             deadline = time.time() + 12
             while time.time() < deadline:
                 frame_now, pw_now = self._find_password_anywhere(frame.page)
@@ -828,19 +969,18 @@ class UniversalAuth:
                     frame = frame_now
                     pw_field = pw_now
                     break
-                frame.page.wait_for_timeout(500)
+                frame.page.wait_for_timeout(300)
             else:
-                raise RuntimeError("Password field did not appear after identifier step.")
+                raise RuntimeError(
+                    "Password field did not appear after identifier step."
+                )
 
         self._type_like_human(pw_field, password)
         self._tick_remember_me(frame)
-        self._human_pause(300, 700)
 
     def _tick_remember_me(self, frame: Frame) -> None:
-        try:
-            self._tick_checkbox_if_present(frame, re.compile(r"remember", re.I))
-        except Exception:
-            pass
+        """Do not change account-persistence preferences automatically."""
+        return None
 
     def _fill_signup_form(self, frame: Frame, full: str, first: str, last: str,
                           email: str, password: str) -> None:
@@ -1011,6 +1151,14 @@ class UniversalAuth:
                 return AuthResult(AuthStatus.FAILED, "MFA still pending after manual resolution.", page)
 
         text = self._visible_text(page)
+        pending = _has_term(text, PENDING_AUTH_TERMS)
+        if pending:
+            self._shot(page, "login-pending-verification")
+            return AuthResult(
+                AuthStatus.FAILED,
+                f"Login is pending a verification step ({pending}); manual action required.",
+                page,
+            )
         err = find_error_term(text)
         if err:
             self._shot(page, "login-error")
@@ -1026,7 +1174,7 @@ class UniversalAuth:
         if left_login_path(before_url, page.url):
             return AuthResult(AuthStatus.SUCCESS, "Redirected away from login.", page)
 
-        success_hit = _has_term(text.lower(), SUCCESS_TERMS)
+        success_hit = _has_term(text.lower(), AUTHENTICATED_TERMS)
         if success_hit or (still_pw is None and intent != "login"):
             return AuthResult(
                 AuthStatus.SUCCESS,
@@ -1048,6 +1196,14 @@ class UniversalAuth:
                 return AuthResult(AuthStatus.FAILED, "Challenge still present after manual resolution.", page)
 
         text = self._visible_text(page)
+        pending = _has_term(text, PENDING_AUTH_TERMS)
+        if pending:
+            self._shot(page, "signup-pending-verification")
+            return AuthResult(
+                AuthStatus.FAILED,
+                f"Signup is pending a verification step ({pending}); manual action required.",
+                page,
+            )
         err = find_error_term(text, include_signup_errors=True)
         if err and _has_term(err, SIGNUP_ERROR_TERMS):
             self._shot(page, "signup-email-exists")

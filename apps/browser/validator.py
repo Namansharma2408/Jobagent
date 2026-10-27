@@ -3,7 +3,6 @@ from __future__ import annotations
 from .decision import Decision
 from .state import PageState, WorkflowState
 
-from .forms.validator import FormValidator
 
 
 class ActionValidator:

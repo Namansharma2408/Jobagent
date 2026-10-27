@@ -2,11 +2,11 @@ from __future__ import annotations
 
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
-from datetime import date, datetime
+from datetime import date
 from typing import Any, Callable
 
-from apps.knowledge.facts.store import Fact, FactStore, FactType
-from apps.knowledge.facts.entities import EntityRegistry, CanonicalEntity, EntityType
+from apps.knowledge.facts.store import FactStore, FactType
+from apps.knowledge.facts.entities import EntityRegistry
 
 
 @dataclass

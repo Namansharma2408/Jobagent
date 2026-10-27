@@ -143,7 +143,7 @@ class TestFactModel:
         assert f.status == "active"
         assert f.is_active()
         # Refuse to collapse contexts.
-        f2 = store.set("current_living_city", "Kurukshetra", FactType.STRING,
+        store.set("current_living_city", "Kurukshetra", FactType.STRING,
                        source=FactSource.USER, context="family_home_and_birthplace")
         assert store.get("current_living_city").value == "Bhilai"
 

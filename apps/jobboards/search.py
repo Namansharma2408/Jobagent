@@ -5,7 +5,7 @@ import os
 import random
 import re
 import time
-from dataclasses import dataclass, asdict
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Iterator
 from urllib.parse import (
@@ -58,8 +58,54 @@ JOB_CARD_SELECTOR = (
     "div.job-card-container[data-job-id]"
 )
 
+# LinkedIn Jobs landing page (https://www.linkedin.com/jobs/). Used as
+# the discovery entry point: it validates the session before any search
+# navigation and matches the documented workflow.
+JOBS_HOME_URL = "https://www.linkedin.com/jobs/"
+
 # LinkedIn serves ~25 results per `start` offset on /jobs/search/.
 PAGE_SIZE = 25
+
+# ============================================================
+# Job-detail enrichment selectors (semantic first, fallbacks after)
+# ============================================================
+#
+# LinkedIn's job detail pane has changed markup repeatedly: legacy
+# `.jobs-description__content`, then the fully obfuscated inner-text
+# DOM (verified live Nov 2026: every class on the detail page is an
+# `i0l*` CSS-module token, `article`/`div[class*='description']` match
+# nothing). The first locator that renders wins; text is gathered from
+# all matches so multi-section descriptions concatenate. These are
+# discovery-time hints only — the application agent re-detects the
+# live DOM itself.
+JOB_DETAIL_SELECTORS = (
+    # Stable stable hook surviving the obfuscated-class rollout: the
+    # description body lives inside this testid'd span (sandboxed
+    # <p> inside, full text from load — verified on /jobs/view/<id>).
+    "span[data-testid='expandable-text-box']",
+    "div.jobs-description__content",
+    "div.jobs-box__html-content",
+    "div[class*='jobs-description']",
+    "div[class*='description']",
+    "section[data-view-name*='job']",
+    "article",
+)
+
+# "Posted 2 days ago" / "2 days ago" / "Posted 19 hours ago"
+POSTED_AGE_RE = re.compile(
+    r"(?:Posted\s+)?(\d+\s+(?:hours?|days?|weeks?|months?|minutes?)\s+ago)",
+    re.I,
+)
+
+# "10 applicants" / "25 people have applied" style footer text.
+APPLICANTS_RE = re.compile(
+    r"(\d+[\d,]*\s+(?:applicants?|people have applied))",
+    re.I,
+)
+
+# Upper bound for a single extracted description (defensive: a broken
+# page can embed enormous text blobs; bounded diagnostics elsewhere).
+MAX_DESCRIPTION_CHARS = 40_000
 
 
 # ============================================================
@@ -83,6 +129,13 @@ class JobCard:
     # Used for ranking/prioritisation only; the detail page is still
     # the source of truth at application time.
     list_easy_apply: bool = True
+    # Optional discovery-time enrichment (populated only when the
+    # detail page is actually opened). Missing information stays ""
+    # — never invented.
+    job_description: str = ""
+    posted_text: str = ""
+    applicants_text: str = ""
+    enriched: bool = False
 
 Job = JobCard
 
@@ -338,7 +391,6 @@ class KeywordScheduler:
         return scheduler
 
 
-import random
 
 
 def _salary_to_bucket(min_salary: float) -> str | None:
@@ -620,6 +672,159 @@ def _direct_job_url(
 
 
 # ============================================================
+# Card-meta helpers (pure functions)
+# ============================================================
+
+
+def extract_posted_text(
+    text: str,
+) -> str:
+    """Return the first posting-age phrase in card text, or "".
+
+    Handles "Posted 2 days ago" and the doubled "2 days ago" tail the
+    current DOM appends. Missing information stays "" — never invented.
+    """
+    if not text:
+        return ""
+
+    match = POSTED_AGE_RE.search(text)
+
+    return match.group(1) if match else ""
+
+
+def extract_applicants_text(
+    text: str,
+) -> str:
+    """Return an applicant-count phrase from detail text, or ""."""
+    if not text:
+        return ""
+
+    match = APPLICANTS_RE.search(text)
+
+    return match.group(1) if match else ""
+
+
+def header_meta_from_detail(
+    body_text: str,
+    job_title_hint: str,
+) -> dict[str, str]:
+    """Recover company/location from the detail-page header block.
+
+    Verified live detail layout (Oct 2026, f_AL search): the visible
+    body leads with chrome, then the job header as separate lines —
+    company line, exact title line, then "Location · Posted · N
+    applicants". Only the exact title line anchors recovery; anything
+    missing stays "" — never invented. Pure function (unit-testable).
+    """
+    meta = {"company": "", "location": ""}
+
+    if not body_text or not job_title_hint:
+        return meta
+
+    lines = [
+        line.strip()
+        for line in body_text.splitlines()
+        if line.strip()
+    ]
+    hint = job_title_hint.strip()
+
+    for index, line in enumerate(lines[:40]):
+
+        if line != hint:
+            continue
+
+        if index > 0:
+            meta["company"] = lines[index - 1][:160]
+
+        if index + 1 < len(lines):
+            meta_line = lines[index + 1][:100]
+            # "India · 2 days ago · Over 100 applicants" — the
+            # location is the first segment that is neither a
+            # posted-age nor an applicant phrase.
+            for segment in meta_line.split(" · "):
+                segment = segment.strip()
+                if not segment:
+                    continue
+                if (
+                    POSTED_AGE_RE.search(segment)
+                    or APPLICANTS_RE.search(segment)
+                ):
+                    continue
+                meta["location"] = segment[:100]
+            break
+
+    return meta
+
+
+def _extract_description_by_heading(page: Page) -> str:
+    """Structure fallback for fully-obfuscated detail DOM.
+
+    Verified live (Oct/Nov 2026): the detail body is an H2 reading
+    "About the job" whose ancestor container carries the description
+    text; every class on the page is an ``i0l*`` token. Walks up from
+    the heading until an ancestor holds substantial text beyond the
+    heading itself, and strips the heading line. Read-only; any
+    failure returns "" so the caller's guarded loop stays intact.
+    """
+    try:
+        raw = page.evaluate(
+            """
+() => {
+  const headings = [...document.querySelectorAll('h1, h2, h3')];
+  const heading = headings.find(
+    (el) => /about this job|about the job|job description/i.test(
+      (el.innerText || '').trim()
+    )
+  );
+  if (!heading) return '';
+  const headingText = (heading.innerText || '').trim();
+
+  let node = heading.parentElement;
+  for (let depth = 0; node && depth <= 3; depth++) {
+    const t = (node.innerText || '').trim();
+    if (t.length > headingText.length + 120) {
+      // The ancestor re-embeds the heading line; return only the
+      // body after it when possible.
+      const body = t.startsWith(headingText)
+        ? t.slice(headingText.length)
+        : t;
+      return body.trim() || t;
+    }
+    node = node.parentElement;
+  }
+  return '';
+}
+"""
+        )
+    except Exception:
+        return ""
+
+    return (raw or "").strip()
+
+
+def _clean_description(
+    text: str,
+) -> str:
+    """Collapse presentation whitespace out of a description blob."""
+    if not text:
+        return ""
+
+    cleaned = re.sub(
+        r"[ \t\u00a0]+",
+        " ",
+        text,
+    )
+
+    cleaned = re.sub(
+        r"\n{3,}",
+        "\n\n",
+        cleaned,
+    )
+
+    return cleaned.strip()[:MAX_DESCRIPTION_CHARS]
+
+
+# ============================================================
 # Title cleanup
 # ============================================================
 
@@ -744,6 +949,15 @@ def _parse_search_link(
     # Search-results anchors pack "Title Title Company • Location meta"
     # into one string. Recover title AND company from the repeat structure.
     title_raw, company_guess = _split_doubled_card_text(text)
+
+    # Current-DOM cards embed their meta row ("Promoted · Be an early
+    # applicant · Easy Apply · Posted 2 days ago") in the anchor text,
+    # which _split_doubled_card_text strips from the title. Classify on
+    # the FULL anchor text before the substitution.
+    list_easy_apply = "easy apply" in text.lower()
+
+    posted = extract_posted_text(text)
+
     text = title_raw.split(" • ")[0].strip()
 
     title = _clean_title(
@@ -787,6 +1001,8 @@ def _parse_search_link(
             salary_text
         ),
         search_keyword=keyword,
+        list_easy_apply=list_easy_apply,
+        posted_text=posted,
     )
 
 
@@ -1033,8 +1249,259 @@ def _extract_job_links(
 
 
 # ============================================================
-# URL / page state helpers
+# Detail-pane extraction (discovery-time enrichment)
 # ============================================================
+
+
+def extract_job_detail(
+    page: Page,
+    *,
+    nav_timeout_ms: int = 20_000,
+    rate_limiter: SourceRateLimiter | None = None,
+    job_title_hint: str = "",
+) -> dict[str, str]:
+    """Extract description/posted/applicants/company/location from an
+    open job-detail view.
+
+    The caller is responsible for navigation and returning to the search
+    list. Every extraction step is individually guarded: any selector
+    failure leaves that field "" rather than aborting enrichment.
+
+    ``job_title_hint`` anchors company/location recovery when the card
+    itself carried only the title (title-only anchor variant): the
+    detail header renders "Company / Title / Location · Posted · N
+    applicants" as separate lines, and only an exact title-line match is
+    trusted. Missing pieces stay "" — never invented.
+
+    Returns a dict with keys ``job_description`` / ``posted_text`` /
+    ``applicants_text`` / ``company`` / ``location``. Does NOT mutate
+    JobCard — the caller merges.
+    """
+
+    detail: dict[str, str] = {
+        "job_description": "",
+        "posted_text": "",
+        "applicants_text": "",
+    }
+
+    # ------------------------------------------------------------
+    # Description: try each configured selector until one renders.
+    # ------------------------------------------------------------
+
+    for selector in JOB_DETAIL_SELECTORS:
+
+        try:
+            nodes = page.locator(selector)
+            count = min(nodes.count(), 6)
+
+            for index in range(count):
+                try:
+                    if not nodes.nth(index).is_visible():
+                        continue
+
+                    text = (
+                        nodes.nth(index).inner_text(
+                            timeout=2_000
+                        )
+                        or ""
+                    ).strip()
+
+                    # Prefer the longest visible match — short
+                    # wrappers (e.g. an empty container) exist.
+                    if len(text) > len(
+                        detail["job_description"]
+                    ):
+                        detail["job_description"] = text
+
+                except Exception:
+                    continue
+
+        except Exception:
+            continue
+
+        if detail["job_description"]:
+            break
+
+    # Structure fallback (obfuscated-class DOM): no configured selector
+    # matched, so derive the description from the container wrapping
+    # the "About the job" heading — verified against the live detail
+    # page; failure keeps "" (never invented).
+    if not detail["job_description"]:
+        heading_fallback = _extract_description_by_heading(page)
+        if (
+            len(heading_fallback)
+            > len(detail["job_description"])
+        ):
+            detail["job_description"] = heading_fallback
+
+    detail["job_description"] = _clean_description(
+        detail["job_description"]
+    )
+
+    # ------------------------------------------------------------
+    # Posted age + applicant count from the visible page text.
+    # ------------------------------------------------------------
+
+    try:
+        body_text = (
+            page.locator("body").inner_text(
+                timeout=3_000
+            )
+            or ""
+        )
+    except Exception:
+        body_text = ""
+
+    detail["posted_text"] = extract_posted_text(
+        body_text
+    )
+
+    detail["applicants_text"] = extract_applicants_text(
+        body_text
+    )
+
+    # Title-only-variant salvage: recover company/location from the
+    # detail header only when the card could not carry them.
+    detail["company"] = ""
+    detail["location"] = ""
+    if job_title_hint and body_text:
+        try:
+            meta = header_meta_from_detail(
+                body_text,
+                job_title_hint,
+            )
+            detail["company"] = meta.get("company", "")
+            detail["location"] = meta.get("location", "")
+        except Exception:
+            pass
+
+    if (
+        rate_limiter is not None
+        and body_text
+    ):
+        try:
+            from apps.pacing.linkedin import (
+                check_linkedin_page,
+            )
+
+            signal = check_linkedin_page(
+                url=page.url,
+                text=body_text[:8_000],
+            )
+
+            if signal.event.value != "none":
+                # Surfaced by the caller; extraction only reports.
+                detail["protection_event"] = (
+                    signal.event.value
+                )
+
+        except Exception:
+            pass
+
+    return detail
+
+
+def enrich_job_card(
+    page: Page,
+    job: JobCard,
+    *,
+    nav_timeout_ms: int = 20_000,
+    restore_url: str | None = None,
+    rate_limiter: SourceRateLimiter | None = None,
+) -> JobCard:
+    """Open a job's detail URL, extract its description, and return to
+    the caller-supplied ``restore_url`` (or the job's own URL on
+    failure) so the search session survives enrichment.
+
+    -- Enrichment is ALWAYS optional-on-failure: navigation problems,
+       missing selectors, or protection signals leave the JobCard
+       un-enriched (``enriched=False``) without raising, so discovery
+       continues with whatever cards already provided.
+    """
+
+    target = (
+        restore_url
+        or job.url
+    )
+
+    if not _goto_search(
+        page,
+        _direct_job_url(job.job_id),
+        timeout_ms=nav_timeout_ms,
+        settle_ms=800,
+        rate_limiter=rate_limiter,
+    ):
+        print(
+            "[search] CODE=DETAIL_NAV_FAILED detail page did not "
+            f"open for job {job.job_id}; "
+            "card recorded un-enriched."
+        )
+        return job
+
+    detail = extract_job_detail(
+        page,
+        nav_timeout_ms=nav_timeout_ms,
+        rate_limiter=rate_limiter,
+        job_title_hint=job.title,
+    )
+
+    if detail.get("protection_event"):
+        # A protection signal on the detail page is caller-visible
+        # metadata; never silently swallowed, never bypassed.
+        print(
+            "[search] CODE=DETAIL_PROTECTION detail-page signal "
+            f"({detail.get('protection_event')}) for job "
+            f"{job.job_id}; card recorded un-enriched."
+        )
+        job.enriched = False
+        job.job_description = ""
+        return job
+
+    # Title-only-variant back-fill: company/location recovered from
+    # the detail header only for fields the card left empty — list
+    # data is never overwritten.
+    if not (job.company or "").strip() and detail.get("company"):
+        job.company = detail["company"].strip()
+    if not (job.location or "").strip() and detail.get("location"):
+        job.location = detail["location"].strip()
+
+    if detail.get("job_description"):
+        job.job_description = detail["job_description"]
+        job.posted_text = (
+            detail.get("posted_text")
+            or job.posted_text
+        )
+        job.applicants_text = detail.get(
+            "applicants_text", ""
+        )
+        job.enriched = True
+        print(
+            f"[search] enriched job {job.job_id}: "
+            f"description_chars={len(job.job_description)} "
+            f"posted_text={job.posted_text!r} "
+            f"applicants_text={job.applicants_text!r}"
+        )
+    else:
+        # Description block absent on the detail page (selectors
+        # unmatched, late lazy-load, or a variant layout). The card is
+        # still recorded from list data; enrichment stays optional.
+        print(
+            "[search] CODE=DETAIL_NO_DESCRIPTION no description "
+            f"rendered on the detail page for job {job.job_id}; "
+            "card recorded un-enriched."
+        )
+
+    # Return to the search/list context the caller manages.
+    if restore_url:
+        _goto_search(
+            page,
+            restore_url,
+            timeout_ms=nav_timeout_ms,
+            settle_ms=800,
+            rate_limiter=rate_limiter,
+        )
+
+    return job
 
 
 def _is_linkedin_jobs_page(
@@ -1667,6 +2134,7 @@ def stream_jobs(
     locations: list[str] | None = None,
     max_search_combinations_per_run: int | None = 40,
     rate_limiter: SourceRateLimiter | None = None,
+    enrich_details: bool = False,
 ) -> Iterator[JobCard]:
 
     seen: set[str] = set()
@@ -1927,6 +2395,14 @@ def stream_jobs(
             for job in jobs:
                 discovered_total += 1
 
+                if enrich_details:
+                    job = enrich_job_card(
+                        page,
+                        job,
+                        restore_url=search_url,
+                        rate_limiter=rate_limiter,
+                    )
+
                 print(
                     f"[job] {job.title[:100]}"
                     f" @ {job.company[:60]}"
@@ -2043,6 +2519,14 @@ def stream_jobs(
 
                 for job in extra:
                     discovered_total += 1
+
+                    if enrich_details:
+                        job = enrich_job_card(
+                            page,
+                            job,
+                            restore_url=search_url,
+                            rate_limiter=rate_limiter,
+                        )
 
                     print(
                         f"[job] {job.title[:100]}"

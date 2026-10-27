@@ -132,7 +132,7 @@
   },
   "391b325c06f23871b3a1f10e095e924916fe3a650a269d9869cc385db17ac6d1": {
     "v": 2,
-    "question": "Current company",
+    "question": "Current Company",
     "canonical": "current_company",
     "answer": "Ecera Systems",
     "confidence": 1.0,
@@ -272,8 +272,8 @@
   },
   "00fd3ab9834c732dad75bbb55e7abdeef616ac491e81e1fff66ddb8de7bdb8dd": {
     "v": 2,
-    "question": "How many years of work experience do you have with ReactJS ?",
-    "canonical": "how_many_years_of_work_experience_do_you_have_with_reactjs",
+    "question": "How many years of work experience do you have with React.js?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_react_js",
     "answer": "1.5",
     "confidence": 1.0,
     "provider": "profile",
@@ -392,7 +392,7 @@
   },
   "635849e2b9fa49258f2b83841b84587fa0a0416d938d19033f772d52cc779de8": {
     "v": 2,
-    "question": "What is your notice period in days?",
+    "question": "What is your notice period in Days?",
     "canonical": "what_is_your_notice_period_in_days",
     "answer": "0",
     "confidence": 1.0,
@@ -592,7 +592,7 @@
   },
   "c2911256d5aec9080a7deb3ee472db5a15adeb2e477380732671254590a7d297": {
     "v": 2,
-    "question": "Notice Period ?",
+    "question": "Notice period?",
     "canonical": "notice_period",
     "answer": "0",
     "confidence": 1.0,
@@ -935,6 +935,2516 @@
     "question": "What is your Bachelor's GPA on a /10 scale?",
     "canonical": "what_is_your_bachelor_s_gpa_on_a_10_scale",
     "answer": "7.46",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "85d92b088591b7efc09e1ae49d395617eb6b0f329347e240f49d364db5726f55": {
+    "v": 2,
+    "question": "How many years of work experience do you have with Golang?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_golang",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "3d5295cab84b337391203cbe79056fd3f9ab10b57f7729212f2f3aa5ac697c25": {
+    "v": 2,
+    "question": "How many years of work experience do you have with Point of Sale (POS) Systems?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_point_of_sale_pos_systems",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "70756baf796c6241f4c985cba033dc20f8e5da53ccd4a90b4a2d860c89667e42": {
+    "v": 2,
+    "question": "How many years of work experience do you have with Android?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_android",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "1ea53da76315f773cf3723c61f81161b58003ddd0e4d1cfa45f015044948c815": {
+    "v": 2,
+    "question": "How many years of work experience do you have with Oversight?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_oversight",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "f903597e74cb9551c0f4c24fd17af8342afdf2a47c7de7131080c9c026a1568d": {
+    "v": 2,
+    "question": "How many years of work experience do you have with Client Requirements?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_client_requirements",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "af186bfef16c1bd2bafcec40cdb19c27cf428b5ee05aa79c70b5984567066dd4": {
+    "v": 2,
+    "question": "Email",
+    "canonical": "email",
+    "answer": "namansharma.techwork@gmail.com",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "email",
+    "employer": ""
+  },
+  "7a8429b4fb2baa9bb32fc16a0c0e7f2c8922b262383ed9110c5b0fc870c739ee": {
+    "v": 2,
+    "question": "Preferred Name (if applicable)",
+    "canonical": "preferred_name_if_applicable",
+    "answer": "Naman Sharma",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "c809b1b198f01fe11f885d39e4ed7bf02538d1ed80a69a091dbf954c06f17b50": {
+    "v": 2,
+    "question": "How many years of work experience do you have with Google Cloud Platform (GCP)?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_google_cloud_platform_gcp",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "d31687393a3e1fd44da3c4ab0d52c92f31baf91f19d708ad807624254a364c09": {
+    "v": 2,
+    "question": "How many years of experience in Retrieval-Augmented Generation (RAG) pipelines, and customized orchestration frameworks utilizing Gemini 1.5 Pro/Flash and Vertex AI ?",
+    "canonical": "how_many_years_of_experience_in_retrieval_augmented_generation_rag_pipelines_and_customized_orchestration_frameworks_utilizing_gemini_1_5_pro_flash_and_vertex_ai",
+    "answer": "0.5",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "5d20ec8b0e1cce77c4d914bd91395a5357b2ace40db65c0fa57937e67ff46b78": {
+    "v": 2,
+    "question": "First name",
+    "canonical": "first_name",
+    "answer": "Naman",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "6cc9d0a9da87299b0c07ed0b3e0c0f7a81fb92e0711c3c7d66ac0528cb594837": {
+    "v": 2,
+    "question": "Last name",
+    "canonical": "last_name",
+    "answer": "Sharma",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "0c4c5ecd61d982e4d0b73f417e62c2cbfb6074ea81d11c6bcbb08900f4af9ec0": {
+    "v": 2,
+    "question": "How many years of experience do you have as a Full Stack Engineer?",
+    "canonical": "how_many_years_of_experience_do_you_have_as_a_full_stack_engineer",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "69bde0f82fb8e8fb9242b4c0019648b27ecb75aaa1f2e03b844b2b22bfc84cb0": {
+    "v": 2,
+    "question": "What is your official Notice Period? (in days)",
+    "canonical": "what_is_your_official_notice_period_in_days",
+    "answer": "0",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "bb026f515c4d1d36e684048f051194de1c375496656bcd2aca5a4c42d248373f": {
+    "v": 2,
+    "question": "If selected, how soon can you join?(in days)",
+    "canonical": "if_selected_how_soon_can_you_join_in_days",
+    "answer": "0",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "a58034721a5c1de2634865afdf1102fbad3419623e421dea3f40fef7c6047547": {
+    "v": 2,
+    "question": "How many years of experience do you have in Node.js?",
+    "canonical": "how_many_years_of_experience_do_you_have_in_node_js",
+    "answer": "1.5",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "b2ef40c1b2c58f331fa9383972c26473d5cdca2fe6b03e44e5e52089259db7a5": {
+    "v": 2,
+    "question": "How many years of experience do you have in Python?",
+    "canonical": "how_many_years_of_experience_do_you_have_in_python",
+    "answer": "2",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "4452448ab8196d86510b25aeee1cdf621e712e27f1a02ce8eb656b22f05f0571": {
+    "v": 2,
+    "question": "How many years of experience do you have in React?",
+    "canonical": "how_many_years_of_experience_do_you_have_in_react",
+    "answer": "1.5",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "3774e14a8145024d8eb4ca73b041a9713a185f0042ecb68f64495caffd432b5b": {
+    "v": 2,
+    "question": "On a scale of 1–10, how would you rate your expertise in Python?",
+    "canonical": "on_a_scale_of_1_10_how_would_you_rate_your_expertise_in_python",
+    "answer": "2",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "8d4b5be5eb38d901b2188829ce874adc0af48b517c14372007993b2a71aed16e": {
+    "v": 2,
+    "question": "How many years of experience do you have in AI/LLM developer tools?",
+    "canonical": "how_many_years_of_experience_do_you_have_in_ai_llm_developer_tools",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "f791f405e503bcffc3136187e2d4d199a26dcbc97c1ac7262d4b42e86b63ee67": {
+    "v": 2,
+    "question": "How many years of experience do you have in CI/CD workflows?",
+    "canonical": "how_many_years_of_experience_do_you_have_in_ci_cd_workflows",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "5b1c3696fa8aa6e42a4bc3d09348d5f97b117e10dae2073000e860fea143cd18": {
+    "v": 2,
+    "question": "Do you have end-to-end full-stack development experience, including backend APIs, frontend applications, databases, testing, deployment, and production support?",
+    "canonical": "do_you_have_end_to_end_full_stack_development_experience_including_backend_apis_frontend_applications_databases_testing_deployment_and_production_support",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "110fc35cbb5303b687373bee2e29e2c22da6ef9d25edb288d53e4e9cb4595b80": {
+    "v": 2,
+    "question": "How many years of experience do you have using AI-assisted development tools such as Cursor, Claude Code, GitHub Copilot, Replit, or similar?",
+    "canonical": "how_many_years_of_experience_do_you_have_using_ai_assisted_development_tools_such_as_cursor_claude_code_github_copilot_replit_or_similar",
+    "answer": "https://github.com/Namansharma2408",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "5c2d6f84ea4ff382b76763f6bfec21cf401b721864203f941ca813289731dc36": {
+    "v": 2,
+    "question": "How many years of work experience do you have with SQL Server, MySQL?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_sql_server_mysql",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "6a95b29a05f3c26b76fc5e1f45232dbfa3210e5671f70598da2caeaafbc4d18b": {
+    "v": 2,
+    "question": "How many years of work experience do you have with C#, ASP.NET Core, RESTful APIs?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_c_asp_net_core_restful_apis",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "70566e171027b89148ae33df2ae9dcde5b06e2a0fbb690acce8d54bdf9e5e434": {
+    "v": 2,
+    "question": "How many years of work experience do you have with front-end and back-end?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_front_end_and_back_end",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "238925e833df7d3256a0759d94bb8a764354fbbe20b8215e9cf3e68e61616f19": {
+    "v": 2,
+    "question": "How many years of work experience do you have with .NET development?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_net_development",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "63b2a1748bdccb2fbefe566086fd90718ef34f92320237b0b726dd8894055a59": {
+    "v": 2,
+    "question": "Please enter your notice period in days",
+    "canonical": "please_enter_your_notice_period_in_days",
+    "answer": "0",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "cde490116e2a41e5c1589a8bc9b74d06952f9d6c4a3ae7832c39a262fae03323": {
+    "v": 2,
+    "question": "Please enter your current ctc in INR",
+    "canonical": "please_enter_your_current_ctc_in_inr",
+    "answer": "0.0",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "66eefbc9a84ddb5a869066bfeb0b3820f52f5f5f3126b3d45782a69584f951d3": {
+    "v": 2,
+    "question": "Please enter your expected ctc in INR",
+    "canonical": "please_enter_your_expected_ctc_in_inr",
+    "answer": "0.0",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "f4d6a3914d519d8b35a7fe96bcf7c829d3749d74f7fcac185478e2db46dee03b": {
+    "v": 2,
+    "question": "What is your expected salary?",
+    "canonical": "what_is_your_expected_salary",
+    "answer": "0.0",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "df4ceb98844149f5d053818c6c91e2643c693596c4706e32f64545af50bd8cf7": {
+    "v": 2,
+    "question": "How many years of hands-on professional experience do you have with Python?",
+    "canonical": "how_many_years_of_hands_on_professional_experience_do_you_have_with_python",
+    "answer": "2",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "2c4279d3c188582af79e55fa7fbbb8ee80163f3fb2503775ae8cfd20e773e235": {
+    "v": 2,
+    "question": "How many years of work experience do you have with Asset and Liability Management (ALM)?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_asset_and_liability_management_alm",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "d286ab74537d7926c2feb52684c08f93b9fec40fe424d6ec55bfe078d75d5b33": {
+    "v": 2,
+    "question": "How many years of experience in IBM RPE/ELO development?",
+    "canonical": "how_many_years_of_experience_in_ibm_rpe_elo_development",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "b50ba456584f254132f10d4de9f6d1ba6751ca4253678953c7f47874c883c9fd": {
+    "v": 2,
+    "question": "This is an immediate joining position. If given offer , how soon can you join us in (Days)?",
+    "canonical": "this_is_an_immediate_joining_position_if_given_offer_how_soon_can_you_join_us_in_days",
+    "answer": "0",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "13af5380b7191143f1ede6a328637abbbe4a35c162f50e432d1d18855b8231dc": {
+    "v": 2,
+    "question": "What is your current CTC (annual, in INR)?",
+    "canonical": "what_is_your_current_ctc_annual_in_inr",
+    "answer": "0.0",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "7f412af44f0bd8682b27daac58e7b27a6e1ace8877ea208056f9e63b6e929434": {
+    "v": 2,
+    "question": "What is your expected CTC (annual, in INR)?",
+    "canonical": "what_is_your_expected_ctc_annual_in_inr",
+    "answer": "0.0",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "37622bc23ba0aa67d9322685e1fd87dae7c4c564616f2e55f242aa8fd9637de9": {
+    "v": 2,
+    "question": "Phone country code",
+    "canonical": "phone_country_code",
+    "answer": "IND_91",
+    "confidence": 0.99,
+    "provider": "profile",
+    "kind": "select",
+    "employer": ""
+  },
+  "3a098e64893a2ba1fce64077fffc8457ca6af3d567b3ad47b28e5f4d2fdc45b8": {
+    "v": 2,
+    "question": "Mobile phone number",
+    "canonical": "mobile_phone_number",
+    "answer": "8708450013",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "cc7887943444abbd6f1156df39d317cd0407e97b3eee01c1565a3729b95fc43b": {
+    "v": 2,
+    "question": "Country",
+    "canonical": "country",
+    "answer": "IND",
+    "confidence": 0.99,
+    "provider": "profile",
+    "kind": "select",
+    "employer": ""
+  },
+  "c4b93ff0c7a21cb4b7018e4420497ef8ba7af82846ea715e903cae2e9ee3c781": {
+    "v": 2,
+    "question": "How many years of professional AI backend development experience do you have?",
+    "canonical": "how_many_years_of_professional_ai_backend_development_experience_do_you_have",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "63cea307e82ebaca8ccd78cc9b4defbfa15889e3c2e99532000868aff507bea3": {
+    "v": 2,
+    "question": "How many years of hands-on Node.js backend development experience?",
+    "canonical": "how_many_years_of_hands_on_node_js_backend_development_experience",
+    "answer": "1.5",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "0d97986e6802086a7612da4a1220ff04b7dcc855da466871787681a7a83ee7c2": {
+    "v": 2,
+    "question": "How many years of work experience do you have with Selenium?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_selenium",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "0febdc8eedfa645e0abc98249634324e414d005d928f28c2c7e023b62c65d65d": {
+    "v": 2,
+    "question": "How many years of work experience do you have with Salesforce.com?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_salesforce_com",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "09859e3f810ae1bb889a4068b040f69d3cbf720c6a78e3d4432bd0a2229f58e7": {
+    "v": 2,
+    "question": "How many years of experience (including internships) do you have in AI/ML?",
+    "canonical": "how_many_years_of_experience_including_internships_do_you_have_in_ai_ml",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "5223863522c93b3c6361cdbef3e11e65853f7948f4ac8bca3c47859f049d67b4": {
+    "v": 2,
+    "question": "Country",
+    "canonical": "country",
+    "answer": "418a41e2-08cd-e782-2390-4b340af9f833",
+    "confidence": 0.99,
+    "provider": "profile",
+    "kind": "select",
+    "employer": ""
+  },
+  "4485997a5795a35c1fbf64a012a11d23a3a68c99b48e24f450901822fc3c30f6": {
+    "v": 2,
+    "question": "Primary Phone Number",
+    "canonical": "primary_phone_number",
+    "answer": "8708450013",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "4f6550cd220d582cedc2be8339b937b80e9edbefade4bdfe2755eed258dc8f4c": {
+    "v": 2,
+    "question": "Secondary Phone Number",
+    "canonical": "secondary_phone_number",
+    "answer": "8708450013",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "859cb62eca2d5f4329ba1ee06b49c2c7443fc39b495d8d64ee58e649d28b8c58": {
+    "v": 2,
+    "question": "How many years of work experience do you have with Wordpress Development?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_wordpress_development",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "51d57fa2af3a68079f066007fce07ee4dadcb5ef5798c2f714fd7ec5431ddd4b": {
+    "v": 2,
+    "question": "What's Your Salary Expectation for this role ?",
+    "canonical": "what_s_your_salary_expectation_for_this_role",
+    "answer": "0.0",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "9c8fcefd2d3e97e8e5f130ca5c6e78f04d5ec30e4e0a5255b48673f6a784eb9b": {
+    "v": 2,
+    "question": "How many years of work experience do you have with Linux?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_linux",
+    "answer": "3",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "509221869601acb6be1f9a6d2e13c7bb5fd1a159dfe7aa43d1d2e70415f6ea59": {
+    "v": 2,
+    "question": "CGPA in Bachelor Of Engineering?",
+    "canonical": "cgpa_in_bachelor_of_engineering",
+    "answer": "7.46",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "facab6267719d5fcc85fb4efd2bb73de58c1a68369a2381512039b1fb2d6349c": {
+    "v": 2,
+    "question": "CGPA in Masters?",
+    "canonical": "cgpa_in_masters",
+    "answer": "7.46",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "69d46a163994e902a9ce4dfae94e027bf522d46db94d0d2b0dec10a99a760a54": {
+    "v": 2,
+    "question": "How many years of Software Development experience do you currently have?",
+    "canonical": "how_many_years_of_software_development_experience_do_you_currently_have",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "1ca0291f5d5931829ee7d759b9a80ed70c474406525c2f3e964542755b0746d6": {
+    "v": 2,
+    "question": "How many years of experience do you have shipping LLM or RAG features to production?",
+    "canonical": "how_many_years_of_experience_do_you_have_shipping_llm_or_rag_features_to_production",
+    "answer": "0.5",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "2876bb7c3af0ed31fe93619a2bab5032f98409635717e94c6a321b584d3b525b": {
+    "v": 2,
+    "question": "How many years of work experience do you have with Selenium WebDriver?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_selenium_webdriver",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "35fa83649041129a0f6e69d6d0f3dd5f24474a4d5dd70cf19a7eb19424e451cf": {
+    "v": 2,
+    "question": "How many years of work experience do you have with Test Automation?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_test_automation",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "80005106d7d5f0ffbb589a3427841f39e005292f4736e3e61d6ef37ee441a527": {
+    "v": 2,
+    "question": "How many years of work experience do you have with ServiceNow?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_servicenow",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "baa749a5534311ae7b33f03181afb9c3c4563bb94672e0fae55fd5b5cacc5267": {
+    "v": 2,
+    "question": "How many years of work experience do you have with CMDB?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_cmdb",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "95f36d88f5aa1e5752e6303f9e4a921026cfe6836c8ec13179325cb0964a664c": {
+    "v": 2,
+    "question": "How many years of experience do you have with Flow designer, Process Automation Designer, and CSDM Framework?",
+    "canonical": "how_many_years_of_experience_do_you_have_with_flow_designer_process_automation_designer_and_csdm_framework",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "388681d20d7c96657d3ebfad11a2317326820be36252474210cd47afb75f1a71": {
+    "v": 2,
+    "question": "What is your total experience as a Data engineer?",
+    "canonical": "what_is_your_total_experience_as_a_data_engineer",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "26e272fd0e0eef92da5efe4b38e7b58009ea97e8ea0382cdff116ce530467c91": {
+    "v": 2,
+    "question": "How many years of experience do you have in creating Ai Agents",
+    "canonical": "how_many_years_of_experience_do_you_have_in_creating_ai_agents",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "ca96fc75f52cb46e21f05a1ba7d7d5f81581d5a5cda5799a842a801a6c4863ea": {
+    "v": 2,
+    "question": "What is your current compensation (in LPA)?",
+    "canonical": "what_is_your_current_compensation_in_lpa",
+    "answer": "0.0",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "ce68957565b262a41ba0681d2c47acb51430b90e0d44018c01a7cd186684546a": {
+    "v": 2,
+    "question": "How many years of work experience do you have with REACT ?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_react",
+    "answer": "1.5",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "8ac592a6d23d1c8f897cd446be7c772be3483af759dbc62097ae320f51b1dfbb": {
+    "v": 2,
+    "question": "What is your expected Salary in LPA ?",
+    "canonical": "what_is_your_expected_salary_in_lpa",
+    "answer": "0.0",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "efd2f264fd591f58f8c3bf3392d806714737cd30b24b4645f0c116dfa91e3c58": {
+    "v": 2,
+    "question": "What is your current Salary in LPA ?",
+    "canonical": "what_is_your_current_salary_in_lpa",
+    "answer": "0.0",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "601b6a9bdfbfe7d7722ea3e010b153e39ec58a5520bc519abbc33203e8cae302": {
+    "v": 2,
+    "question": "What was your Grade/CGPA in Engineering (Bachelors degree)?",
+    "canonical": "what_was_your_grade_cgpa_in_engineering_bachelors_degree",
+    "answer": "btech",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "4fc00e732c765bf8158308f12b6b205b429e4eadd203df0f9f3f4f4e3c309361": {
+    "v": 2,
+    "question": "How many years of work experience do you have with .NET Core?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_net_core",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "37b3c5c5756d9c53e888f7c2ed4d04c50621081a142dd46e32bcb1ca32c3141d": {
+    "v": 2,
+    "question": "How many years of work experience do you have with Angular?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_angular",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "3d9d37b89135ccbc13566d08b94ecf7f5cc842bbdd71ad6320a403be0ee84d43": {
+    "v": 2,
+    "question": "How many years of work experience do you have with Microsoft Fabric?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_microsoft_fabric",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "863161469a174b68bc1ede987f7de0587c3dca24d4718f00026ebe475cb88fc9": {
+    "v": 2,
+    "question": "How many years of work experience do you have with PySpark?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_pyspark",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "c05b63307964e645e408f6c0f77e520dd8a5c7efe9bf0c6a44ca02cd987b76ea": {
+    "v": 2,
+    "question": "How many years of work experience do you have with Data Modeling?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_data_modeling",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "f80e466fea46785d39d2096d9e12c8ba00d9852b15fdba5f2146fba7cc41bc5e": {
+    "v": 2,
+    "question": "How many years of experience do you have working with LLMs, RAG, or AI automation?",
+    "canonical": "how_many_years_of_experience_do_you_have_working_with_llms_rag_or_ai_automation",
+    "answer": "0.5",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "b3097bbd9f0c1a6729160cbd6ce9a2fd37b8d5e47464de636f678f9556592bfe": {
+    "v": 2,
+    "question": "How many years of work experience do you have with C++?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_c",
+    "answer": "3",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "3a2249e6c6cf19e2e62952ce90fbca94e8db0f01db92b7a73399e525c89d209c": {
+    "v": 2,
+    "question": "How many years of work experience do you have with .NET Framework?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_net_framework",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "bbc09bacb28ec2e4913a27a2adf22f90f1dbbbdf6f99032ff62d8cb207912561": {
+    "v": 2,
+    "question": "How many years of work experience do you have with Windows Presentation Foundation (WPF)?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_windows_presentation_foundation_wpf",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "73a0c40129534ecfe00137568ce016f68d21c698c032f48fd1e95f413320f94c": {
+    "v": 2,
+    "question": "How many years of work experience do you have with SOAP?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_soap",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "10d49b8308298c9b73544589a891cd671e89c00987c03b6b05bcf69d1857f609": {
+    "v": 2,
+    "question": "How many years of work experience do you have with XSLT?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_xslt",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "540871dfe2b535075f318578521823f8327eec69d5d231107fe5ca6b4e020c1c": {
+    "v": 2,
+    "question": "Overall experince in software development",
+    "canonical": "overall_experince_in_software_development",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "946c93935ff53642f05695266fdbe646a4c98e5cff1dd037fc4c69863a9dc79b": {
+    "v": 2,
+    "question": "Experience with Node.js",
+    "canonical": "experience_with_node_js",
+    "answer": "1.5",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "cdab26d71892efaf0909496ac71a7cbf32c6bf2e25207405e84bb41b05a0f954": {
+    "v": 2,
+    "question": "Experience with React.js",
+    "canonical": "experience_with_react_js",
+    "answer": "1.5",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "3cc4056ec7a0f7f594337eb5f698f0e76891e0f1980341ba5de385ee73efe436": {
+    "v": 2,
+    "question": "Experience with PostgreSql",
+    "canonical": "experience_with_postgresql",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "86bebcc5de9c1e0892790421c2b5231ba6d9f4ad953a4da707ff289433e0827b": {
+    "v": 2,
+    "question": "Experience with Python for AI/ML",
+    "canonical": "experience_with_python_for_ai_ml",
+    "answer": "2",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "ea3dead6d9b39dcb866625f134f0714e576baf2caeba7c26509eeb16c8805c8b": {
+    "v": 2,
+    "question": "How many years of experience do you have in in SRE, platform engineering, or DevOps?",
+    "canonical": "how_many_years_of_experience_do_you_have_in_in_sre_platform_engineering_or_devops",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "ad16887bc4553e489fc243c443ff23a620d547c929e6a7edabd0e030dba282b5": {
+    "v": 2,
+    "question": "Current Compensation (IN LPA)",
+    "canonical": "current_compensation_in_lpa",
+    "answer": "0.0",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "dded201fc9a0078f492e90dc616a17926836db6fac7cabc94b7b5da48cf0b82c": {
+    "v": 2,
+    "question": "Expected Compensation (IN LPA)",
+    "canonical": "expected_compensation_in_lpa",
+    "answer": "0.0",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "49d8f743f0348e831e8ed83561fb79283d21c7bf4b9946b76003597088c1138b": {
+    "v": 2,
+    "question": "Notice Period/If ANY? (in months)",
+    "canonical": "notice_period_if_any_in_months",
+    "answer": "0",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "15ea1da3645b888d1ce62465fc3c826b72ddad7a06010d841fcab943c6b67c5a": {
+    "v": 2,
+    "question": "Please enter your LinkedIn profile URL",
+    "canonical": "please_enter_your_linkedin_profile_url",
+    "answer": "https://www.linkedin.com/in/naman-sharma-3b40b83a7/",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "12368f87a5a51d30035d92cd7d2125b54f70276593c7302dd7a50e7334ce0724": {
+    "v": 2,
+    "question": "Adresse e-mail",
+    "canonical": "adresse_e_mail",
+    "answer": "namansharma.techwork@gmail.com",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "select",
+    "employer": ""
+  },
+  "5e977c806fe68bcf23755002cf9b7a737ca13011742c65a1b51fecbf2e4f077b": {
+    "v": 2,
+    "question": "Numéro de téléphone portable",
+    "canonical": "num_ro_de_t_l_phone_portable",
+    "answer": "8708450013",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "phone",
+    "employer": ""
+  },
+  "297ab12135a37f0bdcef13e0333e829eef76e572688198a7974cbaa0f560513a": {
+    "v": 2,
+    "question": "E-Mail-Adresse",
+    "canonical": "e_mail_adresse",
+    "answer": "namansharma.techwork@gmail.com",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "select",
+    "employer": ""
+  },
+  "bbd7a856033e8162ff35df2313a5afbc3790c686a88458cc0a4e0fbde9cb30b6": {
+    "v": 2,
+    "question": "Handynummer",
+    "canonical": "handynummer",
+    "answer": "8708450013",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "phone",
+    "employer": ""
+  },
+  "3ac4a64f0285e56d0b8b80d41a54a7bde4294924bb49f115b0fe12353a310fc9": {
+    "v": 2,
+    "question": "Total Experience",
+    "canonical": "total_experience",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "3762279b5ce7a27f5dae41d3e4a063b4a2e2cb5af3cdeae71e9e1cb039d598db": {
+    "v": 2,
+    "question": "Country",
+    "canonical": "country",
+    "answer": "India",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "cbafc1ccc914e9d15939457c8aaf9fb32b26e1c76780a9565e85f17b0342c42f": {
+    "v": 2,
+    "question": "LinkedIn",
+    "canonical": "linkedin",
+    "answer": "https://www.linkedin.com/in/naman-sharma-3b40b83a7/",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "84b93da76e256aa6c2304fef6dfae63e006a297995e554e347f651261860efba": {
+    "v": 2,
+    "question": "Visa Status",
+    "canonical": "visa_status",
+    "answer": "Indian Citizen (Select this for Indian Jobs Only)",
+    "confidence": 0.99,
+    "provider": "profile",
+    "kind": "select",
+    "employer": ""
+  },
+  "7667baf650e9993f79188d003fef33f3de6c15a45bee464b38e58e280001b999": {
+    "v": 2,
+    "question": "Github",
+    "canonical": "github",
+    "answer": "https://github.com/Namansharma2408",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "fa0aee2d053616ea4404f257b772273e4d637fc89b3b37242395cee41737e260": {
+    "v": 2,
+    "question": "How many years of work experience do you have with NoSQL?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_nosql",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "1595cacc42c4607361202365036cc5258847a3b557f5348294a956436966c1ed": {
+    "v": 2,
+    "question": "How many years of work experience do you have with SQL?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_sql",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "58124356f0b13dbbdadb1069709630695254f95ab63fc7063cd3641c8bcc3611": {
+    "v": 2,
+    "question": "How many years of work experience do you have backend or distributed systems engineering experience, including hands-on ownership of production systems?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_backend_or_distributed_systems_engineering_experience_including_hands_on_ownership_of_production_systems",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "6289449e2ccfd59a21628e9e1540ce4e03c06618d04bd60dbaf0beb249478863": {
+    "v": 2,
+    "question": "How many years of work experience do you have with Microsoft SQL Server?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_microsoft_sql_server",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "367707bcc0e6209201f631c7161f288c8fab7de583d294da783d0805471953be": {
+    "v": 2,
+    "question": "How many years of work experience do you have with Docker?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_docker",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "c56c2900466545a9bf0987b8a677bff997d411a51a70b80d37985a60ca1299b5": {
+    "v": 2,
+    "question": "21. How many years of work experience do you have as a Front-End Developer?",
+    "canonical": "21_how_many_years_of_work_experience_do_you_have_as_a_front_end_developer",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "64ae8ebae7c0305d039bfdd00bcc88ed036f08f4239be6330785448e2fe568d6": {
+    "v": 2,
+    "question": "21. How many years of work experience do you have as a Back-End Developer?",
+    "canonical": "21_how_many_years_of_work_experience_do_you_have_as_a_back_end_developer",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "ab803e0304b1ea37c43564e959ba0ec128585db764347d79b6dc9c159be773ef": {
+    "v": 2,
+    "question": "11. How many years of experience do you have with C#?",
+    "canonical": "11_how_many_years_of_experience_do_you_have_with_c",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "034480d12c765b5258f44cb0011815058516c8a620c3a71efafc18c5602f9f60": {
+    "v": 2,
+    "question": "10. How many years of experience do you have with ASP.net",
+    "canonical": "10_how_many_years_of_experience_do_you_have_with_asp_net",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "6b7abebc5c5ba1bf74518072493cb117c521be34e3523d12e84b2d62fc553694": {
+    "v": 2,
+    "question": "13. How many years of experience do you have with SQL?",
+    "canonical": "13_how_many_years_of_experience_do_you_have_with_sql",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "58ff2ad6b9983316604eed68f300404f4c4a6c8bd5c1950c2fbbc68ce3fd7760": {
+    "v": 2,
+    "question": "Mobiel telefoonnummer",
+    "canonical": "mobiel_telefoonnummer",
+    "answer": "8708450013",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "phone",
+    "employer": ""
+  },
+  "81d2fecac1d5dad7790c874eb712cdd056a92adadcc8699f481913277e4d8082": {
+    "v": 2,
+    "question": "Email",
+    "canonical": "email",
+    "answer": "namansharma.techwork@gmail.com",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "select",
+    "employer": ""
+  },
+  "379c5f47aafae55015984e3b2b91feeb68a5d9460a70d333138b88c88279697d": {
+    "v": 2,
+    "question": "Teléfono móvil",
+    "canonical": "tel_fono_m_vil",
+    "answer": "8708450013",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "phone",
+    "employer": ""
+  },
+  "5cd514b641a783183bf5fc3c69296984aaaa6d4c04a4705bf197102b8a70a136": {
+    "v": 2,
+    "question": "¿Cuántos años de experiencia tienes con Python?",
+    "canonical": "cu_ntos_a_os_de_experiencia_tienes_con_python",
+    "answer": "2",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "75188ca27771d29ad10e158e5b5aafa4b6782e92ab64967d952a39f671520396": {
+    "v": 2,
+    "question": "¿Cuántos años de experiencia tienes con C++?",
+    "canonical": "cu_ntos_a_os_de_experiencia_tienes_con_c",
+    "answer": "3",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "da88f49c068cfc875be180644f8d699982f8a1b8091d68f74ac0757996dae890": {
+    "v": 2,
+    "question": "¿Cuántos años de experiencia tienes con JavaScript?",
+    "canonical": "cu_ntos_a_os_de_experiencia_tienes_con_javascript",
+    "answer": "2",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "9d2b1c241d881e08dc4a92c02fbaae2bdec9c65be74627836514c3309a32f81c": {
+    "v": 2,
+    "question": "手机号码",
+    "canonical": "",
+    "answer": "8708450013",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "phone",
+    "employer": ""
+  },
+  "32dd61b04129084e95d7b996bc653aecc3b388d2a4e23c8a8a51cef69fc67614": {
+    "v": 2,
+    "question": "How many years of work experience do you have with Dell Boomi?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_dell_boomi",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "0ac94676471ee12330742808b2bd2980b687c00825f2ac9bba5dee37199bace6": {
+    "v": 2,
+    "question": "How many years of work experience do you have with Desktop Deployment?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_desktop_deployment",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "951afc22b86b9421d322a24f0db5d0760ad22c1ac8c1ce3c4639bda0bfa4b0d5": {
+    "v": 2,
+    "question": "How many years of work experience do you have with Warehouse Management Systems?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_warehouse_management_systems",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "ff2b3f5192578184a6fe91431ca2339d9b7f432e0c666253b3155a3e1c2c405d": {
+    "v": 2,
+    "question": "How many years of work experience do you have with PHP?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_php",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "f9079d8f7643bc9e3c5078b77517e5e26663179f8adb2699ba1a3abec76ed38f": {
+    "v": 2,
+    "question": "How many years of work experience do you have with Artificial Intelligence 使用经验?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_artificial_intelligence",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "29844e83561d3110e8f387de475eb2b619ff43f1374693a24aafbfd5dcf0442e": {
+    "v": 2,
+    "question": "How many years of work experience do you have with Verilog?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_verilog",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "8a7eca7d68cff56f511b9c6690a305b770dcb8ab97f7bbe20f8bb348e401f4bb": {
+    "v": 2,
+    "question": "How many years of work experience do you have with EDA?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_eda",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "ef06c7c0615e6a614d5c08b227e7ee50eacb1e9d60bff814363e03d23ccc72ce": {
+    "v": 2,
+    "question": "How many years of work experience do you have with Application Development?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_application_development",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "f965228c1f38d34ef830ceb466e7ca075f633233952a349d84460051fe0e126c": {
+    "v": 2,
+    "question": "How many years of work experience do you have with Cryptography?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_cryptography",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "086dc02df9b2499db55308b0cb159162b85ef9fc5deaa497c8052fb54d96e004": {
+    "v": 2,
+    "question": "How many years of work experience do you have with C (Programming Language)?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_c_programming_language",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "73aab9fd3be6ea02113e9d25d2e623286cf177989664985a2afed3f8151ce322": {
+    "v": 2,
+    "question": "How many years of experience you have with Laravel?",
+    "canonical": "how_many_years_of_experience_you_have_with_laravel",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "0ad4e7a1dbfee264e6a89ebad95f8ba279c4fc34dff78164845b6312c349b0a5": {
+    "v": 2,
+    "question": "What is you salary expectation per year?",
+    "canonical": "what_is_you_salary_expectation_per_year",
+    "answer": "0.0",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "8c0279ffd3eabae5ecac6840c798d1e90b62b1c332eca852979d993a3d6af6b2": {
+    "v": 2,
+    "question": "How many years of experience do you have with Kafka?",
+    "canonical": "how_many_years_of_experience_do_you_have_with_kafka",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "37d680294d22bbccac9b57aa171f228572e2f271c19a992c05076245c0094947": {
+    "v": 2,
+    "question": "How many years of experience fo you have with Kubernetes",
+    "canonical": "how_many_years_of_experience_fo_you_have_with_kubernetes",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "142405ea6e743acc1d2e9a7abb8016cc810c6e600fbce17854da3f0799d4ce25": {
+    "v": 2,
+    "question": "How many years of experience do you have with Kotlin?",
+    "canonical": "how_many_years_of_experience_do_you_have_with_kotlin",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "79ef22f3f44c4b8044af1ae0601622789f49dd132bc59105e77211c17caea00e": {
+    "v": 2,
+    "question": "List your top three skills along with the years of experience in each?",
+    "canonical": "list_your_top_three_skills_along_with_the_years_of_experience_in_each",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "fc37196367d5ace39f8496be46eea0b2bfef6eedcc102df64e1dc844e1f9f3e6": {
+    "v": 2,
+    "question": "How many years of work experience do you have with Spring Boot?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_spring_boot",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "d7423098c00c1e11d64af34b8c985140e154981bff958c85af6e59eaf0943d69": {
+    "v": 2,
+    "question": "Whats your current CTC in Lakhs / Year ?",
+    "canonical": "whats_your_current_ctc_in_lakhs_year",
+    "answer": "0.0",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "bf31eb5fc8eeddcdae59e380572d0d70d4be5d8db813dd19345e4b0837ee4c5d": {
+    "v": 2,
+    "question": "How many years of work experience do you have with Agentic AI?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_agentic_ai",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "47400913c98521e88f2324181f645d4372ad28ab9c57790c9d529b7c56d7732b": {
+    "v": 2,
+    "question": "How many years of work experience do you have with RAG, LLM, Cloud AI?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_rag_llm_cloud_ai",
+    "answer": "0.5",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "a82ad3bdf70d2b5d71ab00b4172d6786bf07db4dd4d3c04b6906810969f14cfd": {
+    "v": 2,
+    "question": "How many years of work experience do you have with Core Java?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_core_java",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "b304ccadbdcae229a3c8bee6dee616b2645501acb0f52636e376c87ff99ccfbd": {
+    "v": 2,
+    "question": "How many years of work experience do you have with Amazon Web Services (AWS)?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_amazon_web_services_aws",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "0dd1c96546c5016134a6dcab0ff1647728029026e064db116bcc796596cceec5": {
+    "v": 2,
+    "question": "How many years of work experience do you have with Multithreading?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_multithreading",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "66311f759dcc7228bf809fd6b249f638b64fdb36741c6c47d31af676165b1637": {
+    "v": 2,
+    "question": "How many years of work experience do you have with Apache?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_apache",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "427a62f4c79801f6e2ca0b788be8019da718dc0fa107d2cd1387a3812866e84b": {
+    "v": 2,
+    "question": "How many years of React / Node.js Full Stack development experience do you currently have?",
+    "canonical": "how_many_years_of_react_node_js_full_stack_development_experience_do_you_currently_have",
+    "answer": "1.5",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "67b6412a671338dc1f9a46bc35b6d6fdf5b6d6b9d7852c03cc6b176f049ddbf4": {
+    "v": 2,
+    "question": "How many years of work experience do you have with Ruby?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_ruby",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "de43870ad9413d0cf16863f8a50d5efa232d0191d23367f3ada50f00e979eefa": {
+    "v": 2,
+    "question": "How many years of work experience do you have with Shopify?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_shopify",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "1d936de95a49d3141cab63155d52e8042954062891891fd129b188589e2ef800": {
+    "v": 2,
+    "question": "How many years of work experience do you have with MERN Stack?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_mern_stack",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "ce9544781275926bf46e3b0dd09a3a938fb8c637878167e7f64588df33626dbc": {
+    "v": 2,
+    "question": "How many years of work experience do you have with Dynamic Websites?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_dynamic_websites",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "9809af5020afa6357954613fda1c9be238061e43e926a9d39ce64fcacdfb8a0d": {
+    "v": 2,
+    "question": "What is your current CTC/ expected CTC?",
+    "canonical": "what_is_your_current_ctc_expected_ctc",
+    "answer": "0.0",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "a5a57d1dc31a21075a7e9e60014f10a752098ef1aec7aba861311705165f5fbf": {
+    "v": 2,
+    "question": "How many years of experience with Akamai?",
+    "canonical": "how_many_years_of_experience_with_akamai",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "eb5c158a1dc2f260b7b7a94f0636593ce02ceb98e0c4ec054ceccb068e4e6033": {
+    "v": 2,
+    "question": "How many years of work experience do you have with WordPress?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_wordpress",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "0779d649255edb5661227a220b2c9b3d12c633f42a5eaa22cbe2331e21f6db0c": {
+    "v": 2,
+    "question": "Salary expectation",
+    "canonical": "salary_expectation",
+    "answer": "0.0",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "9c2ff2b9c634998b39ab08e06a1ab867b2e69c30c971ab035b6ec70ba42b4248": {
+    "v": 2,
+    "question": "How many years of experience do you have programming with Beckhoff twinCAT?",
+    "canonical": "how_many_years_of_experience_do_you_have_programming_with_beckhoff_twincat",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "c6d523c654f7b674439c07805f3f1d82e7b00b0d6f2c3e412da5c056ab487519": {
+    "v": 2,
+    "question": "How many years of experience do you have in commissioning machines and production facilities?",
+    "canonical": "how_many_years_of_experience_do_you_have_in_commissioning_machines_and_production_facilities",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "e86df4b16c06bd3eaad6d1e142e619f31a8d6a6f38c7d4c63a923e6833afc535": {
+    "v": 2,
+    "question": "How many years of work experience do you have with RxJS?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_rxjs",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "4c106b1153c54f59a8fd3d8d4339b6f78608005e0e153ca6299d1d4c1171896b": {
+    "v": 2,
+    "question": "How many years of work experience do you have with TypeScript?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_typescript",
+    "answer": "2",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "f3bd652c12f4680a9e4b8ad3de6017600f5f7e24fc13ff87b505240dc4d6ffe5": {
+    "v": 2,
+    "question": "Indirizzo email",
+    "canonical": "indirizzo_email",
+    "answer": "namansharma.techwork@gmail.com",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "select",
+    "employer": ""
+  },
+  "36c6410744c00863353f94b7039d06ef514e123367cea2dc73c07c3ffb05898c": {
+    "v": 2,
+    "question": "Numero di telefono cellulare",
+    "canonical": "numero_di_telefono_cellulare",
+    "answer": "8708450013",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "phone",
+    "employer": ""
+  },
+  "2a19ee6bbd7d464263caab6076fbcc227f253eff8497f14a766b8ef7928a2a0f": {
+    "v": 2,
+    "question": "How many years of professional experience do you have in software development using C# ?",
+    "canonical": "how_many_years_of_professional_experience_do_you_have_in_software_development_using_c",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "87503478575338c62719f1bb05f71c7d70e954db12d3f1b800f0a2cde59ff286": {
+    "v": 2,
+    "question": "How many years of work experience do you have with Slack?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_slack",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "ebab1843c637ae4c63116fe31ba7a7afa9c53d14894a509c0d6f84382ca02e21": {
+    "v": 2,
+    "question": "Are you an immediate joiner ? If not, please specify your official notice period and remaining days, if serving.",
+    "canonical": "are_you_an_immediate_joiner_if_not_please_specify_your_official_notice_period_and_remaining_days_if_serving",
+    "answer": "0",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "21b6ee4e43d7593b8b414933a6d792bdc8a383b734dcabc0075739b9aa1597ca": {
+    "v": 2,
+    "question": "¿Cuántos años de experiencia tienes en desarrollo backend (Java, .NET, Node.js o similar)?",
+    "canonical": "cu_ntos_a_os_de_experiencia_tienes_en_desarrollo_backend_java_net_node_js_o_similar",
+    "answer": "1.5",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "c1ae662aa691f0c372b97045db962b8c641dbc277f07b21b19d365b80e61c739": {
+    "v": 2,
+    "question": "How many years of work experience do you have with Pandas (Software)?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_pandas_software",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "ba94fd8a1e8e03d4c0f0974c88997f48f90e6117f1b99ecd68fd50b13a724da3": {
+    "v": 2,
+    "question": "How many years of experience do you have working with Language Models (LLMs)?",
+    "canonical": "how_many_years_of_experience_do_you_have_working_with_language_models_llms",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "c752088a6262cff305c79299e8b34a784cc1254b7a2a5fe0f93db25bfda1b3fb": {
+    "v": 2,
+    "question": "How many years of experience do you have in Integration Engineering?",
+    "canonical": "how_many_years_of_experience_do_you_have_in_integration_engineering",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "c20f73478ff50dbb7d5cb4ddc7ab67cb572f9cc7dc1dfac8716b77a7023d2636": {
+    "v": 2,
+    "question": "How many years of work experience do you have with AI Solutions?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_ai_solutions",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "1c5be56e745a91b510c00cde50f8a4535afc07f951129590d550f46f003321ab": {
+    "v": 2,
+    "question": "How many years of experience do you have building AI-powered applications using LLMs?",
+    "canonical": "how_many_years_of_experience_do_you_have_building_ai_powered_applications_using_llms",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "7ababf83d54003cbb54a5c1f675c11b09bc2c13d754b62570155d9b88e72698c": {
+    "v": 2,
+    "question": "What is your official Notice period?",
+    "canonical": "what_is_your_official_notice_period",
+    "answer": "0",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "0b7a06251ab1abbad52fa58a02f10e542b1f1f7f6eeb88f4d733c7d9b3d1dcee": {
+    "v": 2,
+    "question": "How many years of experience do you currently have as a Software Engineer?",
+    "canonical": "how_many_years_of_experience_do_you_currently_have_as_a_software_engineer",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "38ffa144ff8524df4bdfc76f03d70877ab32f93364924c7341441ec655dc9ccc": {
+    "v": 2,
+    "question": "How many years of work experience do you have with SAP Products?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_sap_products",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "bbdc949a34e66172dc46441c9ba02010be9fbc88ad99d97a01bac17a0843a567": {
+    "v": 2,
+    "question": "How many years of work experience do you have with SAP ERP?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_sap_erp",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "3a4e05ae2a952879c5480907754fdb20f21c371c1741abef312e6c40534de330": {
+    "v": 2,
+    "question": "How many years of work experience do you have with Perl?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_perl",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "7e8dbd468c5c3093c1d477f2407ef8e35d404fe03d24c07ed53efd8d18077973": {
+    "v": 2,
+    "question": "What is your desired salary for this role?",
+    "canonical": "what_is_your_desired_salary_for_this_role",
+    "answer": "0.0",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "79c5ecab1b43115eb49c2dc00ca922e5823ba0906f0892b922e9f8a78db9e3b9": {
+    "v": 2,
+    "question": "How many years of work experience do you have with Representational State Transfer (REST)?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_representational_state_transfer_rest",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "eb1994a51594480048e1bbc6b0a267c2cf9d22386bcc348770fc862c9ed621c4": {
+    "v": 2,
+    "question": "How many years of work experience do you have with IBM UniVerse?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_ibm_universe",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "5f3dbe8b6836cfb6442ee8528cbbc72a4c75f31eb71f928482506a5be382ceb9": {
+    "v": 2,
+    "question": "How many years of work experience do you have with Pick Operating System?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_pick_operating_system",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "383a4f9f6bb8b9fcce748b48b7b820cbf1b043e107f9cdfa648b11d3929bb6e5": {
+    "v": 2,
+    "question": "How many years of work experience do you have with Software as a Service (SaaS)?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_software_as_a_service_saas",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "874aaf0866650fc521c18cd5957d79c7644feeb45107cf5a32d0e6c065b4a00d": {
+    "v": 2,
+    "question": "How many years of work experience do you have with Customer Support?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_customer_support",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "afc49b2197cc1432f809ab982ef19d7164f4daad77663f9d522c9dbc2f4e250b": {
+    "v": 2,
+    "question": "How many years of work experience do you have with Product Support?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_product_support",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "58cfde0e51d0fe50d76736d86dbd87719c01fd2f4cac4d9b3410a0a317c2db76": {
+    "v": 2,
+    "question": "How many years of experience you have with hardware troubleshooting, networking experience and/or remote assistance software?",
+    "canonical": "how_many_years_of_experience_you_have_with_hardware_troubleshooting_networking_experience_and_or_remote_assistance_software",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "7738fc64a644dc0dc77183b005fdf94bee323a691739ec68c32108ba1c49e778": {
+    "v": 2,
+    "question": "What is your Notice Period? Option (1) -- 90 Days, (2) -- 60 Days, (3) -- 45 Days, (4) -- 30 Days, (5) -- less than 15 days, (6) --Serving Notice Period, (7) - Immediate Joiner",
+    "canonical": "what_is_your_notice_period_option_1_90_days_2_60_days_3_45_days_4_30_days_5_less_than_15_days_6_serving_notice_period_7_immediate_joiner",
+    "answer": "No",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "d129cb29e55c94bbf3d4f383859664b44747aab55b0e6f241219edc999b82fbf": {
+    "v": 2,
+    "question": "How many years of work experience do you have with Performance Engineering?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_performance_engineering",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "ab4fedc34607a7bd8513b6190db18e2556a9fd209f34e516e9ae74837bb05093": {
+    "v": 2,
+    "question": "How many years of hands-on experience do you have with programming languages such as Java, Python, JavaScript, or Groovy?",
+    "canonical": "how_many_years_of_hands_on_experience_do_you_have_with_programming_languages_such_as_java_python_javascript_or_groovy",
+    "answer": "2",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "a64f7a3e5b36647f1da663c9d7bf9e5237971ff2c9ab82f30b5962728b541980": {
+    "v": 2,
+    "question": "How many years of experience do you have",
+    "canonical": "how_many_years_of_experience_do_you_have",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "82df0636ebfe104c37489b8521e7da6bcd8b7f5ad55ace0287c046cb4e11b712": {
+    "v": 2,
+    "question": "How many years of experience do you have into Data Engineering",
+    "canonical": "how_many_years_of_experience_do_you_have_into_data_engineering",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "c4734cac847be42d81b43963a4fff5b17d1f0502831234c9b1261e43d91a08a5": {
+    "v": 2,
+    "question": "How many years of work experience do you have with Event Management?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_event_management",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "f7b6bfb93312c28bedae90d08f5dc70fb5fb6776a1b423f9ec46d1e838c9fa1e": {
+    "v": 2,
+    "question": "How many years of total experience do you have?",
+    "canonical": "how_many_years_of_total_experience_do_you_have",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "1973295b20b858717520f67414a1da6e3beeb7319209c8e5e3c5da8ccb79baf9": {
+    "v": 2,
+    "question": "How many years of work experience do you have with Rust",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_rust",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "3d3b47c7f0c9e1b01c8414c53dc6c6e725245fb321831572e50592b3438c941f": {
+    "v": 2,
+    "question": "How soon can you join?",
+    "canonical": "how_soon_can_you_join",
+    "answer": "0",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "d23b7d66d0908d1368f682bd92704a3c2235f312facdded5415ef3b24d561475": {
+    "v": 2,
+    "question": "How many years of work experience do you have with Docker Products?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_docker_products",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "3219af059aeb626b5f6676b1c49efabe9ac7a63d5dfc957fe6eef305a3de44b4": {
+    "v": 2,
+    "question": "How many years of work experience do you have with Autonomous Vehicles?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_autonomous_vehicles",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "db2372bd56887f6905a925d8b784a2b74228809e4ab8f09a2f669b345579a47d": {
+    "v": 2,
+    "question": "How many years of work experience do you have with Live Video Streaming?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_live_video_streaming",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "ca84db96dae3ec70ab0a4aaa8b817d846317a84484059bc7bb75b7a5f4009722": {
+    "v": 2,
+    "question": "How many years of work experience do you have with Drone Piloting?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_drone_piloting",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "abae67e2da0d53d8655f88b7e309bd970253f9f865afe5dcad9f964a82b412a9": {
+    "v": 2,
+    "question": "How many years of work experience do you have with AWS Cloud Migration?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_aws_cloud_migration",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "a9f5bfaa01872b641705aaae56b8e2278f275c09126cf955de4bfc8f4a2aa714": {
+    "v": 2,
+    "question": "How many years of work experience do you have with Cloud Migration?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_cloud_migration",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "05f91b5baf975b613494de3c5841092f9f9fc65e4081b9288523078a4661734a": {
+    "v": 2,
+    "question": "¿Cuántos años de experiencia tienes con GitHub?",
+    "canonical": "cu_ntos_a_os_de_experiencia_tienes_con_github",
+    "answer": "https://github.com/Namansharma2408",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "02fe84c34f47ec592e6d9f91378ccfe7c1db4e1147d12f87704a821c8b33822b": {
+    "v": 2,
+    "question": "How many years of work experience do you have with Automation?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_automation",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "be852e5ebd479d320ad4e9a203abbb80f9df68faa5bc2a0d42fab660b9fc69f0": {
+    "v": 2,
+    "question": "Please name one released iGame you've worked on?",
+    "canonical": "please_name_one_released_igame_you_ve_worked_on",
+    "answer": "Naman Sharma",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "textarea",
+    "employer": ""
+  },
+  "a949a6ae7672e0192b9d6480157ed6374305547a56ca22c2272f4d1063e26c0a": {
+    "v": 2,
+    "question": "How many years of work experience do you have with LookML?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_lookml",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "4e20fea402e31dfc4d266c1055bedf0bb4d25f60f98fb51e23a3d74569936645": {
+    "v": 2,
+    "question": "How many years of experience do you have on Golang & React JS/Vue JS",
+    "canonical": "how_many_years_of_experience_do_you_have_on_golang_react_js_vue_js",
+    "answer": "1.5",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "34a88f29a38704c49bc1635665cda992f4c7d34df28897a867142dc92ac3cb98": {
+    "v": 2,
+    "question": "How many years of work experience do you have with Generative AI?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_generative_ai",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "3193920aea2add66c81b22a661abb30a210c74e12968552be5493958e571be40": {
+    "v": 2,
+    "question": "How many years of work experience do you have with KDB+?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_kdb",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "000289393e897d0dc65bd33f2ddeb99fff066b967d33e7a2398a5f78894b75eb": {
+    "v": 2,
+    "question": "How many years of work experience do you have with Banking?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_banking",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "9925a7cf9b40cb9d039b0047261c36750fc75ffac78ac754ccf06f4bdf178041": {
+    "v": 2,
+    "question": "How many years of work experience do you have with Visual Studio?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_visual_studio",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "41b03242ca04304704f3943e4dbf3676630389284fb562c2d3eccda34daad83f": {
+    "v": 2,
+    "question": "How many years of Hospitals and Health Care experience do you currently have?",
+    "canonical": "how_many_years_of_hospitals_and_health_care_experience_do_you_currently_have",
+    "answer": "0",
+    "confidence": 1.0,
+    "provider": "knowledge",
+    "kind": "text",
+    "employer": ""
+  },
+  "443579d9481362ff84b1c0bb25064aebe95c0e1b6e63c7dce84c31a5fee05caa": {
+    "v": 2,
+    "question": "How many years of work experience do you have with Oracle Database?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_oracle_database",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "b15fd2504d2b612a02c5d3c03cfc5fefbad980ad172b61408fefbc01b396e815": {
+    "v": 2,
+    "question": "How many years of work experience do you have with MySQL?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_mysql",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "663925c71c6d834e0dc4635871b2c771b634b5936d86017961a60d632cdb690f": {
+    "v": 2,
+    "question": "What is your current role?",
+    "canonical": "what_is_your_current_role",
+    "answer": "Software Developer",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "d6fd2917c552a98de310b2e3f43f08d3082424a6fe1ef4a20163258a4d9f50c3": {
+    "v": 2,
+    "question": "What is your current company?",
+    "canonical": "what_is_your_current_company",
+    "answer": "Ecera Systems",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "0e2664d435736a2cad105f563ff5ebc55d46203dc3a292c757d01b625f0e7f11": {
+    "v": 2,
+    "question": "In which country/region are you currently based?",
+    "canonical": "in_which_country_region_are_you_currently_based",
+    "answer": "703562927",
+    "confidence": 0.99,
+    "provider": "profile",
+    "kind": "select",
+    "employer": ""
+  },
+  "e3722e1074e04847371f6716f675f7555eeafb57643df16355d5785c86591c6d": {
+    "v": 2,
+    "question": "What is the employee’s name?",
+    "canonical": "what_is_the_employee_s_name",
+    "answer": "Naman Sharma",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "7694f241d4fca43af1b6a4ac6c91527aa119e5a8e755b960fe142707043b19c6": {
+    "v": 2,
+    "question": "How many years of experience do you have in commercial interior field?",
+    "canonical": "how_many_years_of_experience_do_you_have_in_commercial_interior_field",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "87d4541424470ae5a93cc750c61c846be50d7ff89023365a9e7bdbaefee3f8d9": {
+    "v": 2,
+    "question": "How many years of work experience do you have with Azure DevOps Services?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_azure_devops_services",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "67658593c54e1b91e92b872790e6fd45707405ebbd1c22f2c84c3e79b1262a7a": {
+    "v": 2,
+    "question": "How many years of work experience do you have with Continuous Integration and Continuous Delivery (CI/CD)?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_continuous_integration_and_continuous_delivery_ci_cd",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "9698f15d49bd6d05ecf46c3c85b5c41242001898f7b3123262431ffd4bec69ea": {
+    "v": 2,
+    "question": "How many years of work experience do you have with Ansible?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_ansible",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "fb28d522e75a3748c6261173ddf7e15b8a98d56cc10def36404e60cd3ef54f6a": {
+    "v": 2,
+    "question": "How many years of work experience do you have with kubernetes?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_kubernetes",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "521bbcc2b9a0e3fcc33647e7d4a1c4e92e027893c34a648057dbd24ba46554ea": {
+    "v": 2,
+    "question": "Preferred First Name",
+    "canonical": "preferred_first_name",
+    "answer": "Naman",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "c442aa944bfe4f7c2b36bcff0f30fd7d889d291592cd8caf8eeec3477014f276": {
+    "v": 2,
+    "question": "Preferred Last Name (if different from legal last name)",
+    "canonical": "preferred_last_name_if_different_from_legal_last_name",
+    "answer": "Sharma",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "7ba272677ee62fb7d4821091345a899115eeb64844705866289f3ee397dd84c6": {
+    "v": 2,
+    "question": "How many years of work experience do you have with MATLAB?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_matlab",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "f686844f272bbbe4938a60b7854bb2b2a47d7c2b0f5023d32b4134c1d07fa7bf": {
+    "v": 2,
+    "question": "How many years of work experience do you have with Embedded Software?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_embedded_software",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "48fcb8699a8386d6646c896c7eaa2124267fa92eccdfbab62e84749783c72d37": {
+    "v": 2,
+    "question": "Profil LinkedIn",
+    "canonical": "profil_linkedin",
+    "answer": "https://www.linkedin.com/in/naman-sharma-3b40b83a7/",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "975bb77676492af8a1bc6563c500f78b0a6de35045e8fb6e4ad9b4238a06a1d2": {
+    "v": 2,
+    "question": "How many years of work experience do you have with Software Observability?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_software_observability",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "4afe29abdab773630006764d4996f5429325feec4a33e9368acae20e82a85f52": {
+    "v": 2,
+    "question": "How many years of work experience do you have with Elastic Stack (ELK)?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_elastic_stack_elk",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "671f507b4c3454965acb4cc8d09dfc328d436a52c4648fa5531d94c80b7536a5": {
+    "v": 2,
+    "question": "How many years of work experience do you have with iOS?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_ios",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "6ca76e32330200f55146c8d6b10d6a56f406225265409d1ce9cd49690219307c": {
+    "v": 2,
+    "question": "How many years of work experience do you have with Firmware?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_firmware",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "1bc942b44f3900d652f8ef6eb9573be6f2d3e6b51c8b83786676bd1121f0a05f": {
+    "v": 2,
+    "question": "How many years of work experience do you have with Operating Systems?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_operating_systems",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "240659fc4c2da955055ca8eb2ef5d49629b77e0aa43259e3d6b871694573ec97": {
+    "v": 2,
+    "question": "How many years of work experience do you have with Embedded Linux?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_embedded_linux",
+    "answer": "3",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "591932fc6e2777f856e3464d6bd547d0572fb9c862c4ed01ff2a2fbaf96eb7a1": {
+    "v": 2,
+    "question": "How many years of work experience do you have with Django?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_django",
+    "answer": "0.5",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "ac918c26b4be3cbf5a65d27f12c22c7e55c3770557652a93dc266879277e43bd": {
+    "v": 2,
+    "question": "How many years of work experience do you have with Embedded Systems?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_embedded_systems",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "38ca9d6164924cac3c1e02a9ba35366b06650b869e8b7e594290dfbcd04220d9": {
+    "v": 2,
+    "question": "Current CTC?",
+    "canonical": "current_ctc",
+    "answer": "0.0",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "269d9b9d32a7190520a774141aaede1f4e60e39ce139368a1f088aefb65bd2ae": {
+    "v": 2,
+    "question": "Expected CTC?",
+    "canonical": "expected_ctc",
+    "answer": "0.0",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "842d5b67500caddf194badf46f4c24bc40e034376783f437f0ad935908614fe1": {
+    "v": 2,
+    "question": "How many years of work experience do you have with Memory Management?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_memory_management",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "708002af987692e7fb4741568cba7ba6dd12812db8a988f5318366ce253670d4": {
+    "v": 2,
+    "question": "How many years of work experience do you have with React Native?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_react_native",
+    "answer": "1.5",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "f11091a05815bd229b6a095b21ae345c6ab6bae71bb6211023ee926a066eb339": {
+    "v": 2,
+    "question": "How soon can you join (in days) after accepting the offer?",
+    "canonical": "how_soon_can_you_join_in_days_after_accepting_the_offer",
+    "answer": "0",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "974a0f007f00a3da32aab82b526a879f68cae12e84b454410eff472e603168ac": {
+    "v": 2,
+    "question": "What's your expected salary? Please note our salary package is all fixed, NO variable part.",
+    "canonical": "what_s_your_expected_salary_please_note_our_salary_package_is_all_fixed_no_variable_part",
+    "answer": "0.0",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "dd3bd3503e68d129ad94688905731a064ef0ad61fe96dd27440cfa973b9962ba": {
+    "v": 2,
+    "question": "How many years of experience do you have in Azure, AWS, GCP?",
+    "canonical": "how_many_years_of_experience_do_you_have_in_azure_aws_gcp",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "98728ef646b1ce28e8e0b10d8bc30e626d9d0b007c748b22451224c2148c2ab8": {
+    "v": 2,
+    "question": "What is your relevant years of experience into Gen AI?",
+    "canonical": "what_is_your_relevant_years_of_experience_into_gen_ai",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "5e3209cbad4e360d7920ea29d37f569be512121c5552125e473b76cffe9f6d83": {
+    "v": 2,
+    "question": "What is your relevant years of experience into react?",
+    "canonical": "what_is_your_relevant_years_of_experience_into_react",
+    "answer": "1.5",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "048bf42999b04aef485ab032d3b7e155aba085133cb1c3565c1a4c852109324b": {
+    "v": 2,
+    "question": "How many years of experience into Python Automation ?",
+    "canonical": "how_many_years_of_experience_into_python_automation",
+    "answer": "2",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "00589951f1decd3cd8af5910e25ea1548e01ac2a5ec8117f2b545c82fae7c34b": {
+    "v": 2,
+    "question": "How many years of work experience do you have with .NET APIs?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_net_apis",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "29c4bc98f003fbbccaededb0e62fdef7f9cd56c1e365c00ea98ef81167c17924": {
+    "v": 2,
+    "question": "How many years of work experience do you have with LangGraph?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_langgraph",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "36da26c9d8331dca80b8fbb85372653e2c6161e8539705b9420fa6370475b27c": {
+    "v": 2,
+    "question": "How many years of work experience do you have with Agentic AI Development?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_agentic_ai_development",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "7b65c960bd6b032fb2bbaf4ad37aa9143ce648f18da9fa76ff70e42a8bcc5101": {
+    "v": 2,
+    "question": "How many years of work experience do you have with AWS Lambda?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_aws_lambda",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "ce2b445447938bcfc1b0bb20017d6512588f8300b371fd417fd85cfab2d98b66": {
+    "v": 2,
+    "question": "Total years of experience?",
+    "canonical": "total_years_of_experience",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "457b5d5b66bf22f2cdd0320720988bc5d559f9b9e04466a1949e937637465b2f": {
+    "v": 2,
+    "question": "How many years of work experience do you have with Machine Learning?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_machine_learning",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "d6ee459155979b7a96235e0f53c726b4ea9ab88981bd7eefebebb7370a0a6297": {
+    "v": 2,
+    "question": "How many years of work experience do you have with Search Engine Optimization (SEO)?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_search_engine_optimization_seo",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "15517e36da328a74ec67dea04ef8175b03a3580ab599585ebf8cc563b376d493": {
+    "v": 2,
+    "question": "How many years of work experience do you have with Azure SQL?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_azure_sql",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "f2b0f59e7848ea7c5beb5ad723aac1a9a6a4764ca5135b3b91a28f6cbd479ab8": {
+    "v": 2,
+    "question": "How many years of work experience do you have with SAS (Software)?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_sas_software",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "bce7191cfc4932caed72a1e97f95e198383445a09f3e97775f6917c027c6a5e9": {
+    "v": 2,
+    "question": "How many years of work experience do you have with AI for Business?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_ai_for_business",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "5a5f08fc53dee21f0cf46cc0764afb3105e6df06885f2f6ec936b294d6915c52": {
+    "v": 2,
+    "question": "How many years of work experience do you have with Customer-Focused Selling?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_customer_focused_selling",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "36dff8ac7b0cb73df264bb8f70af5587c092d707ceaccfc93813cee9ea8b798c": {
+    "v": 2,
+    "question": "How many years of work experience do you have with Account Sales Strategies?",
+    "canonical": "how_many_years_of_work_experience_do_you_have_with_account_sales_strategies",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "fde55b6c55968db816361b0a1e16f518ba20d7c7770a85fabaa9d014f298b494": {
+    "v": 2,
+    "question": "What relevant experience do you have in the Voice AI domain?",
+    "canonical": "what_relevant_experience_do_you_have_in_the_voice_ai_domain",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "afed4cd9a66efc76410a93def735d4350f5a2a6b153e7ddc6795a5654897a2f8": {
+    "v": 2,
+    "question": "What is your total professional experience?",
+    "canonical": "what_is_your_total_professional_experience",
+    "answer": "1",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "3f12f44166960b591a40f1495057585792f16069a65af4c78a2edd78e82e33ac": {
+    "v": 2,
+    "question": "What is your current notice period? (In Days)",
+    "canonical": "what_is_your_current_notice_period_in_days",
+    "answer": "0",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "42b0dd5ed195a6b772805df0cc8e2313ca1818e9f5bb4ad246169dea6047cdcd": {
+    "v": 2,
+    "question": "What is your current annual compensation/CTC? (Annual-Fixed)",
+    "canonical": "what_is_your_current_annual_compensation_ctc_annual_fixed",
+    "answer": "0.0",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "9cf685289d96c11764184a05311f8d44b15b1352d2615315b4579b0ff693fbd7": {
+    "v": 2,
+    "question": "What is your expected annual compensation/CTC? (Annual-Fixed)",
+    "canonical": "what_is_your_expected_annual_compensation_ctc_annual_fixed",
+    "answer": "0.0",
+    "confidence": 1.0,
+    "provider": "profile",
+    "kind": "text",
+    "employer": ""
+  },
+  "da875f12ec0df70b3268ef6820cd7ba730794b335369872456a7fb53b5e86279": {
+    "v": 2,
+    "question": "Are you open to relocate? If yes, please mention your preferred location.",
+    "canonical": "are_you_open_to_relocate_if_yes_please_mention_your_preferred_location",
+    "answer": "yes",
     "confidence": 1.0,
     "provider": "profile",
     "kind": "text",

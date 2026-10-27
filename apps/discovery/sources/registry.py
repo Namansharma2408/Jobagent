@@ -33,6 +33,7 @@ from apps.discovery.sources.search import SearchRequest
 # the engine only talks to the registry interface, never these classes).
 import apps.discovery.ats.ashby  # noqa: F401
 import apps.discovery.ats.greenhouse  # noqa: F401
+import apps.discovery.ats.indeed  # noqa: F401
 import apps.discovery.ats.lever  # noqa: F401
 
 logger = logging.getLogger(__name__)

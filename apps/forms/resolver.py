@@ -28,7 +28,8 @@ try:
     )
 except Exception:  # pragma: no cover - timing is observability only
     TimingContext = Any  # type: ignore[assignment,misc]
-    create_timing_context = lambda **kwargs: None  # type: ignore[assignment]
+    def create_timing_context(**kwargs):
+        return None  # type: ignore[assignment]
 
 # Precompiled alias patterns: avoids re.compile via re.search on every
 # field x alias comparison in deterministic_answer hot path.
@@ -2229,8 +2230,7 @@ class FormResolver:
         # ------------------------------------------------------------
 
         try:
-            from apps.observability.field_trace import format_prefix, log_field_event
-            from apps.observability.pii import mask_value as _mask
+            from apps.observability.field_trace import format_prefix
 
             _prefix = format_prefix(field_id=getattr(field, "field_id", ""))
             _trace = True

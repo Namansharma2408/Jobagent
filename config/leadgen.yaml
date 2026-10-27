@@ -1,0 +1,276 @@
+# Lead discovery configuration (hiring managers / technical recruiters).
+#
+# Secrets are never stored here: a source names the ENVIRONMENT VARIABLE
+# that holds its credential.  `manage.py configure_sources` edits this
+# file safely (it never writes a secret).
+#
+# Copy to config/leadgen.yaml to customise; the defaults in
+# apps/leadgen/config.py apply when the file is absent.
+
+version: 1
+
+# Company size eligibility.  A company outside this range is rejected;
+# an unverifiable company goes to the review queue.
+company_size:
+  min_employees: 50
+  max_employees: 5000
+  # The bands the discovery matrix is crossed with.  Each band becomes
+  # its own resumable discovery job.
+  bands:
+    - 50-200
+    - 201-500
+    - 501-1000
+    - 1001-5000
+
+# Industries that plausibly employ software engineers.
+industries:
+  - Software & SaaS
+  - Cloud & Developer Tools
+  - Cybersecurity
+  - Fintech & Payments
+  - AI & Data Infrastructure
+  - Enterprise Software
+  - E-commerce Technology
+  - Data & Analytics Platforms
+  - IT Consulting & Product Engineering
+  - Telecommunications Software
+  - Health Technology
+  - Other Technology
+
+# Global search matrix.  Leave `countries` empty to use every known
+# country; `regions` restricts the matrix to specific regions.
+geography:
+  regions:
+    - North America
+    - Latin America
+    - Europe
+    - Middle East & Africa
+    - Asia-Pacific
+  countries: []
+
+personas:
+  - tier_a_direct_technical_hiring
+  - tier_b_technical_recruitment
+  - tier_c_leadership
+
+# The target is counted in unique, ELIGIBLE contacts - never in raw
+# search results.  A run stops as soon as the target is reached.
+target:
+  minimum: 2000
+  maximum: 10000
+  default: 5000
+
+# Per-run execution budget.  Every value is a hard stop: the run never
+# exceeds it, and it always reports why it stopped.
+budget:
+  max_records: 5000
+  max_requests: 600
+  max_seconds: 3600
+
+# Lead score weights (0-100 total).
+scoring:
+  weights:
+    hiring_influence: 30
+    company_size_eligible: 20
+    hiring_evidence: 15
+    industry_relevance: 10
+    role_verification: 10
+    hiring_responsibility: 10
+    outreach_context: 5
+  thresholds:
+    high: 80
+    medium: 55
+
+# Bounded retries with exponential backoff.
+retry:
+  max_attempts: 3
+  backoff_base_seconds: 1.0
+  backoff_multiplier: 2.0
+  max_backoff_seconds: 30.0
+
+limits:
+  max_results_per_query: 200
+  max_queries_per_run: 200
+  max_pages_per_query: 20
+
+export:
+  directory: data/leadgen_exports
+
+# Authorized sources.
+#
+# `bulk_extraction_allowed: false` means the source may only be used
+# through the manual import workflow (an export the operator is
+# authorized to process).  The system never scrapes a source that does
+# not authorize extraction.
+sources:
+  - name: csv_import
+    type: csv_import
+    enabled: true
+    bulk_extraction_allowed: false
+    permission_basis: user_provided_export
+    description: >-
+      Manual import of a contact list the operator is authorized to
+      process (CSV export).
+
+  - name: linkedin_export
+    type: linkedin_export
+    enabled: true
+    bulk_extraction_allowed: false
+    permission_basis: user_provided_export
+    description: >-
+      Manual import of a LinkedIn Sales Navigator / Recruiter export
+      produced by the operator's own authorized session.
+
+  - name: operator_store
+    type: operator_store
+    enabled: true
+    bulk_extraction_allowed: false
+    permission_basis: user_provided_export
+    store_path: data/jobagent.db
+    table: linkedin_people_candidates
+    description: >-
+      Records the operator already collected with their own authorized
+      session (the project's people store).  No new collection is
+      performed; the existing records are normalized and imported.
+
+  - name: web_discovery
+    type: web_discovery
+    enabled: true
+    bulk_extraction_allowed: true
+    permission_basis: public_web
+    # The public search index.  Its robots.txt must allow the endpoint;
+    # the adapter reads robots.txt at runtime and refuses (and reports)
+    # a host that disallows it.
+    index: duckduckgo_html
+    index_url: https://html.duckduckgo.com/html/
+    # The identifier the crawler announces.  It names the tool and
+    # points at a contact page; it never carries a credential.
+    user_agent: JobAgent-leadgen/1.0 (+https://github.com/jobagent/leadgen)
+    # Conservative request rate: one request per host every 10 seconds.
+    min_interval: 10
+    timeout: 20
+    max_pages: 3
+    # An access-protection page of the index is a *soft* refusal: it is
+    # retried with this bounded backoff, and when the refusals persist
+    # the source reports itself as blocked.  The announced identity is
+    # never changed to get a different answer.
+    protection_attempts: 3
+    protection_backoff_base: 25
+    protection_max_backoff: 180
+    protection_limit: 5
+    # The permitted public source used for the employer size (the
+    # article's infobox states the employee count) and the employer's
+    # Wikidata item (the item page states the employee count, the
+    # official website and the country).
+    wikipedia_url: https://en.wikipedia.org/wiki/
+    wikidata_url: https://www.wikidata.org/wiki/
+    use_wikidata: true
+    description: >-
+      Public web discovery of professional profile URLs.  A robots
+      permitted public search index and company-owned team pages.  No
+      login, no credential, no email or phone collection, and no profile
+      page is ever fetched.  A source that refuses automated access is
+      reported as blocked.
+
+  # The search indexes are independent sources: each one has its own
+  # capability check, its own request rate and its own report.  An
+  # index that refuses automated access never stops the others.
+  - name: index_duckduckgo_html
+    type: index_duckduckgo_html
+    enabled: true
+    bulk_extraction_allowed: true
+    permission_basis: public_web
+    index_url: https://html.duckduckgo.com/html/
+    user_agent: JobAgent-leadgen/1.0 (+https://github.com/jobagent/leadgen)
+    min_interval: 30
+    timeout: 20
+    protection_attempts: 3
+    protection_backoff_base: 30
+    protection_max_backoff: 180
+    protection_limit: 5
+    description: >-
+      DuckDuckGo's no-JavaScript endpoint.  robots.txt allows every
+      path, but the index may answer with its own access-protection
+      page; that refusal is reported, never worked around.
+
+  - name: index_duckduckgo_lite
+    type: index_duckduckgo_lite
+    enabled: true
+    bulk_extraction_allowed: true
+    permission_basis: public_web
+    index_url: https://lite.duckduckgo.com/lite/
+    user_agent: JobAgent-leadgen/1.0 (+https://github.com/jobagent/leadgen)
+    min_interval: 30
+    timeout: 20
+    protection_attempts: 3
+    protection_backoff_base: 30
+    protection_max_backoff: 180
+    protection_limit: 5
+    description: >-
+      DuckDuckGo's lightweight endpoint (a different markup, the same
+      published access rules).
+
+  - name: index_mwmbl
+    type: index_mwmbl
+    enabled: true
+    bulk_extraction_allowed: true
+    permission_basis: public_web
+    index_url: https://mwmbl.org/api/v1/search
+    user_agent: JobAgent-leadgen/1.0 (+https://github.com/jobagent/leadgen)
+    min_interval: 10
+    timeout: 30
+    description: >-
+      An independent open search index without a robots.txt (unrestricted
+      per RFC 9309).  Its index is small and it does not understand the
+      site: operator, so its yield is low - the source-yield report
+      states that honestly.
+
+  - name: index_searxng
+    type: index_searxng
+    enabled: false
+    bulk_extraction_allowed: true
+    permission_basis: public_web
+    index_url: http://localhost:8888/search
+    user_agent: JobAgent-leadgen/1.0 (+https://github.com/jobagent/leadgen)
+    min_interval: 15
+    timeout: 30
+    description: >-
+      A SearxNG instance the operator runs themselves.  The public
+      instances answer with a rate limit or a browser check; those are
+      reported as blocked, never bypassed.
+
+  # The employer directory: the permitted public category listings of
+  # the public encyclopedia.  It lists employers (with their website and
+  # their employee count); it never produces people.
+  - name: wikipedia_directory
+    type: wikipedia_directory
+    enabled: true
+    bulk_extraction_allowed: true
+    permission_basis: public_web
+    wikipedia_url: https://en.wikipedia.org/wiki/
+    wikidata_url: https://www.wikidata.org/wiki/
+    use_wikidata: true
+    user_agent: JobAgent-leadgen/1.0 (+https://github.com/jobagent/leadgen)
+    min_interval: 2
+    timeout: 20
+    max_articles: 40
+    description: >-
+      The employers of an industry and a country, read from the public
+      category listings of the encyclopedia (robots-permitted) and from
+      the public item pages (the employee count, the official website
+      and the country).  Employers only - no person data.
+
+  - name: licensed_api
+    type: licensed_api
+    enabled: false
+    bulk_extraction_allowed: true
+    permission_basis: licensed_provider
+    endpoint: ""
+    token_env: LEADGEN_LICENSED_API_TOKEN
+    page_size: 50
+    max_pages: 10
+    pagination: page
+    results_path: results
+    description: >-
+      Documented API of a licensed professional-data provider.  Disabled
+      until an endpoint and a license are configured.

@@ -343,7 +343,6 @@ def extract_form_fields(
     )
 
     processed_radio_groups: set[str] = set()
-    processed_checkbox_groups: set[str] = set()
 
     for tag in controls:
 

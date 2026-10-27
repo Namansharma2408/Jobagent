@@ -15,9 +15,7 @@ from typing import Any
 from urllib.parse import urljoin, urlsplit
 
 from playwright.sync_api import Page
-from pluggy import _result
 
-from apps.applications import application_method
 from apps.core.logging import get_logger
 from apps.outreach.classification import (
     CLASSIFIER_VERSION,
@@ -30,9 +28,7 @@ from apps.outreach.connect import (
     ConnectionState,
     ConnectOutcome,
     collect_profile_action_diagnostics,
-    detect_connection_state,
     detect_connection_state_detail,
-    is_actionable_state,
     send_connection_request,
     verify_profile_target,
 )

@@ -6,23 +6,28 @@ django.setup()
 import argparse
 import json
 import random
-import re
 import sys
 import time
+from contextlib import ExitStack
 from pathlib import Path
-from typing import cast
+from typing import TYPE_CHECKING, cast
 
 from dotenv import load_dotenv
 
 from apps.authagent.auth import LinkedInAuth
 
-from apps.authagent.auth_universal import (
-    AuthStatus,
-    UniversalAuth,
-    start_persistent_context,
+from apps.authagent.auth_universal import UniversalAuth
+
+from apps.jobboards.boards.base import (
+    BoardContext,
+    board_config_overrides,
+    get_board,
 )
 
-from apps.jobboards.boards.base import BoardContext, get_board
+from apps.jobboards.boards.indeed import (
+    IndeedBrowserClosed,
+    IndeedSessionBlocked,
+)
 
 import apps.jobboards.boards.linkedin_board  # noqa: F401
 import apps.jobboards.boards.glassdoor  # noqa: F401
@@ -47,7 +52,7 @@ from apps.jobboards.remote_filter import (
 )
 from apps.jobboards.rate_limit import SourceRateLimiter, SourceRateLimited
 
-from apps.core.queue_health import get_queue_health_tracker, reset_queue_health_tracker
+from apps.core.queue_health import get_queue_health_tracker
 from apps.core.resource_monitor import get_resource_monitor
 from apps.configs.services import (
     get_search_config,
@@ -316,6 +321,57 @@ def parse_args():
     )
 
     parser.add_argument(
+        "--discover-only",
+        action="store_true",
+        help=(
+            "Discovery-only run: search and record jobs "
+            "(status 'discovered') but NEVER apply. "
+            "Cannot be combined with --auto-submit."
+        ),
+    )
+
+    parser.add_argument(
+        "--enrich",
+        action="store_true",
+        help=(
+            "With --discover-only: also open each discovered "
+            "listing's detail page to extract the full description."
+        ),
+    )
+
+    parser.add_argument(
+        "--browser-login",
+        action="store_true",
+        help=(
+            "Open the dedicated browser profile in a visible window so "
+            "you can sign in manually. No credential is read, typed or "
+            "stored by this command."
+        ),
+    )
+
+    parser.add_argument(
+        "--browser-profile-status",
+        action="store_true",
+        help=(
+            "Print the configured browser profile (user-data root, "
+            "profile directory, executable, lock state) and exit."
+        ),
+    )
+
+    parser.add_argument(
+        "--attach-cdp",
+        default="",
+        metavar="URL",
+        help=(
+            "Drive a browser you opened yourself (e.g. "
+            "http://127.0.0.1:9222). You sign in and resolve any "
+            "challenge by hand in that window; the agent uses the same "
+            "browser. The dedicated profile is verified before the "
+            "attach, and your everyday Chrome is refused."
+        ),
+    )
+
+    parser.add_argument(
         "--allow-retry",
         action="store_true",
         default=None,
@@ -442,6 +498,21 @@ def parse_args():
             f"{args.limit}"
         )
 
+    if args.enrich and not args.discover_only:
+
+        parser.error(
+            "--enrich requires --discover-only "
+            "(enrichment only records listings; "
+            "it never applies)."
+        )
+
+    if args.discover_only and args.auto_submit:
+
+        parser.error(
+            "--discover-only never applies: "
+            "drop --auto-submit."
+        )
+
     return args
 
 
@@ -496,6 +567,32 @@ def _resolve_auto_submit(args, search_config: dict) -> bool:
             False,
         )
     )
+
+
+def _drop_blocked_boards(board_names: list[str]) -> list[str]:
+    """Remove boards whose live flow is not authorized (currently: indeed).
+
+    Fail-closed by default. When the operator explicitly enables
+    ``JOBAGENT_INDEED_AUTHORIZED_BROWSER``, Indeed is treated as a
+    runnable board for human-supervised browser discovery only; apply
+    remains separately guarded.
+    """
+    if "indeed" not in board_names:
+        return board_names
+    import apps.jobboards.boards.indeed as indeed_module
+
+    if indeed_module.indeed_authorized_browser_enabled():
+        print(
+            "[main] Board 'indeed' authorized browser mode is ENABLED "
+            "(human-supervised discovery; no automated submission — "
+            "submission needs a separate switch that is not set)."
+        )
+        return board_names
+    print(
+        f"[main] Board 'indeed' is disabled and will be skipped. "
+        f"{indeed_module.INDEED_BLOCKED_MESSAGE}"
+    )
+    return [name for name in board_names if name != "indeed"]
 
 
 def _filter_stream_kwargs(
@@ -614,7 +711,7 @@ def run_board(
     )
 
     if only_unseen:
-        print(f"[main] only_unseen_jobs=ON: skipping any seen job_id")
+        print("[main] only_unseen_jobs=ON: skipping any seen job_id")
     else:
         print(
             "[main] only_unseen_jobs=OFF: retrying "
@@ -639,11 +736,14 @@ def run_board(
         queue_tracker.record_result(status)
 
     try:
-        board.login()
         source_limiter = SourceRateLimiter(
             board_name,
             db_path=logger.sqlite_logger.db_path,
         )
+        # The source may be paused (a refusal recorded on an earlier run).
+        # Refuse before ANY request is made.
+        source_limiter.ensure_available()
+        board.login()
         if board_name != "linkedin" and board.page is not None and hasattr(
             board.page, "on"
         ):
@@ -669,13 +769,18 @@ def run_board(
         locations = search_config.get("locations") or [
             search_config.get("location", "")
         ]
+        board_cfg = board_config_overrides(search_config, board_name)
 
         stream_kwargs = _filter_stream_kwargs(
             board,
             {
-                "keywords": search_config["keywords"],
-                "location": search_config["location"],
-                "locations": locations,
+                "keywords": board_cfg.get(
+                    "keywords", search_config["keywords"]
+                ),
+                "location": board_cfg.get(
+                    "location", search_config["location"]
+                ),
+                "locations": board_cfg.get("locations", locations),
                 "job_types": search_config.get(
                     "job_types",
                     [],
@@ -684,9 +789,12 @@ def run_board(
                     "min_salary",
                     0,
                 ),
-                "max_pages_per_keyword": search_config.get(
+                "max_pages_per_keyword": board_cfg.get(
                     "max_pages_per_keyword",
-                    1,
+                    search_config.get(
+                        "max_pages_per_keyword",
+                        1,
+                    ),
                 ),
                 "remote_only": search_config.get(
                     "remote_only",
@@ -1382,6 +1490,585 @@ def run_career_pages(
     return applied
 
 
+def run_browser_profile_status() -> int:
+    """Print the configured browser profile and whether it is launchable.
+
+    Read-only: no cookies, tokens or account material are read.
+    """
+    from apps.browser import manager
+
+    status = manager.browser_profile_status()
+    print("[browser] configured profile status")
+    print(f"[browser]   configured: {status.configured}")
+    print(f"[browser]   user_data_dir: {status.user_data_dir or '-'}")
+    print(f"[browser]   profile_directory: {status.profile_directory or '-'}")
+    print(f"[browser]   profile_path: {status.profile_path or '-'}")
+    print(f"[browser]   executable_path: {status.executable_path or '-'}")
+    print(f"[browser]   channel: {status.channel or '-'}")
+    print(f"[browser]   exists: {status.exists}")
+    print(
+        f"[browser]   is_default_chrome_dir: "
+        f"{status.is_default_chrome_dir}"
+    )
+    print(f"[browser]   in_use: {status.in_use}")
+    if status.blocker:
+        print(f"[browser]   BLOCKED: {status.blocker}")
+        return 2
+    print("[browser]   launchable: True")
+    return 0
+
+
+def run_browser_login() -> int:
+    """Open the dedicated browser profile for MANUAL sign-in.
+
+    This command never reads, types or stores a credential: the operator
+    signs in inside the visible browser window. The profile is closed
+    only after the operator confirms, so the new session is persisted by
+    Chrome itself.
+    """
+    from apps.browser import manager
+
+    status = manager.browser_profile_status()
+    print("[browser] configured profile status")
+    print(f"[browser]   profile_path: {status.profile_path or '-'}")
+    print(f"[browser]   executable_path: {status.executable_path or '-'}")
+    if status.blocker:
+        print(f"[browser] BLOCKED: {status.blocker}")
+        return 2
+
+    print(
+        "[browser] opening the dedicated profile in a visible window. "
+        "Sign in manually, then return here and press ENTER to close it."
+    )
+    try:
+        with manager.manual_signin_context(headless=False) as context:
+            pages = getattr(context, "pages", [])
+            page = pages[0] if pages else context.new_page()
+            try:
+                page.goto(
+                    "chrome://version",
+                    wait_until="domcontentloaded",
+                    timeout=20_000,
+                )
+            except Exception:
+                pass
+            try:
+                input(
+                    "[browser] press ENTER here when you are done "
+                    "signing in... "
+                )
+            except EOFError:
+                print("[browser] no interactive input; closing the browser.")
+    except Exception as exc:
+        print(f"[browser] failed: {type(exc).__name__}: {exc}")
+        return 1
+    print("[browser] browser closed; the session is persisted by Chrome.")
+    return 0
+
+
+def reconcile_discovery_counts(
+    board_counters: dict,
+    *,
+    discovered: int,
+    recorded: int,
+    duplicates: int,
+    rejected_non_remote: int,
+    dropped_by_cap: int,
+) -> dict:
+    """Check that a discovery run's card accounting adds up.
+
+    Two identities must hold:
+
+    ``cards_parsed``
+        ``= cards_duplicate_in_search + cards_rejected_remote
+           + cards_below_min_salary + cards_accepted``
+
+    ``cards_accepted``
+        ``= jobs_yielded + jobs_dropped_budget`` and
+        ``jobs_yielded = discovered + dropped_by_cap``
+
+    A mismatch means a card was lost on the way, so the run is reported
+    as *not* reconciled instead of printing numbers that cannot be
+    explained.
+    """
+    counters = dict(board_counters or {})
+    parsed = int(counters.get("cards_parsed", 0))
+    outcomes = (
+        int(counters.get("cards_duplicate_in_search", 0))
+        + int(counters.get("cards_rejected_remote", 0))
+        + int(counters.get("cards_below_min_salary", 0))
+        + int(counters.get("cards_accepted", 0))
+    )
+    accepted = int(counters.get("cards_accepted", 0))
+    yielded = int(counters.get("jobs_yielded", 0))
+    dropped_budget = int(counters.get("jobs_dropped_budget", 0))
+    return {
+        "cards_parsed": parsed,
+        "card_outcomes": outcomes,
+        "cards_accepted": accepted,
+        "jobs_yielded": yielded,
+        "jobs_dropped_budget": dropped_budget,
+        "discovered": discovered,
+        "dropped_by_cap": dropped_by_cap,
+        "cards_balanced": parsed == outcomes,
+        "accepted_balanced": accepted == yielded + dropped_budget,
+        "yielded_balanced": yielded == discovered + dropped_by_cap,
+        "balanced": (
+            parsed == outcomes
+            and accepted == yielded + dropped_budget
+            and yielded == discovered + dropped_by_cap
+        ),
+    }
+
+
+def run_discovery_only(
+    board_name: str,
+    search_config: dict,
+    *,
+    profile: dict,
+    headless: bool = False,
+    enrich_details: bool = False,
+    max_discoveries: int | None = None,
+    attach_cdp: str = "",
+) -> dict:
+    """Discover and persist jobs from one board WITHOUT applying.
+
+    Discovery-only is structurally incapable of submitting an
+    application: ``apply_to_job`` is never called and no queue claim
+    is taken. Each job is recorded with status ``discovered`` in the
+    existing tracking table (dedup via ``ever_seen``), reads its
+    originating search keyword, and honors the same remote-eligibility
+    gates as the application pipeline.
+
+    ``--allow-retry`` on a later run re-attempts discovered jobs; a
+    normal ``only_unseen`` run skips them because they are seen.
+    """
+
+    import uuid
+    import time as _time
+
+    from apps.authagent.auth import LinkedInAuth
+
+    run_id = f"disc-{uuid.uuid4().hex[:10]}"
+    started_at = _time.monotonic()
+
+    logger = AppliedJobsLogger()
+
+    board = get_board(board_name)(
+        BoardContext(
+            context=None,
+            profile=profile,
+            search_config=search_config,
+            headless=headless,
+            auto_submit=False,  # discovery-only never submits
+            max_agent_steps=search_config.get(
+                "max_agent_steps_per_job", 20
+            ),
+            dry_run=True,
+        )
+    )
+
+    # The adapter needs a persistent browser context before login().
+    auth = LinkedInAuth(headless=headless)
+    #: The operator's own browser, when the run attaches to it instead
+    #: of launching a second one.
+    attached = None
+    stack = ExitStack()
+
+    remote_only = bool(
+        search_config.get("remote_only", remote_only_enabled())
+    )
+
+    source_limiter = SourceRateLimiter(
+        board_name,
+        db_path=logger.sqlite_logger.db_path,
+    )
+
+    discovered = 0
+    recorded = 0
+    duplicates = 0
+    rejected_non_remote = 0
+    enriched = 0
+    easy_apply_count = 0
+    external_count = 0
+    errors = 0
+    blocked = ""
+    #: Jobs the board yielded but that the run-level cap discarded
+    #: (they are neither recorded nor counted as duplicates).
+    dropped_by_cap = 0
+
+    try:
+        if attach_cdp:
+            # The operator opened the browser and signed in (and resolves
+            # challenges) by hand. Driving that browser keeps a human in
+            # the loop and avoids a second instance on the same profile.
+            from apps.browser import manager
+
+            attached = stack.enter_context(
+                manager.attach_cdp_context(attach_cdp)
+            )
+            board.ctx.context = attached
+            # The operator is in front of this browser: the board may
+            # pause and let them clear a challenge by hand.
+            board.ctx.operator_attached = True
+            print(
+                f"[discover-only] attached to the operator's browser at "
+                f"{attach_cdp}"
+            )
+        else:
+            auth.start()
+            board.ctx.context = auth.context
+        # The source may be paused (a refusal recorded on an earlier run).
+        # Refuse before ANY request is made — including the board's own
+        # login navigation — so a paused source stays completely quiet.
+        source_limiter.ensure_available()
+        board.login()
+
+        locations = search_config.get("locations") or [
+            search_config.get("location", "")
+        ]
+        board_cfg = board_config_overrides(search_config, board_name)
+
+        stream_kwargs = _filter_stream_kwargs(
+            board,
+            {
+                "keywords": board_cfg.get(
+                    "keywords", search_config["keywords"]
+                ),
+                "location": board_cfg.get(
+                    "location", search_config["location"]
+                ),
+                "locations": board_cfg.get("locations", locations),
+                "job_types": search_config.get("job_types", []),
+                "min_salary": search_config.get("min_salary", 0),
+                "max_pages_per_keyword": board_cfg.get(
+                    "max_pages_per_keyword",
+                    search_config.get("max_pages_per_keyword", 1),
+                ),
+                "remote_only": remote_only,
+                "experience_levels": search_config.get(
+                    "experience_levels", None
+                ),
+                "date_posted": search_config.get("date_posted", None),
+                "workplace_types": search_config.get(
+                    "workplace_types", None
+                ),
+                "industries": search_config.get("industries", None),
+                "easy_apply_only": search_config.get(
+                    "easy_apply_only", True
+                ),
+                "max_jobs_per_company": search_config.get(
+                    "max_jobs_per_company", None
+                ),
+                "max_jobs_to_discover": max_discoveries,
+                "max_search_combinations_per_run": search_config.get(
+                    "max_search_combinations_per_run", 40
+                ),
+                # Pacing + optional detail enrichment are shared by the
+                # boards that support them; boards with a fixed
+                # signature simply drop the keys they do not accept.
+                "rate_limiter": source_limiter,
+                "enrich_details": enrich_details,
+            },
+        )
+
+        for job in _stream_board_jobs(
+            board,
+            stream_kwargs,
+            board_name,
+        ):
+            source_limiter.ensure_available()
+
+            if (
+                max_discoveries is not None
+                and recorded >= max_discoveries
+            ):
+                dropped_by_cap += 1
+                print(
+                    f"[discover-only] Discovery cap reached: "
+                    f"{recorded}/{max_discoveries}"
+                )
+                break
+
+            discovered += 1
+
+            remote, remote_region = extract_remote_region(
+                getattr(job, "title", ""),
+                getattr(job, "location", ""),
+            )
+            remote = bool(
+                getattr(job, "remote", False) or remote
+            )
+            remote_region = (
+                getattr(job, "remote_region", "") or remote_region
+            )
+            job.remote = remote
+            job.remote_region = remote_region
+
+            if remote_only:
+                try:
+                    check_job_remote(
+                        title=getattr(job, "title", ""),
+                        location=getattr(job, "location", ""),
+                        source=board_name,
+                        enabled=remote_only,
+                    )
+                except RemoteOnlyRejection as rejection:
+                    print(f"[discover-only] REJECTED: {rejection}")
+                    rejected_non_remote += 1
+                    logger.record(
+                        job_id=job.job_id,
+                        title=job.title,
+                        company=job.company,
+                        status="rejected_non_remote",
+                        note=str(rejection),
+                        application_type=board_name,
+                        application_url=job.url,
+                        search_keyword=getattr(
+                            job, "search_keyword", ""
+                        ),
+                        location=getattr(job, "location", ""),
+                        salary_text=getattr(job, "salary_text", ""),
+                        remote=remote,
+                        remote_region=remote_region,
+                    )
+                    continue
+
+            # Never re-record a job already tracked by ANY run.
+            if logger.ever_seen(job.job_id):
+                duplicates += 1
+                # Enrichment may have produced detail fields the stored
+                # row does not have yet. Fill ONLY the missing ones —
+                # never overwrite an existing value with an empty one.
+                if enrich_details and getattr(job, "job_description", ""):
+                    try:
+                        updated = logger.update_observed_fields(
+                            job_id=job.job_id,
+                            job_description=getattr(
+                                job, "job_description", ""
+                            ),
+                            company=getattr(job, "company", ""),
+                            location=getattr(job, "location", ""),
+                            salary_text=getattr(job, "salary_text", ""),
+                        )
+                        if updated:
+                            enriched += 1
+                    except Exception as exc:
+                        errors += 1
+                        print(
+                            f"[discover-only] detail update failed for "
+                            f"{job.job_id}: {type(exc).__name__}: {exc}"
+                        )
+                continue
+
+            try:
+                logger.record(
+                    job_id=job.job_id,
+                    title=job.title,
+                    company=job.company,
+                    status="discovered",
+                    note=(
+                        "discovery-only run "
+                        f"{run_id}; enrich_details="
+                        f"{enrich_details}"
+                    ),
+                    application_type=board_name,
+                    application_url=job.url,
+                    search_keyword=getattr(job, "search_keyword", ""),
+                    location=getattr(job, "location", ""),
+                    salary_text=getattr(job, "salary_text", ""),
+                    remote=remote,
+                    remote_region=remote_region,
+                    job_description=getattr(job, "job_description", ""),
+                )
+                recorded += 1
+
+                if getattr(job, "list_easy_apply", False):
+                    easy_apply_count += 1
+                else:
+                    external_count += 1
+
+                if getattr(job, "enriched", False):
+                    enriched += 1
+
+                desc_len = len(
+                    getattr(job, "job_description", "") or ""
+                )
+                print(
+                    f"[discover-only] recorded: "
+                    f"{job.title[:80]} @ {job.company[:40]} "
+                    f"[{job.job_id}] "
+                    f"easy_apply={bool(getattr(job, 'list_easy_apply', False))} "
+                    f"description_chars={desc_len}"
+                )
+
+            except Exception as exc:
+                errors += 1
+                print(
+                    f"[discover-only] record failed for "
+                    f"{job.job_id}: {type(exc).__name__}: {exc}"
+                )
+
+    except KeyboardInterrupt:
+        raise
+
+    except SourceRateLimited as limited:
+        # The source is paused (HTTP 429 / persistent backoff). This is
+        # a state, not a failure: stop this board and report it.
+        blocked = "rate_limited"
+        print(
+            f"[discover-only] {board_name} paused by the source rate "
+            f"limiter: {limited}"
+        )
+
+    except IndeedSessionBlocked as blocked_exc:
+        # The site itself refused the request (checkpoint / access
+        # denial). No automated bypass is attempted; the source stops.
+        blocked = blocked_exc.state
+        print(
+            f"[discover-only] {board_name} stopped by the site: "
+            f"{blocked_exc.state}: {blocked_exc}"
+        )
+
+    except IndeedBrowserClosed as closed_exc:
+        # The operator closed the visible browser. Stop instead of
+        # retrying against a dead page.
+        blocked = "browser_closed"
+        print(
+            f"[discover-only] {board_name} stopped: {closed_exc}"
+        )
+
+    except Exception as exc:
+        errors += 1
+        print(
+            f"[discover-only] {board_name} discovery failed: "
+            f"{type(exc).__name__}: {exc}"
+        )
+
+    finally:
+        try:
+            board.stop()
+        except Exception:
+            pass
+        try:
+            auth.stop()
+        except Exception:
+            pass
+        try:
+            stack.close()
+        except Exception:
+            pass
+
+    elapsed_s = max(_time.monotonic() - started_at, 0.001)
+
+    # The board's own card accounting (see IndeedBoard.outcome_counters).
+    # Every parsed card ends in exactly one outcome, so the arithmetic
+    # below must add up; if it does not, the summary says so instead of
+    # printing a set of numbers that cannot be reconciled.
+    board_counters: dict[str, int] = {}
+    try:
+        board_counters = dict(board.outcome_counters())
+    except Exception:
+        board_counters = {}
+
+    # Observed route transitions (home -> search -> detail).
+    route_trace: list[dict[str, str]] = []
+    try:
+        route_trace = list(board.route_trace())
+    except Exception:
+        route_trace = []
+
+    summary = {
+        "run_id": run_id,
+        "board": board_name,
+        "discovered": discovered,
+        "recorded": recorded,
+        "duplicates": duplicates,
+        "rejected_non_remote": rejected_non_remote,
+        "board_rejected": int(getattr(board, "rejected_count", 0) or 0),
+        "enriched": enriched,
+        "easy_apply": easy_apply_count,
+        "external": external_count,
+        "errors": errors,
+        "blocked": blocked,
+        "dropped_by_cap": dropped_by_cap,
+        "board_counters": board_counters,
+        "route_trace": route_trace,
+        "elapsed_s": round(elapsed_s, 2),
+    }
+
+    print(
+        "\n[discover-only] SUMMARY "
+        f"run_id={run_id} board={board_name} "
+        f"discovered={discovered} recorded={recorded} "
+        f"duplicates={duplicates} "
+        f"rejected_non_remote={rejected_non_remote} "
+        f"board_rejected={summary['board_rejected']} "
+        f"enriched={enriched} easy_apply={easy_apply_count} "
+        f"external={external_count} errors={errors} "
+        f"blocked={blocked or 'none'} "
+        f"elapsed={elapsed_s:.1f}s"
+    )
+
+    try:
+        source_stats = source_limiter.stats()
+        print(
+            "[discover-only] rate-limit state: "
+            f"requests={source_stats['requests']} "
+            f"429={source_stats['429_count']} "
+            f"backoff_until={source_stats['backoff_until']}"
+        )
+    except Exception:
+        pass
+
+    if board_counters:
+        reconciliation = reconcile_discovery_counts(
+            board_counters,
+            discovered=discovered,
+            recorded=recorded,
+            duplicates=duplicates,
+            rejected_non_remote=rejected_non_remote,
+            dropped_by_cap=dropped_by_cap,
+        )
+        print(
+            "[discover-only] CARDS "
+            f"dom_seen={board_counters.get('cards_seen', 0)} "
+            f"parsed={reconciliation['cards_parsed']} "
+            f"unparsed={board_counters.get('cards_unparsed', 0)} "
+            f"= duplicate_in_search="
+            f"{board_counters.get('cards_duplicate_in_search', 0)} "
+            f"+ rejected_remote="
+            f"{board_counters.get('cards_rejected_remote', 0)} "
+            f"+ below_min_salary="
+            f"{board_counters.get('cards_below_min_salary', 0)} "
+            f"+ accepted={reconciliation['cards_accepted']} "
+            f"| accepted={reconciliation['cards_accepted']} "
+            f"= yielded={reconciliation['jobs_yielded']} "
+            f"+ dropped_budget={reconciliation['jobs_dropped_budget']} "
+            f"| yielded={reconciliation['jobs_yielded']} "
+            f"= discovered={discovered} "
+            f"(recorded={recorded} duplicates={duplicates} "
+            f"rejected_non_remote={rejected_non_remote}) "
+            f"+ dropped_by_cap={dropped_by_cap} "
+            f"| pages_rendered={board_counters.get('pages_rendered', 0)} "
+            f"pages_empty={board_counters.get('pages_empty', 0)} "
+            f"| reconciled={reconciliation['balanced']}"
+        )
+        summary["reconciliation"] = reconciliation
+
+    if route_trace:
+        print(
+            f"[discover-only] ROUTES {len(route_trace)} navigation(s): "
+            + " | ".join(
+                f"{item.get('kind')}:{item.get('landed', '')}"
+                for item in route_trace[:12]
+            )
+            + (" ..." if len(route_trace) > 12 else "")
+        )
+
+    return summary
+
+
 def run_outreach(
     page,
     profile: dict,
@@ -1777,6 +2464,9 @@ def run_people_outreach_command(
         auth.stop()
 
 
+if TYPE_CHECKING:
+    from apps.outreach.people_store import PeopleCandidateStore
+
 def _people_queue_status(store: PeopleCandidateStore) -> None:
     """Show queue status and outstanding counts."""
     summary = store.queue_counts_by_state()
@@ -2160,9 +2850,9 @@ def run_auth(args) -> int:
         else None
     )
 
-    pw, context = start_persistent_context(headless=args.headless)
+    from apps.browser import manager
 
-    try:
+    with manager.application_context(headless=args.headless) as context:
 
         engine = UniversalAuth(context, headless=args.headless)
 
@@ -2180,14 +2870,6 @@ def run_auth(args) -> int:
                 url=url,
                 site=args.auth_site,
             )
-
-    finally:
-
-        try:
-            context.close()
-            pw.stop()
-        except Exception:
-            pass
 
     print(f"\n[main] auth status: {result.status.value}")
 
@@ -2209,6 +2891,89 @@ def main():
 
     # This command returns before job configuration, board setup, limits,
     # application logging, or the normal browser automation is initialized.
+    # ------------------------------------------------------------
+    # Browser profile diagnostics / manual sign-in.
+    # ------------------------------------------------------------
+    if args.browser_profile_status:
+        return run_browser_profile_status()
+
+    if args.browser_login:
+        return run_browser_login()
+
+    # ------------------------------------------------------------
+    # Discovery-only mode: never applies, never claims queue slots.
+    # Returns before application limits/machinery are set in motion.
+    # ------------------------------------------------------------
+    if args.discover_only:
+        from apps.configs.services import get_search_config as _get_search_config
+
+        profile = load_json(
+            Path("config") / "profile.json"
+        )
+
+        search_config = _get_search_config()
+
+        try:
+            validate_search_config(search_config)
+        except Exception as exc:
+            print(
+                f"[main] Configuration error: "
+                f"{type(exc).__name__}: {exc}"
+            )
+            sys.exit(1)
+
+        board_names = [
+            name.strip().lower()
+            for name in (args.boards or "linkedin").split(",")
+            if name.strip()
+        ]
+        board_names = _drop_blocked_boards(board_names)
+
+        if not board_names:
+            print(
+                "[main] No runnable boards remain after removing "
+                "disabled/unauthorized boards. Nothing to do."
+            )
+            sys.exit(2)
+
+        # --limit N on a discovery run bounds how many listings are
+        # recorded; --limit 0 falls back to the configured
+        # max_jobs_to_discover budget.
+        cap = (
+            args.limit
+            if (args.limit or 0) > 0
+            else search_config.get("max_jobs_to_discover")
+        )
+
+        print(
+            "[main] DISCOVERY-ONLY RUN: "
+            "applications disabled for this run."
+        )
+
+        total_summary = {}
+        for board_name in board_names:
+            print(f"\n[main] === Discover-only board: {board_name} ===")
+            summary = run_discovery_only(
+                board_name=board_name,
+                search_config=search_config,
+                profile=profile,
+                headless=args.headless,
+                enrich_details=bool(args.enrich),
+                max_discoveries=cap,
+                attach_cdp=str(getattr(args, "attach_cdp", "") or ""),
+            )
+            total_summary[board_name] = summary
+
+        print("\n[main] Discovery-only run complete.")
+        for board_name, summary in total_summary.items():
+            print(
+                f"[main] {board_name}: recorded={summary['recorded']} "
+                f"duplicates={summary['duplicates']} "
+                f"enriched={summary['enriched']} "
+                f"errors={summary['errors']}"
+            )
+        return 0
+
     if args.people_outreach:
         return run_people_outreach_command(
             headless=args.headless,
@@ -2421,6 +3186,17 @@ def main():
         for name in (args.boards or "linkedin").split(",")
         if name.strip()
     ]
+
+    # Refuse boards without an authorized live integration before any
+    # browser context is created (fail-closed; see docs/indeed_integration.md).
+    board_names = _drop_blocked_boards(board_names)
+
+    if not board_names:
+        print(
+            "[main] No runnable boards remain after removing "
+            "disabled/unauthorized boards. Nothing to do."
+        )
+        sys.exit(2)
 
     # ------------------------------------------------------------
     # Submission mode
@@ -2765,13 +3541,13 @@ def _print_batch_report(
     # Discovery stats (current run)
     print("\nDiscovery (Current Run):")
     print(f"  raw_jobs: {current_run_discovered}")
-    print(f"  unique_jobs: N/A")
-    print(f"  unique_companies: N/A")
+    print("  unique_jobs: N/A")
+    print("  unique_companies: N/A")
 
     # Queue stats (current run from queue_tracker)
     qh = queue_tracker.get_summary()
     print("\nQueue (Current Run):")
-    print(f"  eligible: N/A")
+    print("  eligible: N/A")
     print(f"  queued: {qh['queued']}")
 
     # Execution stats (current run)
@@ -2780,11 +3556,11 @@ def _print_batch_report(
     statuses = dict(current_run_statuses or {})
     print("\nExecution (Current Run):")
     print(f"  attempted: {attempted}")
-    print(f"  form_opened: N/A")
-    print(f"  filled: N/A")
-    print(f"  validated: N/A")
-    print(f"  submit_attempted: N/A")
-    print(f"  submitted: N/A")
+    print("  form_opened: N/A")
+    print("  filled: N/A")
+    print("  validated: N/A")
+    print("  submit_attempted: N/A")
+    print("  submitted: N/A")
     print(f"  confirmed: {confirmed}")
     # Phase 6 item 36: distinguish terminal statuses from the
     # current-run counts (previously all "N/A", hiding the
@@ -2812,11 +3588,11 @@ def _print_batch_report(
 
     # Application methods
     print("\nApplication Methods (Current Run):")
-    print(f"  easy_apply: N/A")
-    print(f"  external: N/A")
-    print(f"  unavailable: N/A")
-    print(f"  auth_required: N/A")
-    print(f"  security_challenge: N/A")
+    print("  easy_apply: N/A")
+    print("  external: N/A")
+    print("  unavailable: N/A")
+    print("  auth_required: N/A")
+    print("  security_challenge: N/A")
 
     # Performance
     print("\nPerformance:")
@@ -2864,8 +3640,8 @@ def _print_batch_report(
     # Confirmation breakdown (Current Run)
     print("\nConfirmation Breakdown (Current Run):")
     print(f"  confirmed: {confirmed}")
-    print(f"  needs_review: N/A")
-    print(f"  failed_confirmation: N/A")
+    print("  needs_review: N/A")
+    print("  failed_confirmation: N/A")
 
     # Cleanup (Historical)
     print("\nCleanup (Historical):")

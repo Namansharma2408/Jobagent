@@ -25,14 +25,12 @@ if str(ROOT) not in sys.path:
 
 from apps.core.config import settings  # noqa: E402
 from apps.knowledge.db import (  # noqa: E402
-    ApplicationRepository,
     AuditLogRepository,
     Base,
     CandidateEntity,
     GraphRepository,
     SystemSettingRepository,
     engine,
-    get_session,
 )
 
 KNOWLEDGE_PATH = ROOT / "config" / "knowledge.json"

@@ -43,6 +43,7 @@ class SQLiteAppliedJobsLogger:
                         search_keyword TEXT,
                         location TEXT,
                         salary_text TEXT,
+                        job_description TEXT,
                         created_at TEXT NOT NULL,
                         updated_at TEXT NOT NULL
                     )
@@ -66,6 +67,7 @@ class SQLiteAppliedJobsLogger:
                     ("identity_fingerprint", "TEXT NOT NULL DEFAULT ''"),
                     ("remote", "INTEGER NOT NULL DEFAULT 0"),
                     ("remote_region", "TEXT NOT NULL DEFAULT ''"),
+                    ("job_description", "TEXT"),
                 ):
                     if name not in columns:
                         conn.execute(
@@ -191,7 +193,11 @@ class SQLiteAppliedJobsLogger:
                     ),
                 ).fetchone()
 
-                retryable = {"failed", "needs_review"}
+                # "discovered" rows come from discovery-only runs and
+                # were never attempted: queuing them for application in
+                # a later --allow-retry run is safe (nothing was ever
+                # submitted for them).
+                retryable = {"failed", "needs_review", "discovered"}
                 if row:
                     same_job = str(row[0]) == job_id
                     if not (
@@ -366,8 +372,17 @@ class SQLiteAppliedJobsLogger:
         salary_text: str = "",
         remote: bool = False,
         remote_region: str = "",
+        job_description: str = "",
     ) -> None:
-        """Record a job application attempt."""
+        """Record a job application attempt.
+
+        Sparse-merge contract: when the row already exists, an *empty*
+        incoming value never erases a stored one. A later, thinner
+        observation (for example a search card without a company) can
+        therefore not destroy previously observed data such as an
+        enriched description. The status is always the latest observed
+        status — status transitions are meaningful, fields are not.
+        """
         now = datetime.now(timezone.utc).isoformat()
         canonical_url = self._canonical_url(application_url)
         fingerprint = self._identity_fingerprint(company, title, location)
@@ -379,14 +394,20 @@ class SQLiteAppliedJobsLogger:
                         job_id, title, company, status, note,
                         application_type, application_url, canonical_url,
                         identity_fingerprint, remote, remote_region,
-                        search_keyword, location, salary_text, created_at,
-                        updated_at
-                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                        search_keyword, location, salary_text,
+                        job_description, created_at, updated_at
+                    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                     ON CONFLICT(job_id) DO UPDATE SET
                         title = excluded.title,
-                        company = excluded.company,
+                        company = CASE
+                            WHEN excluded.company != ''
+                            THEN excluded.company
+                            ELSE applied_jobs_tracking.company END,
                         status = excluded.status,
-                        note = excluded.note,
+                        note = CASE
+                            WHEN excluded.note != ''
+                            THEN excluded.note
+                            ELSE applied_jobs_tracking.note END,
                         application_type = excluded.application_type,
                         application_url = excluded.application_url,
                         canonical_url = CASE
@@ -398,18 +419,93 @@ class SQLiteAppliedJobsLogger:
                             THEN excluded.identity_fingerprint
                             ELSE applied_jobs_tracking.identity_fingerprint END,
                         remote = excluded.remote,
-                        remote_region = excluded.remote_region,
-                        search_keyword = excluded.search_keyword,
-                        location = excluded.location,
-                        salary_text = excluded.salary_text,
+                        remote_region = CASE
+                            WHEN excluded.remote_region != ''
+                            THEN excluded.remote_region
+                            ELSE applied_jobs_tracking.remote_region END,
+                        search_keyword = CASE
+                            WHEN excluded.search_keyword != ''
+                            THEN excluded.search_keyword
+                            ELSE applied_jobs_tracking.search_keyword END,
+                        location = CASE
+                            WHEN excluded.location != ''
+                            THEN excluded.location
+                            ELSE applied_jobs_tracking.location END,
+                        salary_text = CASE
+                            WHEN excluded.salary_text != ''
+                            THEN excluded.salary_text
+                            ELSE applied_jobs_tracking.salary_text END,
+                        job_description = CASE
+                            WHEN excluded.job_description != ''
+                            THEN excluded.job_description
+                            ELSE applied_jobs_tracking.job_description END,
                         updated_at = excluded.updated_at
                 """, (
                     str(job_id), title, company, status, note,
                     application_type, application_url, canonical_url,
                     fingerprint, int(remote), remote_region, search_keyword,
-                    location, salary_text, now, now
+                    location, salary_text, job_description, now, now
                 ))
                 conn.commit()
+            finally:
+                conn.close()
+
+    def update_observed_fields(
+        self,
+        job_id: str,
+        *,
+        company: str = "",
+        location: str = "",
+        salary_text: str = "",
+        job_description: str = "",
+        remote: bool | None = None,
+        remote_region: str = "",
+        search_keyword: str = "",
+    ) -> bool:
+        """Fill only the missing observed fields of an existing row.
+
+        Used by repeated discovery runs: an enriched listing may add a
+        description (or a company) that the stored row still lacks.
+        Existing values are never overwritten and the status is never
+        touched. Returns True when at least one field was written.
+        """
+        assignments: list[str] = []
+        values: list[Any] = []
+        for column, value in (
+            ("company", company),
+            ("location", location),
+            ("salary_text", salary_text),
+            ("job_description", job_description),
+            ("remote_region", remote_region),
+            ("search_keyword", search_keyword),
+        ):
+            if value in (None, ""):
+                continue
+            assignments.append(
+                f"{column} = CASE WHEN {column} IS NULL OR {column} = '' "
+                f"THEN ? ELSE {column} END"
+            )
+            values.append(value)
+        if remote is not None:
+            assignments.append(
+                "remote = CASE WHEN remote IS NULL OR remote = 0 "
+                "THEN ? ELSE remote END"
+            )
+            values.append(int(remote))
+        if not assignments:
+            return False
+
+        with self._lock:
+            conn = sqlite3.connect(self.db_path)
+            try:
+                cursor = conn.execute(
+                    "UPDATE applied_jobs_tracking SET "
+                    + ", ".join(assignments)
+                    + ", updated_at = ? WHERE job_id = ?",
+                    (*values, datetime.now(timezone.utc).isoformat(), str(job_id)),
+                )
+                conn.commit()
+                return cursor.rowcount > 0
             finally:
                 conn.close()
 
@@ -537,6 +633,14 @@ class AppliedJobsLogger:
         self._ensure_migrated()
         return self.sqlite_logger.ever_seen(job_id)
 
+    def get_job_status(self, job_id: str) -> str | None:
+        self._ensure_migrated()
+        return self.sqlite_logger.get_job_status(job_id)
+
+    def get_jobs_by_status(self, status: str) -> list[dict[str, Any]]:
+        self._ensure_migrated()
+        return self.sqlite_logger.get_jobs_by_status(status)
+
     def record(
         self,
         job_id: str,
@@ -551,6 +655,7 @@ class AppliedJobsLogger:
         salary_text: str = "",
         remote: bool = False,
         remote_region: str = "",
+        job_description: str = "",
     ) -> None:
         self._ensure_migrated()
         self.sqlite_logger.record(
@@ -566,6 +671,32 @@ class AppliedJobsLogger:
             salary_text=salary_text,
             remote=remote,
             remote_region=remote_region,
+            job_description=job_description,
+        )
+
+    def update_observed_fields(
+        self,
+        job_id: str,
+        *,
+        company: str = "",
+        location: str = "",
+        salary_text: str = "",
+        job_description: str = "",
+        remote: bool | None = None,
+        remote_region: str = "",
+        search_keyword: str = "",
+    ) -> bool:
+        """Fill only the missing observed fields of an existing row."""
+        self._ensure_migrated()
+        return self.sqlite_logger.update_observed_fields(
+            job_id,
+            company=company,
+            location=location,
+            salary_text=salary_text,
+            job_description=job_description,
+            remote=remote,
+            remote_region=remote_region,
+            search_keyword=search_keyword,
         )
 
     def stats(self) -> dict[str, int]:

@@ -206,7 +206,6 @@ class _GenericApplyFlow:
         context: str,
     ) -> str | None:
 
-        profile = self.ctx.profile
 
         if re.search(
             r"email|e-mail",

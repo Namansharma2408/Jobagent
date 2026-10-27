@@ -20,7 +20,6 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from apps.jobboards import search as search_mod
 from apps.jobboards.search import (
     JOB_CARD_SELECTOR,
     SEARCH_BASE,

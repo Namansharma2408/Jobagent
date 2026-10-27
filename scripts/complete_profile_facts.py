@@ -30,7 +30,7 @@ from django.conf import settings  # noqa: E402
 from django.db import transaction  # noqa: E402
 
 from apps.profile.fact_questions import QUESTIONS  # noqa: E402
-from apps.profile.models import ApplicantFact, ProfileQuestionStatus  # noqa: E402
+from apps.profile.models import ProfileQuestionStatus  # noqa: E402
 from apps.profile.services import DEFAULT_APPLICANT, get_fact, invalidate_dependent_cache, set_fact  # noqa: E402
 from apps.profile.validation import FactValidationError, validate_value  # noqa: E402
 

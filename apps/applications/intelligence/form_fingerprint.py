@@ -101,7 +101,7 @@ class QuestionCategoryDistribution:
     @classmethod
     def from_fields(cls, fields: list[Any]) -> QuestionCategoryDistribution:
         dist = cls()
-        from apps.forms.classifier import get_classifier, QuestionCategory
+        from apps.forms.classifier import get_classifier
 
         classifier = get_classifier()
         for f in fields:

@@ -12,8 +12,6 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from apps.applications.application import DeterministicApplicationAgent
-from apps.applications.easy_apply import is_easy_apply_dialog_open
-from apps.browser.detector import has_application_fields
 from fakes import FakePage, FakeElement
 
 
@@ -39,7 +37,7 @@ class TestVerifyApplicationFormLoaded:
         """Method signature must match both call sites (callable ref + direct call)."""
         import inspect
         page = FakePage()
-        agent = self._make_agent(page)
+        self._make_agent(page)
         # Get unbound method from class
         sig = inspect.signature(DeterministicApplicationAgent._verify_application_form_loaded)
         params = list(sig.parameters.keys())

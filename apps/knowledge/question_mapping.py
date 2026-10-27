@@ -95,3 +95,27 @@ def map_question_to_facts(question: str) -> tuple[list[str], str]:
         return ["contact.phone", "contact.phone_country_code"], "contact"
 
     return [], "no canonical mapping (VERIFY/ASK_USER/JOB_CONTEXT)"
+
+
+def map_question_to_concept(question: str) -> tuple[str, str, str]:
+    """Match a question against the compiled ontology's concept matchers.
+
+    Returns ``(canonical_id, source_type, source_key)``. The answer
+    source is the ontology's own answer source for that concept, so a
+    provider adapter never has to invent one. ``canonical_id`` is the
+    empty string when no concept matched (the question is then
+    unresolved and must not be auto-filled).
+    """
+    from apps.knowledge.compilation.rules import CONCEPTS
+
+    ql = (question or "").lower().strip()
+    if not ql:
+        return "", "", ""
+    for spec in CONCEPTS:
+        for pattern in spec.matchers:
+            try:
+                if re.search(pattern, ql):
+                    return spec.canonical_id, spec.source_type, spec.source_key
+            except re.error:
+                continue
+    return "", "", ""

@@ -25,7 +25,37 @@ class BoardContext:
     auto_submit: bool = False
     max_agent_steps: int = 15
     dry_run: bool = True
-    
+    #: True when the browser is the operator's own (the ``--attach-cdp``
+    #: route). A board may then pause and let the operator resolve a
+    #: challenge by hand instead of stopping the source.
+    operator_attached: bool = False
+
+
+def board_config_overrides(
+    search_config: dict[str, Any] | None,
+    board_name: str,
+) -> dict[str, Any]:
+    """The per-board overrides that apply to ``board_name``.
+
+    A board may need different values from the shared ones. Indeed, for
+    example, needs a much slower cadence and fewer pages because it
+    answers a burst of requests with a challenge page.
+
+    The overrides live in the runtime configuration
+    (``JobAgentConfig.board_overrides``) and are optional: without them
+    nothing changes.
+    """
+    name = (board_name or "").strip().lower()
+    if not name or not isinstance(search_config, dict):
+        return {}
+    overrides = search_config.get("board_overrides")
+    if isinstance(overrides, dict):
+        candidate = overrides.get(name)
+        if isinstance(candidate, dict):
+            return candidate
+    candidate = search_config.get(name)
+    return candidate if isinstance(candidate, dict) else {}
+
     
 @dataclass
 class ApplyResult:
@@ -85,7 +115,11 @@ class JobBoard(ABC):
     def stop(self) -> None:
         if self.page:
             try:
-                self.page.close()
+                # On the attached route the page belongs to the operator:
+                # closing it would close the operator's own tab (and, if
+                # it was the last one, quit their browser).
+                if not getattr(self.ctx, "operator_attached", False):
+                    self.page.close()
             except Exception:
                 pass
             self.page = None

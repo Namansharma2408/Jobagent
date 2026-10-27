@@ -1,0 +1,86 @@
+---
+kind: source-module
+source_path: apps/leadgen/management/commands/show_discovery_report.py
+generated: true
+status: indexed
+evidence_type: static_analysis
+subsystem: leadgen
+language: python
+extraction: exact
+sha256: 9ecee43ed207f679a5e4be354bcc221f28a8c22a88420f6602f4a3a77081bd8c
+---
+
+# apps/leadgen/management/commands/show_discovery_report.py
+
+> Show the discovery report (coverage, counts, errors, data quality). python manage.py show_discovery_report python manage.py show_discovery_report --json python manage.py show_discovery_report --out data/leadgen_exports/discovery_report.json
+
+Generated structural note. Source file is authoritative: `apps/leadgen/management/commands/show_discovery_report.py` (sha256 `9ecee43ed207f679…`).
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Repository path | `apps/leadgen/management/commands/show_discovery_report.py` |
+| Subsystem | `leadgen` |
+| Language | `python` |
+| Extraction | `exact` |
+| Role | `module` |
+| Source size | 2895 bytes |
+| Source sha256 | `9ecee43ed207f679a5e4be354bcc221f28a8c22a88420f6602f4a3a77081bd8c` |
+
+## Entry points
+
+- `Command` (public_class, line 16)
+- `show_discovery_report` (management_command, line 1) — via `django.management`
+
+## Classes
+
+- `Command` (line 16) — inherits BaseCommand
+  - methods: `add_arguments`, `handle`
+
+## Functions
+
+- None.
+
+## Imports (first-party)
+
+- [[apps__leadgen__cli|apps/leadgen/cli.py]] — evidence: `static_import`
+- [[apps__leadgen__exports|apps/leadgen/exports.py]] — evidence: `static_import`
+
+## Dependents
+
+- No first-party module imports this file directly (it may still be reached dynamically).
+
+## Related tests
+
+- No test imports this module directly.
+
+Name-based candidates (weak evidence, not verified by imports):
+- [[tests__test_discovery_concurrency|tests/test_discovery_concurrency.py]] — evidence: `name_heuristic`
+- [[tests__test_discovery_dedup|tests/test_discovery_dedup.py]] — evidence: `name_heuristic`
+- [[tests__test_discovery_engine|tests/test_discovery_engine.py]] — evidence: `name_heuristic`
+- [[tests__test_discovery_identity|tests/test_discovery_identity.py]] — evidence: `name_heuristic`
+- [[tests__test_discovery_persistence|tests/test_discovery_persistence.py]] — evidence: `name_heuristic`
+- [[tests__test_discovery_pipeline|tests/test_discovery_pipeline.py]] — evidence: `name_heuristic`
+- [[tests__test_discovery_queue|tests/test_discovery_queue.py]] — evidence: `name_heuristic`
+- [[tests__test_discovery_state|tests/test_discovery_state.py]] — evidence: `name_heuristic`
+- [[tests__test_indeed_browser_discovery|tests/test_indeed_browser_discovery.py]] — evidence: `name_heuristic`
+- [[tests__test_indeed_discovery_persistence|tests/test_indeed_discovery_persistence.py]] — evidence: `name_heuristic`
+- [[tests__test_leadgen_discovery|tests/test_leadgen_discovery.py]] — evidence: `name_heuristic`
+- [[tests__test_leadgen_web_discovery|tests/test_leadgen_web_discovery.py]] — evidence: `name_heuristic`
+- [[tests__test_linkedin_discovery|tests/test_linkedin_discovery.py]] — evidence: `name_heuristic`
+- [[tests__test_linkedin_discovery_integration|tests/test_linkedin_discovery_integration.py]] — evidence: `name_heuristic`
+
+## Configuration referenced
+
+- None detected statically.
+
+## Architecture notes
+
+- [[docs/knowledge_graph/SYSTEM_MAP]]
+- [[docs/knowledge_graph/ARCHITECTURE]]
+
+## Extraction limitations
+
+Static analysis only. Import edges prove a module reference, not that a symbol is executed at runtime. Decorated, injected and dynamically dispatched call sites are not resolved.
+

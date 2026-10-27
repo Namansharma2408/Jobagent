@@ -99,9 +99,9 @@ def test_skill_experience_parameterized(artifacts):
 
 
 def test_no_raw_mutation():
-    questions = json.loads((HARVEST / "questions.json").read_text())["questions"]
+    json.loads((HARVEST / "questions.json").read_text())["questions"]
     before = hashlib_text(HARVEST / "questions.jsonl")
-    result = build(HARVEST, OUT)
+    build(HARVEST, OUT)
     after = hashlib_text(HARVEST / "questions.jsonl")
     assert before == after
 

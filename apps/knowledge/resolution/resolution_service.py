@@ -11,6 +11,7 @@ Supports:
 from __future__ import annotations
 
 from dataclasses import dataclass
+from typing import Any
 
 from apps.knowledge.resolution.answer_cache import AnswerCache
 from apps.knowledge.resolution.hybrid_retriever import HybridRetriever
@@ -21,7 +22,6 @@ from apps.knowledge.answering_policy import (
     detect_sensitive,
     safety_gate,
     AnswerMode,
-    AnswerProvenance,
 )
 
 
@@ -88,7 +88,7 @@ class ResolutionService:
                     retrieval_filters["technology"] = tech
                     retrieval_filter_keys.append("technology")
 
-        retrieval_results = self.hybrid.search_with_filters(
+        self.hybrid.search_with_filters(
             question,
             context=retrieval_filters.get("context"),
             source=retrieval_filters.get("source"),

@@ -7,11 +7,11 @@ from typing import Any
 from apps.knowledge.core import KnowledgeCore
 from apps.knowledge.analytics.health import KnowledgeHealthReport, create_health_report
 from apps.knowledge.analytics.curation import CurationEngine, CurationMode, CurationPlan, CurationResult
-from apps.knowledge.analytics.schema import SchemaVersionManager, create_schema_manager
-from apps.knowledge.analytics.indexes import IndexHealthChecker, create_index_checker
-from apps.knowledge.analytics.snapshots import SnapshotManager, create_snapshot_manager
-from apps.knowledge.analytics.drift import DriftAnalyzer, create_drift_analyzer
-from apps.knowledge.analytics.gaps import GapAnalyzer, create_gap_analyzer
+from apps.knowledge.analytics.schema import SchemaVersionManager
+from apps.knowledge.analytics.indexes import IndexHealthChecker
+from apps.knowledge.analytics.snapshots import SnapshotManager
+from apps.knowledge.analytics.drift import DriftAnalyzer
+from apps.knowledge.analytics.gaps import GapAnalyzer
 
 
 class MaintenanceMode(str, Enum):

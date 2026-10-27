@@ -5,8 +5,6 @@ import time
 from dataclasses import dataclass, field
 from typing import Any
 
-from apps.forms.classifier import QuestionCategory
-from apps.forms.models import FieldKind
 from apps.knowledge.facts.entities import EntityType
 
 
@@ -366,7 +364,7 @@ class PatternNormalizer:
             match = re.search(pattern, question_lower)
             if match:
                 value = int(match.group(1))
-                unit = match.group(2)
+                match.group(2)
                 return value, comparison
         
         return None, None

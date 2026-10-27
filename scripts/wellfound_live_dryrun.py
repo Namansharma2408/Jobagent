@@ -443,7 +443,6 @@ def pick_job(job_url: str | None, job_id: str | None) -> dict:
 
 
 def launch_context(profile_dir: str, headed: bool):
-    from playwright.sync_api import sync_playwright
     from apps.authagent.auth_universal import start_persistent_context
 
     Path(profile_dir).mkdir(parents=True, exist_ok=True)
@@ -1317,7 +1316,6 @@ def main() -> int:
     provider = llm.get("provider")
 
     print("\n=== 2. Job selection ===")
-    from apps.wellfound_dom.guardrails import evaluate_job_fit as _eval_fit
 
     if args.job_url or (args.job_id and not args.auto_pick):
         job = pick_job(args.job_url, None if args.auto_pick else args.job_id)
@@ -1583,8 +1581,6 @@ def main() -> int:
             f"  LinkedIn discovery: {discovery['linkedin_discovery_status']} "
             f"(confidence={discovery['linkedin_confidence']})"
         )
-        job_fit_reasons = dec.reasons
-        job_fit_score = dec.score_total
         fields = form["fields"]
         print(f"  fields discovered: {len(fields)}")
         for f in fields[:30]:
@@ -1605,7 +1601,6 @@ def main() -> int:
         from apps.wellfound_dom.answer_generator import (
             classify_question,
             generate_answer,
-            validate_answer,
         )
 
         filled, unresolved, answers_log = [], [], []

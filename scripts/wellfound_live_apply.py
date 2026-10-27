@@ -44,7 +44,6 @@ load_dotenv()
 
 from apps.wellfound_dom.company_linkedin import (
     discover_company_linkedin,
-    collect_page_linkedin_signals,
     CompanyLinkedinRegistry,
 )
 

@@ -6,7 +6,6 @@ Modes: audit (read-only scan), dry_run (preview, no writes), apply
 
 from __future__ import annotations
 
-import hashlib
 import json
 from pathlib import Path
 from typing import Any
@@ -14,7 +13,6 @@ from typing import Any
 from django.db import transaction
 
 from .aliases import PROFILE_KEY_MAP, canonicalize
-from .models import ApplicantFact, FactConflict
 from .services import DEFAULT_APPLICANT, get_fact, set_fact
 from .validation import FactValidationError, validate_value
 

@@ -7,7 +7,7 @@ from typing import Any
 from apps.forms.classifier import QuestionCategory, ClassificationResult
 from apps.forms.models import FieldKind
 from apps.knowledge.facts.entities import EntityRegistry, EntityType, get_entity_registry
-from apps.knowledge.mappings.patterns import PatternNormalizer, get_pattern_normalizer
+from apps.knowledge.mappings.patterns import get_pattern_normalizer, QuestionPattern, SemanticCluster, OptionSemantic
 
 
 @dataclass
@@ -260,8 +260,6 @@ class SemanticMapper:
         
         # New adaptive intelligence components
         from apps.knowledge.mappings.patterns import (
-            QuestionPattern, SemanticCluster, OptionSemantic,
-            PatternGeneralizer, PatternClusterer,
             get_pattern_generalizer, get_pattern_clusterer
         )
         self._question_patterns: dict[str, QuestionPattern] = {}

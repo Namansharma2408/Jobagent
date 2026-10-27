@@ -1,18 +1,8 @@
 from __future__ import annotations
 
-import time
 from dataclasses import dataclass, field
-from pathlib import Path
 from typing import Any
 
-from apps.knowledge.facts.store import FactStore, FactSource, FactType
-from apps.knowledge.facts.entities import EntityRegistry
-from apps.knowledge.rules.engine import RuleEngine
-from apps.knowledge.mappings.semantic import SemanticMapper, SemanticMapping
-from apps.knowledge.mappings.patterns import QuestionPattern, SemanticCluster, OptionSemantic
-from apps.knowledge.indexes.resolution_index import ResolutionIndex
-from apps.knowledge.learning.learning_pipeline import LearningPipeline, CandidateMapping, RuleCandidate, EntityCandidate, FactRequirement
-from apps.knowledge.store import KnowledgeStore
 from apps.knowledge.core import KnowledgeCore
 
 
@@ -236,7 +226,6 @@ class KnowledgeInventoryBuilder:
     
     def _compute_knowledge_version(self) -> str:
         """Compute a version hash for the current knowledge state."""
-        import hashlib
         parts = [
             str(self.counts.facts) if hasattr(self, 'counts') else "0",
             str(self.counts.mappings) if hasattr(self, 'counts') else "0",

@@ -255,7 +255,7 @@ class FormExecutor:
                 # SCROLL
                 # ========================================================
 
-                with ctx.stage("executor.scroll") as scroll_stage:
+                with ctx.stage("executor.scroll"):
                     locator.scroll_into_view_if_needed(
                         timeout=3000
                     )
@@ -716,7 +716,7 @@ class FormExecutor:
 
         ctx = timing_ctx or create_timing_context()
         
-        with ctx.stage("executor.select") as stage:
+        with ctx.stage("executor.select"):
             target = _norm(answer)
 
             if not target:
@@ -904,7 +904,7 @@ class FormExecutor:
 
         ctx = timing_ctx or create_timing_context()
         
-        with ctx.stage("executor.radio") as stage:
+        with ctx.stage("executor.radio"):
             target = _norm(answer)
 
             if field.name:
@@ -1001,7 +1001,7 @@ class FormExecutor:
 
         ctx = timing_ctx or create_timing_context()
         
-        with ctx.stage("executor.checkbox") as stage:
+        with ctx.stage("executor.checkbox"):
             value = _norm(answer)
 
             if value in YES:
@@ -1200,7 +1200,7 @@ class FormExecutor:
 
         ctx = timing_ctx or create_timing_context()
 
-        with ctx.stage("executor.combobox") as stage:
+        with ctx.stage("executor.combobox"):
             target = _norm(answer)
             if not target:
                 return (False, "CODE=EXECUTOR_COMBOBOX_FAILED empty answer")

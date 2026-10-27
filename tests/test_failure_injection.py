@@ -18,18 +18,12 @@ Tests controlled injection of:
 
 from __future__ import annotations
 
-import time
-from unittest.mock import patch, MagicMock
+from unittest.mock import patch
 
 import pytest
 
 from apps.applications.application import DeterministicApplicationAgent
-from apps.forms.engine import FormEngine
 from apps.forms.scanner import FormScanner
-from apps.forms.resolver import FormResolver
-from apps.forms.validator import FormValidator
-from apps.forms.executor import FormExecutor
-from apps.forms.verifier import FormVerifier
 from apps.knowledge.store import KnowledgeStore
 from apps.core.failure import (
     FailureClass,
@@ -39,7 +33,7 @@ from apps.core.failure import (
     is_session_failure,
     is_submission_uncertain,
 )
-from apps.core.queue_health import get_queue_health_tracker, reset_queue_health_tracker
+from apps.core.queue_health import reset_queue_health_tracker
 
 from fakes import FakePage, FakeElement
 
@@ -248,7 +242,7 @@ class TestFailureInjection:
     def test_navigation_timeout_recovery(self):
         """Test recovery from navigation timeout."""
         page = self._create_page()
-        agent = DeterministicApplicationAgent(page, self.profile)
+        DeterministicApplicationAgent(page, self.profile)
         
         # Simulate navigation timeout
         with patch.object(page, 'goto', side_effect=TimeoutError("Navigation timeout")):
@@ -264,7 +258,7 @@ class TestFailureInjection:
     def test_page_closed_handling(self):
         """Test handling of page closed during operation."""
         page = self._create_page()
-        agent = DeterministicApplicationAgent(page, self.profile)
+        DeterministicApplicationAgent(page, self.profile)
         
         # Close the page
         page.close()
@@ -276,7 +270,7 @@ class TestFailureInjection:
     
     def test_context_closed_handling(self):
         """Test handling of context closed."""
-        page = self._create_page()
+        self._create_page()
         
         exc = Exception("Browser context closed")
         from apps.core.failure import is_browser_failure

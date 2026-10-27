@@ -5,7 +5,7 @@ import os
 import time
 import uuid
 from collections import defaultdict
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
@@ -24,7 +24,6 @@ from apps.applications.patterns.form_pattern import (
     WorkflowStepPattern,
 )
 from apps.applications.patterns.matcher import PatternMatcher
-from apps.forms.models import FieldKind
 from apps.forms.scanner import FormSnapshot
 
 
@@ -307,7 +306,7 @@ class PatternLearningAdapter:
 
     def _extract_field_concepts(self, snapshot: FormSnapshot) -> list[FieldConcept]:
         concepts = []
-        from apps.forms.classifier import get_classifier, QuestionCategory
+        from apps.forms.classifier import get_classifier
 
         classifier = get_classifier()
         concept_counts = defaultdict(lambda: {"count": 0, "kinds": set(), "required": 0})
@@ -453,7 +452,7 @@ class PatternLearningAdapter:
         stats["forms_seen"] += 1
         if known:
             stats["known_patterns"] += 1
-        total = stats["known_patterns"]
+        stats["known_patterns"]
         stats["resolution_rate"] = stats["known_patterns"] / stats["forms_seen"] if stats["forms_seen"] > 0 else 0.0
 
     def _prune_observations(self) -> None:

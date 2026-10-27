@@ -22,32 +22,21 @@ from __future__ import annotations
 
 import json
 import os
-from dataclasses import dataclass
 
 import pytest
 
 from apps.outreach.classification import (
     RoleCategory,
-    RoleClassification,
     classify_profile,
     classify_role,
     ClassificationMethod,
-    should_reuse_stored_classification,
-    classification_from_stored,
     evidence_hash_for,
-    build_classification_text,
     get_classification_metrics,
     reset_classification_metrics,
     CLASSIFIER_VERSION,
-    CLASSIFIER_MODE_RULES_ONLY,
-    CLASSIFIER_MODE_RULES_THEN_LOCAL_MODEL,
 )
 from apps.outreach.local_model import (
-    OllamaLocalModelClassifier,
     LocalModelPrediction,
-    get_local_model_classifier,
-    reset_local_model_classifier,
-    local_model_min_confidence,
 )
 from apps.outreach.people_config import get_people_campaign_config
 
@@ -115,7 +104,6 @@ def _opt_into_model():
     cfg.local_model_min_confidence = 0.70
     cfg.ambiguous_requires_review = True
     # Patch the config used by people_workflow
-    from apps.outreach.people_config import PeopleCampaignConfig
     # We patch at the workflow level; for classify_role we just pass the mode.
     return cfg
 
@@ -541,15 +529,14 @@ def test_low_score_falls_back_to_unknown():
     # In rules_only, the deterministic rules already give UNKNOWN for
     # "Platform & infrastructure"; with model enabled, low confidence
     # also resolves to UNKNOWN.
-    import types
     from apps.outreach.local_model import LocalModelPrediction
 
-    fake_pred = LocalModelPrediction(
+    LocalModelPrediction(
         category="engineering", confidence=0.40, evidence="test", reason="low conf"
     )
     from apps.outreach.local_model import get_local_model_classifier
     # Temporarily swap in the low-confidence prediction via the classifier.
-    real_clf = get_local_model_classifier()
+    get_local_model_classifier()
     # Instead, just test that classify_role with rules_only gives UNKNOWN
     # for insufficient evidence (which it does).
     r = classify_role("Platform & infrastructure", "", "")

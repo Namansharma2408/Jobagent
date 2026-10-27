@@ -710,6 +710,27 @@ Dashboard{% endblock %} {% block extrastyle %} {{ block.super }}
       </div>
     </section>
 
+    <!-- DISCOVERY INVENTORY -->
+
+    <section class="panel" style="margin-bottom: 18px">
+      <div class="panel-header">
+        <div>
+          <h2 class="panel-title">Discovery Inventory</h2>
+          <div class="panel-description">
+            Live discovery totals, job status, and source health.
+          </div>
+        </div>
+        <a href="{% url 'admin:discovery_discoveryrun_changelist' %}" class="ja-btn ja-btn-secondary">
+          Discovery Runs
+        </a>
+      </div>
+      <div class="panel-body">
+        <div id="discovery-status" style="color:var(--ja-muted);font-size:12px;">
+          Loading discovery data…
+        </div>
+      </div>
+    </section>
+
     <!-- QUICK ACTIONS -->
 
     <section class="panel" style="margin-bottom: 18px">
@@ -754,6 +775,28 @@ Dashboard{% endblock %} {% block extrastyle %} {{ block.super }}
             <div class="action-title">Processed Jobs</div>
             <div class="action-description">
               Review discovered and processed jobs.
+            </div>
+          </a>
+
+          <a
+            href="{% url 'admin:discovery_discoveredjob_changelist' %}"
+            class="action-card"
+          >
+            <div class="action-icon">Jobs</div>
+            <div class="action-title">Discovered Jobs</div>
+            <div class="action-description">
+              Browse the discovered job inventory.
+            </div>
+          </a>
+
+          <a
+            href="{% url 'admin:discovery_jobsource_changelist' %}"
+            class="action-card"
+          >
+            <div class="action-icon">📡</div>
+            <div class="action-title">Job Sources</div>
+            <div class="action-description">
+              Source health and discovery configuration.
             </div>
           </a>
 
@@ -1188,10 +1231,58 @@ Dashboard{% endblock %} {% block extrastyle %} {{ block.super }}
         .catch(function (error) { const message = document.getElementById("people-message"); message.textContent = error.message; message.classList.add("error") })
     })
 
+    function loadDiscovery() {
+      fetch("/admin/api/discovery-overview/", {
+        credentials: "same-origin",
+        headers: { "X-Requested-With": "XMLHttpRequest" },
+      })
+        .then(function (response) {
+          if (!response.ok) {
+            throw new Error("Discovery overview request failed")
+          }
+          return response.json()
+        })
+        .then(function (data) {
+          const container = document.getElementById("discovery-status")
+          if (!container) {
+            return
+          }
+          const counts = data.job_status_counts || {}
+          const statusBits = Object.keys(counts)
+            .map(function (key) {
+              return key + ": " + counts[key]
+            })
+            .join(" · ")
+          const sourceBits =
+            "Sources: " +
+            (data.enabled_sources || 0) +
+            " enabled, " +
+            (data.failing_sources || 0) +
+            " failing"
+          container.innerHTML =
+            "<strong>Total jobs:</strong> " +
+            (data.total_jobs || 0) +
+            " · <strong>Queued:</strong> " +
+            (data.queued_jobs || 0) +
+            "<br>" +
+            escapeHtml(statusBits || "No job status data") +
+            "<br>" +
+            escapeHtml(sourceBits)
+        })
+        .catch(function (error) {
+          console.error("Discovery overview:", error)
+          const container = document.getElementById("discovery-status")
+          if (container) {
+            container.textContent = "Unable to load discovery data."
+          }
+        })
+    }
+
     loadOverview()
     loadRuns()
     loadConfig()
     loadPeople()
+    loadDiscovery()
 
     /*
      * Keep dashboard live while the agent runs.
@@ -1199,6 +1290,7 @@ Dashboard{% endblock %} {% block extrastyle %} {{ block.super }}
     setInterval(loadOverview, 5000)
     setInterval(loadRuns, 10000)
     setInterval(loadPeople, 5000)
+    setInterval(loadDiscovery, 10000)
   })
 </script>
 {% endblock %}

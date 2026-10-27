@@ -1,0 +1,80 @@
+# Hiring decision-maker discovery configuration - EXAMPLE.
+#
+# Copy to config/discovery.yaml and edit.  Every automatic source is
+# DISABLED in this example: an operator enables a source explicitly once
+# they have read the terms of the site it reads.
+#
+# No secret is stored here.  A source names the environment variable that
+# holds its credential, if it needs one.
+
+version: 1
+
+worker:
+  target: 2000
+  batch_size: 25
+  max_retries: 3
+  concurrency: 1
+  limit_per_query: 25
+  request_timeout: 30
+  sleep_between_queries: 3
+  headless: true
+
+scoring:
+  weights:
+    family_recruiter: 40
+    family_hr_people: 30
+    family_executive: 30
+    family_hiring_manager: 25
+    family_leadership: 20
+    family_individual_contributor: -40
+    family_junior: -30
+    company_context: 15
+    hiring_evidence: 10
+    no_evidence: -20
+
+roles:
+  # The taxonomy itself is configurable: `rules` replaces the built-in
+  # rules when it is present.  Each rule needs a label, a category, a
+  # family and its phrases.
+  #
+  # rules:
+  #   - label: technical_recruiter
+  #     category: recruiter_hr
+  #     family: recruiter
+  #     phrases: ["technical recruiter", "it recruiter"]
+  company_context_industries:
+    - software
+    - saas
+    - technology
+    - cloud
+    - fintech
+    - data
+    - ai
+    - cybersecurity
+
+sources:
+  # The people-search result list of the operator's own session.  It
+  # reads the result page only: no profile page is ever opened, no
+  # message is sent and no connection is requested.
+  - name: linkedin_search
+    type: linkedin_search
+    enabled: false
+    permission_basis: operator_session
+    headless: true
+    limit_per_query: 25
+    pages_per_query: 1
+
+  # Result pages the operator saved manually (no network, no session).
+  - name: linkedin_html
+    type: linkedin_html
+    enabled: false
+    permission_basis: operator_saved_page
+    paths: []
+
+queries:
+  - {text: "Technical Recruiter", role_category: recruiter_hr, source: linkedin_search}
+  - {text: "Head of Talent Acquisition", role_category: recruiter_hr, source: linkedin_search}
+  - {text: "Founder", role_category: founder_executive, source: linkedin_search}
+  - {text: "CTO", role_category: founder_executive, source: linkedin_search}
+  - {text: "Hiring Manager", role_category: founder_executive, source: linkedin_search}
+  - {text: "Staffing Agency Owner", role_category: decision_maker, source: linkedin_search}

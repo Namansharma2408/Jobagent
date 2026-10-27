@@ -1,15 +1,14 @@
 from __future__ import annotations
 
-import time
 from dataclasses import dataclass, field
 from typing import Any
 
-from apps.knowledge.analytics.inventory import KnowledgeInventory, create_knowledge_inventory
+from apps.knowledge.analytics.inventory import create_knowledge_inventory
 from apps.knowledge.analytics.deduplication import DuplicateDetector, DuplicateGroup
 from apps.knowledge.analytics.conflicts import ConflictDetector, ConflictRecord
 from apps.knowledge.analytics.legacy import LegacyAnalyzer
-from apps.knowledge.analytics.usage import UsageAnalyzer, KnowledgeTemperature
-from apps.knowledge.analytics.quality import QualityScorer, QualityClass
+from apps.knowledge.analytics.usage import UsageAnalyzer
+from apps.knowledge.analytics.quality import QualityScorer
 from apps.knowledge.analytics.orphans import OrphanDetector, OrphanRecord
 from apps.knowledge.analytics.indexes import IndexHealthChecker, IndexHealthReport
 from apps.knowledge.core import KnowledgeCore

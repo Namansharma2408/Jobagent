@@ -10,6 +10,44 @@ from django.db import models
 from django.utils import timezone
 
 
+#: Per-board overrides applied on top of the shared settings, keyed by
+#: board name. A board may need different values from the shared ones:
+#: Indeed, for example, answers a burst of requests with a challenge
+#: page and therefore needs a human-scale cadence and a single page per
+#: keyword. The operator may override any of these per board through
+#: ``JobAgentConfig.board_overrides``.
+DEFAULT_BOARD_OVERRIDES: dict = {
+    "indeed": {
+        "keywords": ["software development engineer"],
+        # The Indeed account carries its own saved filters (date posted,
+        # remote, job type, salary floor). Combined with a country
+        # location those filters return a *rendered but empty* result
+        # set — measured live, `l=India` gives "We didn't find any
+        # results for this search" while `l=Remote` gives 16 result
+        # cards. The location is therefore the remote area rather than
+        # the country; the board still applies its own
+        # remote-eligibility gate to every card.
+        "location": "Remote",
+        "locations": ["Remote"],
+        "inter_job_delay_s": [20.0, 40.0],
+        "max_pages_per_keyword": 1,
+    },
+}
+
+
+def _merge_board_overrides(stored: dict | None) -> dict:
+    """The effective per-board overrides: defaults, then the stored ones."""
+    merged: dict = {}
+    names = set(DEFAULT_BOARD_OVERRIDES) | set(stored or {})
+    for name in names:
+        default = DEFAULT_BOARD_OVERRIDES.get(name, {})
+        override = (stored or {}).get(name) or {}
+        if not isinstance(override, dict):
+            override = {}
+        merged[name] = {**default, **override}
+    return merged
+
+
 class JobAgentConfig(models.Model):
     """Singleton configuration model for JobAgent.
 
@@ -106,6 +144,18 @@ class JobAgentConfig(models.Model):
     # Remote filter
     remote_only = models.BooleanField(default=True)
 
+    # Per-board overrides
+    board_overrides = models.JSONField(
+        default=dict,
+        blank=True,
+        help_text=(
+            "Per-board overrides applied on top of the shared settings, "
+            "keyed by board name, e.g. "
+            '{"indeed": {"keywords": ["backend developer"], '
+            '"inter_job_delay_s": [20, 40], "max_pages_per_keyword": 1}}'
+        ),
+    )
+
     # Timestamps
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
@@ -154,6 +204,8 @@ class JobAgentConfig(models.Model):
             "dialog_open_timeout_ms": 5000,
             "inter_job_delay_s": [2.0, 5.0],
             "remote_only": self.remote_only,
+            # Per-board overrides, merged with the code defaults.
+            "board_overrides": _merge_board_overrides(self.board_overrides),
         }
 
 

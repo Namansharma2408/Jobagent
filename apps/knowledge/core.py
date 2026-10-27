@@ -10,25 +10,17 @@ from apps.knowledge.facts.store import (
     Fact,
     FactSource,
     FactType,
-    create_fact_store,
     create_fact_from_profile,
-    load_profile_into_fact_store,
 )
 from apps.knowledge.facts.entities import (
     EntityRegistry,
-    CanonicalEntity,
-    EntityType,
-    get_entity_registry,
 )
-from apps.knowledge.rules.engine import RuleEngine, get_rule_registry
-from apps.knowledge.rules.derived import DerivedAnswerEngine, create_derived_answer_engine
+from apps.knowledge.rules.engine import RuleEngine
+from apps.knowledge.rules.derived import DerivedAnswerEngine
 from apps.knowledge.mappings.semantic import (
     SemanticMapper,
     SemanticMapping,
     QuestionConcept,
-    ParameterExtractor,
-    create_semantic_mapper,
-    get_semantic_mapper,
 )
 from apps.knowledge.mappings.patterns import (
     QuestionPattern,
@@ -40,39 +32,16 @@ from apps.knowledge.mappings.patterns import (
 )
 from apps.knowledge.indexes.resolution_index import (
     ResolutionIndex,
-    create_resolution_index,
 )
 from apps.knowledge.learning.learning_pipeline import (
     LearningPipeline,
     CandidateMapping,
-    PromotionPolicy,
-    create_learning_pipeline,
 )
 from apps.knowledge.store import KnowledgeStore
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from apps.knowledge.analytics import (
-        KnowledgeInventory,
-        KnowledgeHealthReport,
-        DuplicateDetector,
-        ConflictDetector,
-        LegacyAnalyzer,
-        UsageAnalyzer,
-        QualityScorer,
-        CurationEngine,
-        CurationMode,
-        CurationPlan,
-        SchemaVersionManager,
-        IndexHealthChecker,
-        OrphanDetector,
-        SnapshotManager,
-        DriftAnalyzer,
-        GapAnalyzer,
-        MaintenanceRunner,
-        MaintenanceMode,
-        KnowledgeAnalyticsCLI,
-    )
+    pass
 from apps.forms.classifier import QuestionCategory, ClassificationResult
 from apps.forms.models import FieldKind
 

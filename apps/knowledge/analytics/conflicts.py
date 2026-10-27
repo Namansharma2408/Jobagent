@@ -7,9 +7,7 @@ from apps.knowledge.core import KnowledgeCore
 from apps.knowledge.mappings.semantic import SemanticMapping
 from apps.knowledge.mappings.patterns import OptionSemantic
 from apps.knowledge.facts.store import Fact, FactSource
-from apps.knowledge.facts.entities import CanonicalEntity, EntityAlias
-from apps.knowledge.rules.engine import RuleEngine
-from apps.knowledge.store import KnowledgeStore
+from apps.knowledge.facts.entities import CanonicalEntity
 
 
 @dataclass

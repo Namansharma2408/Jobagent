@@ -85,6 +85,20 @@ class ATSConfigurationError(ATSError):
         super().__init__(provider, message, retryable=False, **kwargs)
 
 
+class ATSAuthorizationError(ATSError):
+    """The provider/source is not authorized to be queried at all.
+
+    Distinct from :class:`ATSConfigurationError` (wrong board token) and
+    from transient failures (timeout / 5xx / 429): no retry, wait or
+    configuration change can make an unauthorized interface available.
+    The engine classifies it as ``ErrorClass.PROVIDER_RESTRICTION``
+    (fatal): one attempt, immediate ``failing`` health, no retry loop.
+    """
+
+    def __init__(self, provider: str, message: str, **kwargs: Any) -> None:
+        super().__init__(provider, message, retryable=False, **kwargs)
+
+
 class ATSTransientError(ATSError):
     """Timeout / connection / HTTP 5xx / HTTP 429. Safe to retry."""
 

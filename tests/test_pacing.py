@@ -19,7 +19,6 @@ from apps.pacing.circuit_breaker import (
 from apps.pacing.config import (
     AutomationConfig,
     CircuitBreakerConfig,
-    DelayRange,
     RetryConfig,
     get_automation_config,
     load_automation_config,
@@ -27,7 +26,6 @@ from apps.pacing.config import (
 from apps.pacing.controller import (
     PacingAction,
     PacingController,
-    WaitOptions,
 )
 from apps.pacing.errors import (
     ErrorClass,
@@ -397,7 +395,7 @@ class TestFormEngine:
 
 class TestPacingController:
     def test_wait_range_respected(self):
-        clock = FakeClock()
+        FakeClock()
         cfg = AutomationConfig(
             pacing=load_automation_config().pacing,
         )

@@ -1,12 +1,11 @@
 from __future__ import annotations
 
-import logging
 import time
 from dataclasses import dataclass, field
 from enum import Enum
 from typing import Any, Callable, Optional
 
-from apps.core.logging import get_logger, log_exception
+from apps.core.logging import get_logger
 
 
 class FailureClass(str, Enum):

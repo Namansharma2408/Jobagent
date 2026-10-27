@@ -299,7 +299,6 @@ def test_target_mismatch_is_unknown(monkeypatch):
 
 
 def test_detector_never_clicks(monkeypatch):
-    import apps.outreach.connect as connect
 
     clicks: list[str] = []
 
@@ -411,7 +410,6 @@ def test_only_not_connected_is_actionable():
 
 
 def test_unknown_never_becomes_actionable(monkeypatch):
-    import apps.outreach.connect as connect
 
     for texts in ([], ["Follow"], ["Message"], ["Blah unknown label"]):
         _actions(monkeypatch, texts)

@@ -12,14 +12,12 @@ Reports:
 """
 
 from django.core.management.base import BaseCommand
-from django.conf import settings
 import os
 
 from apps.notifications.telegram_client import (
     telegram_configured,
     validate_telegram_config,
     get_bot_info,
-    normalize_telegram_identifier,
 )
 
 
@@ -82,7 +80,7 @@ class Command(BaseCommand):
             try:
                 info = get_bot_info()
                 self.stdout.write(
-                    f"\nBot info:\n"
+                    "\nBot info:\n"
                 )
                 self.stdout.write(f"  ID: {info.get('id')}\n")
                 self.stdout.write(f"  Username: {info.get('username')}\n")
@@ -100,18 +98,18 @@ class Command(BaseCommand):
             )
         else:
             self.stdout.write(
-                f"\nAllowed user ID: (not set - all users may interact)\n"
+                "\nAllowed user ID: (not set - all users may interact)\n"
             )
 
         # Webhook secret
         webhook_secret = os.environ.get("TELEGRAM_WEBHOOK_SECRET", "")
         if webhook_secret:
             self.stdout.write(
-                f"Webhook secret: ****** (set)\n"
+                "Webhook secret: ****** (set)\n"
             )
         else:
             self.stdout.write(
-                f"Webhook secret: (not set)\n"
+                "Webhook secret: (not set)\n"
             )
 
         # Final status

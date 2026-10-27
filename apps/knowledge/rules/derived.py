@@ -3,9 +3,9 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any
 
-from apps.knowledge.facts.store import FactStore, FactType
+from apps.knowledge.facts.store import FactStore
 from apps.knowledge.facts.entities import EntityRegistry
-from apps.knowledge.rules.engine import RuleEngine, RuleResult
+from apps.knowledge.rules.engine import RuleEngine
 
 
 @dataclass

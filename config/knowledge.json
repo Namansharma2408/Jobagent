@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated_at": "2026-10-13T04:54:40Z",
+  "updated_at": "2026-10-26T06:11:46Z",
   "answers": {
     "full_name": {
       "canonical": "full_name",
@@ -10719,9 +10719,9 @@
       "status": "needs_resolution",
       "suggested_answer": "",
       "confidence": 0.0,
-      "times_seen": 5,
+      "times_seen": 10,
       "first_seen": "2026-08-30T18:54:07Z",
-      "last_seen": "2026-10-13T04:49:01Z",
+      "last_seen": "2026-10-23T21:23:55Z",
       "variants": [
         "Please select your total additional months of experience:"
       ],
@@ -10890,9 +10890,9 @@
       "status": "needs_resolution",
       "suggested_answer": "",
       "confidence": 0.0,
-      "times_seen": 3,
+      "times_seen": 4,
       "first_seen": "2026-10-01T00:48:06Z",
-      "last_seen": "2026-10-13T04:40:23Z",
+      "last_seen": "2026-10-17T13:25:42Z",
       "variants": [
         "How many years of Information Technology experience do you currently have?"
       ],
@@ -10932,9 +10932,9 @@
       "status": "needs_resolution",
       "suggested_answer": "",
       "confidence": 0.0,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-10-01T01:26:21Z",
-      "last_seen": "2026-10-01T01:26:21Z",
+      "last_seen": "2026-10-17T13:34:48Z",
       "variants": [
         "On a scale of 1–10, how would you rate your expertise in Nodejs?"
       ],
@@ -10950,9 +10950,9 @@
       "status": "needs_resolution",
       "suggested_answer": "",
       "confidence": 0.0,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-10-01T01:27:00Z",
-      "last_seen": "2026-10-01T01:27:00Z",
+      "last_seen": "2026-10-17T13:35:07Z",
       "variants": [
         "On a scale of 1–10, how would you rate your expertise in Reactjs?"
       ],
@@ -10968,15 +10968,15 @@
       "status": "needs_resolution",
       "suggested_answer": "",
       "confidence": 0.0,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-10-01T01:27:00Z",
-      "last_seen": "2026-10-01T01:27:00Z",
+      "last_seen": "2026-10-17T13:35:20Z",
       "variants": [
         "How many projects from scratch have you built?"
       ],
       "metadata": {
         "kind": "text",
-        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
         "options": []
       }
     },
@@ -11238,9 +11238,9 @@
       "status": "needs_resolution",
       "suggested_answer": "",
       "confidence": 0.0,
-      "times_seen": 1,
+      "times_seen": 2,
       "first_seen": "2026-10-01T02:14:17Z",
-      "last_seen": "2026-10-01T02:14:17Z",
+      "last_seen": "2026-10-26T06:05:24Z",
       "variants": [
         "What is your current location?"
       ],
@@ -11706,9 +11706,9 @@
       "status": "needs_resolution",
       "suggested_answer": "",
       "confidence": 0.0,
-      "times_seen": 1,
+      "times_seen": 3,
       "first_seen": "2026-10-04T14:37:32Z",
-      "last_seen": "2026-10-04T14:37:32Z",
+      "last_seen": "2026-10-24T10:09:40Z",
       "variants": [
         "Quel est votre niveau en Anglais ?"
       ],
@@ -11792,9 +11792,9 @@
       "status": "needs_resolution",
       "suggested_answer": "",
       "confidence": 0.0,
-      "times_seen": 17,
+      "times_seen": 19,
       "first_seen": "2026-10-08T20:47:45Z",
-      "last_seen": "2026-10-12T20:41:21Z",
+      "last_seen": "2026-10-17T09:54:57Z",
       "variants": [
         "Location (City)"
       ],
@@ -13034,15 +13034,15 @@
       "status": "needs_resolution",
       "suggested_answer": "",
       "confidence": 0.0,
-      "times_seen": 20,
+      "times_seen": 33,
       "first_seen": "2026-10-08T22:22:01Z",
-      "last_seen": "2026-10-09T02:27:44Z",
+      "last_seen": "2026-10-17T11:24:26Z",
       "variants": [
         "Pick date..."
       ],
       "metadata": {
         "kind": "text",
-        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
         "options": []
       }
     },
@@ -13070,9 +13070,9 @@
       "status": "needs_resolution",
       "suggested_answer": "",
       "confidence": 0.0,
-      "times_seen": 4,
+      "times_seen": 6,
       "first_seen": "2026-10-09T02:23:52Z",
-      "last_seen": "2026-10-12T20:39:53Z",
+      "last_seen": "2026-10-17T09:55:09Z",
       "variants": [
         "Airbnb Candidate Privacy Policy"
       ],
@@ -13088,9 +13088,9 @@
       "status": "needs_resolution",
       "suggested_answer": "",
       "confidence": 0.0,
-      "times_seen": 4,
+      "times_seen": 6,
       "first_seen": "2026-10-09T02:23:52Z",
-      "last_seen": "2026-10-12T20:39:53Z",
+      "last_seen": "2026-10-17T09:55:09Z",
       "variants": [
         "Are you currently subject to any non-compete or non-solicitation agreement that would impact your ability to work at Airbnb or prevent you from accepting a job offer from Airbnb?"
       ],
@@ -13106,9 +13106,9 @@
       "status": "needs_resolution",
       "suggested_answer": "",
       "confidence": 0.0,
-      "times_seen": 4,
+      "times_seen": 6,
       "first_seen": "2026-10-09T02:23:52Z",
-      "last_seen": "2026-10-12T20:39:53Z",
+      "last_seen": "2026-10-17T09:55:09Z",
       "variants": [
         "Are you currently or have you ever worked for Airbnb in any capacity? This could include, but is not limited to, a full-time employee, intern, apprentice, or contingent worker."
       ],
@@ -13124,9 +13124,9 @@
       "status": "needs_resolution",
       "suggested_answer": "",
       "confidence": 0.0,
-      "times_seen": 4,
+      "times_seen": 6,
       "first_seen": "2026-10-09T02:23:52Z",
-      "last_seen": "2026-10-12T20:39:53Z",
+      "last_seen": "2026-10-17T09:55:09Z",
       "variants": [
         "Candidate AI Usage Attestation:"
       ],
@@ -13196,22 +13196,20 @@
       "status": "needs_resolution",
       "suggested_answer": "",
       "confidence": 0.0,
-      "times_seen": 3,
+      "times_seen": 6,
       "first_seen": "2026-10-09T15:16:27Z",
-      "last_seen": "2026-10-09T15:16:34Z",
+      "last_seen": "2026-10-22T17:31:35Z",
       "variants": [
         "メールアドレス",
-        "日本語のレベルはどの程度ですか?"
+        "日本語のレベルはどの程度ですか?",
+        "邮箱地址"
       ],
       "metadata": {
         "kind": "select",
-        "reason": "UNRESOLVED after 3 attempts: Ollama request failed: HTTPError: HTTP Error 500: Internal Server Error",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
         "options": [
-          "Select an option",
-          "まったく使えない",
-          "日常会話レベル",
-          "ビジネスレベル",
-          "母国語またはバイリンガル"
+          "namansharma.techwork@gmail.com",
+          "sharmanaman4002@gmail.com"
         ]
       }
     },
@@ -13777,15 +13775,15 @@
       "status": "needs_resolution",
       "suggested_answer": "",
       "confidence": 0.0,
-      "times_seen": 3,
+      "times_seen": 7,
       "first_seen": "2026-10-10T22:10:46Z",
-      "last_seen": "2026-10-10T22:10:54Z",
+      "last_seen": "2026-10-17T19:57:10Z",
       "variants": [
         "What is the notice period you need to give to your current organization if offered a position at Precisely?"
       ],
       "metadata": {
         "kind": "select",
-        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
         "options": [
           "Select an option",
           "Immediately Available",
@@ -13803,15 +13801,15 @@
       "status": "needs_resolution",
       "suggested_answer": "",
       "confidence": 0.0,
-      "times_seen": 3,
+      "times_seen": 7,
       "first_seen": "2026-10-10T22:10:46Z",
-      "last_seen": "2026-10-10T22:10:54Z",
+      "last_seen": "2026-10-17T19:57:21Z",
       "variants": [
         "Based on your experience and the responsibilities of this role, what base salary range in local currency are you looking for? (please do not enter zero)"
       ],
       "metadata": {
         "kind": "text",
-        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
         "options": []
       }
     },
@@ -13929,15 +13927,15 @@
       "status": "needs_resolution",
       "suggested_answer": "",
       "confidence": 0.0,
-      "times_seen": 4,
+      "times_seen": 10,
       "first_seen": "2026-10-13T04:51:00Z",
-      "last_seen": "2026-10-13T04:54:25Z",
+      "last_seen": "2026-10-23T21:11:54Z",
       "variants": [
         "Summary"
       ],
       "metadata": {
         "kind": "textarea",
-        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
         "options": []
       }
     },
@@ -13956,6 +13954,3034 @@
       "metadata": {
         "kind": "text",
         "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "rate_yourself_out_of_5_in_system_design": {
+      "canonical": "rate_yourself_out_of_5_in_system_design",
+      "question": "Rate yourself out of 5 in System Design.",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 2,
+      "first_seen": "2026-10-15T06:48:49Z",
+      "last_seen": "2026-10-15T06:50:33Z",
+      "variants": [
+        "Rate yourself out of 5 in System Design."
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "how_many_years_of_project_management_experience_do_you_currently_have": {
+      "canonical": "how_many_years_of_project_management_experience_do_you_currently_have",
+      "question": "How many years of Project Management experience do you currently have?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-15T06:56:40Z",
+      "last_seen": "2026-10-15T06:56:40Z",
+      "variants": [
+        "How many years of Project Management experience do you currently have?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "manage_the_delivery_of_projects_to_budget_or_manage_client_expectations_and_issue_resolution": {
+      "canonical": "manage_the_delivery_of_projects_to_budget_or_manage_client_expectations_and_issue_resolution",
+      "question": "Manage the delivery of projects to budget OR Manage client expectations and issue resolution.",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-15T06:56:49Z",
+      "last_seen": "2026-10-15T06:56:49Z",
+      "variants": [
+        "Manage the delivery of projects to budget OR Manage client expectations and issue resolution."
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "what_percentage_of_time_do_you_generally_enjoy_spending_coding": {
+      "canonical": "what_percentage_of_time_do_you_generally_enjoy_spending_coding",
+      "question": "What percentage of time do you generally enjoy spending coding?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 13,
+      "first_seen": "2026-10-17T10:28:50Z",
+      "last_seen": "2026-10-17T11:24:26Z",
+      "variants": [
+        "What percentage of time do you generally enjoy spending coding?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": []
+      }
+    },
+    "expertise_in_data_architecture_data_modeling_and_solution_design": {
+      "canonical": "expertise_in_data_architecture_data_modeling_and_solution_design",
+      "question": "Expertise in Data architecture, Data modeling, and Solution design",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-17T13:20:17Z",
+      "last_seen": "2026-10-17T13:20:17Z",
+      "variants": [
+        "Expertise in Data architecture, Data modeling, and Solution design"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "proven_experience_in_modern_cloud_based_data_platforms_such_as_azure_and_databricks": {
+      "canonical": "proven_experience_in_modern_cloud_based_data_platforms_such_as_azure_and_databricks",
+      "question": "Proven experience in modern cloud-based data platforms such as Azure and Databricks.",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-17T13:20:31Z",
+      "last_seen": "2026-10-17T13:20:31Z",
+      "variants": [
+        "Proven experience in modern cloud-based data platforms such as Azure and Databricks."
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "proven_experience_as_a_data_architect_solution_architect_or_enterprise_data_architect": {
+      "canonical": "proven_experience_as_a_data_architect_solution_architect_or_enterprise_data_architect",
+      "question": "Proven Experience as a Data Architect, Solution Architect or Enterprise Data Architect.",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-17T13:20:41Z",
+      "last_seen": "2026-10-17T13:20:41Z",
+      "variants": [
+        "Proven Experience as a Data Architect, Solution Architect or Enterprise Data Architect."
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "how_many_years_of_google_cloud_consulting_experience_you_have": {
+      "canonical": "how_many_years_of_google_cloud_consulting_experience_you_have",
+      "question": "How many years of Google Cloud consulting experience you have ?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-17T13:24:19Z",
+      "last_seen": "2026-10-17T13:24:19Z",
+      "variants": [
+        "How many years of Google Cloud consulting experience you have ?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "how_many_years_of_generative_ai_llm_stack_experience_you_have": {
+      "canonical": "how_many_years_of_generative_ai_llm_stack_experience_you_have",
+      "question": "How many years of Generative AI & LLM Stack experience you have",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-17T13:24:30Z",
+      "last_seen": "2026-10-17T13:24:30Z",
+      "variants": [
+        "How many years of Generative AI & LLM Stack experience you have"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "years_of_b2b_sales_or_bd_experience": {
+      "canonical": "years_of_b2b_sales_or_bd_experience",
+      "question": "Years of B2B sales or BD experience?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-17T13:25:14Z",
+      "last_seen": "2026-10-17T13:25:14Z",
+      "variants": [
+        "Years of B2B sales or BD experience?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "how_many_years_of_professional_experience_do_you_have_developing_backend_applications_using_java": {
+      "canonical": "how_many_years_of_professional_experience_do_you_have_developing_backend_applications_using_java",
+      "question": "How many years of professional experience do you have developing backend applications using Java?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 4,
+      "first_seen": "2026-10-17T13:28:03Z",
+      "last_seen": "2026-10-17T19:57:33Z",
+      "variants": [
+        "How many years of professional experience do you have developing backend applications using Java?"
+      ],
+      "metadata": {
+        "kind": "select",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": [
+          "Select an option",
+          "Less than 2 years",
+          "2 to 4 years",
+          "More than 4 years"
+        ]
+      }
+    },
+    "what_best_describes_your_experience_with_golang_go": {
+      "canonical": "what_best_describes_your_experience_with_golang_go",
+      "question": "What best describes your experience with Golang (Go)?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 4,
+      "first_seen": "2026-10-17T13:28:03Z",
+      "last_seen": "2026-10-17T19:57:33Z",
+      "variants": [
+        "What best describes your experience with Golang (Go)?"
+      ],
+      "metadata": {
+        "kind": "select",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": [
+          "Select an option",
+          "No experience",
+          "Learning independently/personal projects",
+          "Used in internships or academic projects",
+          "Used in a professional environment for less than 1 year",
+          "Used in a professional environment for 1+ years"
+        ]
+      }
+    },
+    "have_you_used_ai_assisted_development_tools_e_g_github_copilot_cursor_claude_code_as_part_of_your_professional_software_development_work": {
+      "canonical": "have_you_used_ai_assisted_development_tools_e_g_github_copilot_cursor_claude_code_as_part_of_your_professional_software_development_work",
+      "question": "Have you used AI-assisted development tools (e.g., GitHub Copilot, Cursor, Claude Code) as part of your professional software development work?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 4,
+      "first_seen": "2026-10-17T13:28:03Z",
+      "last_seen": "2026-10-17T19:57:33Z",
+      "variants": [
+        "Have you used AI-assisted development tools (e.g., GitHub Copilot, Cursor, Claude Code) as part of your professional software development work?"
+      ],
+      "metadata": {
+        "kind": "select",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": [
+          "Select an option",
+          "Yes, regularly in my current or recent role",
+          "Yes, occasionally in my current or recent role",
+          "No professional experience, but I have used them in academic or personal projects",
+          "No experience using AI-assisted development tools"
+        ]
+      }
+    },
+    "which_city_are_you_currently_based_in": {
+      "canonical": "which_city_are_you_currently_based_in",
+      "question": "Which city are you currently based in?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 4,
+      "first_seen": "2026-10-17T13:28:03Z",
+      "last_seen": "2026-10-17T19:57:33Z",
+      "variants": [
+        "Which city are you currently based in?"
+      ],
+      "metadata": {
+        "kind": "select",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": [
+          "Select an option",
+          "Bengaluru",
+          "Noida/ NCR",
+          "Other"
+        ]
+      }
+    },
+    "how_many_years_of_engineering_experience_do_you_currently_have": {
+      "canonical": "how_many_years_of_engineering_experience_do_you_currently_have",
+      "question": "How many years of Engineering experience do you currently have?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 11,
+      "first_seen": "2026-10-17T13:41:35Z",
+      "last_seen": "2026-10-24T09:48:27Z",
+      "variants": [
+        "How many years of Engineering experience do you currently have?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "how_many_years_of_hands_on_experience_do_you_have_building_and_deploying_production_grade_llm_applications_using_claude_and_or_amazon_bedrock": {
+      "canonical": "how_many_years_of_hands_on_experience_do_you_have_building_and_deploying_production_grade_llm_applications_using_claude_and_or_amazon_bedrock",
+      "question": "How many years of hands-on experience do you have building and deploying production-grade LLM applications using Claude and/or Amazon Bedrock?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-17T13:42:16Z",
+      "last_seen": "2026-10-17T13:42:16Z",
+      "variants": [
+        "How many years of hands-on experience do you have building and deploying production-grade LLM applications using Claude and/or Amazon Bedrock?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "in_how_many_days_can_you_join_us": {
+      "canonical": "in_how_many_days_can_you_join_us",
+      "question": "In how many days can you join us?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 2,
+      "first_seen": "2026-10-17T13:58:03Z",
+      "last_seen": "2026-10-17T19:35:51Z",
+      "variants": [
+        "In how many days can you join us?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "how_would_you_rate_your_data_structures_algorithms_skills_on_a_scale_of_1_10": {
+      "canonical": "how_would_you_rate_your_data_structures_algorithms_skills_on_a_scale_of_1_10",
+      "question": "How would you rate your Data Structures & Algorithms skills on a scale of 1–10?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 2,
+      "first_seen": "2026-10-17T13:58:18Z",
+      "last_seen": "2026-10-17T19:36:29Z",
+      "variants": [
+        "How would you rate your Data Structures & Algorithms skills on a scale of 1–10?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "how_many_years_of_hands_on_experience_do_you_have_in_microservices_snd_bakend_development": {
+      "canonical": "how_many_years_of_hands_on_experience_do_you_have_in_microservices_snd_bakend_development",
+      "question": "How many years of hands-on experience do you have in Microservices snd bakend development?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 2,
+      "first_seen": "2026-10-17T13:58:38Z",
+      "last_seen": "2026-10-17T19:36:41Z",
+      "variants": [
+        "How many years of hands-on experience do you have in Microservices snd bakend development?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "how_many_years_of_project_experience_with_ibm_doors": {
+      "canonical": "how_many_years_of_project_experience_with_ibm_doors",
+      "question": "How Many years of Project experience with IBM DOORS?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-17T19:34:10Z",
+      "last_seen": "2026-10-17T19:34:10Z",
+      "variants": [
+        "How Many years of Project experience with IBM DOORS?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "state_or_province": {
+      "canonical": "state_or_province",
+      "question": "State or Province",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 3,
+      "first_seen": "2026-10-17T19:49:13Z",
+      "last_seen": "2026-10-17T19:50:03Z",
+      "variants": [
+        "State or Province"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": []
+      }
+    },
+    "type": {
+      "canonical": "type",
+      "question": "Type",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 3,
+      "first_seen": "2026-10-17T19:49:27Z",
+      "last_seen": "2026-10-17T19:50:03Z",
+      "variants": [
+        "Type"
+      ],
+      "metadata": {
+        "kind": "select",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": [
+          "Mobile",
+          "Home",
+          "Work",
+          "Other"
+        ]
+      }
+    },
+    "what_is_your_level_of_proficiency_in_hindi": {
+      "canonical": "what_is_your_level_of_proficiency_in_hindi",
+      "question": "What is your level of proficiency in Hindi?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-17T19:52:22Z",
+      "last_seen": "2026-10-17T19:52:22Z",
+      "variants": [
+        "What is your level of proficiency in Hindi?"
+      ],
+      "metadata": {
+        "kind": "select",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": [
+          "Select an option",
+          "None",
+          "Conversational",
+          "Professional",
+          "Native or bilingual"
+        ]
+      }
+    },
+    "number_of_successful_customer_deployments": {
+      "canonical": "number_of_successful_customer_deployments",
+      "question": "Number of successful Customer Deployments",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-17T19:53:02Z",
+      "last_seen": "2026-10-17T19:53:02Z",
+      "variants": [
+        "Number of successful Customer Deployments"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "number_of_months_of_fde_experience": {
+      "canonical": "number_of_months_of_fde_experience",
+      "question": "Number of months of FDE experience",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-17T19:53:28Z",
+      "last_seen": "2026-10-17T19:53:28Z",
+      "variants": [
+        "Number of months of FDE experience"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "how_much_does_the_nonbios_vibecoder_plan_cost_per_month": {
+      "canonical": "how_much_does_the_nonbios_vibecoder_plan_cost_per_month",
+      "question": "How much does the NonBioS Vibecoder Plan cost per month ?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-17T20:00:35Z",
+      "last_seen": "2026-10-17T20:00:35Z",
+      "variants": [
+        "How much does the NonBioS Vibecoder Plan cost per month ?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "how_much_does_your_second_app_cost_on_nonbios": {
+      "canonical": "how_much_does_your_second_app_cost_on_nonbios",
+      "question": "How much does Your Second app cost on NonBioS ?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-17T20:00:46Z",
+      "last_seen": "2026-10-17T20:00:46Z",
+      "variants": [
+        "How much does Your Second app cost on NonBioS ?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "how_many_gb_disk_do_you_get_in_the_nonbios_architect_plan": {
+      "canonical": "how_many_gb_disk_do_you_get_in_the_nonbios_architect_plan",
+      "question": "How many GB Disk do you get in the NonBioS Architect Plan ?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-17T20:01:04Z",
+      "last_seen": "2026-10-17T20:01:04Z",
+      "variants": [
+        "How many GB Disk do you get in the NonBioS Architect Plan ?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "percentage_in_10th_class": {
+      "canonical": "percentage_in_10th_class",
+      "question": "Percentage in 10th class?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 2,
+      "first_seen": "2026-10-17T20:01:33Z",
+      "last_seen": "2026-10-17T20:01:55Z",
+      "variants": [
+        "Percentage in 10th class?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "percentage_in_12th_class": {
+      "canonical": "percentage_in_12th_class",
+      "question": "Percentage in 12th class?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 2,
+      "first_seen": "2026-10-17T20:01:43Z",
+      "last_seen": "2026-10-17T20:02:06Z",
+      "variants": [
+        "Percentage in 12th class?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "what_is_your_current_annual_ctc_please_provide_answers_in_full_numeric_values_e_g_100_000_or_200_000": {
+      "canonical": "what_is_your_current_annual_ctc_please_provide_answers_in_full_numeric_values_e_g_100_000_or_200_000",
+      "question": "What is your current Annual CTC? (please provide answers in full numeric values e.g. 100,000 or 200,000)",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-18T06:46:40Z",
+      "last_seen": "2026-10-18T06:46:40Z",
+      "variants": [
+        "What is your current Annual CTC? (please provide answers in full numeric values e.g. 100,000 or 200,000)"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "what_is_your_expected_annual_ctc_please_provide_answers_in_full_numeric_values_e_g_100_000_or_200_000": {
+      "canonical": "what_is_your_expected_annual_ctc_please_provide_answers_in_full_numeric_values_e_g_100_000_or_200_000",
+      "question": "What is your expected Annual CTC? (please provide answers in full numeric values e.g. 100,000 or 200,000)",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-18T06:47:32Z",
+      "last_seen": "2026-10-18T06:47:32Z",
+      "variants": [
+        "What is your expected Annual CTC? (please provide answers in full numeric values e.g. 100,000 or 200,000)"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: Ollama request failed: RuntimeError: Ollama returned an empty response",
+        "options": []
+      }
+    },
+    "what_was_your_previous_stipend": {
+      "canonical": "what_was_your_previous_stipend",
+      "question": "What was your previous stipend?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-18T06:49:14Z",
+      "last_seen": "2026-10-18T06:49:14Z",
+      "variants": [
+        "What was your previous stipend?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "what_is_your_expected_stipend": {
+      "canonical": "what_is_your_expected_stipend",
+      "question": "What is your expected stipend?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-18T06:49:41Z",
+      "last_seen": "2026-10-18T06:49:41Z",
+      "variants": [
+        "What is your expected stipend?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "what_is_your_age": {
+      "canonical": "what_is_your_age",
+      "question": "What is your age ?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-18T06:57:43Z",
+      "last_seen": "2026-10-18T06:57:43Z",
+      "variants": [
+        "What is your age ?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "how_many_ai_automation_or_llm_projects_have_you_shipped_to_real_users": {
+      "canonical": "how_many_ai_automation_or_llm_projects_have_you_shipped_to_real_users",
+      "question": "How many AI automation or LLM projects have you shipped to real users?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-18T06:59:29Z",
+      "last_seen": "2026-10-18T06:59:29Z",
+      "variants": [
+        "How many AI automation or LLM projects have you shipped to real users?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "what_is_your_current_monthly_salary_in_indian_rupees_inr": {
+      "canonical": "what_is_your_current_monthly_salary_in_indian_rupees_inr",
+      "question": "What is your current monthly salary in Indian rupees (INR)?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-18T06:59:44Z",
+      "last_seen": "2026-10-18T06:59:44Z",
+      "variants": [
+        "What is your current monthly salary in Indian rupees (INR)?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "experience_with_aws": {
+      "canonical": "experience_with_aws",
+      "question": "Experience with AWS",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-18T07:16:24Z",
+      "last_seen": "2026-10-18T07:16:24Z",
+      "variants": [
+        "Experience with AWS"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "depuis_combien_d_ann_es_utilisez_vous_react_native": {
+      "canonical": "depuis_combien_d_ann_es_utilisez_vous_react_native",
+      "question": "Depuis combien d’années utilisez-vous React Native ?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-21T20:51:35Z",
+      "last_seen": "2026-10-21T20:51:35Z",
+      "variants": [
+        "Depuis combien d’années utilisez-vous React Native ?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: Ollama request failed: HTTPError: HTTP Error 500: Internal Server Error",
+        "options": []
+      }
+    },
+    "quel_est_votre_niveau_en_fran_ais": {
+      "canonical": "quel_est_votre_niveau_en_fran_ais",
+      "question": "Quel est votre niveau en Français ?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 3,
+      "first_seen": "2026-10-21T20:51:38Z",
+      "last_seen": "2026-10-24T10:09:33Z",
+      "variants": [
+        "Quel est votre niveau en Français ?"
+      ],
+      "metadata": {
+        "kind": "select",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": [
+          "Select an option",
+          "Inexistant",
+          "Conversationnel",
+          "Professionnel",
+          "Natif ou bilingue"
+        ]
+      }
+    },
+    "wie_viele_jahre_erfahrung_haben_sie_mit_typescript": {
+      "canonical": "wie_viele_jahre_erfahrung_haben_sie_mit_typescript",
+      "question": "Wie viele Jahre Erfahrung haben Sie mit: TypeScript?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-21T20:55:09Z",
+      "last_seen": "2026-10-21T20:55:09Z",
+      "variants": [
+        "Wie viele Jahre Erfahrung haben Sie mit: TypeScript?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: Ollama request failed: HTTPError: HTTP Error 500: Internal Server Error",
+        "options": []
+      }
+    },
+    "wie_viele_jahre_erfahrung_haben_sie_mit_python_programmiersprache": {
+      "canonical": "wie_viele_jahre_erfahrung_haben_sie_mit_python_programmiersprache",
+      "question": "Wie viele Jahre Erfahrung haben Sie mit: Python (Programmiersprache)?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 3,
+      "first_seen": "2026-10-21T20:55:12Z",
+      "last_seen": "2026-10-26T06:09:56Z",
+      "variants": [
+        "Wie viele Jahre Erfahrung haben Sie mit: Python (Programmiersprache)?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "wie_viele_jahre_erfahrung_haben_sie_mit_kubernetes": {
+      "canonical": "wie_viele_jahre_erfahrung_haben_sie_mit_kubernetes",
+      "question": "Wie viele Jahre Erfahrung haben Sie mit: Kubernetes?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-21T20:55:14Z",
+      "last_seen": "2026-10-21T20:55:14Z",
+      "variants": [
+        "Wie viele Jahre Erfahrung haben Sie mit: Kubernetes?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: Ollama request failed: HTTPError: HTTP Error 500: Internal Server Error",
+        "options": []
+      }
+    },
+    "wie_gut_beherrschen_sie_deutsch": {
+      "canonical": "wie_gut_beherrschen_sie_deutsch",
+      "question": "Wie gut beherrschen Sie Deutsch?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 21,
+      "first_seen": "2026-10-21T20:55:17Z",
+      "last_seen": "2026-10-26T06:11:46Z",
+      "variants": [
+        "Wie gut beherrschen Sie Deutsch?"
+      ],
+      "metadata": {
+        "kind": "select",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": [
+          "Select an option",
+          "Gar nicht",
+          "Gut",
+          "Verhandlungssicher",
+          "Muttersprache oder zweisprachig"
+        ]
+      }
+    },
+    "wie_viele_jahre_erfahrung_im_bereich_it_haben_sie": {
+      "canonical": "wie_viele_jahre_erfahrung_im_bereich_it_haben_sie",
+      "question": "Wie viele Jahre Erfahrung im Bereich IT haben Sie?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 2,
+      "first_seen": "2026-10-21T20:55:19Z",
+      "last_seen": "2026-10-26T06:10:13Z",
+      "variants": [
+        "Wie viele Jahre Erfahrung im Bereich IT haben Sie?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": []
+      }
+    },
+    "combien_d_ann_es_d_exp_rience_avez_vous_en_tant_que_technologies_de_l_information": {
+      "canonical": "combien_d_ann_es_d_exp_rience_avez_vous_en_tant_que_technologies_de_l_information",
+      "question": "Combien d’années d’expérience avez-vous en tant que Technologies de l’information ?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-21T20:56:22Z",
+      "last_seen": "2026-10-21T20:56:22Z",
+      "variants": [
+        "Combien d’années d’expérience avez-vous en tant que Technologies de l’information ?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: Ollama request failed: HTTPError: HTTP Error 500: Internal Server Error",
+        "options": []
+      }
+    },
+    "depuis_combien_d_ann_es_utilisez_vous_claude_code": {
+      "canonical": "depuis_combien_d_ann_es_utilisez_vous_claude_code",
+      "question": "Depuis combien d’années utilisez-vous Claude Code ?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-21T20:56:25Z",
+      "last_seen": "2026-10-21T20:56:25Z",
+      "variants": [
+        "Depuis combien d’années utilisez-vous Claude Code ?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: Ollama request failed: HTTPError: HTTP Error 500: Internal Server Error",
+        "options": []
+      }
+    },
+    "depuis_combien_d_ann_es_utilisez_vous_net_dans_azure": {
+      "canonical": "depuis_combien_d_ann_es_utilisez_vous_net_dans_azure",
+      "question": "Depuis combien d’années utilisez-vous .NET dans Azure ?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-21T20:56:27Z",
+      "last_seen": "2026-10-21T20:56:27Z",
+      "variants": [
+        "Depuis combien d’années utilisez-vous .NET dans Azure ?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: Ollama request failed: HTTPError: HTTP Error 500: Internal Server Error",
+        "options": []
+      }
+    },
+    "notice_period": {
+      "canonical": "notice_period",
+      "question": "Notice Period Required",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 2,
+      "first_seen": "2026-10-21T20:59:06Z",
+      "last_seen": "2026-10-22T17:22:51Z",
+      "variants": [
+        "Notice Period Required"
+      ],
+      "metadata": {
+        "kind": "select",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": [
+          "Select an option",
+          "Immediate Joiner",
+          "1 Week",
+          "2 Weeks",
+          "3 Weeks",
+          "4 Weeks",
+          "5 Weeks",
+          "6 Weeks",
+          "More than 6 Weeks"
+        ]
+      }
+    },
+    "how_many_yrs_of_exp_do_you_have_working_as_golang_developer": {
+      "canonical": "how_many_yrs_of_exp_do_you_have_working_as_golang_developer",
+      "question": "How many yrs of exp do you have working as Golang Developer?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-21T21:00:13Z",
+      "last_seen": "2026-10-21T21:00:13Z",
+      "variants": [
+        "How many yrs of exp do you have working as Golang Developer?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: Ollama request failed: HTTPError: HTTP Error 500: Internal Server Error",
+        "options": []
+      }
+    },
+    "e_mailadres": {
+      "canonical": "e_mailadres",
+      "question": "E-mailadres",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 15,
+      "first_seen": "2026-10-22T17:25:43Z",
+      "last_seen": "2026-10-23T21:16:38Z",
+      "variants": [
+        "E-mailadres"
+      ],
+      "metadata": {
+        "kind": "select",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": [
+          "namansharma.techwork@gmail.com",
+          "sharmanaman4002@gmail.com"
+        ]
+      }
+    },
+    "wie_viele_jahre_erfahrung_haben_sie_mit_javascript": {
+      "canonical": "wie_viele_jahre_erfahrung_haben_sie_mit_javascript",
+      "question": "Wie viele Jahre Erfahrung haben Sie mit: JavaScript?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-22T17:27:44Z",
+      "last_seen": "2026-10-22T17:27:44Z",
+      "variants": [
+        "Wie viele Jahre Erfahrung haben Sie mit: JavaScript?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "wie_viele_jahre_erfahrung_haben_sie_mit_html": {
+      "canonical": "wie_viele_jahre_erfahrung_haben_sie_mit_html",
+      "question": "Wie viele Jahre Erfahrung haben Sie mit: HTML?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-22T17:28:36Z",
+      "last_seen": "2026-10-22T17:28:36Z",
+      "variants": [
+        "Wie viele Jahre Erfahrung haben Sie mit: HTML?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "wie_viele_jahre_erfahrung_haben_sie_mit_cascading_style_sheets_css": {
+      "canonical": "wie_viele_jahre_erfahrung_haben_sie_mit_cascading_style_sheets_css",
+      "question": "Wie viele Jahre Erfahrung haben Sie mit: Cascading Style Sheets (CSS)?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-22T17:28:36Z",
+      "last_seen": "2026-10-22T17:28:36Z",
+      "variants": [
+        "Wie viele Jahre Erfahrung haben Sie mit: Cascading Style Sheets (CSS)?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": []
+      }
+    },
+    "cu_l_es_tu_nivel_de_ingl_s": {
+      "canonical": "cu_l_es_tu_nivel_de_ingl_s",
+      "question": "¿Cuál es tu nivel de Inglés?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 2,
+      "first_seen": "2026-10-22T17:29:27Z",
+      "last_seen": "2026-10-24T09:29:53Z",
+      "variants": [
+        "¿Cuál es tu nivel de Inglés?"
+      ],
+      "metadata": {
+        "kind": "select",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": [
+          "Select an option",
+          "Ninguno",
+          "Conversación",
+          "Profesional",
+          "Nativo o bilingüe"
+        ]
+      }
+    },
+    "what_motivates_you": {
+      "canonical": "what_motivates_you",
+      "question": "What motivates you?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-22T17:45:39Z",
+      "last_seen": "2026-10-22T17:45:39Z",
+      "variants": [
+        "What motivates you?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "in_which_city_do_you_currently_live": {
+      "canonical": "in_which_city_do_you_currently_live",
+      "question": "In which city do you currently live?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-22T17:49:32Z",
+      "last_seen": "2026-10-22T17:49:32Z",
+      "variants": [
+        "In which city do you currently live?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "when_are_you_available_to_start_working_with_us": {
+      "canonical": "when_are_you_available_to_start_working_with_us",
+      "question": "When are you available to start working with us?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 7,
+      "first_seen": "2026-10-22T17:49:47Z",
+      "last_seen": "2026-10-26T05:59:34Z",
+      "variants": [
+        "When are you available to start working with us?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "what_is_your_expected_yearly_compensation_range_in_gross_eur": {
+      "canonical": "what_is_your_expected_yearly_compensation_range_in_gross_eur",
+      "question": "What is your expected yearly compensation range? (in gross EUR)",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-22T17:50:11Z",
+      "last_seen": "2026-10-22T17:50:11Z",
+      "variants": [
+        "What is your expected yearly compensation range? (in gross EUR)"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": []
+      }
+    },
+    "how_do_you_use_ai_in_your_daily_work_and_what_do_you_still_not_delegate_to_it_max_100_words": {
+      "canonical": "how_do_you_use_ai_in_your_daily_work_and_what_do_you_still_not_delegate_to_it_max_100_words",
+      "question": "How do you use AI in your daily work, and what do you still not delegate to it? (max 100 words)",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-22T17:50:11Z",
+      "last_seen": "2026-10-22T17:50:11Z",
+      "variants": [
+        "How do you use AI in your daily work, and what do you still not delegate to it? (max 100 words)"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": []
+      }
+    },
+    "describe_an_architectural_change_you_drove_what_was_wrong_what_did_you_propose_what_happened_after_it_shipped": {
+      "canonical": "describe_an_architectural_change_you_drove_what_was_wrong_what_did_you_propose_what_happened_after_it_shipped",
+      "question": "Describe an architectural change you drove. What was wrong, what did you propose, what happened after it shipped?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-22T17:50:11Z",
+      "last_seen": "2026-10-22T17:50:11Z",
+      "variants": [
+        "Describe an architectural change you drove. What was wrong, what did you propose, what happened after it shipped?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": []
+      }
+    },
+    "which_aspects_of_our_company_particularly_caught_your_attention_and_why": {
+      "canonical": "which_aspects_of_our_company_particularly_caught_your_attention_and_why",
+      "question": "Which aspects of our company particularly caught your attention and why?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-22T17:50:11Z",
+      "last_seen": "2026-10-22T17:50:11Z",
+      "variants": [
+        "Which aspects of our company particularly caught your attention and why?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": []
+      }
+    },
+    "what_is_your_expected_yearly_compensation_in_eur": {
+      "canonical": "what_is_your_expected_yearly_compensation_in_eur",
+      "question": "What is your expected yearly compensation in EUR?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 3,
+      "first_seen": "2026-10-22T17:51:08Z",
+      "last_seen": "2026-10-26T06:00:07Z",
+      "variants": [
+        "What is your expected yearly compensation in EUR?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "what_is_your_level_of_proficiency_in_german": {
+      "canonical": "what_is_your_level_of_proficiency_in_german",
+      "question": "What is your level of proficiency in German?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 5,
+      "first_seen": "2026-10-22T17:53:00Z",
+      "last_seen": "2026-10-24T09:58:19Z",
+      "variants": [
+        "What is your level of proficiency in German?"
+      ],
+      "metadata": {
+        "kind": "select",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": [
+          "Select an option",
+          "None",
+          "Conversational",
+          "Professional",
+          "Native or bilingual"
+        ]
+      }
+    },
+    "what_is_your_current_annual_ctc_in_lakh": {
+      "canonical": "what_is_your_current_annual_ctc_in_lakh",
+      "question": "What is your current annual CTC, in ₹ lakh?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-22T18:12:10Z",
+      "last_seen": "2026-10-22T18:12:10Z",
+      "variants": [
+        "What is your current annual CTC, in ₹ lakh?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "what_is_your_expected_annual_ctc_in_lakh": {
+      "canonical": "what_is_your_expected_annual_ctc_in_lakh",
+      "question": "What is your expected annual CTC, in ₹ lakh?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-22T18:12:36Z",
+      "last_seen": "2026-10-22T18:12:36Z",
+      "variants": [
+        "What is your expected annual CTC, in ₹ lakh?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "wann_w_re_ihr_fr_hestm_gliches_startdatum": {
+      "canonical": "wann_w_re_ihr_fr_hestm_gliches_startdatum",
+      "question": "Wann wäre Ihr frühestmögliches Startdatum?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 2,
+      "first_seen": "2026-10-22T18:16:44Z",
+      "last_seen": "2026-10-22T18:41:27Z",
+      "variants": [
+        "Wann wäre Ihr frühestmögliches Startdatum?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "in_welcher_stadt_leben_sie_derzeit": {
+      "canonical": "in_welcher_stadt_leben_sie_derzeit",
+      "question": "In welcher Stadt leben Sie derzeit?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-22T18:17:02Z",
+      "last_seen": "2026-10-22T18:17:02Z",
+      "variants": [
+        "In welcher Stadt leben Sie derzeit?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "wie_viele_jahre_erfahrung_haben_sie_mit_plc_programmierung": {
+      "canonical": "wie_viele_jahre_erfahrung_haben_sie_mit_plc_programmierung",
+      "question": "Wie viele Jahre Erfahrung haben Sie mit: PLC-Programmierung?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-22T18:18:03Z",
+      "last_seen": "2026-10-22T18:18:03Z",
+      "variants": [
+        "Wie viele Jahre Erfahrung haben Sie mit: PLC-Programmierung?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "wie_viele_jahre_erfahrung_haben_sie_mit_automatisierung_in_der_softwareentwicklung_sda": {
+      "canonical": "wie_viele_jahre_erfahrung_haben_sie_mit_automatisierung_in_der_softwareentwicklung_sda",
+      "question": "Wie viele Jahre Erfahrung haben Sie mit: Automatisierung in der Softwareentwicklung (SDA)?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-22T18:18:24Z",
+      "last_seen": "2026-10-22T18:18:24Z",
+      "variants": [
+        "Wie viele Jahre Erfahrung haben Sie mit: Automatisierung in der Softwareentwicklung (SDA)?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "wie_viele_jahre_erfahrung_haben_sie_mit_mobilrobotik": {
+      "canonical": "wie_viele_jahre_erfahrung_haben_sie_mit_mobilrobotik",
+      "question": "Wie viele Jahre Erfahrung haben Sie mit: Mobilrobotik?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-22T18:18:44Z",
+      "last_seen": "2026-10-22T18:18:44Z",
+      "variants": [
+        "Wie viele Jahre Erfahrung haben Sie mit: Mobilrobotik?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "what_nationalities_do_you_have_all": {
+      "canonical": "what_nationalities_do_you_have_all",
+      "question": "What nationalities do you have? (all)",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-22T18:20:25Z",
+      "last_seen": "2026-10-22T18:20:25Z",
+      "variants": [
+        "What nationalities do you have? (all)"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "wie_gut_beherrschen_sie_englisch": {
+      "canonical": "wie_gut_beherrschen_sie_englisch",
+      "question": "Wie gut beherrschen Sie Englisch?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 5,
+      "first_seen": "2026-10-22T18:24:33Z",
+      "last_seen": "2026-10-26T06:09:16Z",
+      "variants": [
+        "Wie gut beherrschen Sie Englisch?"
+      ],
+      "metadata": {
+        "kind": "select",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": [
+          "Select an option",
+          "Gar nicht",
+          "Gut",
+          "Verhandlungssicher",
+          "Muttersprache oder zweisprachig"
+        ]
+      }
+    },
+    "wie_viele_jahre_erfahrung_haben_sie_mit_softwareentwicklung": {
+      "canonical": "wie_viele_jahre_erfahrung_haben_sie_mit_softwareentwicklung",
+      "question": "Wie viele Jahre Erfahrung haben Sie mit: Softwareentwicklung?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 3,
+      "first_seen": "2026-10-22T18:26:50Z",
+      "last_seen": "2026-10-24T09:57:21Z",
+      "variants": [
+        "Wie viele Jahre Erfahrung haben Sie mit: Softwareentwicklung?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": []
+      }
+    },
+    "wie_viele_jahre_erfahrung_haben_sie_mit_revenue_operations": {
+      "canonical": "wie_viele_jahre_erfahrung_haben_sie_mit_revenue_operations",
+      "question": "Wie viele Jahre Erfahrung haben Sie mit: Revenue Operations?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-22T18:29:52Z",
+      "last_seen": "2026-10-22T18:29:52Z",
+      "variants": [
+        "Wie viele Jahre Erfahrung haben Sie mit: Revenue Operations?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "wie_viele_jahre_erfahrung_haben_sie_mit_zapier": {
+      "canonical": "wie_viele_jahre_erfahrung_haben_sie_mit_zapier",
+      "question": "Wie viele Jahre Erfahrung haben Sie mit: Zapier?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-22T18:30:04Z",
+      "last_seen": "2026-10-22T18:30:04Z",
+      "variants": [
+        "Wie viele Jahre Erfahrung haben Sie mit: Zapier?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "wie_viele_jahre_erfahrung_haben_sie_mit_api_testing": {
+      "canonical": "wie_viele_jahre_erfahrung_haben_sie_mit_api_testing",
+      "question": "Wie viele Jahre Erfahrung haben Sie mit: API-Testing?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-22T18:30:16Z",
+      "last_seen": "2026-10-22T18:30:16Z",
+      "variants": [
+        "Wie viele Jahre Erfahrung haben Sie mit: API-Testing?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "wie_viele_jahre_erfahrung_in_dieser_branche_bringen_sie_mit_maschinenbau": {
+      "canonical": "wie_viele_jahre_erfahrung_in_dieser_branche_bringen_sie_mit_maschinenbau",
+      "question": "Wie viele Jahre Erfahrung in dieser Branche bringen Sie mit: Maschinenbau?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-22T18:31:06Z",
+      "last_seen": "2026-10-22T18:31:06Z",
+      "variants": [
+        "Wie viele Jahre Erfahrung in dieser Branche bringen Sie mit: Maschinenbau?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "was_ist_ihre_j_hrliche_gehaltserwartung_in_eur": {
+      "canonical": "was_ist_ihre_j_hrliche_gehaltserwartung_in_eur",
+      "question": "Was ist Ihre jährliche Gehaltserwartung in EUR?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 2,
+      "first_seen": "2026-10-22T18:33:17Z",
+      "last_seen": "2026-10-22T18:41:53Z",
+      "variants": [
+        "Was ist Ihre jährliche Gehaltserwartung in EUR?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "wie_viele_jahre_erfahrung_haben_sie_mit_windows_presentation_foundation_wpf": {
+      "canonical": "wie_viele_jahre_erfahrung_haben_sie_mit_windows_presentation_foundation_wpf",
+      "question": "Wie viele Jahre Erfahrung haben Sie mit: Windows Presentation Foundation (WPF)?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-22T18:38:49Z",
+      "last_seen": "2026-10-22T18:38:49Z",
+      "variants": [
+        "Wie viele Jahre Erfahrung haben Sie mit: Windows Presentation Foundation (WPF)?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "wie_viele_jahre_erfahrung_haben_sie_mit_c": {
+      "canonical": "wie_viele_jahre_erfahrung_haben_sie_mit_c",
+      "question": "Wie viele Jahre Erfahrung haben Sie mit: C#?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 3,
+      "first_seen": "2026-10-22T18:39:06Z",
+      "last_seen": "2026-10-24T09:57:21Z",
+      "variants": [
+        "Wie viele Jahre Erfahrung haben Sie mit: C#?",
+        "Wie viele Jahre Erfahrung haben Sie mit: C++?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": []
+      }
+    },
+    "wie_viele_jahre_erfahrung_haben_sie_mit_net_framework": {
+      "canonical": "wie_viele_jahre_erfahrung_haben_sie_mit_net_framework",
+      "question": "Wie viele Jahre Erfahrung haben Sie mit: .NET-Framework?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-22T18:39:18Z",
+      "last_seen": "2026-10-22T18:39:18Z",
+      "variants": [
+        "Wie viele Jahre Erfahrung haben Sie mit: .NET-Framework?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "bitte_geben_sie_ihre_staatsb_rgerschaft_an": {
+      "canonical": "bitte_geben_sie_ihre_staatsb_rgerschaft_an",
+      "question": "Bitte geben Sie Ihre Staatsbürgerschaft an",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-22T18:47:02Z",
+      "last_seen": "2026-10-22T18:47:02Z",
+      "variants": [
+        "Bitte geben Sie Ihre Staatsbürgerschaft an"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "if_we_offer_you_a_full_time_permanent_role_at_the_end_of_the_residency_when_could_you_start": {
+      "canonical": "if_we_offer_you_a_full_time_permanent_role_at_the_end_of_the_residency_when_could_you_start",
+      "question": "If we offer you a full-time, permanent role at the end of the Residency, when could you start?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-23T20:57:24Z",
+      "last_seen": "2026-10-23T20:57:24Z",
+      "variants": [
+        "If we offer you a full-time, permanent role at the end of the Residency, when could you start?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "what_are_your_hourly_salary_expectations_in_usd": {
+      "canonical": "what_are_your_hourly_salary_expectations_in_usd",
+      "question": "What are your hourly salary expectations in USD?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-23T20:57:37Z",
+      "last_seen": "2026-10-23T20:57:37Z",
+      "variants": [
+        "What are your hourly salary expectations in USD?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "how_would_you_rate_yourself_on_a_scale_of_1_to_10_in_data_structures_and_algorithms": {
+      "canonical": "how_would_you_rate_yourself_on_a_scale_of_1_to_10_in_data_structures_and_algorithms",
+      "question": "How would you rate yourself on a scale of 1 to 10 in Data Structures and Algorithms?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-23T21:01:22Z",
+      "last_seen": "2026-10-23T21:01:22Z",
+      "variants": [
+        "How would you rate yourself on a scale of 1 to 10 in Data Structures and Algorithms?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "what_is_your_current_last_ctc": {
+      "canonical": "what_is_your_current_last_ctc",
+      "question": "What is your current/last CTC ?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-23T21:01:42Z",
+      "last_seen": "2026-10-23T21:01:42Z",
+      "variants": [
+        "What is your current/last CTC ?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "cu_l_es_tu_pretensi_n_salarial": {
+      "canonical": "cu_l_es_tu_pretensi_n_salarial",
+      "question": "¿Cuál es tu pretensión salarial?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-23T21:02:52Z",
+      "last_seen": "2026-10-23T21:02:52Z",
+      "variants": [
+        "¿Cuál es tu pretensión salarial?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "cu_ntos_a_os_de_experiencia_tienes_como_software_engineer_en_desarrollo_de_capa_media_o_integraciones": {
+      "canonical": "cu_ntos_a_os_de_experiencia_tienes_como_software_engineer_en_desarrollo_de_capa_media_o_integraciones",
+      "question": "¿Cuántos años de experiencia tienes como Software Engineer en desarrollo de capa media o integraciones?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-23T21:03:03Z",
+      "last_seen": "2026-10-23T21:03:03Z",
+      "variants": [
+        "¿Cuántos años de experiencia tienes como Software Engineer en desarrollo de capa media o integraciones?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "cu_ntos_a_os_de_experiencia_tienes_en_herramientas_de_integraci_n": {
+      "canonical": "cu_ntos_a_os_de_experiencia_tienes_en_herramientas_de_integraci_n",
+      "question": "¿Cuántos años de experiencia tienes en herramientas de integración?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-23T21:03:14Z",
+      "last_seen": "2026-10-23T21:03:14Z",
+      "variants": [
+        "¿Cuántos años de experiencia tienes en herramientas de integración?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "cu_ntos_a_os_de_experiencia_tienes_en_arquitecturas_orientadas_a_eventos": {
+      "canonical": "cu_ntos_a_os_de_experiencia_tienes_en_arquitecturas_orientadas_a_eventos",
+      "question": "¿Cuántos años de experiencia tienes en arquitecturas orientadas a eventos?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-23T21:03:28Z",
+      "last_seen": "2026-10-23T21:03:28Z",
+      "variants": [
+        "¿Cuántos años de experiencia tienes en arquitecturas orientadas a eventos?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "cu_ntos_a_os_de_experiencia_tienes_en_proyectos_crm_o_customer_service": {
+      "canonical": "cu_ntos_a_os_de_experiencia_tienes_en_proyectos_crm_o_customer_service",
+      "question": "¿Cuántos años de experiencia tienes en proyectos CRM o Customer Service.?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-23T21:03:40Z",
+      "last_seen": "2026-10-23T21:03:40Z",
+      "variants": [
+        "¿Cuántos años de experiencia tienes en proyectos CRM o Customer Service.?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "cu_ntos_a_os_de_experiencia_tienes_en_desarrollo_de_software_con_patrones_de_dise_o_como_clean_code_y_api_first4": {
+      "canonical": "cu_ntos_a_os_de_experiencia_tienes_en_desarrollo_de_software_con_patrones_de_dise_o_como_clean_code_y_api_first4",
+      "question": "¿Cuántos años de experiencia tienes en desarrollo de software con patrones de diseño, como: CLean code y API First4?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-23T21:03:57Z",
+      "last_seen": "2026-10-23T21:03:57Z",
+      "variants": [
+        "¿Cuántos años de experiencia tienes en desarrollo de software con patrones de diseño, como: CLean code y API First4?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "cu_ntos_a_os_de_experiencia_tienes_en_dise_o_de_apis_rest_o_patrones_de_integraci_n": {
+      "canonical": "cu_ntos_a_os_de_experiencia_tienes_en_dise_o_de_apis_rest_o_patrones_de_integraci_n",
+      "question": "¿Cuántos años de experiencia tienes en Diseño de APIs REST? o Patrones de integración?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-23T21:03:57Z",
+      "last_seen": "2026-10-23T21:03:57Z",
+      "variants": [
+        "¿Cuántos años de experiencia tienes en Diseño de APIs REST? o Patrones de integración?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": []
+      }
+    },
+    "cu_ntos_a_os_de_experiencia_tienes_en_seguridad_en_integraciones_oauth_tokens_certificados": {
+      "canonical": "cu_ntos_a_os_de_experiencia_tienes_en_seguridad_en_integraciones_oauth_tokens_certificados",
+      "question": "¿Cuántos años de experiencia tienes en seguridad en integraciones (OAuth, tokens, certificados)?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-23T21:03:57Z",
+      "last_seen": "2026-10-23T21:03:57Z",
+      "variants": [
+        "¿Cuántos años de experiencia tienes en seguridad en integraciones (OAuth, tokens, certificados)?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": []
+      }
+    },
+    "cu_ntos_a_os_de_experiencia_tienes_trabajando_bajo_una_arquitectura_definida": {
+      "canonical": "cu_ntos_a_os_de_experiencia_tienes_trabajando_bajo_una_arquitectura_definida",
+      "question": "¿Cuántos años de experiencia tienes trabajando bajo una arquitectura definida.?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-23T21:03:57Z",
+      "last_seen": "2026-10-23T21:03:57Z",
+      "variants": [
+        "¿Cuántos años de experiencia tienes trabajando bajo una arquitectura definida.?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": []
+      }
+    },
+    "cu_ntos_a_os_de_experiencia_tienes_en_plataformas_cloud_especialmente_azure": {
+      "canonical": "cu_ntos_a_os_de_experiencia_tienes_en_plataformas_cloud_especialmente_azure",
+      "question": "¿Cuántos años de experiencia tienes en plataformas cloud (especialmente Azure)?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-23T21:03:57Z",
+      "last_seen": "2026-10-23T21:03:57Z",
+      "variants": [
+        "¿Cuántos años de experiencia tienes en plataformas cloud (especialmente Azure)?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": []
+      }
+    },
+    "how_many_years_of_hands_on_experience_do_you_have_in_backend_development": {
+      "canonical": "how_many_years_of_hands_on_experience_do_you_have_in_backend_development",
+      "question": "How many years of hands-on experience do you have in backend development?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-23T21:09:50Z",
+      "last_seen": "2026-10-23T21:09:50Z",
+      "variants": [
+        "How many years of hands-on experience do you have in backend development?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "have_you_designed_and_implemented_rag_retrieval_augmented_generation_solutions_in_production": {
+      "canonical": "have_you_designed_and_implemented_rag_retrieval_augmented_generation_solutions_in_production",
+      "question": "Have you designed and implemented RAG (Retrieval-Augmented Generation) solutions in production?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-23T21:10:00Z",
+      "last_seen": "2026-10-23T21:10:00Z",
+      "variants": [
+        "Have you designed and implemented RAG (Retrieval-Augmented Generation) solutions in production?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "qual_il_tuo_grado_di_conoscenza_della_lingua_inglese": {
+      "canonical": "qual_il_tuo_grado_di_conoscenza_della_lingua_inglese",
+      "question": "Qual è il tuo grado di conoscenza della lingua Inglese?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-23T21:12:31Z",
+      "last_seen": "2026-10-23T21:12:31Z",
+      "variants": [
+        "Qual è il tuo grado di conoscenza della lingua Inglese?"
+      ],
+      "metadata": {
+        "kind": "select",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": [
+          "Select an option",
+          "Nessuno",
+          "Parlato",
+          "Professionale",
+          "Madrelingua o bilingue"
+        ]
+      }
+    },
+    "quanti_anni_di_esperienza_di_lavoro_hai_con_kubernetes": {
+      "canonical": "quanti_anni_di_esperienza_di_lavoro_hai_con_kubernetes",
+      "question": "Quanti anni di esperienza di lavoro hai con Kubernetes?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-23T21:12:57Z",
+      "last_seen": "2026-10-23T21:12:57Z",
+      "variants": [
+        "Quanti anni di esperienza di lavoro hai con Kubernetes?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "quanti_anni_di_esperienza_di_lavoro_hai_con_jenkins_software": {
+      "canonical": "quanti_anni_di_esperienza_di_lavoro_hai_con_jenkins_software",
+      "question": "Quanti anni di esperienza di lavoro hai con Jenkins (software)?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-23T21:13:06Z",
+      "last_seen": "2026-10-23T21:13:06Z",
+      "variants": [
+        "Quanti anni di esperienza di lavoro hai con Jenkins (software)?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "quanti_anni_di_esperienza_di_lavoro_hai_con_openshift": {
+      "canonical": "quanti_anni_di_esperienza_di_lavoro_hai_con_openshift",
+      "question": "Quanti anni di esperienza di lavoro hai con OpenShift?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-23T21:13:22Z",
+      "last_seen": "2026-10-23T21:13:22Z",
+      "variants": [
+        "Quanti anni di esperienza di lavoro hai con OpenShift?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "cu_ntos_a_os_de_experiencia_tienes_con_automatizaci_n_qa": {
+      "canonical": "cu_ntos_a_os_de_experiencia_tienes_con_automatizaci_n_qa",
+      "question": "¿Cuántos años de experiencia tienes con Automatización QA?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-23T21:14:59Z",
+      "last_seen": "2026-10-23T21:14:59Z",
+      "variants": [
+        "¿Cuántos años de experiencia tienes con Automatización QA?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "qu_expectativas_econ_micas_te_gustar_a_poder_cumplir": {
+      "canonical": "qu_expectativas_econ_micas_te_gustar_a_poder_cumplir",
+      "question": "¿Qué expectativas económicas te gustaría poder cumplir?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-23T21:15:18Z",
+      "last_seen": "2026-10-23T21:15:18Z",
+      "variants": [
+        "¿Qué expectativas económicas te gustaría poder cumplir?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "what_excites_you_the_most_about_working_for_assemblyai": {
+      "canonical": "what_excites_you_the_most_about_working_for_assemblyai",
+      "question": "What excites you the most about working for AssemblyAI?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-23T21:17:55Z",
+      "last_seen": "2026-10-23T21:17:55Z",
+      "variants": [
+        "What excites you the most about working for AssemblyAI?"
+      ],
+      "metadata": {
+        "kind": "textarea",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "how_have_you_used_ai_tools_in_your_work_over_the_past_three_months": {
+      "canonical": "how_have_you_used_ai_tools_in_your_work_over_the_past_three_months",
+      "question": "How have you used AI tools in your work over the past three months?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-23T21:18:06Z",
+      "last_seen": "2026-10-23T21:18:06Z",
+      "variants": [
+        "How have you used AI tools in your work over the past three months?"
+      ],
+      "metadata": {
+        "kind": "textarea",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "what_are_your_salary_expectations_including_superannuation_for_this_role": {
+      "canonical": "what_are_your_salary_expectations_including_superannuation_for_this_role",
+      "question": "What are your salary expectations (including superannuation) for this role?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-23T21:20:32Z",
+      "last_seen": "2026-10-23T21:20:32Z",
+      "variants": [
+        "What are your salary expectations (including superannuation) for this role?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "what_is_your_current_fixed_compensation_or_last_fixed_if_not_working_please_enter_only_fixed_salary_do_not_include_variable_pay_or_bonus_component": {
+      "canonical": "what_is_your_current_fixed_compensation_or_last_fixed_if_not_working_please_enter_only_fixed_salary_do_not_include_variable_pay_or_bonus_component",
+      "question": "What is your Current Fixed Compensation (or last fixed, if not working)? (Please enter only \"FIXED SALARY\", do not include Variable Pay or Bonus Component)?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-23T21:22:17Z",
+      "last_seen": "2026-10-23T21:22:17Z",
+      "variants": [
+        "What is your Current Fixed Compensation (or last fixed, if not working)? (Please enter only \"FIXED SALARY\", do not include Variable Pay or Bonus Component)?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "if_you_are_serving_notice_period_or_your_last_working_day_is_completed_please_share_the_details_example_last_working_days_is_was_19th_nov_2026_then_enter_as_19112026_if_not_serving_enter_0": {
+      "canonical": "if_you_are_serving_notice_period_or_your_last_working_day_is_completed_please_share_the_details_example_last_working_days_is_was_19th_nov_2026_then_enter_as_19112026_if_not_serving_enter_0",
+      "question": "If you are serving notice period or your last working day is completed, please share the details (Example - last working days is /was 19th Nov, 2026 then enter as 19112026, if not serving enter \"0\")",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-23T21:22:44Z",
+      "last_seen": "2026-10-23T21:22:44Z",
+      "variants": [
+        "If you are serving notice period or your last working day is completed, please share the details (Example - last working days is /was 19th Nov, 2026 then enter as 19112026, if not serving enter \"0\")"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "how_many_years_of_hands_on_experience_with_jmeter_loadrunner_neoload": {
+      "canonical": "how_many_years_of_hands_on_experience_with_jmeter_loadrunner_neoload",
+      "question": "How many years of hands-on experience with JMeter/ LoadRunner/ NeoLoad?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 3,
+      "first_seen": "2026-10-23T21:25:50Z",
+      "last_seen": "2026-10-23T21:26:31Z",
+      "variants": [
+        "How many years of hands-on experience with JMeter/ LoadRunner/ NeoLoad?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "do_you_have_hands_on_experience_with_amazon_bedrock": {
+      "canonical": "do_you_have_hands_on_experience_with_amazon_bedrock",
+      "question": "Do you have hands-on experience with Amazon Bedrock?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-23T21:29:48Z",
+      "last_seen": "2026-10-23T21:29:48Z",
+      "variants": [
+        "Do you have hands-on experience with Amazon Bedrock?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "what_is_your_ctc": {
+      "canonical": "what_is_your_ctc",
+      "question": "What is your CTC?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 2,
+      "first_seen": "2026-10-23T21:32:13Z",
+      "last_seen": "2026-10-24T10:12:10Z",
+      "variants": [
+        "What is your CTC?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "how_many_years_of_defense_and_space_manufacturing_experience_do_you_currently_have": {
+      "canonical": "how_many_years_of_defense_and_space_manufacturing_experience_do_you_currently_have",
+      "question": "How many years of Defense and Space Manufacturing experience do you currently have?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 4,
+      "first_seen": "2026-10-23T21:39:40Z",
+      "last_seen": "2026-10-24T10:05:29Z",
+      "variants": [
+        "How many years of Defense and Space Manufacturing experience do you currently have?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "wie_viele_jahre_erfahrung_haben_sie_mit_c_programmiersprache": {
+      "canonical": "wie_viele_jahre_erfahrung_haben_sie_mit_c_programmiersprache",
+      "question": "Wie viele Jahre Erfahrung haben Sie mit: C (Programmiersprache)?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-23T21:51:13Z",
+      "last_seen": "2026-10-23T21:51:13Z",
+      "variants": [
+        "Wie viele Jahre Erfahrung haben Sie mit: C (Programmiersprache)?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "wie_viele_jahre_erfahrung_haben_sie_mit_java": {
+      "canonical": "wie_viele_jahre_erfahrung_haben_sie_mit_java",
+      "question": "Wie viele Jahre Erfahrung haben Sie mit: Java?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-23T21:52:12Z",
+      "last_seen": "2026-10-23T21:52:12Z",
+      "variants": [
+        "Wie viele Jahre Erfahrung haben Sie mit: Java?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "wie_viele_jahre_erfahrung_haben_sie_mit_apache_phoenix": {
+      "canonical": "wie_viele_jahre_erfahrung_haben_sie_mit_apache_phoenix",
+      "question": "Wie viele Jahre Erfahrung haben Sie mit: Apache Phoenix?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-24T09:28:48Z",
+      "last_seen": "2026-10-24T09:28:48Z",
+      "variants": [
+        "Wie viele Jahre Erfahrung haben Sie mit: Apache Phoenix?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "wie_viele_jahre_erfahrung_haben_sie_mit_elixir_programmiersprache": {
+      "canonical": "wie_viele_jahre_erfahrung_haben_sie_mit_elixir_programmiersprache",
+      "question": "Wie viele Jahre Erfahrung haben Sie mit: Elixir (Programmiersprache)?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-24T09:29:10Z",
+      "last_seen": "2026-10-24T09:29:10Z",
+      "variants": [
+        "Wie viele Jahre Erfahrung haben Sie mit: Elixir (Programmiersprache)?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "cu_ntos_a_os_de_experiencia_tienes_con_net_framework": {
+      "canonical": "cu_ntos_a_os_de_experiencia_tienes_con_net_framework",
+      "question": "¿Cuántos años de experiencia tienes con .NET Framework?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-24T09:29:44Z",
+      "last_seen": "2026-10-24T09:29:44Z",
+      "variants": [
+        "¿Cuántos años de experiencia tienes con .NET Framework?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "what_is_your_expected_rate_per_hour_usd_gross": {
+      "canonical": "what_is_your_expected_rate_per_hour_usd_gross",
+      "question": "What is your expected rate per hour (USD gross)?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-24T09:32:14Z",
+      "last_seen": "2026-10-24T09:32:14Z",
+      "variants": [
+        "What is your expected rate per hour (USD gross)?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "what_is_your_english_speaking_level": {
+      "canonical": "what_is_your_english_speaking_level",
+      "question": "What is your English speaking level?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-24T09:32:25Z",
+      "last_seen": "2026-10-24T09:32:25Z",
+      "variants": [
+        "What is your English speaking level?"
+      ],
+      "metadata": {
+        "kind": "textarea",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "wie_viele_jahre_erfahrung_haben_sie_mit_linux": {
+      "canonical": "wie_viele_jahre_erfahrung_haben_sie_mit_linux",
+      "question": "Wie viele Jahre Erfahrung haben Sie mit: Linux?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-24T09:36:28Z",
+      "last_seen": "2026-10-24T09:36:28Z",
+      "variants": [
+        "Wie viele Jahre Erfahrung haben Sie mit: Linux?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "wie_viele_jahre_erfahrung_haben_sie_mit_continuous_integration_und_continuous_delivery_ci_cd": {
+      "canonical": "wie_viele_jahre_erfahrung_haben_sie_mit_continuous_integration_und_continuous_delivery_ci_cd",
+      "question": "Wie viele Jahre Erfahrung haben Sie mit: Continuous Integration und Continuous Delivery (CI/CD)?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-24T09:36:49Z",
+      "last_seen": "2026-10-24T09:36:49Z",
+      "variants": [
+        "Wie viele Jahre Erfahrung haben Sie mit: Continuous Integration und Continuous Delivery (CI/CD)?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "desired_total_compensation": {
+      "canonical": "desired_total_compensation",
+      "question": "Desired Total Compensation?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-24T09:38:58Z",
+      "last_seen": "2026-10-24T09:38:58Z",
+      "variants": [
+        "Desired Total Compensation?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "what_city_do_you_currently_live_in": {
+      "canonical": "what_city_do_you_currently_live_in",
+      "question": "What city do you currently live in?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-24T09:40:36Z",
+      "last_seen": "2026-10-24T09:40:36Z",
+      "variants": [
+        "What city do you currently live in?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "wie_viele_jahre_erfahrung_haben_sie_mit_php": {
+      "canonical": "wie_viele_jahre_erfahrung_haben_sie_mit_php",
+      "question": "Wie viele Jahre Erfahrung haben Sie mit: PHP?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 2,
+      "first_seen": "2026-10-24T09:42:22Z",
+      "last_seen": "2026-10-26T06:10:56Z",
+      "variants": [
+        "Wie viele Jahre Erfahrung haben Sie mit: PHP?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "wie_viele_jahre_erfahrung_haben_sie_mit_laravel": {
+      "canonical": "wie_viele_jahre_erfahrung_haben_sie_mit_laravel",
+      "question": "Wie viele Jahre Erfahrung haben Sie mit: Laravel?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-24T09:42:40Z",
+      "last_seen": "2026-10-24T09:42:40Z",
+      "variants": [
+        "Wie viele Jahre Erfahrung haben Sie mit: Laravel?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "what_is_your_total_number_of_years_of_professional_software_development_experience_excluding_internships_and_freelance_work": {
+      "canonical": "what_is_your_total_number_of_years_of_professional_software_development_experience_excluding_internships_and_freelance_work",
+      "question": "What is your total number of years of professional software development experience, excluding internships and freelance work?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 2,
+      "first_seen": "2026-10-24T09:50:27Z",
+      "last_seen": "2026-10-24T09:53:21Z",
+      "variants": [
+        "What is your total number of years of professional software development experience, excluding internships and freelance work?"
+      ],
+      "metadata": {
+        "kind": "select",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": [
+          "Select an option",
+          "0-4 Years",
+          "5-7 Years",
+          "8+ Years"
+        ]
+      }
+    },
+    "describe_the_largest_scale_backend_or_distributed_system_you_personally_owned": {
+      "canonical": "describe_the_largest_scale_backend_or_distributed_system_you_personally_owned",
+      "question": "Describe the largest-scale backend or distributed system you personally owned.",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 2,
+      "first_seen": "2026-10-24T09:50:40Z",
+      "last_seen": "2026-10-24T09:53:34Z",
+      "variants": [
+        "Describe the largest-scale backend or distributed system you personally owned."
+      ],
+      "metadata": {
+        "kind": "textarea",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "to_avoid_actual_or_perceived_impairment_of_our_parent_company_s_independent_auditor_deloitte_and_to_comply_with_applicable_regulations_of_securities_and_exchange_commission_of_the_united_states_we_need_to_seek_approvals_from_our_parent_comp": {
+      "canonical": "to_avoid_actual_or_perceived_impairment_of_our_parent_company_s_independent_auditor_deloitte_and_to_comply_with_applicable_regulations_of_securities_and_exchange_commission_of_the_united_states_we_need_to_seek_approvals_from_our_parent_comp",
+      "question": "To avoid actual or perceived impairment of our parent company’s independent auditor – Deloitte and to comply with applicable regulations of Securities and Exchange Commission of the United States, we need to seek approvals from our parent company before starting the interview process. With this, please confirm if you are currently or formerly have been associated with Deloitte or any of its subsidiary entities at any time including but not limited to any time as a direct employee, director, cont",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 2,
+      "first_seen": "2026-10-24T09:50:57Z",
+      "last_seen": "2026-10-24T09:53:51Z",
+      "variants": [
+        "To avoid actual or perceived impairment of our parent company’s independent auditor – Deloitte and to comply with applicable regulations of Securities and Exchange Commission of the United States, we need to seek approvals from our parent company before starting the interview process. With this, please confirm if you are currently or formerly have been associated with Deloitte or any of its subsidiary entities at any time including but not limited to any time as a direct employee, director, cont"
+      ],
+      "metadata": {
+        "kind": "select",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": [
+          "Select an option",
+          "Yes, I am a current/an ex-employee of Deloitte (or its Subsidiary companies)",
+          "No, I am not a current/an ex-employee of Deloitte (or its Subsidiary companies)"
+        ]
+      }
+    },
+    "how_did_you_hear_about_this_job": {
+      "canonical": "how_did_you_hear_about_this_job",
+      "question": "How did you hear about this job?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 2,
+      "first_seen": "2026-10-24T09:50:57Z",
+      "last_seen": "2026-10-24T09:54:09Z",
+      "variants": [
+        "How did you hear about this job?"
+      ],
+      "metadata": {
+        "kind": "select",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": [
+          "Select an option",
+          "Direct to Careers at Agoda",
+          "Agoda employee referral",
+          "External job board",
+          "Social network (e.g. LinkedIn, Facebook. Glassdoor)",
+          "Booking a stay at Agoda",
+          "Agoda advertisement",
+          "Agency"
+        ]
+      }
+    },
+    "where_are_you_currently_located_city_state": {
+      "canonical": "where_are_you_currently_located_city_state",
+      "question": "Where are you currently located? (city, state)",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-24T09:54:49Z",
+      "last_seen": "2026-10-24T09:54:49Z",
+      "variants": [
+        "Where are you currently located? (city, state)"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "legal_address": {
+      "canonical": "legal_address",
+      "question": "Legal Address",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-24T09:55:13Z",
+      "last_seen": "2026-10-24T09:55:13Z",
+      "variants": [
+        "Legal Address"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "how_many_years_of_paid_technical_experience_do_you_have": {
+      "canonical": "how_many_years_of_paid_technical_experience_do_you_have",
+      "question": "How many years of paid technical experience do you have?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-24T09:55:43Z",
+      "last_seen": "2026-10-24T09:55:43Z",
+      "variants": [
+        "How many years of paid technical experience do you have?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "wie_viele_jahre_erfahrung_haben_sie_mit_embedded_linux": {
+      "canonical": "wie_viele_jahre_erfahrung_haben_sie_mit_embedded_linux",
+      "question": "Wie viele Jahre Erfahrung haben Sie mit: Embedded Linux?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-24T09:57:21Z",
+      "last_seen": "2026-10-24T09:57:21Z",
+      "variants": [
+        "Wie viele Jahre Erfahrung haben Sie mit: Embedded Linux?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "wie_viele_jahre_erfahrung_haben_sie_mit_programmieren": {
+      "canonical": "wie_viele_jahre_erfahrung_haben_sie_mit_programmieren",
+      "question": "Wie viele Jahre Erfahrung haben Sie mit: Programmieren?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-24T09:59:26Z",
+      "last_seen": "2026-10-24T09:59:26Z",
+      "variants": [
+        "Wie viele Jahre Erfahrung haben Sie mit: Programmieren?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "wie_viele_jahre_erfahrung_haben_sie_mit_human_factors_engineering": {
+      "canonical": "wie_viele_jahre_erfahrung_haben_sie_mit_human_factors_engineering",
+      "question": "Wie viele Jahre Erfahrung haben Sie mit: Human Factors Engineering?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-24T09:59:35Z",
+      "last_seen": "2026-10-24T09:59:35Z",
+      "variants": [
+        "Wie viele Jahre Erfahrung haben Sie mit: Human Factors Engineering?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "wie_viele_jahre_erfahrung_haben_sie_mit_hmi_programmierung": {
+      "canonical": "wie_viele_jahre_erfahrung_haben_sie_mit_hmi_programmierung",
+      "question": "Wie viele Jahre Erfahrung haben Sie mit: HMI-Programmierung?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-24T10:00:09Z",
+      "last_seen": "2026-10-24T10:00:09Z",
+      "variants": [
+        "Wie viele Jahre Erfahrung haben Sie mit: HMI-Programmierung?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "sur_une_chelle_de_1_5_du_niveau_1_simple_config_freepbx_au_niveau_5_dev_de_modules_c_sous_asterisk_ari_comment_valuez_vous_votre_niveau_en_d_veloppement_voip_sip": {
+      "canonical": "sur_une_chelle_de_1_5_du_niveau_1_simple_config_freepbx_au_niveau_5_dev_de_modules_c_sous_asterisk_ari_comment_valuez_vous_votre_niveau_en_d_veloppement_voip_sip",
+      "question": "Sur une échelle de 1 à 5 (du niveau 1 : simple config FreePBX, au niveau 5 : dev de modules C sous Asterisk / ARI), comment évaluez-vous votre niveau en développement VoIP SIP ?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-24T10:05:42Z",
+      "last_seen": "2026-10-24T10:05:42Z",
+      "variants": [
+        "Sur une échelle de 1 à 5 (du niveau 1 : simple config FreePBX, au niveau 5 : dev de modules C sous Asterisk / ARI), comment évaluez-vous votre niveau en développement VoIP SIP ?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "combien_d_ann_es_d_exp_rience_cumul_e_avez_vous_en_d_veloppement_c_et_en_syst_mes_de_streaming_audio_vid_o_donn_es": {
+      "canonical": "combien_d_ann_es_d_exp_rience_cumul_e_avez_vous_en_d_veloppement_c_et_en_syst_mes_de_streaming_audio_vid_o_donn_es",
+      "question": "Combien d'années d'expérience cumulée avez-vous en développement C et en systèmes de streaming (audio/vidéo/données) ?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-24T10:05:52Z",
+      "last_seen": "2026-10-24T10:05:52Z",
+      "variants": [
+        "Combien d'années d'expérience cumulée avez-vous en développement C et en systèmes de streaming (audio/vidéo/données) ?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "what_is_your_level_of_proficiency_in_french": {
+      "canonical": "what_is_your_level_of_proficiency_in_french",
+      "question": "What is your level of proficiency in French?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-24T10:06:04Z",
+      "last_seen": "2026-10-24T10:06:04Z",
+      "variants": [
+        "What is your level of proficiency in French?"
+      ],
+      "metadata": {
+        "kind": "select",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": [
+          "Select an option",
+          "None",
+          "Conversational",
+          "Professional",
+          "Native or bilingual"
+        ]
+      }
+    },
+    "comment_avez_vous_entendu_parler_de_nakisa": {
+      "canonical": "comment_avez_vous_entendu_parler_de_nakisa",
+      "question": "Comment avez-vous entendu parler de Nakisa ?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-24T10:07:43Z",
+      "last_seen": "2026-10-24T10:07:43Z",
+      "variants": [
+        "Comment avez-vous entendu parler de Nakisa ?"
+      ],
+      "metadata": {
+        "kind": "select",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": [
+          "Select an option",
+          "Site carrières",
+          "LinkedIn",
+          "Rencontres professionnelles",
+          "Communauté",
+          "Vous faites partie de notre réseau",
+          "Recommandation",
+          "Autre"
+        ]
+      }
+    },
+    "lieu_ville_province": {
+      "canonical": "lieu_ville_province",
+      "question": "Lieu (ville, province)",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-24T10:08:08Z",
+      "last_seen": "2026-10-24T10:08:08Z",
+      "variants": [
+        "Lieu (ville, province)"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "quel_est_votre_salaire_souhait": {
+      "canonical": "quel_est_votre_salaire_souhait",
+      "question": "Quel est votre salaire souhaité ?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-24T10:08:08Z",
+      "last_seen": "2026-10-24T10:08:08Z",
+      "variants": [
+        "Quel est votre salaire souhaité ?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": []
+      }
+    },
+    "veuillez_indiquer_votre_niveau_de_ma_trise_du_fran_ais_l_oral_et_l_crit": {
+      "canonical": "veuillez_indiquer_votre_niveau_de_ma_trise_du_fran_ais_l_oral_et_l_crit",
+      "question": "Veuillez indiquer votre niveau de maîtrise du français (à l’oral et à l’écrit) :",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-24T10:08:08Z",
+      "last_seen": "2026-10-24T10:08:08Z",
+      "variants": [
+        "Veuillez indiquer votre niveau de maîtrise du français (à l’oral et à l’écrit) :"
+      ],
+      "metadata": {
+        "kind": "select",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": [
+          "Select an option",
+          "Aucune connaissance",
+          "Niveau débutant",
+          "Niveau intermédiaire",
+          "Niveau avancé",
+          "Langue maternelle"
+        ]
+      }
+    },
+    "depuis_combien_d_ann_es_utilisez_vous_c": {
+      "canonical": "depuis_combien_d_ann_es_utilisez_vous_c",
+      "question": "Depuis combien d’années utilisez-vous C++ ?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-24T10:08:51Z",
+      "last_seen": "2026-10-24T10:08:51Z",
+      "variants": [
+        "Depuis combien d’années utilisez-vous C++ ?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "depuis_combien_d_ann_es_utilisez_vous_qt": {
+      "canonical": "depuis_combien_d_ann_es_utilisez_vous_qt",
+      "question": "Depuis combien d’années utilisez-vous Qt ?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-24T10:09:02Z",
+      "last_seen": "2026-10-24T10:09:02Z",
+      "variants": [
+        "Depuis combien d’années utilisez-vous Qt ?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "depuis_combien_d_ann_es_utilisez_vous_qml": {
+      "canonical": "depuis_combien_d_ann_es_utilisez_vous_qml",
+      "question": "Depuis combien d’années utilisez-vous QML ?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-24T10:09:14Z",
+      "last_seen": "2026-10-24T10:09:14Z",
+      "variants": [
+        "Depuis combien d’années utilisez-vous QML ?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "what_s_your_current_last_drawn_salary_package_in_lpa": {
+      "canonical": "what_s_your_current_last_drawn_salary_package_in_lpa",
+      "question": "What's your current / last drawn salary package in LPA?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 2,
+      "first_seen": "2026-10-24T10:23:17Z",
+      "last_seen": "2026-10-24T10:26:51Z",
+      "variants": [
+        "What's your current / last drawn salary package in LPA?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "what_is_your_level_of_proficiency_in_dutch": {
+      "canonical": "what_is_your_level_of_proficiency_in_dutch",
+      "question": "What is your level of proficiency in Dutch?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-26T05:56:24Z",
+      "last_seen": "2026-10-26T05:56:24Z",
+      "variants": [
+        "What is your level of proficiency in Dutch?"
+      ],
+      "metadata": {
+        "kind": "select",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": [
+          "Select an option",
+          "None",
+          "Conversational",
+          "Professional",
+          "Native or bilingual"
+        ]
+      }
+    },
+    "depuis_combien_d_ann_es_utilisez_vous_ai": {
+      "canonical": "depuis_combien_d_ann_es_utilisez_vous_ai",
+      "question": "Depuis combien d’années utilisez-vous AI ?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-26T05:56:56Z",
+      "last_seen": "2026-10-26T05:56:56Z",
+      "variants": [
+        "Depuis combien d’années utilisez-vous AI ?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "depuis_combien_d_ann_es_utilisez_vous_transfert_des_donn_es": {
+      "canonical": "depuis_combien_d_ann_es_utilisez_vous_transfert_des_donn_es",
+      "question": "Depuis combien d’années utilisez-vous Transfert des données ?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-26T05:57:06Z",
+      "last_seen": "2026-10-26T05:57:06Z",
+      "variants": [
+        "Depuis combien d’années utilisez-vous Transfert des données ?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "which_early_stage_start_ups_have_you_worked_with": {
+      "canonical": "which_early_stage_start_ups_have_you_worked_with",
+      "question": "Which early-stage start-ups have you worked with?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-26T06:00:17Z",
+      "last_seen": "2026-10-26T06:00:17Z",
+      "variants": [
+        "Which early-stage start-ups have you worked with?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "wie_viele_jahre_erfahrung_haben_sie_mit_microservice_deployer": {
+      "canonical": "wie_viele_jahre_erfahrung_haben_sie_mit_microservice_deployer",
+      "question": "Wie viele Jahre Erfahrung haben Sie mit: Microservice-Deployer?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-26T06:08:43Z",
+      "last_seen": "2026-10-26T06:08:43Z",
+      "variants": [
+        "Wie viele Jahre Erfahrung haben Sie mit: Microservice-Deployer?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "wie_viele_jahre_haben_sie_berufserfahrung_im_backend": {
+      "canonical": "wie_viele_jahre_haben_sie_berufserfahrung_im_backend",
+      "question": "Wie viele Jahre haben Sie Berufserfahrung im Backend?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-26T06:08:43Z",
+      "last_seen": "2026-10-26T06:08:43Z",
+      "variants": [
+        "Wie viele Jahre haben Sie Berufserfahrung im Backend?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": []
+      }
+    },
+    "wie_viele_jahre_haben_sie_berufserfahrung_in_der_entwicklung_einer_on_premises_microservices_architecture": {
+      "canonical": "wie_viele_jahre_haben_sie_berufserfahrung_in_der_entwicklung_einer_on_premises_microservices_architecture",
+      "question": "Wie viele Jahre haben Sie Berufserfahrung in der Entwicklung einer On-Premises-Microservices Architecture?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-26T06:08:43Z",
+      "last_seen": "2026-10-26T06:08:43Z",
+      "variants": [
+        "Wie viele Jahre haben Sie Berufserfahrung in der Entwicklung einer On-Premises-Microservices Architecture?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": []
+      }
+    },
+    "wie_viele_jahre_haben_sie_berufserfahrung_mit_sql": {
+      "canonical": "wie_viele_jahre_haben_sie_berufserfahrung_mit_sql",
+      "question": "Wie viele Jahre haben Sie Berufserfahrung mit SQL?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-26T06:08:43Z",
+      "last_seen": "2026-10-26T06:08:43Z",
+      "variants": [
+        "Wie viele Jahre haben Sie Berufserfahrung mit SQL?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": []
+      }
+    },
+    "wie_viele_jahre_erfahrung_haben_sie_mit_terraform": {
+      "canonical": "wie_viele_jahre_erfahrung_haben_sie_mit_terraform",
+      "question": "Wie viele Jahre Erfahrung haben Sie mit: Terraform?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-26T06:10:13Z",
+      "last_seen": "2026-10-26T06:10:13Z",
+      "variants": [
+        "Wie viele Jahre Erfahrung haben Sie mit: Terraform?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "wie_viele_jahre_erfahrung_haben_sie_mit_cloud_computing_grundlagen": {
+      "canonical": "wie_viele_jahre_erfahrung_haben_sie_mit_cloud_computing_grundlagen",
+      "question": "Wie viele Jahre Erfahrung haben Sie mit: Cloud Computing Grundlagen?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-26T06:10:13Z",
+      "last_seen": "2026-10-26T06:10:13Z",
+      "variants": [
+        "Wie viele Jahre Erfahrung haben Sie mit: Cloud Computing Grundlagen?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
+        "options": []
+      }
+    },
+    "wie_viele_jahre_erfahrung_haben_sie_mit_back_end_webentwicklung": {
+      "canonical": "wie_viele_jahre_erfahrung_haben_sie_mit_back_end_webentwicklung",
+      "question": "Wie viele Jahre Erfahrung haben Sie mit: Back-End-Webentwicklung?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-26T06:11:28Z",
+      "last_seen": "2026-10-26T06:11:28Z",
+      "variants": [
+        "Wie viele Jahre Erfahrung haben Sie mit: Back-End-Webentwicklung?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "UNRESOLVED after 3 attempts: UNRESOLVED",
+        "options": []
+      }
+    },
+    "wie_viele_jahre_erfahrung_haben_sie_mit_symfony_framework": {
+      "canonical": "wie_viele_jahre_erfahrung_haben_sie_mit_symfony_framework",
+      "question": "Wie viele Jahre Erfahrung haben Sie mit: Symfony Framework?",
+      "status": "needs_resolution",
+      "suggested_answer": "",
+      "confidence": 0.0,
+      "times_seen": 1,
+      "first_seen": "2026-10-26T06:11:46Z",
+      "last_seen": "2026-10-26T06:11:46Z",
+      "variants": [
+        "Wie viele Jahre Erfahrung haben Sie mit: Symfony Framework?"
+      ],
+      "metadata": {
+        "kind": "text",
+        "reason": "APPLICATION_LLM_BUDGET_EXCEEDED",
         "options": []
       }
     }

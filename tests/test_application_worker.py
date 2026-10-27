@@ -1,11 +1,11 @@
 import pytest
 
-from apps.applications.providers.base import ApplicationOutcome
 from apps.applications.providers.fake import FakeApplicationProvider
 from apps.applications.worker import ApplicationWorker
 from apps.discovery.models import DiscoveredJob
 from apps.pacing.idempotency import IdempotencyStore
 from apps.pacing.state_machine import ApplicationState
+from apps.applications.readiness import approve
 
 
 def _job():
@@ -24,8 +24,12 @@ def test_worker_success(tmp_path):
     job = _job()
     store = IdempotencyStore(db_path=tmp_path / "idem.db")
     provider = FakeApplicationProvider()
-    worker = ApplicationWorker({"fake": provider}, idempotency=store)
+    ledger = tmp_path / "approvals.jsonl"
+    worker = ApplicationWorker(
+        {"fake": provider}, idempotency=store, approval_ledger=ledger
+    )
     job2 = queue_claim(worker)
+    approve(job2.id, "test", ledger)
     outcome = worker.process_job(job2)
     assert outcome.status == "SUBMITTED"
     job.refresh_from_db()
@@ -38,10 +42,15 @@ def test_worker_idempotent_second_run(tmp_path):
     job = _job()
     store = IdempotencyStore(db_path=tmp_path / "idem.db")
     provider = FakeApplicationProvider()
-    worker = ApplicationWorker({"fake": provider}, idempotency=store)
+    ledger = tmp_path / "approvals.jsonl"
+    worker = ApplicationWorker(
+        {"fake": provider}, idempotency=store, approval_ledger=ledger
+    )
+    approve(job.id, "test", ledger)
     worker.process_job(job)
+    # already approved above
     outcome2 = worker.process_job(job)
-    assert outcome2.note == "already"
+    assert outcome2.note == "already verified"
     assert len(provider.applied) == 1
 
 
@@ -50,15 +59,20 @@ def test_worker_unknown_submission_never_resubmitted(tmp_path):
     job = _job()
     store = IdempotencyStore(db_path=tmp_path / "idem.db")
     provider = FakeApplicationProvider(unknown=True)
-    worker = ApplicationWorker({"fake": provider}, idempotency=store)
+    ledger = tmp_path / "approvals.jsonl"
+    worker = ApplicationWorker(
+        {"fake": provider}, idempotency=store, approval_ledger=ledger
+    )
+    approve(job.id, "test", ledger)
     outcome = worker.process_job(job)
     assert outcome.status == "UNKNOWN_SUBMISSION_STATE"
     job.refresh_from_db()
     assert job.status == ApplicationState.UNKNOWN_SUBMISSION_STATE.value
     assert job.submission_unknown is True
     # second attempt short-circuits as already-submitted (never resubmit)
+    # already approved above
     outcome2 = worker.process_job(job)
-    assert outcome2.note == "already"
+    assert outcome2.note == "already verified"
     assert len(provider.applied) == 1
 
 
@@ -67,7 +81,11 @@ def test_worker_expired_job(tmp_path):
     job = _job()
     store = IdempotencyStore(db_path=tmp_path / "idem.db")
     provider = FakeApplicationProvider(revalidate_result="expired")
-    worker = ApplicationWorker({"fake": provider}, idempotency=store)
+    ledger = tmp_path / "approvals.jsonl"
+    worker = ApplicationWorker(
+        {"fake": provider}, idempotency=store, approval_ledger=ledger
+    )
+    approve(job.id, "test", ledger)
     outcome = worker.process_job(job)
     assert outcome.status == "EXPIRED"
     job.refresh_from_db()
@@ -80,7 +98,11 @@ def test_worker_auth_required_goes_to_human(tmp_path):
     job = _job()
     store = IdempotencyStore(db_path=tmp_path / "idem.db")
     provider = FakeApplicationProvider(revalidate_result="auth_required")
-    worker = ApplicationWorker({"fake": provider}, idempotency=store)
+    ledger = tmp_path / "approvals.jsonl"
+    worker = ApplicationWorker(
+        {"fake": provider}, idempotency=store, approval_ledger=ledger
+    )
+    approve(job.id, "test", ledger)
     outcome = worker.process_job(job)
     assert outcome.status == "REQUIRES_HUMAN"
     job.refresh_from_db()

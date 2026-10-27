@@ -9,7 +9,7 @@ from .store import (
     SOURCE_PRIORITY,
     EVIDENCE_HIERARCHY,
 )
-from .provenance import FactProvenance
+from .store import FactProvenance
 
 __all__ = [
     "FactStore",

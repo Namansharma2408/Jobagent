@@ -1,13 +1,13 @@
 from __future__ import annotations
 
 import getpass
-import logging
 import os
+from contextlib import ExitStack
 from pathlib import Path
 
-from playwright.sync_api import BrowserContext, Page, TimeoutError as PlaywrightTimeoutError, sync_playwright
+from playwright.sync_api import BrowserContext, Page, TimeoutError as PlaywrightTimeoutError
 
-from apps.core.logging import get_logger, log_security_event
+from apps.core.logging import get_logger
 
 
 logger = get_logger(__name__)
@@ -19,29 +19,38 @@ CHALLENGE_MARKERS = ("checkpoint", "challenge", "captcha", "verify", "verificati
 
 
 class LinkedInAuth:
-    def __init__(self, user_data_dir: str | Path = DEFAULT_PROFILE_DIR, headless: bool = False) -> None:
-        self.user_data_dir = Path(user_data_dir)
-        self.user_data_dir.mkdir(parents=True, exist_ok=True)
+    def __init__(self, user_data_dir: str | Path | None = None, headless: bool = False) -> None:
+        # ``None`` means "use the application browser profile configured
+        # in apps.browser.manager" (isolated JobAgent profile, or the
+        # configured Chrome user-data root when JOBAGENT_BROWSER_USER_DATA_DIR
+        # is set). An explicit different path remains a deliberate override.
+        self.user_data_dir = Path(user_data_dir) if user_data_dir is not None else None
         self.headless = headless
-        self._playwright = None
+        self._stack: ExitStack | None = None
         self.context: BrowserContext | None = None
 
     def start(self) -> BrowserContext:
-        self._playwright = sync_playwright().start()
-        self.context = self._playwright.chromium.launch_persistent_context(
-            user_data_dir=str(self.user_data_dir),
-            headless=self.headless,
-            viewport={"width": 1440, "height": 1000},
-        )
+        from apps.browser import manager
+
+        self._stack = ExitStack()
+        try:
+            self.context = self._stack.enter_context(
+                manager.application_context(
+                    headless=self.headless,
+                    profile_dir=self.user_data_dir,
+                )
+            )
+        except Exception:
+            self._stack.close()
+            self._stack = None
+            raise
         return self.context
 
     def stop(self) -> None:
-        if self.context:
-            self.context.close()
-            self.context = None
-        if self._playwright:
-            self._playwright.stop()
-            self._playwright = None
+        if self._stack is not None:
+            self._stack.close()
+            self._stack = None
+        self.context = None
 
     @staticmethod
     def _is_challenge(page: Page) -> bool:

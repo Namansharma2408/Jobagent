@@ -9,7 +9,8 @@ selector-heavy scraping.
 ## Architecture
 
 ```text
-LinkedIn / Glassdoor / Indeed / Wellfound / ATS / career pages
+LinkedIn / Glassdoor / Wellfound / ATS / career pages
+(Indeed: disabled — no authorized job-seeker API, docs/indeed_integration.md)
                         |
                         v
         apps.jobboards.boards.*  (pluggable board adapters,
@@ -93,8 +94,9 @@ Web/API: Django only (no FastAPI). Jinja2 pages + REST under
 | `apps.forms` | Form scanner/engine/executor/validator, country/phone resolvers |
 | `apps.graph` | Candidate entity/fact/relationship graph |
 | `apps.interview_bank` | Offline interview question seeding |
-| `apps.jobboards` | Board adapters (linkedin, glassdoor, indeed, wellfound, ats, naukri), career pages, daily monitor |
+| `apps.jobboards` | Board adapters (linkedin, glassdoor, indeed [disabled], wellfound, ats, naukri), career pages, daily monitor |
 | `apps.knowledge` | Facts, truth resolver, hybrid search, FTS repo, answer cache |
+| `apps.leadgen` | Hiring-manager / technical-recruiter discovery: sources, validation, dedup, lead score, exports (`docs/leadgen.md`) |
 | `apps.llm` | `LLMRouter` + semantic search |
 | `apps.notifications` | Telegram client, webhook, pending questions |
 | `apps.observability` | Events, metrics, field traces, health |
@@ -129,7 +131,7 @@ ollama list          # ensure qwen3.5:9b / gpt-oss:20b (or your model) exists
 ```bash
 python main.py --dry-run --limit 3          # safe first run
 python main.py --limit 1                    # one real application
-python main.py --boards linkedin,indeed --limit 5
+python main.py --boards linkedin,glassdoor --limit 5
 python main.py --career-pages --limit 5     # company career pages
 python main.py --monitor --scan-only        # daily watch, no applying
 python main.py --outreach                   # HR outreach mode

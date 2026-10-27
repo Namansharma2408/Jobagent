@@ -1231,7 +1231,7 @@ def _locator_spec_from_meta(meta: dict, kind: FieldKind) -> LocatorSpec | None:
     name = clean_text(str(meta.get("name") or ""))
     aria = clean_text(str(meta.get("aria_label") or ""))
     tag = str(meta.get("tag_name") or "").lower() or "input"
-    input_type = str(meta.get("input_type") or "").lower()
+    str(meta.get("input_type") or "").lower()
 
     # Phase 3 item 22: never anchor on volatile framework IDs — they
     # go stale between scan and fill (stale locators, wrong element).
@@ -1751,7 +1751,7 @@ def _scan_radio_groups(
             page,
             representative,
         )
-        context = _question_context(
+        _question_context(
             page,
             representative,
         )

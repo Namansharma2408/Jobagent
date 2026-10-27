@@ -8,14 +8,10 @@ Measure: failure rate, recovery rate, memory trend, browser stability,
 from __future__ import annotations
 
 import gc
-import json
-import os
 import time
-from pathlib import Path
 
 import pytest
 
-from apps.applications.application import DeterministicApplicationAgent
 from apps.forms.engine import FormEngine
 from apps.forms.scanner import FormScanner
 from apps.forms.resolver import FormResolver
@@ -23,8 +19,8 @@ from apps.forms.validator import FormValidator
 from apps.forms.executor import FormExecutor
 from apps.forms.verifier import FormVerifier
 from apps.knowledge.store import KnowledgeStore
-from apps.core.resource_monitor import get_resource_monitor, reset_resource_monitor
-from apps.core.queue_health import get_queue_health_tracker, reset_queue_health_tracker
+from apps.core.resource_monitor import get_resource_monitor
+from apps.core.queue_health import get_queue_health_tracker
 from apps.core.failure import get_browser_circuit_breaker, get_llm_circuit_breaker, get_knowledge_circuit_breaker
 
 from fakes import FakePage, FakeElement
@@ -129,7 +125,6 @@ class TestSoak:
         num_cycles = 100
         cycle_times = []
         failure_count = 0
-        recovery_count = 0
         
         # Create form engine components
         scanner = FormScanner()
@@ -213,7 +208,7 @@ class TestSoak:
         total_time = sum(cycle_times)
         failure_rate = failure_count / num_cycles
         
-        print(f"\n[soak] === SOAK TEST RESULTS ===")
+        print("\n[soak] === SOAK TEST RESULTS ===")
         print(f"  Cycles: {num_cycles}")
         print(f"  Total time: {total_time:.0f}ms")
         print(f"  Avg cycle time: {avg_cycle_time:.1f}ms")
@@ -312,7 +307,7 @@ class TestSoak:
             retrieved = knowledge.get_answer(question)
             assert retrieved == answer, f"Knowledge read failed at {i}"
         
-        print(f"[soak] Knowledge store: 1000 writes + 20 reads verified")
+        print("[soak] Knowledge store: 1000 writes + 20 reads verified")
         
         # Check file size is reasonable
         file_size = (self.tmp_path / "knowledge_soak.json").stat().st_size
@@ -327,7 +322,7 @@ class TestSoak:
         scanner = FormScanner()
         knowledge = KnowledgeStore(str(self.tmp_path / "knowledge_drift.json"))
         resolver = FormResolver(profile=self.profile, knowledge=knowledge)
-        validator = FormValidator()
+        FormValidator()
         executor = FormExecutor()
         
         page = self._create_form_page(num_fields=5)

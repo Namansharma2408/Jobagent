@@ -9,7 +9,6 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from django.contrib import admin, messages
-from django.core.exceptions import ValidationError
 from django.db import close_old_connections
 from django.http import HttpResponseRedirect,JsonResponse
 from django.urls import path, reverse
@@ -17,8 +16,6 @@ from django.utils.html import format_html
 from django.utils.safestring import mark_safe
 from apps.applications.models import Application
 from apps.notifications.models import PendingUserQuestion
-from django.http import HttpResponseRedirect
-from django.urls import path, reverse
 from .models import (
     AgentError,
     AgentRun,

@@ -22,8 +22,7 @@ import requests
 
 from django.utils import timezone
 
-from apps.notifications.models import TelegramUpdate, PendingUserQuestion, TelegramBotIdentity
-from django.conf import settings
+from apps.notifications.models import PendingUserQuestion, TelegramBotIdentity
 import os
 import re
 import logging
@@ -194,7 +193,7 @@ class Command(BaseCommand):
                 env_authorized = True
         if not env_authorized:
             try:
-                identity = TelegramBotIdentity.objects.get(
+                TelegramBotIdentity.objects.get(
                     telegram_user_id=telegram_user_id,
                     is_active=True,
                 )
@@ -281,4 +280,4 @@ class Command(BaseCommand):
 
         _mark(update_id, TU.Status.ANSWERED)
 
-        logger.info("Answer stored for question %s: %s", pending_question.question_token, raw_answer)
+        logger.info("Answer stored for question %s (length=%d)", pending_question.question_token, len(str(raw_answer or "")))

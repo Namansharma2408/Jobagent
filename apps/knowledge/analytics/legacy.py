@@ -4,8 +4,6 @@ from dataclasses import dataclass
 from typing import Any
 
 from apps.knowledge.core import KnowledgeCore
-from apps.knowledge.store import KnowledgeStore
-from apps.knowledge.mappings.semantic import SemanticMapper, SemanticMapping
 from apps.knowledge.mappings.patterns import PatternNormalizer
 from apps.forms.classifier import QuestionCategory, get_classifier
 from apps.forms.models import FieldKind

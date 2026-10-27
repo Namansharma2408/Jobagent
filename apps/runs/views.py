@@ -19,7 +19,7 @@ from django import forms
 from django.http import HttpRequest, JsonResponse
 from django.views.decorators.csrf import csrf_exempt
 
-from apps.core.api import ApiError, api, body_json, iso_from_timestamp, query_int, read_log_tail
+from apps.core.api import ApiError, api, body_json, query_int, read_log_tail
 from apps.core.layout import AVAILABLE_BOARDS, LOGS_DIR, ROOT
 
 

@@ -11,7 +11,6 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 import requests
-from bs4 import BeautifulSoup
 from playwright.sync_api import (
     TimeoutError as PlaywrightTimeoutError,
     sync_playwright,
@@ -267,7 +266,7 @@ def is_allowed_application_url(
     if ats:
         return True
 
-    host = hostname(url)
+    hostname(url)
 
     # Common legitimate career URL patterns.
 

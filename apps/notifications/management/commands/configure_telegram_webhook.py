@@ -9,16 +9,13 @@ sets the webhook, sets the secret token, and prints result.
 """
 
 from django.core.management.base import BaseCommand
-from django.conf import settings
 import os
 
 from apps.notifications.telegram_client import (
     telegram_configured,
     validate_telegram_config,
     set_webhook,
-    delete_webhook,
     get_webhook_info,
-    get_bot_info,
 )
 
 
@@ -82,7 +79,7 @@ class Command(BaseCommand):
         # Set the webhook
         self.stdout.write(f"Setting webhook URL: {url}\n")
         try:
-            result = set_webhook(url=url, secret_token=secret_token)
+            set_webhook(url=url, secret_token=secret_token)
             self.stdout.write(
                 self.style.SUCCESS("✓ Webhook set successfully.\n")
             )

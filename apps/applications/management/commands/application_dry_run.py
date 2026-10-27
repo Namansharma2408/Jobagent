@@ -134,9 +134,10 @@ def run_application_dry_run(
         engine = factory()
         outcome = engine.process(page)
         snapshot = outcome.result.snapshot
-        filled_ids = {
-            f.field_id for f in snapshot.fields if (f.value or f.checked)
-        }
+        # The bulk scanner deliberately redacts applicant-entered values
+        # (privacy), so snapshot fields never carry filled values. The
+        # runner's filled-id set is the authoritative per-field record.
+        filled_ids = set(getattr(outcome.result, "filled_ids", set()) or set())
         unresolved_ids = {f.field_id for f in outcome.result.unresolved}
         field_reports = []
         for f in snapshot.fields:
@@ -189,29 +190,13 @@ def run_application_dry_run(
 def _main_profile_page():
     """Context manager yielding a page on the MAIN authenticated profile.
 
-    Same profile directory as the existing application system
-    (``data/browser_profile``) — no discovery profile, no second profile.
+    Launching is delegated to ``apps.browser.manager`` so the configured
+    browser profile (isolated JobAgent profile or Chrome user-data root)
+    is applied consistently. The manager always owns the lifecycle.
     """
-    from contextlib import contextmanager
+    from apps.browser import manager
 
-    from playwright.sync_api import sync_playwright
-
-    @contextmanager
-    def _session():
-        pw = sync_playwright().start()
-        try:
-            ctx = pw.chromium.launch_persistent_context(
-                user_data_dir=BROWSER_PROFILE_DIR,
-                headless=True,
-                viewport={"width": 1440, "height": 1000},
-            )
-            page = ctx.pages[0] if ctx.pages else ctx.new_page()
-            yield page
-            ctx.close()
-        finally:
-            pw.stop()
-
-    return _session()
+    return manager.application_page(headless=True)
 
 
 class Command(BaseCommand):
@@ -263,6 +248,8 @@ class Command(BaseCommand):
                 status=ApplicationState.QUEUED.value,
                 claimed_by=worker_id,
             )
+        job.refresh_from_db()
+        report.state_after = job.status
         self.stdout.write(report.render())
         self.stdout.write(
             f"dry-run complete: submitted={report.submitted} "

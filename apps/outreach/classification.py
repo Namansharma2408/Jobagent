@@ -1195,7 +1195,7 @@ def _build_signals(
         if SIGNAL_ENGINEERING_LEADERSHIP not in ordered:
             ordered.append(SIGNAL_ENGINEERING_LEADERSHIP)
     # Seniority signals (for ranking splits) when engineering matched.
-    eng_norm = _normalize(str(sig.get("engineering") or ""))
+    _normalize(str(sig.get("engineering") or ""))
     # Check full current norm instead: caller passes sig only; re-derive from
     # engineering evidence plus leadership/founding is insufficient for
     # senior/staff. Use evidence text: senior/staff/principal tokens.
@@ -1725,30 +1725,29 @@ def _map_legacy_zs_prediction(
         return None
 
     conf = _model_confidence(top_score)
-    log_and_make = (
-        lambda category, reason, evidence, source, signals: (
-            logger.info(
-                "ZERO_SHOT_CLASSIFIED top=%s score=%.3f margin=%.3f category=%s",
-                key or model_label,
-                top_score,
-                margin,
-                category.value,
-            ),
-            RoleClassification(
-                category,
-                75 if category is RoleCategory.ENGINEERING
-                else (70 if category is RoleCategory.RECRUITING else 92),
-                reason,
-                conf,
-                evidence=evidence,
-                source=source,
-                current_role=current,
-                signals=signals,
-                model_score=round(top_score, 4),
-                model_label=model_label,
-            ),
-        )[1]
-    )
+    def log_and_make(category, reason, evidence, source, signals):
+        return ((
+                logger.info(
+                    "ZERO_SHOT_CLASSIFIED top=%s score=%.3f margin=%.3f category=%s",
+                    key or model_label,
+                    top_score,
+                    margin,
+                    category.value,
+                ),
+                RoleClassification(
+                    category,
+                    75 if category is RoleCategory.ENGINEERING
+                    else (70 if category is RoleCategory.RECRUITING else 92),
+                    reason,
+                    conf,
+                    evidence=evidence,
+                    source=source,
+                    current_role=current,
+                    signals=signals,
+                    model_score=round(top_score, 4),
+                    model_label=model_label,
+                ),
+            )[1])
 
     if key == "founder_or_cofounder":
         if _company_qualifier_mismatch(current, _FOUNDER_TOKEN_RE, company_name):

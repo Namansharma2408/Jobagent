@@ -1,6 +1,5 @@
 """Tests for core/career_pages.py CareerPageAgent."""
 
-import pytest
 
 from apps.jobboards.boards.base import ApplyResult, BoardContext
 from apps.jobboards.search import JobCard
@@ -11,7 +10,7 @@ from apps.jobboards.career_pages import (
     _subdomain_company,
 )
 
-from fakes import FakeContext, FakeElement, FakePage
+from fakes import FakeContext, FakeElement
 
 
 def make_agent(tmp_path, elements=None, auto_submit=False, keywords=None,

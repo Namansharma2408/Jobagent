@@ -54,32 +54,19 @@ FILTER_EXPERIMENTS = [
 
 
 def _main_profile_page_factory(*, headless: bool = True):
+    """Return a page context manager backed by the shared browser manager."""
     from contextlib import contextmanager
 
-    from playwright.sync_api import sync_playwright
+    from apps.browser import manager
 
     @contextmanager
     def _session():
-        pw = sync_playwright().start()
-        try:
-            ctx = pw.chromium.launch_persistent_context(
-                user_data_dir=BROWSER_PROFILE_DIR,
-                headless=headless,
-                viewport={"width": 1440, "height": 1000},
-            )
-            page = ctx.pages[0] if ctx.pages else ctx.new_page()
+        with manager.application_page(headless=headless) as page:
             try:
                 page.set_default_timeout(15000)
             except Exception:
                 pass
             yield page
-            try:
-                page.close()
-            except Exception:
-                pass
-            ctx.close()
-        finally:
-            pw.stop()
 
     return _session
 
@@ -255,8 +242,8 @@ class Command(BaseCommand):
             "ontology_gaps": ontology_gaps(questions),
             "control_gaps": control_gaps(fields),
         })
-        all_q = load_questions(run_root)
-        all_f = load_fields(run_root)
+        load_questions(run_root)
+        load_fields(run_root)
         write_json(run_root / "summary.json", {
             "run_id": run_id, "flows": len(load_results(run_root)),
         })

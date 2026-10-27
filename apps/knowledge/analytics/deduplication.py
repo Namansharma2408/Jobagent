@@ -1,14 +1,12 @@
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from typing import Any
 
 from apps.knowledge.core import KnowledgeCore
 from apps.knowledge.mappings.semantic import SemanticMapping
-from apps.knowledge.mappings.patterns import QuestionPattern, SemanticCluster, OptionSemantic
-from apps.knowledge.facts.store import Fact
-from apps.knowledge.facts.entities import CanonicalEntity, EntityAlias
+from apps.knowledge.mappings.patterns import QuestionPattern
 
 
 @dataclass

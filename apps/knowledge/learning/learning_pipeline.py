@@ -1,13 +1,12 @@
 from __future__ import annotations
 
-import re
 import time
 from dataclasses import dataclass, field
 from typing import Any
 
 from apps.knowledge.mappings.semantic import SemanticMapping, SemanticMapper
 from apps.knowledge.mappings.patterns import (
-    QuestionPattern, RuleCandidate, EntityCandidate, FactRequirement,
+    RuleCandidate, EntityCandidate, FactRequirement,
     get_pattern_normalizer
 )
 from apps.knowledge.facts.store import FactStore
@@ -402,7 +401,6 @@ class LearningPipeline:
 
     def _candidate_to_concept(self, candidate: CandidateMapping):
         from apps.knowledge.mappings.semantic import QuestionConcept
-        from apps.forms.classifier import QuestionCategory
         return QuestionConcept(
             intent=candidate.intent,
             entity=candidate.entity,
@@ -501,7 +499,7 @@ class LearningPipeline:
                 return f"skills.{skill_key}.started_at"
         elif intent in ("WORK_AUTHORIZATION", "COUNTRY_CODE"):
             if entity:
-                return f"location.current_country"
+                return "location.current_country"
         return ""
 
     def discover_missing_entity(self, question: str, entity_text: str, entity_type: EntityType) -> EntityCandidate | None:

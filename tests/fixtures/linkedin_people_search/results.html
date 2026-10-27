@@ -1,0 +1,121 @@
+<!doctype html>
+<!--
+  Fixture: a people-search result page in the *structure* that the live
+  page uses (the class names of the live page are generated, so the
+  parser only relies on the structure: the card container, the name
+  paragraph, the headline paragraph, the location paragraph, the action
+  buttons, the snippet and the mutual-connection block).
+
+  The names are synthetic.
+-->
+<html lang="en">
+<head><title>People search results</title></head>
+<body>
+<main id="workspace">
+  <div role="list">
+
+    <!-- 1: a complete card, with a mutual connection in the snippet -->
+    <div role="listitem" data-testid="result">
+      <div>
+        <a tabindex="0" href="https://www.linkedin.com/in/ada-lovelace-1a2b3c/" data-tracking="result">
+          <div>
+            <div id="name-1">Ada Lovelace</div>
+            <figure aria-hidden="true"><img alt="" src="https://media.example/photo.jpg"></figure>
+            <div>
+              <p>
+                <a href="https://www.linkedin.com/in/ada-lovelace-1a2b3c/">Ada Lovelace</a>
+                <span> • 2nd</span>
+              </p>
+              <div>
+                <p><span>Technical Recruiter @Northwind Software | Hiring Top Tech Talent</span></p>
+              </div>
+              <div>
+                <p><span>Berlin, Germany</span></p>
+              </div>
+            </div>
+          </div>
+          <div>
+            <button type="button" aria-label="Follow Ada Lovelace"><span>Follow</span></button>
+          </div>
+        </a>
+        <div>
+          <p><span>Current: <strong>Technical</strong> <strong>Recruiter</strong> at Northwind Software</span></p>
+        </div>
+        <div>
+          <p><span>Grace Hopper is a mutual connection</span></p>
+          <p><span>· 2,758 followers</span></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2: a card whose headline and location are simple -->
+    <div role="listitem" data-testid="result">
+      <div>
+        <a tabindex="0" href="https://www.linkedin.com/in/alan-turing-9z8y7x/" data-tracking="result">
+          <div>
+            <div id="name-2">Alan Turing</div>
+            <figure aria-hidden="true"><img alt="" src="https://media.example/photo.jpg"></figure>
+            <div>
+              <p>
+                <a href="https://www.linkedin.com/in/alan-turing-9z8y7x/">Alan Turing</a>
+                <span> • 3rd</span>
+              </p>
+              <div><p><span>Head of Talent Acquisition</span></p></div>
+              <div><p><span>London, United Kingdom</span></p></div>
+            </div>
+          </div>
+          <div><button type="button"><span>Connect</span></button></div>
+        </a>
+        <div>
+          <p><span>Past: Recruiter at Wayfair</span></p>
+        </div>
+        <div>
+          <p><span>Kinshuk Taya, Aditya Vardhan Kammela &amp; 2 other mutual connections</span></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3: an anonymous card: no profile URL, no name -->
+    <div role="listitem" data-testid="result">
+      <div>
+        <div>
+          <div id="name-3">LinkedIn Member</div>
+          <figure aria-hidden="true"></figure>
+          <div>
+            <p><span>Lead Technical Recruiter at Northwind Software</span></p>
+            <p><span>New Delhi, Delhi, India</span></p>
+          </div>
+        </div>
+        <div><button type="button"><span>View</span></button></div>
+      </div>
+    </div>
+
+    <!-- 4: the same profile twice (duplicate link) -->
+    <div role="listitem" data-testid="result">
+      <div>
+        <a tabindex="0" href="https://www.linkedin.com/in/ada-lovelace-1a2b3c/?trk=public_profile">
+          <div>
+            <div id="name-4">Ada Lovelace</div>
+            <div>
+              <p><a href="https://www.linkedin.com/in/ada-lovelace-1a2b3c/?trk=public_profile">Ada Lovelace</a></p>
+              <div><p><span>Technical Recruiter @Northwind Software</span></p></div>
+              <div><p><span>Berlin, Germany</span></p></div>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <!-- 5: navigation links that are not profiles -->
+    <div role="listitem" data-testid="result">
+      <div>
+        <a href="https://www.linkedin.com/company/northwind/">Northwind Software</a>
+        <a href="https://www.linkedin.com/jobs/search/?keywords=recruiter">Jobs</a>
+        <a href="https://www.linkedin.com/feed/">Feed</a>
+      </div>
+    </div>
+
+  </div>
+</main>
+</body>
+</html>

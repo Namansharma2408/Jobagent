@@ -133,7 +133,7 @@ class OpenCodeProvider:
                     text=True,
                     timeout=self.timeout_s,
                 )
-            except subprocess.TimeoutExpired as exc:
+            except subprocess.TimeoutExpired:
                 latency_ms = int((time.monotonic() - started) * 1000)
                 breaker.record_failure()
                 last_error = OpenCodeError(

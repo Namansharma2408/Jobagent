@@ -1,10 +1,9 @@
 from __future__ import annotations
 
-import time
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from typing import Any
 
-from apps.applications.intelligence.form_fingerprint import FormFingerprint, compute_form_fingerprint
+from apps.applications.intelligence.form_fingerprint import FormFingerprint
 from apps.applications.patterns.form_pattern import FormPattern, PatternScope, PatternStatus
 
 

@@ -4,10 +4,6 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from apps.knowledge.core import KnowledgeCore
-from apps.knowledge.indexes.resolution_index import ResolutionIndex, ResolutionIndexEntry
-from apps.knowledge.mappings.semantic import SemanticMapping
-from apps.knowledge.mappings.patterns import QuestionPattern, SemanticCluster, OptionSemantic
-from apps.knowledge.learning.learning_pipeline import CandidateMapping
 
 
 @dataclass

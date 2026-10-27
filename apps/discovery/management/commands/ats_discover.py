@@ -24,9 +24,10 @@ from apps.discovery.ats.companies import (
 )
 from apps.discovery.ats.types import ATSCompany
 
-# Side-effect registration of greenhouse / lever / ashby.
+# Side-effect registration of greenhouse / lever / ashby / indeed.
 import apps.discovery.ats.ashby  # noqa: F401
 import apps.discovery.ats.greenhouse  # noqa: F401
+import apps.discovery.ats.indeed  # noqa: F401
 import apps.discovery.ats.lever  # noqa: F401
 
 

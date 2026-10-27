@@ -8,7 +8,6 @@ Test:
 from __future__ import annotations
 
 import time
-from unittest.mock import patch
 
 import pytest
 
@@ -76,7 +75,7 @@ class TestHealthStateTransitions:
     def test_healthy_initial_state(self):
         """System starts in healthy state."""
         page = self._create_page()
-        agent = DeterministicApplicationAgent(page, self.profile)
+        DeterministicApplicationAgent(page, self.profile)
         
         # All circuit breakers should be closed
         assert get_browser_circuit_breaker().state == "closed"

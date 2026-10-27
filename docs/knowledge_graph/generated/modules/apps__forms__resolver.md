@@ -1,0 +1,106 @@
+---
+kind: source-module
+source_path: apps/forms/resolver.py
+generated: true
+status: indexed
+evidence_type: static_analysis
+subsystem: forms
+language: python
+extraction: exact
+sha256: 2bda392d97f0168d1dc7134485c3f049bf704e4a7abc288e3b93f7550252a7cb
+---
+
+# apps/forms/resolver.py
+
+Generated structural note. Source file is authoritative: `apps/forms/resolver.py` (sha256 `2bda392d97f0168d…`).
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Repository path | `apps/forms/resolver.py` |
+| Subsystem | `forms` |
+| Language | `python` |
+| Extraction | `exact` |
+| Role | `module` |
+| Source size | 67697 bytes |
+| Source sha256 | `2bda392d97f0168d1dc7134485c3f049bf704e4a7abc288e3b93f7550252a7cb` |
+
+## Entry points
+
+- `normalize` (public_function, line 997)
+- `deterministic_answer` (public_function, line 1210)
+- `is_generative_question` (public_function, line 2042)
+- `FormResolver` (public_class, line 2061)
+
+## Classes
+
+- `_null_stage` (line 54)
+  - methods: `__enter__`, `__exit__`
+- `FormResolver` (line 2061)
+  - methods: `__init__`, `deterministic`, `resolve`
+
+## Functions
+
+- `_alias_pattern(alias: str)` (line 39)
+- `normalize(value: object)` (line 997)
+- `_matches(text: str, alias: str)` (line 1003)
+- `_db_fact_value(key: str)` (line 1035) — Canonical DB-first lookup. Returns None when unavailable/unresolved. Never raises: resolver must fail open to the next source during migrations, tests without DB, or legacy call sites.
+- `_profile_value(key: str, profile: dict[str, Any])` (line 1059)
+- `_yes_no(value: str | None)` (line 1115) — Map configured booleans to yes/no answers. Profile booleans surface as "True"/"False" strings. LinkedIn yes/no controls (radios/selects/checkboxes/text) expect literal yes/no — answering "False" woul…
+- `_canonical(value: str)` (line 1144)
+- `_default_answer(field: FormField, profile: dict[str, Any])` (line 1152)
+- `deterministic_answer(field: FormField, profile: dict[str, Any], timing_ctx: TimingContext | None=None)` (line 1210) — Resolve only from trusted deterministic profile data. Never invent an answer.
+- `_normalize_phone_country_code(value: str | None)` (line 1233) — Normalize phone country code: strip '+' and return digits only. Ensures exact matching: +91 -> 91, +591 -> 591. Never matches +591 when looking for +91.
+- `_normalize_phone_number(value: str | None, country_code: str | None=None)` (line 1251)
+- `_deterministic_inner(field: FormField, profile: dict[str, Any])` (line 1287)
+- `is_generative_question(field: FormField)` (line 2042)
+
+## Imports (first-party)
+
+- [[apps__applications__timing|apps/applications/timing.py]] — evidence: `static_import`
+- [[apps__forms__models|apps/forms/models.py]] — evidence: `static_import`
+- [[apps__forms__normalizer|apps/forms/normalizer.py]] — evidence: `static_import`
+- [[apps__forms__validator|apps/forms/validator.py]] — evidence: `static_import`
+- [[apps__knowledge__store|apps/knowledge/store.py]] — evidence: `static_import`
+- [[apps__observability__field_trace|apps/observability/field_trace.py]] — evidence: `static_import`
+- [[apps__profile__aliases|apps/profile/aliases.py]] — evidence: `static_import`
+- [[apps__profile__models|apps/profile/models.py]] — evidence: `static_import`
+- [[apps__profile__services|apps/profile/services.py]] — evidence: `static_import`
+
+## Dependents
+
+- [[apps__applications__exploration__indeed|apps/applications/exploration/indeed.py]] — evidence: `static_import`
+- [[apps__external_applications__google_forms__resolver|apps/external_applications/google_forms/resolver.py]] — evidence: `static_import`
+- [[apps__forms__init|apps/forms/__init__.py]] — evidence: `static_import`
+- [[apps__forms__dynamic|apps/forms/dynamic.py]] — evidence: `static_import`
+- [[scripts__profile_real_browser_8d|scripts/profile_real_browser_8d.py]] — evidence: `static_import`
+- [[tests__test_application_hardening|tests/test_application_hardening.py]] — evidence: `static_import`
+- [[tests__test_application_matrix|tests/test_application_matrix.py]] — evidence: `static_import`
+- [[tests__test_profile_facts|tests/test_profile_facts.py]] — evidence: `static_import`
+- [[tests__test_soak|tests/test_soak.py]] — evidence: `static_import`
+- [[tests__test_upload_validation|tests/test_upload_validation.py]] — evidence: `static_import`
+
+## Related tests
+
+- [[tests__test_application_hardening|tests/test_application_hardening.py]] — evidence: `test_reference`
+- [[tests__test_application_matrix|tests/test_application_matrix.py]] — evidence: `test_reference`
+- [[tests__test_profile_facts|tests/test_profile_facts.py]] — evidence: `test_reference`
+- [[tests__test_soak|tests/test_soak.py]] — evidence: `test_reference`
+- [[tests__test_upload_validation|tests/test_upload_validation.py]] — evidence: `test_reference`
+
+## Configuration referenced
+
+Environment variables:
+- `JOBAGENT_PROFILE_LEGACY_FALLBACK`
+
+## Architecture notes
+
+- Subsystem: [[docs/knowledge_graph/systems/Applications]]
+- [[docs/knowledge_graph/SYSTEM_MAP]]
+- [[docs/knowledge_graph/ARCHITECTURE]]
+
+## Extraction limitations
+
+Static analysis only. Import edges prove a module reference, not that a symbol is executed at runtime. Decorated, injected and dynamically dispatched call sites are not resolved.
+

@@ -5,6 +5,8 @@ from __future__ import annotations
 import json
 import pathlib
 
+import pytest
+
 from apps.applications.exploration import reveal as reveal_module
 from apps.applications.exploration.artifacts import Timeline, ensure_job_dir
 from apps.applications.exploration.failures import (
@@ -87,7 +89,127 @@ def test_final_submit_never_matches_reveal_or_step_helpers():
     # Genuine Apply / Next controls are still found.
     assert reveal_module.find_apply_trigger(_Page(["Apply Now"])) is not None
     assert reveal_module.find_step_control(_Page(["Next"])) is not None
-    assert reveal_module.find_step_control(_Page(["Back"]), direction="back") is not None
+    assert reveal_module.find_step_control(
+        _Page(["Back"]), direction="back"
+    ) is not None
+
+
+# ------------------------------------------------------------
+# The no-submission guard, proven in a real browser.
+# ------------------------------------------------------------
+
+_FORM_HTML = """
+<!doctype html>
+<html><body>
+  <form id="f" action="https://submit.test/apply" method="post">
+    <input name="a" value="1">
+    <button type="submit" id="s">Submit application</button>
+  </form>
+  <script>
+    window.__submitted = 0;
+    document.getElementById('f').addEventListener(
+      'submit', () => { window.__submitted += 1; });
+  </script>
+</body></html>
+"""
+
+
+def test_the_exploration_package_makes_no_http_request():
+    """No application-finalization request may leave the process."""
+    src_dir = pathlib.Path("apps/applications/exploration")
+    for path in src_dir.glob("*.py"):
+        text = path.read_text(encoding="utf-8")
+        assert "requests.post" not in text, path.name
+        assert "httpx" not in text, path.name
+        assert "urlopen" not in text, path.name
+        assert "urlretrieve" not in text, path.name
+
+
+def test_the_in_page_guard_blocks_every_submission_path():
+    """A real browser must not be able to submit through any path."""
+    playwright = pytest.importorskip("playwright.sync_api")
+
+    from apps.applications.exploration.safety import NoSubmitGuard
+
+    with playwright.sync_playwright() as driver:
+        browser = driver.chromium.launch()
+        context = browser.new_context()
+        guard = NoSubmitGuard()
+        assert guard.install_context(context) is True
+        page = context.new_page()
+        page.set_content(_FORM_HTML)
+        assert guard.install_page_script_only(page) is True
+
+        # 1. A click on the submit button.
+        try:
+            page.click("#s", timeout=3000)
+        except Exception:
+            pass
+        # 2. form.submit() — the guard makes it throw.
+        try:
+            page.evaluate("document.getElementById('f').submit()")
+        except Exception:
+            pass
+        # 3. form.requestSubmit() — likewise.
+        try:
+            page.evaluate("document.getElementById('f').requestSubmit()")
+        except Exception:
+            pass
+        # 4. The Enter key inside the form.
+        try:
+            page.focus("input[name=a]")
+            page.keyboard.press("Enter")
+        except Exception:
+            pass
+        page.wait_for_timeout(400)
+
+        # The page's own submit handler never ran.
+        assert page.evaluate("window.__submitted") == 0
+
+        guard.collect_page_evidence(page)
+        assert guard.submit_attempts, guard.evidence()
+        assert guard.blocked_clicks, guard.evidence()
+        # The submission was prevented *before* any request was made, so
+        # the transport guard never had to abort anything here. That the
+        # transport guard also works is proved by
+        # ``test_the_transport_guard_aborts_a_post``.
+        assert guard.blocked_requests == [], guard.evidence()
+        browser.close()
+
+
+def test_the_transport_guard_aborts_a_post():
+    """A scripted POST must never reach the network."""
+    playwright = pytest.importorskip("playwright.sync_api")
+
+    from apps.applications.exploration.safety import NoSubmitGuard
+
+    reached = []
+
+    with playwright.sync_playwright() as driver:
+        browser = driver.chromium.launch()
+        context = browser.new_context()
+        context.route(
+            "**/*",
+            lambda route: (
+                reached.append(route.request.url),
+                route.continue_(),
+            ),
+        )
+        guard = NoSubmitGuard()
+        assert guard.install_context(context) is True
+        page = context.new_page()
+        page.set_content(_FORM_HTML)
+
+        page.evaluate(
+            "fetch('https://submit.test/apply', {method: 'POST',"
+            " body: 'a=1'}).catch(() => {})"
+        )
+        page.wait_for_timeout(600)
+
+        assert not [url for url in reached if "submit.test" in url]
+        assert guard.blocked_requests
+        assert guard.blocked_requests[0]["method"] == "POST"
+        browser.close()
 
 
 def test_redaction_strips_secrets():

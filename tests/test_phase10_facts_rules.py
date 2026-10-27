@@ -1,27 +1,25 @@
 """Tests for Phase 10: Canonical Fact Store + Deterministic Derived Answer Engine + Self-Learning Resolution Index"""
 
 import pytest
-from datetime import date
 
 from apps.knowledge.facts.store import (
-    FactStore, Fact, FactSource, FactType, FactProvenance,
-    create_fact_from_profile, load_profile_into_fact_store
+    FactStore, FactSource, FactType, load_profile_into_fact_store
 )
 from apps.knowledge.store import KnowledgeStore
 from apps.knowledge.facts.entities import (
-    EntityRegistry, CanonicalEntity, EntityType, EntityAlias
+    EntityRegistry, EntityType
 )
-from apps.knowledge.rules.engine import RuleEngine, RuleResult
-from apps.knowledge.rules.derived import DerivedAnswerEngine, create_derived_answer_engine
+from apps.knowledge.rules.engine import RuleEngine
+from apps.knowledge.rules.derived import DerivedAnswerEngine
 from apps.knowledge.mappings.semantic import (
-    SemanticMapper, ParameterExtractor, SemanticMapping, QuestionConcept
+    SemanticMapper
 )
-from apps.knowledge.indexes.resolution_index import ResolutionIndex, create_resolution_index
+from apps.knowledge.indexes.resolution_index import ResolutionIndex
 from apps.knowledge.learning.learning_pipeline import (
-    LearningPipeline, CandidateMapping, PromotionPolicy, create_learning_pipeline
+    LearningPipeline
 )
 from apps.knowledge.core import KnowledgeCore
-from apps.forms.classifier import QuestionCategory, get_classifier
+from apps.forms.classifier import get_classifier
 from apps.forms.models import FieldKind, FormField, FormOption
 from apps.forms.country_resolver import CountryCodeResolver
 
@@ -248,7 +246,7 @@ class TestSemanticMapper:
 
     def test_map_experience_question(self, mapper):
         mapper.initialize()
-        from apps.forms.classifier import get_classifier, ClassificationResult
+        from apps.forms.classifier import get_classifier
         
         classifier = get_classifier()
         
@@ -395,7 +393,7 @@ class TestLearningPipeline:
         return LearningPipeline(store, mapper, derived, index)
 
     def test_create_candidate_from_llm_mapping(self, pipeline):
-        from apps.forms.classifier import get_classifier, ClassificationResult
+        from apps.forms.classifier import get_classifier
         
         classifier = get_classifier()
         

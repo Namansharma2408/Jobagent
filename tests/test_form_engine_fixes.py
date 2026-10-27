@@ -11,8 +11,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from apps.applications.timing import _StageContext, TimingContext, create_timing_context
-from apps.observability.integration import StageContext as ObsStageContext, ObservabilityContext
+from apps.applications.timing import create_timing_context
 from apps.applications.intelligence.form_fingerprint import (
     compute_form_fingerprint,
     FormFingerprint,
@@ -264,7 +263,6 @@ class TestIntegrationFormErrorSnapshotUnavailable:
     def test_form_engine_error_results_in_empty_snapshot(self):
         """FormEngine returns empty snapshot on error, not None."""
         from apps.forms.engine import FormEngine
-        from apps.forms.dynamic import DynamicFormRunner
         from fakes import FakePage, FakeElement
         
         # Create a page that will cause an error in the form engine

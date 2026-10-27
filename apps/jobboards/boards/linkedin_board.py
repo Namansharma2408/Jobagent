@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from typing import TYPE_CHECKING
+
 import asyncio
 from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import urlparse
@@ -13,6 +15,11 @@ from apps.applications.models import Application
 from apps.authagent.auth_universal import (
     resolve_credentials,
     universal_login_fallback,
+)
+
+from apps.pacing.linkedin import (
+    LinkedInProtectionError,
+    check_linkedin_page,
 )
 
 from apps.external_applications.detector import (
@@ -38,9 +45,14 @@ from apps.core.logging import get_logger
 
 logger = get_logger(__name__)
 
+if TYPE_CHECKING:
+    from apps.jobboards.search import KeywordScheduler
+
 
 FEED_URL = "https://www.linkedin.com/feed/"
 LOGIN_URL = "https://www.linkedin.com/login"
+# Discovery entry point (documented workflow): the LinkedIn Jobs page.
+JOBS_HOME_URL = "https://www.linkedin.com/jobs/"
 
 CHALLENGE_MARKERS = (
     "checkpoint",
@@ -48,6 +60,16 @@ CHALLENGE_MARKERS = (
     "captcha",
     "verify",
     "verification",
+)
+
+# URL fragments classifying a jobs-page navigation as NOT the logged-in
+# jobs experience. Ordered: authwall/login/checkpoint first.
+_AUTH_SESSION_URL_MARKERS = (
+    "/authwall",
+    "/login",
+    "/uas/",
+    "/checkpoint",
+    "/challenge/",
 )
 
 
@@ -117,6 +139,181 @@ class LinkedInBoard(JobBoard):
             marker in url
             for marker in CHALLENGE_MARKERS
         )
+
+    # ========================================================
+    # Jobs-page entry + session classification
+    # ========================================================
+
+    def _classify_jobs_session(
+        self,
+        page: Page,
+    ) -> str:
+        """Classify where the current page sits after a Jobs navigation.
+
+        Detection only — never a bypass. Returns one of:
+            AUTHENTICATED    on the LinkedIn jobs experience
+            AUTHWALL         redirected to an auth wall
+            LOGIN_REQUIRED   redirected to a login flow
+            CHECKPOINT       security/verification interrupt
+            UNKNOWN          anything else (caller decides, fail-closed)
+        """
+
+        try:
+            url = (page.url or "").lower()
+        except Exception:
+            url = ""
+
+        if "linkedin.com/jobs" in url:
+            return "AUTHENTICATED"
+
+        body_text = ""
+        try:
+            body_text = (
+                page.locator("body")
+                .inner_text(timeout=5_000)
+                or ""
+            )
+        except Exception:
+            pass
+
+        try:
+            signal = check_linkedin_page(
+                url=url,
+                text=body_text[:8_000],
+            )
+
+            if signal.event.value != "none":
+                # A challenge URL is a verification interrupt (stop);
+                # an authwall is an auth gate (also stop, but reported
+                # distinctly in summaries).
+                url_has_challenge = (
+                    "checkpoint" in url or "/challenge/" in url
+                )
+                protection_events = {
+                    "captcha": "CHECKPOINT",
+                    "identity_verification": "CHECKPOINT",
+                    "authentication_challenge": (
+                        "CHECKPOINT"
+                        if url_has_challenge
+                        else "AUTHWALL"
+                    ),
+                    "login_challenge": (
+                        "CHECKPOINT"
+                        if "checkpoint" in url
+                        else "LOGIN_REQUIRED"
+                    ),
+                    "account_restriction": "CHECKPOINT",
+                    "suspicious_activity": "CHECKPOINT",
+                    "easy_apply_pause": "CHECKPOINT",
+                    "rate_limit": "RATE_LIMITED",
+                    "http_429": "RATE_LIMITED",
+                }
+
+                return protection_events.get(
+                    signal.event.value, "UNKNOWN"
+                )
+
+        except Exception:
+            pass
+
+        for marker in _AUTH_SESSION_URL_MARKERS:
+            if marker in url:
+                return (
+                    "CHECKPOINT"
+                    if "checkpoint" in url or "/challenge/" in url
+                    else "LOGIN_REQUIRED"
+                )
+
+        return "UNKNOWN"
+
+    def ensure_jobs_page(self) -> Page:
+        """Open https://www.linkedin.com/jobs/ and reach a usable state.
+
+        Raises ``LinkedInProtectionError`` for security interrupts so
+        the worker pauses for manual resolution — detection only,
+        never a bypass. Logged-out sessions fall back to the existing
+        ``login()`` flow (persistent profile, universal auth engine).
+        """
+
+        if self.page is None:
+            self.page = (
+                self.ctx.context.pages[0]
+                if self.ctx.context.pages
+                else self.ctx.context.new_page()
+            )
+
+        page = self.page
+
+        try:
+            page.goto(
+                JOBS_HOME_URL,
+                wait_until="domcontentloaded",
+                timeout=30_000,
+            )
+        except Exception as exc:
+            print(
+                "[linkedin] Jobs page navigation "
+                f"warning: {type(exc).__name__}: {exc}"
+            )
+
+        try:
+            page.wait_for_timeout(1_000)
+        except Exception:
+            pass
+
+        state = self._classify_jobs_session(page)
+
+        if state == "AUTHENTICATED":
+            print(
+                f"[linkedin] Jobs page ready: {page.url}"
+            )
+            return page
+
+        if state in ("CHECKPOINT", "AUTHWALL", "RATE_LIMITED"):
+            from apps.pacing.linkedin import LinkedInSignal, LinkedInEvent
+
+            raise LinkedInProtectionError(
+                LinkedInSignal(
+                    event=(
+                        LinkedInEvent.HTTP_429
+                        if state == "RATE_LIMITED"
+                        else LinkedInEvent.AUTHENTICATION_CHALLENGE
+                    ),
+                    matched_text=f"jobs-page:{state.lower()}",
+                )
+            )
+
+        # UNKNOWN state and explicit login redirects: run the existing
+        # authenticated login flow (persistent profile + universal
+        # fallback) before retry classifications.
+        self.login()
+
+        state = self._classify_jobs_session(self.page)
+
+        if state == "AUTHENTICATED":
+            return self.page
+
+        if state in ("CHECKPOINT", "AUTHWALL", "RATE_LIMITED"):
+            from apps.pacing.linkedin import LinkedInSignal, LinkedInEvent
+
+            raise LinkedInProtectionError(
+                LinkedInSignal(
+                    event=(
+                        LinkedInEvent.HTTP_429
+                        if state == "RATE_LIMITED"
+                        else LinkedInEvent.AUTHENTICATION_CHALLENGE
+                    ),
+                    matched_text=f"jobs-page-after-login:{state.lower()}",
+                )
+            )
+
+        print(
+            "[linkedin] WARNING: Jobs page state "
+            f"unexpected after login: {state}; "
+            "search navigation may still proceed."
+        )
+
+        return self.page
 
     def _is_logged_in(self, page: Page) -> bool:
         try:
@@ -258,9 +455,16 @@ class LinkedInBoard(JobBoard):
         locations: list[str] | None = None,
         max_search_combinations_per_run: int | None = 40,
         rate_limiter: SourceRateLimiter | None = None,
+        enrich_details: bool = False,
     ):
+        # Discovery entry point: validate the session on the LinkedIn
+        # Jobs page first (raising LinkedInProtectionError on security
+        # interrupts), then fall back to the board's login flow when
+        # no page exists yet.
         if self.page is None:
             self.login()
+
+        self.ensure_jobs_page()
 
         self._rate_limiter = rate_limiter
 
@@ -285,6 +489,7 @@ class LinkedInBoard(JobBoard):
                 max_search_combinations_per_run
             ),
             rate_limiter=rate_limiter,
+            enrich_details=enrich_details,
         )
     # ========================================================
     # Application DB record

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<!-- Synthetic edge-case cards in the Silver-Boa (i0l*) obfuscated DOM shape.
+
+   Purpose: exercise the extractor against deck conditions the happy-path
+   fixture (linkedin_cards.html) does not cover:
+     1. a card whose anchor has NO currentJobId (not a job — must be skipped)
+     2. a card with a job id but NO visible title text (skip)
+     3. a duplicate card (same currentJobId rendered twice — keep first,
+        count the second as duplicate)
+     4. an incomplete card: title + company only, no location/meta
+     5. a card whose meta advertises Easy Apply with company containing
+       the "logo" suffix artifact
+-->
+<html lang="en" dir="ltr">
+<head><meta charset="utf-8"><title>Jobs | LinkedIn</title></head>
+<body>
+<div role="main">
+<ul>
+
+  <li class="i0lmzd" data-testid="jd-card-nonjob">
+    <div data-display-contents="true" class="i0laxs i0lmlu">
+      <a tabindex="0" class="i0lmwc i0lmwb" href="https://www.linkedin.com/jobs/search-results/?origin=JobSearchOrigin_PREFERENCES_LANDING"
+        ><p class="i0ll5s">Not A Job Link</p></a>
+    </div>
+  </li>
+
+  <li class="i0lmzd" data-testid="jd-card-9999000001">
+    <div data-display-contents="true" class="i0laxs i0lmlu">
+      <a tabindex="0" class="i0lmwc i0lmwb"
+         href="https://www.linkedin.com/jobs/search-results/?currentJobId=9999000001&amp;keywords=python"
+        ><p class="i0ll5s">   </p></a>
+    </div>
+  </li>
+
+  <li class="i0lmzd" data-testid="jd-card-9999000002">
+    <div data-display-contents="true" class="i0laxs i0lmlu">
+      <a tabindex="0" class="i0lmwc i0lmwb"
+         href="https://www.linkedin.com/jobs/search-results/?currentJobId=9999000002&amp;keywords=python"
+        ><p class="i0ll5s">Backend Engineer Backend Engineer Acme Corp</p><p class="i0lk9s">Be an early applicant &middot; Easy Apply</p></a>
+    </div>
+  </li>
+
+  <li class="i0lmzd" data-testid="jd-card-9999000002-dup">
+    <div data-display-contents="true" class="i0laxs i0lmlu">
+      <a tabindex="0" class="i0lmwc i0lmwb"
+         href="https://www.linkedin.com/jobs/search-results/?currentJobId=9999000002&amp;keywords=python2"
+        ><p class="i0ll5s">Backend Engineer Backend Engineer Acme Corp</p><p class="i0lk9s">Easy Apply</p></a>
+    </div>
+  </li>
+
+  <li class="i0lmzd" data-testid="jd-card-9999000003">
+    <div data-display-contents="true" class="i0laxs i0lmlu">
+      <a tabindex="0" class="i0lmwc i0lmwb"
+         href="https://www.linkedin.com/jobs/search-results/?currentJobId=9999000003&amp;keywords=python"
+        ><p class="i0ll5s">DevOps Intern DevOps Intern CloudNine logo</p></a>
+    </div>
+  </li>
+
+</ul>
+</div>
+</body>
+</html>

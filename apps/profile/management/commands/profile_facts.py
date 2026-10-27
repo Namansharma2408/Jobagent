@@ -68,7 +68,7 @@ class Command(BaseCommand):
 
     def _audit(self) -> None:
         total = ApplicantFact.objects.count()
-        by_status = list(ApplicantFact.objects.values("status").order_by("status"))
+        list(ApplicantFact.objects.values("status").order_by("status"))
         self.stdout.write(json.dumps({
             "database": _db_label(),
             "applicant_facts": total,

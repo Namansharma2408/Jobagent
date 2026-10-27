@@ -8,7 +8,6 @@ database configured in settings.
 from __future__ import annotations
 
 import logging
-from datetime import datetime, timezone
 from typing import Any
 
 from django.db import transaction
@@ -16,7 +15,7 @@ from django.utils.timezone import now as dj_now
 
 from .aliases import canonicalize
 from .models import ApplicantFact, ApplicantFactHistory, FactConflict
-from .validation import FactValidationError, validate_value
+from .validation import validate_value
 
 logger = logging.getLogger(__name__)
 
@@ -99,7 +98,6 @@ def set_fact(
     - Conflicting values (different normalized value, both non-empty, neither
       side strictly wins) are queued in FactConflict and left unresolved.
     """
-    from .models import ProfileQuestionStatus  # local import, avoid cycles
 
     key = canonicalize(key)
     value_text, value_json = validate_value(value, value_type)

@@ -231,7 +231,6 @@ class ApplicationExplorer:
 
     def _reveal(self, page, result: FlowResult, timeline: Timeline,
                 job_dir: Path) -> None:
-        from apps.forms.scanner import FormScanner
         start = time.monotonic()
         initial_fields = self._quick_scan(page)
         result.form_visible_initially = bool(initial_fields)
@@ -356,9 +355,8 @@ class ApplicationExplorer:
                          job_dir: Path) -> None:
         from apps.forms.scanner import FormScanner
         from apps.forms.engine import FormEngine
-        from apps.knowledge.answering_policy import classify_answer_mode
 
-        t0 = time.monotonic()
+        time.monotonic()
         timeline.log("FORM_SCAN_STARTED")
         snapshot = getattr(self, "_pending_snapshot", None)
         if snapshot is None:

@@ -4,8 +4,7 @@ from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any
 
 if TYPE_CHECKING:
-    from apps.applications.patterns.form_pattern import FormPattern, FieldConcept, WorkflowStepPattern
-    from apps.forms.models import FieldKind
+    from apps.applications.patterns.form_pattern import FormPattern, WorkflowStepPattern
 
 
 @dataclass

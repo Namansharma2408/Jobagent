@@ -14,7 +14,7 @@ import json
 import math
 from collections import defaultdict
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, Optional
 
 # BM25 constant (Robertson-Spargish approximation)
 BM25_K1 = 1.5
@@ -213,7 +213,7 @@ class HybridRetriever:
             else:
                 # merge: keep the higher-scoring entry
                 existing = seen[canon]
-                new_score = score if score > existing.get("_emb_score", 0) else existing.get("_emb_score", 0)
+                score if score > existing.get("_emb_score", 0) else existing.get("_emb_score", 0)
                 # keep bm25 from first seen
                 if "_bm25_score" not in existing and bm25_results:
                     existing["_bm25_score"] = bm25_results[0][0] if bm25_results else 0

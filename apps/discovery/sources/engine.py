@@ -34,6 +34,7 @@ from apps.core.config import settings
 from apps.discovery.ats.base import ATSProviderRegistry, get_ats_registry
 from apps.discovery.ats.types import (
     ATSCompany,
+    ATSAuthorizationError,
     ATSConfigurationError,
     ATSMetrics,
     ATSRateLimited,
@@ -62,6 +63,7 @@ from apps.discovery.sources.search import SearchRequest, matches_search
 # Side-effect registration of the built-in providers (see registry.py).
 import apps.discovery.ats.ashby  # noqa: F401
 import apps.discovery.ats.greenhouse  # noqa: F401
+import apps.discovery.ats.indeed  # noqa: F401
 import apps.discovery.ats.lever  # noqa: F401
 
 logger = logging.getLogger(__name__)
@@ -171,9 +173,12 @@ def _classify_fetch_error(exc: BaseException) -> ErrorClass:
     """Reuse the existing retry matrix for provider fetch failures.
 
     ATS error types short-circuit the text matcher: configuration errors
-    (bad board token) are never retryable, rate-limit/transient errors
+    (bad board token) and authorization errors (no authorized interface /
+    missing permission) are never retryable, rate-limit/transient errors
     always are. Anything else falls back to :func:`classify_error`.
     """
+    if isinstance(exc, ATSAuthorizationError):
+        return ErrorClass.PROVIDER_RESTRICTION
     if isinstance(exc, ATSConfigurationError):
         return ErrorClass.PROVIDER_RESTRICTION
     if isinstance(exc, ATSRateLimited):
@@ -307,27 +312,42 @@ class DiscoveryEngine:
         remaining = search.max_results
         started = time.monotonic()
 
-        prefetched: dict[int, _Fetched] = {}
-        if max_workers is not None and max_workers > 1 and sources:
-            prefetched = self._fetch_concurrent(sources, max_workers)
+        # Never fetch when the requested result cap is zero or negative.
+        # With a finite cap, concurrent fetching is done in bounded batches;
+        # this limits speculative work to at most one batch instead of calling
+        # every selected provider before the cap is evaluated.
+        concurrent = max_workers is not None and max_workers > 1
+        if remaining is not None and remaining <= 0:
+            batches: list[list[JobSource]] = []
+        elif concurrent:
+            batch_size = max_workers if remaining is None else min(max_workers, max(1, remaining))
+            batches = [sources[i:i + batch_size] for i in range(0, len(sources), batch_size)]
+        else:
+            batches = [[source] for source in sources]
 
-        for source in sources:
-            outcome = self._run_source(
-                source, search, run=run, per_provider=per_provider,
-                remaining=remaining, dry_run=dry_run,
-                prefetched=prefetched.get(source.pk),
-            )
-            outcomes.append(outcome)
-            if remaining is not None:
-                consumed = (
-                    outcome["jobs_would_persist"]
-                    if dry_run
-                    else outcome["jobs_persisted"]
+        stop = False
+        for batch in batches:
+            prefetched = self._fetch_concurrent(batch, max_workers) if concurrent else {}
+            for source in batch:
+                outcome = self._run_source(
+                    source, search, run=run, per_provider=per_provider,
+                    remaining=remaining, dry_run=dry_run,
+                    prefetched=prefetched.get(source.pk),
                 )
-                remaining = max(0, remaining - consumed)
-                if remaining <= 0:
-                    logger.info("[engine] run=%s max_results reached", run.run_id)
-                    break
+                outcomes.append(outcome)
+                if remaining is not None:
+                    consumed = (
+                        outcome["jobs_would_persist"]
+                        if dry_run
+                        else outcome["jobs_persisted"]
+                    )
+                    remaining = max(0, remaining - consumed)
+                    if remaining <= 0:
+                        logger.info("[engine] run=%s max_results reached", run.run_id)
+                        stop = True
+                        break
+            if stop:
+                break
 
         run.status = "COMPLETED"
         run.finished_at = _now()
@@ -443,19 +463,53 @@ class DiscoveryEngine:
             name: threading.Semaphore(n) for name, n in budgets.items()
         }
 
+        def _fallback_company(source: JobSource) -> ATSCompany:
+            # Keep enough source context to report a setup failure even if the
+            # normal source-to-company adapter itself raises unexpectedly.
+            return ATSCompany(
+                name=str(getattr(source, "name", "unknown source")),
+                ats_provider=str(getattr(source, "provider", "unknown")),
+                ats_identifier=str(getattr(source, "identifier", "") or ""),
+                careers_url=str(getattr(source, "careers_url", "") or ""),
+                enabled=bool(getattr(source, "enabled", False)),
+            )
+
         def _guarded(source: JobSource) -> _Fetched:
-            with semaphores[source.provider]:
-                return self._fetch_one(source)
+            try:
+                with semaphores[source.provider]:
+                    return self._fetch_one(source)
+            except Exception as exc:
+                logger.exception(
+                    "[engine] unexpected fetch-worker error for source %s", source.pk
+                )
+                try:
+                    company = source_to_company(source)
+                except Exception:
+                    company = _fallback_company(source)
+                return _Fetched(source, None, company, error=exc)
 
         pool_size = max(1, min(sum(budgets.values()), len(sources)))
         results: dict[int, _Fetched] = {}
         with ThreadPoolExecutor(
             max_workers=pool_size, thread_name_prefix="discover"
         ) as pool:
-            futures = {pool.submit(_guarded, s): s for s in sources}
+            futures = {pool.submit(_guarded, source): source for source in sources}
             for future in as_completed(futures):
-                fetched = future.result()
-                results[fetched.source.pk] = fetched
+                source = futures[future]
+                try:
+                    fetched = future.result()
+                except Exception as exc:
+                    # Last-resort protection in case the guarded wrapper itself
+                    # fails. Preserve the result for this source, not a batch abort.
+                    logger.exception(
+                        "[engine] future failed unexpectedly for source %s", source.pk
+                    )
+                    try:
+                        company = source_to_company(source)
+                    except Exception:
+                        company = _fallback_company(source)
+                    fetched = _Fetched(source, None, company, error=exc)
+                results[source.pk] = fetched
         return results
 
     def _notify_failing(
@@ -517,7 +571,7 @@ class DiscoveryEngine:
         fetched = prefetched if prefetched is not None else self._fetch_one(source)
         provider, company = fetched.provider, fetched.company
         fetch_error, fetch_ms = fetched.error, fetched.fetch_ms
-        if provider is None or isinstance(fetch_error, KeyError):
+        if isinstance(fetch_error, KeyError):
             outcome.update(status="skipped", error=str(fetch_error))
             logger.warning("[engine] %s skipped: %s", label, fetch_error)
             return outcome
@@ -540,6 +594,11 @@ class DiscoveryEngine:
             self._accumulate_http(provider, metrics)
             logger.warning("[engine] %s failed: %s: %s", label, type(exc).__name__, exc)
             self._notify_failing(source, was_health, outcome)
+            return outcome
+
+        if provider is None:
+            outcome.update(status="skipped", error="provider unavailable")
+            logger.warning("[engine] %s skipped: provider unavailable", label)
             return outcome
 
         normalized_jobs = fetched.jobs

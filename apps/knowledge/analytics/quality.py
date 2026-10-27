@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Any
+from datetime import datetime
 
 from apps.knowledge.core import KnowledgeCore
 from apps.knowledge.mappings.semantic import SemanticMapping
@@ -9,7 +9,7 @@ from apps.knowledge.mappings.patterns import QuestionPattern, SemanticCluster, O
 from apps.knowledge.facts.store import Fact, FactSource
 from apps.knowledge.facts.entities import CanonicalEntity
 from apps.knowledge.learning.learning_pipeline import CandidateMapping
-from apps.knowledge.analytics.usage import UsageAnalyzer, UsageStats
+from apps.knowledge.analytics.usage import UsageAnalyzer
 
 
 @dataclass

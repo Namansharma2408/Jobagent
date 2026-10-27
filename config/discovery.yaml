@@ -1,0 +1,135 @@
+# Hiring decision-maker discovery configuration.
+#
+# The worker is discovery-only: it reads authorized result pages and
+# writes profiles into the lead generation database.  It never sends a
+# message and never requests a connection.
+#
+# No secret is stored here.  The LinkedIn source uses the session that
+# already lives in the browser profile (data/browser_profile/); the
+# worker never logs in again when that session is still valid.
+
+version: 1
+
+worker:
+  # The target is counted in unique, QUALIFIED profiles (a valid profile
+  # URL plus a hiring decision-maker role) - never in raw result links.
+  target: 2000
+  # How many profiles are written before the worker writes its progress.
+  batch_size: 25
+  # How often a transient failure is retried.
+  max_retries: 3
+  # How many sources run in parallel.  The browser source is always
+  # sequential: it uses one session.
+  concurrency: 1
+  # Maximum number of profiles read from one query.
+  limit_per_query: 25
+  request_timeout: 30
+  sleep_between_queries: 3
+  headless: true
+
+scoring:
+  # Weights of the deterministic score.  A family contributes once per
+  # profile, so synonymous titles never add up.
+  weights:
+    family_recruiter: 40
+    family_hr_people: 30
+    family_executive: 30
+    family_hiring_manager: 25
+    family_leadership: 20
+    family_individual_contributor: -40
+    family_junior: -30
+    company_context: 15
+    hiring_evidence: 10
+    no_evidence: -20
+
+roles:
+  # The employer is a "relevant company context" when its industry (or,
+  # as a fallback, its name) mentions one of these tokens.
+  company_context_industries:
+    - software
+    - saas
+    - technology
+    - tech
+    - cloud
+    - fintech
+    - e-commerce
+    - ecommerce
+    - data
+    - ai
+    - cybersecurity
+    - enterprise
+    - internet
+    - platform
+    - developer
+    - it services
+    - telecom
+
+sources:
+  - name: linkedin_search
+    type: linkedin_search
+    enabled: true
+    permission_basis: operator_session
+    headless: true
+    limit_per_query: 25
+    pages_per_query: 1
+
+  # Saved result pages (no network, no session).  Point `paths` at the
+  # HTML files the operator saved.
+  - name: linkedin_html
+    type: linkedin_html
+    enabled: false
+    permission_basis: operator_saved_page
+    paths: []
+
+queries:
+  # -- Priority A: recruiters and HR -----------------------------------
+  - {text: "Technical Recruiter", role_category: recruiter_hr, source: linkedin_search}
+  - {text: "Senior Technical Recruiter", role_category: recruiter_hr, source: linkedin_search}
+  - {text: "Corporate Recruiter", role_category: recruiter_hr, source: linkedin_search}
+  - {text: "Technical Recruiting Manager", role_category: recruiter_hr, source: linkedin_search}
+  - {text: "Recruiting Manager", role_category: recruiter_hr, source: linkedin_search}
+  - {text: "Talent Acquisition Specialist", role_category: recruiter_hr, source: linkedin_search}
+  - {text: "Talent Acquisition Partner", role_category: recruiter_hr, source: linkedin_search}
+  - {text: "Senior Talent Acquisition Partner", role_category: recruiter_hr, source: linkedin_search}
+  - {text: "Talent Acquisition Manager", role_category: recruiter_hr, source: linkedin_search}
+  - {text: "Head of Talent Acquisition", role_category: recruiter_hr, source: linkedin_search}
+  - {text: "Director of Talent Acquisition", role_category: recruiter_hr, source: linkedin_search}
+  - {text: "Recruiting Lead", role_category: recruiter_hr, source: linkedin_search}
+  - {text: "Head of Recruitment", role_category: recruiter_hr, source: linkedin_search}
+  - {text: "HR Manager", role_category: recruiter_hr, source: linkedin_search}
+  - {text: "HR Business Partner", role_category: recruiter_hr, source: linkedin_search}
+  - {text: "Human Resources Director", role_category: recruiter_hr, source: linkedin_search}
+  - {text: "People Operations Manager", role_category: recruiter_hr, source: linkedin_search}
+  - {text: "Head of People", role_category: recruiter_hr, source: linkedin_search}
+  - {text: "VP of People", role_category: recruiter_hr, source: linkedin_search}
+  - {text: "Chief Human Resources Officer", role_category: recruiter_hr, source: linkedin_search}
+
+  # -- Priority B: founders and business leaders -----------------------
+  - {text: "Founder", role_category: founder_executive, source: linkedin_search}
+  - {text: "Co-Founder", role_category: founder_executive, source: linkedin_search}
+  - {text: "Startup Founder", role_category: founder_executive, source: linkedin_search}
+  - {text: "CEO", role_category: founder_executive, source: linkedin_search}
+  - {text: "Chief Executive Officer", role_category: founder_executive, source: linkedin_search}
+  - {text: "Managing Director", role_category: founder_executive, source: linkedin_search}
+  - {text: "Owner", role_category: founder_executive, source: linkedin_search}
+  - {text: "President", role_category: founder_executive, source: linkedin_search}
+  - {text: "Managing Partner", role_category: founder_executive, source: linkedin_search}
+  - {text: "CTO", role_category: founder_executive, source: linkedin_search}
+  - {text: "Chief Technology Officer", role_category: founder_executive, source: linkedin_search}
+  - {text: "VP Engineering", role_category: founder_executive, source: linkedin_search}
+  - {text: "Engineering Director", role_category: founder_executive, source: linkedin_search}
+  - {text: "Head of Engineering", role_category: founder_executive, source: linkedin_search}
+  - {text: "Technical Director", role_category: founder_executive, source: linkedin_search}
+  - {text: "Hiring Manager", role_category: founder_executive, source: linkedin_search}
+  - {text: "Department Head", role_category: founder_executive, source: linkedin_search}
+  - {text: "Business Unit Head", role_category: founder_executive, source: linkedin_search}
+
+  # -- Priority C: other decision-makers -------------------------------
+  - {text: "Workforce Planning Manager", role_category: decision_maker, source: linkedin_search}
+  - {text: "Recruitment Operations Manager", role_category: decision_maker, source: linkedin_search}
+  - {text: "University Recruiting Manager", role_category: decision_maker, source: linkedin_search}
+  - {text: "Early Careers Recruiting Manager", role_category: decision_maker, source: linkedin_search}
+  - {text: "Staffing Agency Owner", role_category: decision_maker, source: linkedin_search}
+  - {text: "Staffing Director", role_category: decision_maker, source: linkedin_search}
+  - {text: "Delivery Director staffing agency", role_category: decision_maker, source: linkedin_search}
+  - {text: "People and Culture Director", role_category: decision_maker, source: linkedin_search}

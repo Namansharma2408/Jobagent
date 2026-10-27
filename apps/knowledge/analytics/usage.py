@@ -1,14 +1,10 @@
 from __future__ import annotations
 
-import time
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from datetime import datetime, timedelta
 from typing import Any
 
 from apps.knowledge.core import KnowledgeCore
-from apps.knowledge.mappings.semantic import SemanticMapping
-from apps.knowledge.mappings.patterns import QuestionPattern, SemanticCluster, OptionSemantic
-from apps.knowledge.indexes.resolution_index import ResolutionIndexEntry
 from apps.knowledge.learning.learning_pipeline import CandidateMapping
 
 

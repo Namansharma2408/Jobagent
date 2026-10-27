@@ -27,7 +27,10 @@ Thumbs.db
 .#+*
 
 # Data/runtime
-data/
+# Track the canonical source seed so a fresh clone can reproduce the
+# disabled-by-default Indeed source and other seeded sources.
+data/*
+!data/job_sources_seed.json
 logs/
 *.db
 *.sqlite3
@@ -54,3 +57,14 @@ tests/form_results/screenshots/
 profiles/
 *.cookies
 *.session
+
+data/browser_profile/
+
+# Obsidian vault (the repository root is the vault).
+# Keep the vault configuration in git, but never commit a developer's
+# local workspace state (open tabs, recent files, per-device settings).
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/workspaces.json
+.obsidian/cache
+.obsidian/plugins/*/data.json

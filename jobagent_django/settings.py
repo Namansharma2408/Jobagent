@@ -64,6 +64,8 @@ INSTALLED_APPS = [
     "apps.analytics",
     "apps.external_applications",
     "apps.profile",
+    # Hiring-manager / technical-recruiter discovery subsystem
+    "apps.leadgen",
 ]
 
 MIDDLEWARE = [

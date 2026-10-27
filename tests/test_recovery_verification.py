@@ -12,17 +12,10 @@ For each injected failure verify:
 from __future__ import annotations
 
 import time
-from unittest.mock import patch, MagicMock
 
 import pytest
 
 from apps.applications.application import DeterministicApplicationAgent
-from apps.forms.engine import FormEngine
-from apps.forms.scanner import FormScanner
-from apps.forms.resolver import FormResolver
-from apps.forms.validator import FormValidator
-from apps.forms.executor import FormExecutor
-from apps.forms.verifier import FormVerifier
 from apps.knowledge.store import KnowledgeStore
 from apps.core.failure import (
     FailureClass,
@@ -35,7 +28,7 @@ from apps.core.failure import (
     get_knowledge_circuit_breaker,
     CircuitBreaker,
 )
-from apps.core.queue_health import get_queue_health_tracker, reset_queue_health_tracker
+from apps.core.queue_health import reset_queue_health_tracker
 
 from fakes import FakePage, FakeElement
 

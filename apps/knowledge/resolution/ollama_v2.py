@@ -5,12 +5,11 @@ import os
 import re
 import time
 import urllib.request
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from typing import Any
 
-from apps.forms.models import FieldKind, FormField, FormOption
+from apps.forms.models import FieldKind, FormField
 from apps.forms.validator import FormValidator
-from apps.forms.classifier import QuestionCategory
 from apps.forms.context_pack import ContextPack, ContextPackBuilder
 from apps.knowledge.store import KnowledgeStore
 from apps.applications.timing import TimingContext

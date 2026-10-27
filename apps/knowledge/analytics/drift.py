@@ -5,9 +5,9 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from apps.knowledge.core import KnowledgeCore
-from apps.knowledge.analytics.inventory import KnowledgeInventory, create_knowledge_inventory
-from apps.knowledge.analytics.usage import UsageAnalyzer, create_usage_analyzer
-from apps.knowledge.analytics.snapshots import SnapshotManager, create_snapshot_manager
+from apps.knowledge.analytics.inventory import create_knowledge_inventory
+from apps.knowledge.analytics.usage import UsageAnalyzer
+from apps.knowledge.analytics.snapshots import SnapshotManager
 
 
 @dataclass
@@ -146,7 +146,7 @@ class DriftAnalyzer:
         metrics.new_entities = current_inventory.counts.aliases - baseline_counts.get('aliases', 0)  # approx
         
         # Resolution distribution changes
-        current_det_rate = current_stats.get("runtime_cache_hit_rate", 0) + \
+        current_stats.get("runtime_cache_hit_rate", 0) + \
                           current_stats.get("exact_index_hit_rate", 0) + \
                           current_stats.get("normalized_index_hit_rate", 0) + \
                           current_stats.get("question_pattern_hit_rate", 0) + \

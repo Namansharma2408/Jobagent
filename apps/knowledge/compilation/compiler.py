@@ -1,9 +1,7 @@
 from __future__ import annotations
 
 import hashlib
-import json
 import re
-from dataclasses import asdict
 from pathlib import Path
 
 from .normalize import normalize_text
@@ -142,7 +140,7 @@ def compile_questions(questions: list[dict], harvest_run_id: str) -> dict:
         raw = q.get("canonical_question") or q.get("raw_question") or ""
         norm = normalize_text(q.get("normalized_question") or raw)
         occurrences = int(q.get("total_occurrences", 0))
-        qid = ",".join(sorted(q.get("applications", []) or ["unknown"])[:3]) + ":" + hashlib.sha1(raw.encode()).hexdigest()[:8]
+        ",".join(sorted(q.get("applications", []) or ["unknown"])[:3]) + ":" + hashlib.sha1(raw.encode()).hexdigest()[:8]
 
         rule_hit = None
         for r in IGNORE_RULES:

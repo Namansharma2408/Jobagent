@@ -6,7 +6,6 @@ from typing import Any
 from apps.applications.form_parser import FormField
 from apps.applications.form_validator import validate_answer
 from apps.knowledge.store import KnowledgeStore
-from apps.knowledge.knowledge import KnowledgeBase
 
 
 ALIASES: dict[str, tuple[str, ...]] = {

@@ -1,11 +1,26 @@
-"""Indeed integration tests: fixture parsing, pure helpers, browser flows.
+"""Indeed board tests: authorization contract + offline parsing.
 
-- Static parsing uses the real ``indeed.html`` SERP fixture at repo root.
-- Browser flows use the FakePage harness (no network, no live submit).
+Live browser flows are guarded. Discovery is available only when the
+operator explicitly enables authorized browser mode
+(``JOBAGENT_INDEED_AUTHORIZED_BROWSER=1``); application submission
+needs a second, separate switch that this repository never sets (see
+``docs/indeed_integration.md``). These tests verify exactly two things:
+
+1. every live entry point fails closed while the switch is off, and
+2. the pure SERP parsing helpers keep working against the real offline
+   ``indeed.html`` fixture.
+
+The authorized-browser behaviour itself (session classification, detail
+enrichment, discovery-only persistence) is covered by
+``tests/test_indeed_browser_discovery.py`` and
+``tests/test_indeed_discovery_persistence.py``.
 """
 
+import inspect
 import sys
 from pathlib import Path
+
+import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
@@ -13,7 +28,13 @@ from apps.jobboards.boards.base import BoardContext
 from apps.jobboards.search import JobCard
 
 import apps.jobboards.boards.indeed as indeed_mod
-from apps.jobboards.boards.indeed import IndeedApplyFlow, IndeedBoard
+from apps.jobboards.boards.indeed import (
+    IndeedAccessBlocked,
+    IndeedApplyFlow,
+    IndeedBoard,
+    assert_indeed_apply_authorized,
+    assert_live_indeed_access_authorized,
+)
 
 from fakes import FakeContext, FakeElement, FakePage
 
@@ -41,6 +62,17 @@ def make_ctx(profile=None, elements=None, auto_submit=False, max_steps=3):
 def fixture_html() -> str:
     assert FIXTURE.exists(), f"missing fixture: {FIXTURE}"
     return FIXTURE.read_text(encoding="utf-8", errors="ignore")
+
+
+def _job(**over):
+    base = dict(
+        job_id="abc123",
+        title="Test Job",
+        company="Acme",
+        url="https://www.indeed.com/viewjob?jk=abc123",
+    )
+    base.update(over)
+    return JobCard(**base)
 
 
 # ============================================================
@@ -147,7 +179,7 @@ class TestPureHelpers:
 
 
 # ============================================================
-# Live-DOM card parsing with real-DOM-shaped fakes
+# Offline DOM parsing with real-DOM-shaped fakes (pure, unguarded)
 # ============================================================
 
 
@@ -177,240 +209,158 @@ class TestLiveDomParsing:
         assert entry["title"] == "Backend Engineer"
         assert entry["company"] == "DataCo"
 
-    def test_stream_jobs_normalizes_and_dedupes(self):
+    def test_extract_cards_reads_page_objects(self):
         cards = [
-            real_dom_card("dupid1234", "Role A"),
             real_dom_card("dupid1234", "Role A"),
             real_dom_card("other5678", "Role B"),
         ]
-        ctx = make_ctx(elements={"div.job_seen_beacon": cards})
-        board = IndeedBoard(ctx)
-        jobs = list(board.stream_jobs(keywords=["x"], location="y"))
-        assert [job.job_id for job in jobs] == ["dupid1234", "other5678"]
-        assert jobs[0].url == "https://www.indeed.com/viewjob?jk=dupid1234"
+        page = FakePage(elements={"div.job_seen_beacon": cards})
+        entries = IndeedBoard(make_ctx())._extract_cards(page)
+        assert [entry["job_id"] for entry in entries] == [
+            "dupid1234",
+            "other5678",
+        ]
+        assert entries[0]["title"] == "Role A"
+        assert entries[0]["company"] == "DataCo"
+        assert indeed_mod.normalize_job_url(
+            entries[0]["href"], entries[0]["job_id"]
+        ) == "https://www.indeed.com/viewjob?jk=dupid1234"
 
 
 # ============================================================
-# Browser apply flows
+# Fail-closed contract: every live entry point refuses up front
 # ============================================================
 
 
-def listing_with_apply(extra_elements=None, apply_target=None):
-    """A listing page whose Apply button optionally navigates/opens pages."""
-    elements = dict(extra_elements or {})
+class _ExplodingContext:
+    """BrowserContext stand-in: any touch is a test failure.
 
-    def _on_click():
-        if apply_target is not None:
-            apply_target()
+    The guards run before ``_ensure_page()``, so a correct fail-closed
+    implementation never reads a single attribute of the context.
+    """
 
-    apply_btn = FakeElement(tag="button", text="Apply Now", on_click=_on_click)
-    elements["#indeedApplyButton"] = [apply_btn]
-    page = FakePage(elements=elements, url="https://www.indeed.com/viewjob?jk=abc123")
-    return page, apply_btn
+    def __getattr__(self, name):
+        raise AssertionError(f"browser context touched during disabled run: {name}")
 
 
-class TestApplyFlows:
-    def test_same_tab_dry_run(self):
+def _blocked_ctx():
+    return BoardContext(
+        context=_ExplodingContext(), profile={}, search_config={}
+    )
+
+
+class TestLiveAccessFailClosed:
+    def test_login_blocked_before_browser_touch(self):
+        board = IndeedBoard(_blocked_ctx())
+        with pytest.raises(IndeedAccessBlocked, match="Terms of Service"):
+            board.login()
+
+    def test_stream_jobs_blocked_before_browser_touch(self):
+        board = IndeedBoard(_blocked_ctx())
+        with pytest.raises(IndeedAccessBlocked):
+            list(board.stream_jobs(keywords=["x"], location="y"))
+
+    def test_apply_to_job_blocked_before_browser_touch(self):
+        board = IndeedBoard(_blocked_ctx())
+        with pytest.raises(IndeedAccessBlocked):
+            board.apply_to_job(_job())
+
+    def test_apply_flow_entry_blocked_before_browser_touch(self):
+        flow = IndeedApplyFlow(FakePage(), make_ctx())
+        with pytest.raises(IndeedAccessBlocked):
+            flow.run(_job())
+
+    def test_guard_is_closed_without_the_explicit_switch(self, monkeypatch):
+        # The discovery guard is fail-closed: without the explicit
+        # operator switch it refuses every live entry point. The switch
+        # is an environment decision, not a parameter, so no call site
+        # can quietly enable it. Enabling it still does NOT enable
+        # application submission (see test_indeed_browser_discovery.py).
+        monkeypatch.delenv(
+            "JOBAGENT_INDEED_AUTHORIZED_BROWSER", raising=False
+        )
+        assert inspect.signature(
+            assert_live_indeed_access_authorized
+        ).parameters == {}
+        with pytest.raises(IndeedAccessBlocked):
+            assert_live_indeed_access_authorized()
+
+    def test_apply_guard_is_always_closed_without_both_switches(
+        self, monkeypatch
+    ):
+        monkeypatch.setenv("JOBAGENT_INDEED_AUTHORIZED_BROWSER", "1")
+        monkeypatch.delenv("JOBAGENT_INDEED_AUTHORIZED_APPLY", raising=False)
+        with pytest.raises(IndeedAccessBlocked, match="submission is disabled"):
+            assert_indeed_apply_authorized()
+
+    def test_blocked_message_points_to_verification_record(self):
+        doc = REPO_ROOT / indeed_mod.INDEED_INTEGRATION_DOC
+        assert doc.exists(), f"missing evidence doc: {doc}"
+        assert "Terms of Service" in indeed_mod.INDEED_BLOCKED_MESSAGE
+        assert "written permission" in indeed_mod.INDEED_BLOCKED_MESSAGE
+
+
+# ============================================================
+# Unguarded apply-flow helpers (pure page reads; no entry point)
+# ============================================================
+
+
+class TestApplyFlowHelpers:
+    def test_save_button_never_treated_as_apply(self):
+        flow = IndeedApplyFlow(FakePage(), make_ctx())
+        page = FakePage(
+            elements={
+                BUTTON_SELECTOR: [FakeElement(tag="button", text="Save job")]
+            }
+        )
+        assert flow._find_apply_control(page) is None
+
+    def test_submit_is_not_mistaken_for_progress(self):
+        flow = IndeedApplyFlow(FakePage(), make_ctx())
         submit = FakeElement(tag="button", text="Submit Application")
-        body = FakeElement(tag="body", text="job posting body")
-        page, apply_btn = listing_with_apply(
-            {"body": [body], BUTTON_SELECTOR: [submit]}
-        )
-        ctx = make_ctx()
-        ctx.context.pages.append(page)
-        result = IndeedBoard(ctx).apply_to_job(
-            JobCard(job_id="abc123", title="T", company="C",
-                    url="https://www.indeed.com/viewjob?jk=abc123")
-        )
-        assert result.status == "dry_run"
-        assert apply_btn.clicks == 1
-        assert submit.clicks == 0
+        page = FakePage(elements={BUTTON_SELECTOR: [submit]})
+        assert flow._final_submit_control(page) is submit
+        assert flow._progress_control(page) is None
 
-    def test_new_tab_captured_and_used(self):
-        form_page = FakePage(
+    def test_challenge_and_already_applied_states_detected(self):
+        flow = IndeedApplyFlow(FakePage(), make_ctx())
+        challenge = FakePage(
             elements={
-                "body": [FakeElement(tag="body", text="smartapply form")],
-                BUTTON_SELECTOR: [FakeElement(tag="button", text="Submit")],
+                "body": [
+                    FakeElement(
+                        tag="body",
+                        text="Verify you are human captcha robot check",
+                    )
+                ]
             },
-            url="https://smartapply.indeed.com/beta/apply?jk=abc123",
+            url="https://www.indeed.com/viewjob?jk=abc123",
         )
-        ctx = make_ctx()
-        page, _ = listing_with_apply()
-        ctx.context.pages.append(page)
-
-        def _open():
-            ctx.context.pages.append(form_page)
-
-        page.elements["#indeedApplyButton"][0].on_click = _open
-        result = IndeedBoard(ctx).apply_to_job(
-            JobCard(job_id="abc123", title="T", company="C",
-                    url="https://www.indeed.com/viewjob?jk=abc123")
-        )
-        # Submit found on the NEW page, dry-run held.
-        assert result.status == "dry_run"
-        assert result.application_url.startswith("https://smartapply.indeed.com")
-        # Original listing page still open for recovery.
-        assert page.closed is False
-
-    def test_apply_click_failure_skips(self):
-        ctx = make_ctx()
-        ctx.context.pages.append(FakePage(url="https://www.indeed.com/jobs?q=x"))
-        result = IndeedBoard(ctx).apply_to_job(
-            JobCard(job_id="z", title="T", company="C",
-                    url="https://www.indeed.com/jobs?q=x")
-        )
-        assert result.status == "skipped"
-
-    def test_new_tab_closed_is_failure_not_success(self):
-        dead = FakePage(url="https://smartapply.indeed.com/x")
-        dead.closed = True
-        ctx = make_ctx()
-        page, _ = listing_with_apply()
-        ctx.context.pages.append(page)
-        page.elements["#indeedApplyButton"][0].on_click = lambda: (
-            ctx.context.pages.append(dead)
-        )
-        result = IndeedBoard(ctx).apply_to_job(
-            JobCard(job_id="abc123", title="T", company="C",
-                    url="https://www.indeed.com/viewjob?jk=abc123")
-        )
-        assert result.status == "failed"
-        assert "closed" in result.note.lower()
-
-    def test_external_ats_routed_not_errored(self):
-        ctx = make_ctx()
-        page, _ = listing_with_apply()
-        ctx.context.pages.append(page)
-
-        def _go_external():
-            page.url = "https://boards.greenhouse.io/acme/jobs/123"
-
-        page.elements["#indeedApplyButton"][0].on_click = _go_external
-        result = IndeedBoard(ctx).apply_to_job(
-            JobCard(job_id="abc123", title="T", company="C",
-                    url="https://www.indeed.com/viewjob?jk=abc123")
-        )
-        assert result.status == "external_application"
-        assert "greenhouse" in result.note.lower()
-
-    def test_nested_second_page_followed(self):
-        first = FakePage(
-            elements={"body": [FakeElement(tag="body", text="step 1")]},
-            url="https://smartapply.indeed.com/step1",
-        )
-        second = FakePage(
+        assert flow._detect_state(challenge) == "challenge"
+        applied = FakePage(
             elements={
-                "body": [FakeElement(tag="body", text="step 2")],
-                BUTTON_SELECTOR: [FakeElement(tag="button", text="Submit")],
+                "body": [
+                    FakeElement(tag="body", text="You already applied to this job")
+                ]
             },
-            url="https://smartapply.indeed.com/step2",
+            url="https://www.indeed.com/viewjob?jk=abc123",
         )
-        ctx = make_ctx()
-        page, _ = listing_with_apply()
-        ctx.context.pages.append(page)
+        assert flow._detect_state(applied) == "already_applied"
 
-        state = {"n": 0}
-
-        def _open_chain():
-            # First Apply opens tab 1; the flow's progress loop then
-            # observes tab 2 as a nested page.
-            if state["n"] == 0:
-                ctx.context.pages.append(first)
-                ctx.context.pages.append(second)
-            state["n"] += 1
-
-        page.elements["#indeedApplyButton"][0].on_click = _open_chain
-        result = IndeedBoard(ctx).apply_to_job(
-            JobCard(job_id="abc123", title="T", company="C",
-                    url="https://www.indeed.com/viewjob?jk=abc123")
-        )
-        assert result.status in ("dry_run", "needs_review", "failed")
-        # Must be associated with an application page, not the SERP.
-        assert "indeed.com" in (result.application_url or "")
-
-    def test_unknown_required_field_pauses(self):
+    def test_unknown_required_field_reported_not_invented(self):
         required = FakeElement(
             tag="input",
-            attrs={"placeholder": "visa sponsorship status", "required": "true"},
+            attrs={"placeholder": "preferred t-shirt size", "required": "true"},
             text="",
             value="",
         )
-        body = FakeElement(tag="body", text="screening questions")
-        page, _ = listing_with_apply(
-            {"body": [body], FILL_SELECTOR: [required]}
+        page = FakePage(elements={FILL_SELECTOR: [required]})
+        ctx = make_ctx(
+            profile={"knowledge_path": "config/does-not-exist.json"}
         )
-        ctx = make_ctx(profile={"email": "a@b.com"})
-        ctx.context.pages.append(page)
-        result = IndeedBoard(ctx).apply_to_job(
-            JobCard(job_id="abc123", title="T", company="C",
-                    url="https://www.indeed.com/viewjob?jk=abc123")
-        )
-        assert result.status == "needs_review"
-
-    def test_challenge_blocks_without_solving(self):
-        body = FakeElement(tag="body", text="Verify you are human captcha robot check")
-        page = FakePage(
-            elements={"body": [body]},
-            url="https://www.indeed.com/viewjob?jk=abc123",
-        )
-        ctx = make_ctx()
-        ctx.context.pages.append(page)
-        result = IndeedBoard(ctx).apply_to_job(
-            JobCard(job_id="abc123", title="T", company="C",
-                    url="https://www.indeed.com/viewjob?jk=abc123")
-        )
-        assert result.status == "blocked"
-
-    def test_already_applied_confirmed(self):
-        body = FakeElement(tag="body", text="You already applied to this job")
-        page = FakePage(
-            elements={"body": [body]},
-            url="https://www.indeed.com/viewjob?jk=abc123",
-        )
-        ctx = make_ctx()
-        ctx.context.pages.append(page)
-        result = IndeedBoard(ctx).apply_to_job(
-            JobCard(job_id="abc123", title="T", company="C",
-                    url="https://www.indeed.com/viewjob?jk=abc123")
-        )
-        assert result.status == "applied"
-
-    def test_submit_click_uncertain_is_unknown_not_applied(self):
-        submit = FakeElement(tag="button", text="Submit")
-        body = FakeElement(tag="body", text="review your application")
-        page, _ = listing_with_apply(
-            {"body": [body], BUTTON_SELECTOR: [submit]}
-        )
-        ctx = make_ctx(auto_submit=True)
-        ctx.context.pages.append(page)
-        result = IndeedBoard(ctx).apply_to_job(
-            JobCard(job_id="abc123", title="T", company="C",
-                    url="https://www.indeed.com/viewjob?jk=abc123")
-        )
-        assert submit.clicks == 1
-        # No confirmation marker on the page: must not claim success.
-        assert result.status in ("unknown", "failed")
-        assert result.status != "applied"
-
-    def test_correct_record_stays_with_correct_page(self):
-        form_a = FakePage(
-            elements={
-                "body": [FakeElement(tag="body", text="form A")],
-                BUTTON_SELECTOR: [FakeElement(tag="button", text="Submit")],
-            },
-            url="https://smartapply.indeed.com/a",
-        )
-        ctx = make_ctx()
-        page, _ = listing_with_apply()
-        ctx.context.pages.append(page)
-        page.elements["#indeedApplyButton"][0].on_click = lambda: (
-            ctx.context.pages.append(form_a)
-        )
-        job = JobCard(job_id="abc123", title="Role A", company="CA",
-                      url="https://www.indeed.com/viewjob?jk=abc123")
-        result = IndeedBoard(ctx).apply_to_job(job)
-        assert result.status == "dry_run"
-        assert result.application_url == "https://smartapply.indeed.com/a"
+        flow = IndeedApplyFlow(page, ctx)
+        filled, unresolved = flow._fill_visible_fields(page)
+        assert filled == 0
+        assert unresolved == ["preferred t-shirt size"]
 
 
 class TestRegression:
@@ -422,12 +372,3 @@ class TestRegression:
         url = board._build_search_url("data engineer", "SF", 2)
         assert url.startswith(indeed_mod.SEARCH_BASE)
         assert "start=10" in url
-
-    def test_save_button_never_treated_as_apply(self):
-        flow = IndeedApplyFlow(FakePage(), make_ctx())
-        page = FakePage(
-            elements={
-                BUTTON_SELECTOR: [FakeElement(tag="button", text="Save job")]
-            }
-        )
-        assert flow._find_apply_control(page) is None

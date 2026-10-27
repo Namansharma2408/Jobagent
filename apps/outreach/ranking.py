@@ -229,7 +229,8 @@ def rank_score(
     except Exception:
         evidence_text = t
     signals = _classification_signals(classification)
-    has = lambda name: name in signals
+    def has(name):
+        return name in signals
 
     # --- FOUNDER: always outranks every non-founder (min 94 > max 92) ---
     if value == "FOUNDER":

@@ -57,6 +57,7 @@ from apps.pacing.state_machine import ApplicationState, can_transition
 # the registry interface, not on these concrete classes.
 import apps.discovery.ats.ashby  # noqa: F401
 import apps.discovery.ats.greenhouse  # noqa: F401
+import apps.discovery.ats.indeed  # noqa: F401
 import apps.discovery.ats.lever  # noqa: F401
 
 logger = logging.getLogger(__name__)

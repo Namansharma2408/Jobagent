@@ -4,8 +4,7 @@ import re
 import time
 import uuid
 from dataclasses import dataclass
-from pathlib import Path
-from typing import Any, Callable
+from typing import Callable
 
 from apps.browser.detector import (
     detect_state,
@@ -26,22 +25,16 @@ from apps.forms.engine import FormEngine
 
 from apps.jobboards.remote_filter import RemoteOnlyRejection
 
-from apps.browser.state import WorkflowState, PageState
+from apps.browser.state import WorkflowState
 
 from apps.core.logging import get_logger
 from apps.applications.intelligence.integration import (
-    ApplicationIntelligence,
-    ApplicationIntelligenceContext,
     get_application_intelligence,
 )
-from apps.applications.intelligence.adaptive_hints import AdaptiveHints
 from apps.applications.services import (
     _run_db_operation,
     request_user_answer,
-    handle_user_answer,
 )
-from apps.notifications.telegram_client import send_telegram_message
-from apps.notifications.telegram_client import send_telegram_message
 
 
 # ============================================================

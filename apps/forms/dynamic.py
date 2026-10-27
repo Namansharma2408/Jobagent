@@ -3,7 +3,7 @@ from __future__ import annotations
 import logging
 import re
 import json
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any
 
 logger = logging.getLogger(__name__)
@@ -17,19 +17,17 @@ from .models import (
     Resolution,
     ResolutionSource,
 )
-from apps.knowledge.resolution.ollama_v2 import StructuredLLMResolver, OllamaDecision
+from apps.knowledge.resolution.ollama_v2 import StructuredLLMResolver
 from .resolver import FormResolver
 from .scanner import FormScanner
 from .validator import FormValidator
 from .verifier import FormVerifier
+from apps.applications.easy_apply import find_review_button  # noqa: F401  (test seam)
 from apps.applications.timing import TimingContext, create_timing_context
-from .classifier import get_classifier, QuestionCategory
-from .country_resolver import create_country_resolver, CountryCodeResult
+from .classifier import get_classifier
+from .country_resolver import create_country_resolver
 from .context_pack import ContextPackBuilder
-from apps.applications.intelligence.adaptive_hints import ResolverHints
-from apps.applications.easy_apply import find_review_button
 import os
-import re
 import time
 import hashlib
 
@@ -158,6 +156,7 @@ class FormRunResult:
     unresolved: list[FormField]
     passes: int
     stopped_reason: str
+    filled_ids: set[str] = field(default_factory=set)
 
 def _unresolved_signature(
     self,
@@ -872,6 +871,7 @@ class DynamicFormRunner:
                         [],
                         0,
                         "already submitted",
+                        filled_ids=filled_field_ids,
                     )
 
                 if initial_state == "review":
@@ -952,6 +952,7 @@ class DynamicFormRunner:
                         [],
                         0,
                         "no fields detected",
+                        filled_ids=filled_field_ids,
                     )
 
                 # ----------------------------------------------------
@@ -989,6 +990,7 @@ class DynamicFormRunner:
                             [],
                             pass_no,
                             "no fields detected",
+                            filled_ids=filled_field_ids,
                         )
 
                     if _should_log_performance():
@@ -1078,6 +1080,7 @@ class DynamicFormRunner:
                             [],
                             pass_no,
                             "form complete",
+                            filled_ids=filled_field_ids,
                         )
 
                     successful_fills = 0
@@ -1156,9 +1159,6 @@ class DynamicFormRunner:
                                 try:
                                     from apps.observability.field_trace import (
                                         format_prefix as _fp2,
-                                    )
-                                    from apps.observability.pii import (
-                                        mask_value as _mv,
                                     )
 
                                     logger.info(
@@ -1399,6 +1399,7 @@ class DynamicFormRunner:
                             [],
                             pass_no,
                             "form complete",
+                            filled_ids=filled_field_ids,
                         )
 
                     # ==================================================
@@ -1421,6 +1422,7 @@ class DynamicFormRunner:
                             remaining,
                             pass_no,
                             "review detected",
+                            filled_ids=filled_field_ids,
                         )
 
                     # ==================================================
@@ -1436,6 +1438,7 @@ class DynamicFormRunner:
                                 remaining,
                                 pass_no,
                                 "form stabilized with unresolved fields",
+                                filled_ids=filled_field_ids,
                             )
 
                         return FormRunResult(
@@ -1444,6 +1447,7 @@ class DynamicFormRunner:
                             [],
                             pass_no,
                             "form complete",
+                            filled_ids=filled_field_ids,
                         )
 
                 # ====================================================
@@ -1478,6 +1482,7 @@ class DynamicFormRunner:
                     _max_unresolved,
                     self.max_passes,
                     "maximum form passes reached",
+                    filled_ids=filled_field_ids,
                 )
 
         except Exception as exc:
@@ -1503,6 +1508,7 @@ class DynamicFormRunner:
                 0,
                 f"form engine error: "
                 f"{type(exc).__name__}",
+                filled_ids=filled_field_ids,
             )
         
         

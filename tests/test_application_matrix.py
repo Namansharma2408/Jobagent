@@ -817,7 +817,7 @@ class TestScannerMatrix:
 
     def test_required_keyword_in_context(self):
         """'required' keyword in context should mark field required."""
-        page = FakePage(
+        FakePage(
             elements={
                 'input, textarea, select': [
                     FakeElement(

@@ -8,16 +8,15 @@ jitter exists only to avoid synchronized worker bursts.
 
 from __future__ import annotations
 
-import asyncio
 import random
 import threading
 import time
 from dataclasses import dataclass
 from enum import Enum
-from typing import Any, Awaitable, Callable
+from typing import Any, Callable
 
 from apps.pacing.config import AutomationConfig, DelayRange, get_automation_config
-from apps.pacing.token_bucket import SyncTokenBucket, TokenBucket
+from apps.pacing.token_bucket import SyncTokenBucket
 
 
 class PacingAction(str, Enum):

@@ -1220,8 +1220,6 @@ def _resolve_connection_state_for_action(
 
     found_connect = False
     menu_count = 0
-    more_click_failed = False
-    more_click_error = ""
     try:
         menu_items = page.locator(CONNECT_MENU_ITEM_SELECTOR).all()
         menu_count = len(menu_items or [])

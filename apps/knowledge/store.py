@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import json
-import re
 import time
 from collections import defaultdict
 from pathlib import Path
@@ -1034,7 +1033,7 @@ class KnowledgeStore:
                 }
             )
 
-        elapsed = int(
+        int(
             (_time.monotonic() - start) * 1000
         )
 

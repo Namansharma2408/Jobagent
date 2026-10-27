@@ -125,7 +125,8 @@ class TestBulkEquivalence:
         ]
         bulk = _fields_from_bulk_metadata(items)
         assert len(legacy) == len(bulk) == 8
-        by_question = lambda fields: {f.question: f for f in fields}
+        def by_question(fields):
+            return {f.question: f for f in fields}
         legacy_map, bulk_map = by_question(legacy), by_question(bulk)
         assert set(legacy_map) == set(bulk_map)
         for question, legacy_field in legacy_map.items():

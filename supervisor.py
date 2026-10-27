@@ -177,12 +177,12 @@ class JobagentSupervisor:
     
     def run(self):
         """Main supervisor loop."""
-        print(f"[supervisor] Starting 5-hour continuous execution")
+        print("[supervisor] Starting 5-hour continuous execution")
         print(f"[supervisor] Deadline: {self.deadline.strftime('%Y-%m-%d %H:%M:%S')}")
         print(f"[supervisor] Batch limit: {self.batch_limit} attempts per run")
         print(f"[supervisor] Cooldown: {self.cooldown_s}s between batches")
-        print(f"[supervisor] Phase 1: LinkedIn applications (headless)")
-        print(f"[supervisor] Phase 2: LinkedIn outreach (headless)")
+        print("[supervisor] Phase 1: LinkedIn applications (headless)")
+        print("[supervisor] Phase 2: LinkedIn outreach (headless)")
         
         start_time = datetime.now()
         consecutive_zero_discovery = 0
@@ -203,9 +203,9 @@ class JobagentSupervisor:
                     )
                     if consecutive_zero_discovery >= max_zero_discovery_switch:
                         print(
-                            f"[supervisor] Switching to outreach phase: "
-                            f"LinkedIn consistently discovering 0 jobs "
-                            f"(challenge/browser issue detected)"
+                            "[supervisor] Switching to outreach phase: "
+                            "LinkedIn consistently discovering 0 jobs "
+                            "(challenge/browser issue detected)"
                         )
                         break
                 else:
@@ -227,7 +227,7 @@ class JobagentSupervisor:
     
     def _print_final_report(self, elapsed):
         print(f"\n{'='*60}")
-        print(f"[supervisor] FINAL REPORT")
+        print("[supervisor] FINAL REPORT")
         print(f"{'='*60}")
         print(f"Total runtime: {elapsed}")
         print(f"Total LinkedIn batches: {self.total_runs}")
@@ -246,7 +246,7 @@ class JobagentSupervisor:
             
         remaining_min = self._time_remaining() / 60
         print(f"\n{'='*60}")
-        print(f"[supervisor] Starting OUTREACH phase")
+        print("[supervisor] Starting OUTREACH phase")
         print(f"[supervisor] Time remaining: {remaining_min:.1f} minutes")
         print(f"{'='*60}")
         
@@ -294,7 +294,7 @@ class JobagentSupervisor:
                 log.write(f"Finished: {datetime.now().isoformat()}\n")
             
             if return_code == 0:
-                print(f"[supervisor] Outreach completed successfully")
+                print("[supervisor] Outreach completed successfully")
                 return True
             else:
                 print(f"[supervisor] Outreach failed with exit code {return_code}")

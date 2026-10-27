@@ -23,7 +23,6 @@ os.environ["OLLAMA_ENABLED"] = "false"
 
 from playwright.sync_api import sync_playwright
 
-from apps.forms import executor as executor_mod
 from apps.forms.dynamic import DynamicFormRunner
 from apps.forms.executor import FormExecutor
 from apps.forms.models import FieldKind, FormField

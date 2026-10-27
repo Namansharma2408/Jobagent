@@ -1,12 +1,11 @@
 from __future__ import annotations
 
-import time
 from dataclasses import dataclass, field
 from typing import Any
 
 from apps.knowledge.core import KnowledgeCore
 from apps.knowledge.learning.learning_pipeline import RuleCandidate, EntityCandidate, FactRequirement
-from apps.knowledge.analytics.usage import UsageAnalyzer, create_usage_analyzer
+from apps.knowledge.analytics.usage import UsageAnalyzer
 
 
 @dataclass

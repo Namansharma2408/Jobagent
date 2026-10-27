@@ -24,11 +24,6 @@ from django.utils.crypto import constant_time_compare
 from django.utils import timezone
 
 from apps.notifications.models import PendingUserQuestion, TelegramBotIdentity
-from apps.notifications.telegram_client import (
-    telegram_configured,
-    validate_telegram_config,
-    normalize_telegram_identifier,
-)
 
 logger = logging.getLogger(__name__)
 
@@ -286,7 +281,7 @@ def telegram_webhook(request):
     # 2. Parse the update JSON body
     try:
         update_data = json.loads(request.body.decode("utf-8"))
-    except (ValueError, UnicodeDecodeError) as exc:
+    except (ValueError, UnicodeDecodeError):
         logger.exception("[telegram] invalid JSON body")
         return HttpResponseBadRequest("Invalid JSON")
 
@@ -341,9 +336,9 @@ def telegram_webhook(request):
 
     telegram_user_id = from_user.get("id")
     telegram_chat_id = chat.get("id")
-    telegram_username = from_user.get("username")
-    telegram_first_name = from_user.get("first_name")
-    telegram_last_name = from_user.get("last_name")
+    from_user.get("username")
+    from_user.get("first_name")
+    from_user.get("last_name")
 
     if not telegram_user_id or not telegram_chat_id:
         logger.warning(
@@ -379,7 +374,7 @@ def telegram_webhook(request):
         # Check if there's a bound Telegram identity for this bot
         # (required when TELEGRAM_ALLOWED_USER_ID is not set)
         try:
-            identity = TelegramBotIdentity.objects.get(
+            TelegramBotIdentity.objects.get(
                 telegram_user_id=telegram_user_id,
                 is_active=True,
             )

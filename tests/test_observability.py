@@ -2,40 +2,31 @@
 
 import pytest
 import time
-from unittest.mock import MagicMock, patch
 
 from apps.observability.context import (
     ObservabilityContext, get_current_context, set_current_context, use_context,
-    set_current_observability_context, get_current_observability_context,
 )
 from apps.observability.events import (
     ObservabilityEvent, EventStatus, ErrorCode, ErrorSeverity, HealthState,
-    ComponentHealth, HealthSnapshot,
 )
 from apps.observability.metrics import (
-    MetricsCollector, get_metrics_collector, reset_metrics_collector,
-    METRIC_NAMES, COUNTER_NAMES,
+    get_metrics_collector, reset_metrics_collector,
 )
 from apps.observability.health import (
-    HealthMonitor, get_health_monitor, reset_health_monitor,
-    HealthEvaluator, COMPONENT_NAMES,
+    get_health_monitor, reset_health_monitor,
 )
 from apps.observability.summary import (
-    RunSummary, ApplicationSummary, FormSizeAggregation, FieldTypeAggregation,
-    SourceAggregation, TransitionAggregation, WaitAggregation, BottleneckRanking,
-    AlertEvent, SummaryBuilder, AlertManager, get_alert_manager,
+    SummaryBuilder,
 )
 from apps.observability.buffer import (
     RecentEventBuffer, get_recent_buffer, reset_recent_buffer,
-    TrendAggregator, get_trend_aggregator, reset_trend_aggregator,
+    get_trend_aggregator, reset_trend_aggregator,
 )
 from apps.observability.output import (
     JSONReportGenerator, HumanReportGenerator, redact_pii, sanitize_dict,
 )
 from apps.observability.integration import (
-    ObservabilityContext as IntegrationObservabilityContext,
-    StageContext, create_observability_context, RunObservability,
-    record_timing, increment_counter, record_error, timed_operation,
+    create_observability_context, RunObservability,
 )
 
 
@@ -472,9 +463,9 @@ class TestIntegrationContext:
     def test_stage_context_exclusive_time(self):
         ctx = create_observability_context()
         
-        with ctx.stage("parent") as parent:
+        with ctx.stage("parent"):
             time.sleep(0.01)  # 10ms
-            with ctx.stage("child") as child:
+            with ctx.stage("child"):
                 time.sleep(0.01)  # 10ms
         
         # After parent context exits

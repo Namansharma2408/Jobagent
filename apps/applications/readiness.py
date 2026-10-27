@@ -19,7 +19,28 @@ from pathlib import Path
 from typing import Any
 
 
-APPROVAL_LEDGER = Path("data/review_approvals.jsonl")
+#: Repository root (this file lives in ``<repo>/apps/applications``).
+REPO_ROOT = Path(__file__).resolve().parents[2]
+
+#: The operator's real approval ledger.
+#:
+#: Absolute on purpose: the ledger's location must never depend on the
+#: process working directory, otherwise a run started from another
+#: directory would silently create and read a *different* ledger.
+APPROVAL_LEDGER = REPO_ROOT / "data" / "review_approvals.jsonl"
+
+
+def resolve_ledger(ledger: Path | str | None = None) -> Path:
+    """Return the ledger path to use.
+
+    ``None`` means "the module default" (:data:`APPROVAL_LEDGER`). The
+    default is resolved **at call time**, not captured as a default
+    argument, so a caller (a test, a dry run, a sandboxed operator run)
+    can redirect the ledger by rebinding the module attribute.
+    """
+    if ledger is None:
+        return Path(APPROVAL_LEDGER)
+    return Path(ledger)
 
 
 @dataclass
@@ -150,33 +171,88 @@ def render_review(job: dict[str, Any], readiness: dict[str, Any],
     return "\n".join(lines)
 
 
-def approve(job_id: int, approver: str,
-            ledger: Path = APPROVAL_LEDGER) -> dict[str, Any]:
-    """Record explicit per-job approval. One job id only — never 'all'."""
+def _validate_job_id(job_id: Any) -> int:
+    """Accept exactly one concrete job id. Never 'all', never a string."""
     if isinstance(job_id, str) or job_id in ("all", "*", 0, "0"):
-        raise ValueError("approve() requires one specific job id")
-    record = {"job_id": int(job_id), "approver": approver,
+        raise ValueError("approval requires one specific job id")
+    return int(job_id)
+
+
+def approve(job_id: int, approver: str,
+            ledger: Path | None = None) -> dict[str, Any]:
+    """Record explicit per-job approval. One job id only — never 'all'."""
+    resolved_id = _validate_job_id(job_id)
+    record = {"job_id": resolved_id, "approver": approver,
               "at": time.time()}
-    ledger.parent.mkdir(parents=True, exist_ok=True)
-    with open(ledger, "a", encoding="utf-8") as fh:
+    target = resolve_ledger(ledger)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with open(target, "a", encoding="utf-8") as fh:
         fh.write(json.dumps(record) + "\n")
     return record
 
 
-def is_approved(job_id: int, ledger: Path = APPROVAL_LEDGER) -> bool:
-    """True only when this exact job id has a ledger approval."""
+def revoke(job_id: int, approver: str, reason: str = "",
+           ledger: Path | None = None) -> dict[str, Any]:
+    """Cancel a previously recorded approval — **without deleting it**.
+
+    The ledger is append-only: a revocation is a new record that
+    supersedes the earlier approval for the same job id (the latest
+    record for a job id wins). The original approval line stays in the
+    file, so the audit trail is preserved and nothing is rewritten.
+
+    This is the remediation path for a stale or test-written approval:
+    it removes the authorization effect while keeping the evidence.
+    """
+    resolved_id = _validate_job_id(job_id)
+    record = {"job_id": resolved_id, "approver": approver,
+              "revoked": True, "reason": reason or "", "at": time.time()}
+    target = resolve_ledger(ledger)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with open(target, "a", encoding="utf-8") as fh:
+        fh.write(json.dumps(record) + "\n")
+    return record
+
+
+def read_records(ledger: Path | None = None) -> list[dict[str, Any]]:
+    """Read every parsable record from a ledger (read-only)."""
+    target = resolve_ledger(ledger)
     try:
-        lines = ledger.read_text(encoding="utf-8").splitlines()
+        lines = target.read_text(encoding="utf-8").splitlines()
     except OSError:
-        return False
+        return []
+    records: list[dict[str, Any]] = []
     for line in lines:
+        line = line.strip()
+        if not line:
+            continue
         try:
             record = json.loads(line)
         except Exception:
             continue
+        if isinstance(record, dict):
+            records.append(record)
+    return records
+
+
+def is_approved(job_id: int, ledger: Path | None = None) -> bool:
+    """True only when this exact job id has a *live* ledger approval.
+
+    The latest record for the job id decides: an approval followed by a
+    revocation is not approved. Records for other job ids, malformed
+    lines and non-numeric ids are ignored.
+    """
+    try:
+        wanted = int(job_id)
+    except (TypeError, ValueError):
+        return False
+    latest: dict[str, Any] | None = None
+    for record in read_records(ledger):
         try:
-            if int(record.get("job_id", -1)) == int(job_id):
-                return True
+            if int(record.get("job_id", -1)) != wanted:
+                continue
         except (TypeError, ValueError):
             continue
-    return False
+        latest = record
+    if latest is None:
+        return False
+    return not bool(latest.get("revoked"))

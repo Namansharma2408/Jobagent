@@ -1,0 +1,83 @@
+[
+  {
+    "name": "Sourcegraph",
+    "source_type": "ats_company",
+    "provider": "greenhouse",
+    "identifier": "sourcegraph91",
+    "careers_url": "https://job-boards.greenhouse.io/sourcegraph91",
+    "countries": [],
+    "language": "en",
+    "discovery_method": "public_json",
+    "enabled": true,
+    "priority": 100
+  },
+  {
+    "name": "Airbnb",
+    "source_type": "ats_company",
+    "provider": "greenhouse",
+    "identifier": "airbnb",
+    "careers_url": "https://careers.airbnb.com",
+    "countries": ["United States", "United Kingdom"],
+    "language": "en",
+    "discovery_method": "public_json",
+    "enabled": true,
+    "priority": 100
+  },
+  {
+    "name": "Palantir Technologies",
+    "source_type": "ats_company",
+    "provider": "lever",
+    "identifier": "palantir",
+    "careers_url": "https://jobs.lever.co/palantir",
+    "countries": ["United States", "United Kingdom", "Singapore"],
+    "language": "en",
+    "discovery_method": "public_json",
+    "enabled": true,
+    "priority": 100
+  },
+  {
+    "name": "Snowflake",
+    "source_type": "ats_company",
+    "provider": "ashby",
+    "identifier": "snowflake",
+    "careers_url": "https://jobs.ashbyhq.com/snowflake",
+    "countries": ["United States", "United Kingdom"],
+    "language": "en",
+    "discovery_method": "public_api",
+    "enabled": true,
+    "priority": 100
+  },
+  {
+    "name": "Example Disabled Board",
+    "source_type": "ats_company",
+    "provider": "greenhouse",
+    "identifier": "example-disabled",
+    "countries": [],
+    "language": "en",
+    "discovery_method": "public_json",
+    "enabled": false,
+    "priority": 900
+  },
+  {
+    "name": "Arbeitnow (future global board)",
+    "source_type": "job_board",
+    "provider": "arbeitnow",
+    "identifier": "",
+    "countries": [],
+    "language": "en",
+    "discovery_method": "public_api",
+    "enabled": false,
+    "priority": 500
+  },
+  {
+    "name": "Indeed (blocked: no authorized job-seeker API, do not enable)",
+    "source_type": "job_board",
+    "provider": "indeed",
+    "identifier": "",
+    "countries": [],
+    "language": "en",
+    "discovery_method": "public_api",
+    "enabled": false,
+    "priority": 950
+  }
+]

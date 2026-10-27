@@ -23,7 +23,6 @@ Existing knowledge takes priority over the generated question bank.
 from __future__ import annotations
 
 import argparse
-import copy
 import json
 import re
 import shutil
@@ -418,7 +417,7 @@ def generate_key(
     question_id, we keep that only as a fallback.
     """
 
-    category = normalize(
+    normalize(
         question.get(
             "category",
             "other",

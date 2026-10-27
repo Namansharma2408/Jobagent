@@ -7,6 +7,7 @@ from typing import Any, TYPE_CHECKING
 
 from apps.applications.intelligence.workflow_state import (
     ApplicationWorkflowState,
+    ApplicationWorkflowHistory,
     WorkflowStateTracker,
 )
 from apps.applications.intelligence.form_fingerprint import (
@@ -32,8 +33,6 @@ if TYPE_CHECKING:
     from apps.applications.application import ApplicationResult
     from apps.applications.patterns.form_pattern import (
         FormPattern,
-        PatternScope,
-        PatternStatus,
     )
 
 

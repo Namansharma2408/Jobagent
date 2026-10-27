@@ -1,0 +1,398 @@
+{
+  "method": "one listing per browser session; the apply control is NEVER clicked, no field is typed, no form is submitted",
+  "observations": [
+    {
+      "application_questions": [],
+      "apply_controls": [
+        {
+          "aria_label": "",
+          "href": "",
+          "selector": "text:apply",
+          "testid": "viewjob-apply",
+          "text": "Apply on company site"
+        }
+      ],
+      "apply_surface": "external_ats",
+      "apply_target_host": "",
+      "body_excerpt": "Skip to main content\nHome\nCompany reviews\nFind salaries\nSign in\n\ud83c\uddfa\ud83c\uddf8\nEn\nEmployers / Post Job\nStart of main content\nSearch\nSoftware Engineer\nEvolent Health\n\u00b7\n3.0\nRemote\n$90,000 - $115,000 a year\n -  \nFull-time\nApply on company site\nJob details\n$90,000 - $115,000 a year\nHealth insurance\nFull-time\nRemote",
+      "form_controls": [
+        {
+          "aria_label": "What",
+          "control_type": "",
+          "element_id": "",
+          "name": "",
+          "placeholder": "Job title, keywords, or company",
+          "required": false,
+          "sensitive": false,
+          "tag": "input"
+        },
+        {
+          "aria_label": "Where",
+          "control_type": "",
+          "element_id": "",
+          "name": "",
+          "placeholder": "City, state, zip code, or \"remote\"",
+          "required": false,
+          "sensitive": false,
+          "tag": "input"
+        }
+      ],
+      "iframes": [
+        {
+          "src": "",
+          "title": ""
+        }
+      ],
+      "job_id": "27b1c182c0c5b609",
+      "jsonld_keys": [
+        "@context",
+        "@type",
+        "baseSalary",
+        "datePosted",
+        "description",
+        "directApply",
+        "employmentType",
+        "hiringOrganization",
+        "jobLocation",
+        "title",
+        "validThrough"
+      ],
+      "landed_url": "https://www.indeed.com/viewjob?jk=27b1c182c0c5b609",
+      "listing_fields": {
+        "baseSalary": {
+          "@type": "MonetaryAmount",
+          "currency": "USD",
+          "value": {
+            "@type": "QuantitativeValue",
+            "maxValue": 115000,
+            "minValue": 90000,
+            "unitText": "YEAR"
+          }
+        },
+        "directApply": false,
+        "employmentType": [
+          "FULL_TIME"
+        ],
+        "hiringOrganization": "Evolent Health",
+        "validThrough": "2027-02-16T21:55:51.831Z"
+      },
+      "ontology_rows": [],
+      "provider_coverage": {
+        "observations": 1,
+        "provider": "indeed",
+        "question_observation_policy": "read-only listing inspection only; the apply route is never entered and no form is ever submitted",
+        "surfaces": {
+          "external_ats": {
+            "application_questions_observed": 0,
+            "apply_target_hosts": [],
+            "example_job_ids": [
+              "27b1c182c0c5b609"
+            ],
+            "listings_observed": 1,
+            "note": "'Apply on company site' leaves Indeed; the questions live on the employer's own application form (ATS), which is not rendered on the Indeed listing page.",
+            "question_coverage": "not_observed"
+          }
+        }
+      },
+      "requested_url": "https://www.indeed.com/viewjob?jk=27b1c182c0c5b609",
+      "title": "Software Engineer - Remote - Indeed.com"
+    },
+    {
+      "application_questions": [],
+      "apply_controls": [
+        {
+          "aria_label": "",
+          "href": "https://smartapply.indeed.com/beta/indeedapply/applybyapplyablejobid?indeedapplyablejobid=<redacted>&iauid=<redacted>&pingbackurl=<redacted>&spn=0",
+          "selector": "a[href*='smartapply.indeed.com']",
+          "testid": "viewjob-indeed-apply",
+          "text": "Apply now"
+        },
+        {
+          "aria_label": "",
+          "href": "https://smartapply.indeed.com/beta/indeedapply/applybyapplyablejobid?indeedapplyablejobid=<redacted>&iauid=<redacted>&pingbackurl=<redacted>&spn=0",
+          "selector": "text:apply",
+          "testid": "viewjob-indeed-apply",
+          "text": "Apply now"
+        }
+      ],
+      "apply_surface": "indeed_native",
+      "apply_target_host": "smartapply.indeed.com",
+      "body_excerpt": "Skip to main content\nHome\nCompany reviews\nFind salaries\nSign in\n\ud83c\uddfa\ud83c\uddf8\nEn\nEmployers / Post Job\nStart of main content\nSearch\nSoftware Engineer\nChangeis\n\u00b7\n4.9\nRemote\nApply now\nJob details\nPay information not provided\nRemote\nFull job description\nSoftware Engineer\n\n\n\nWe are seeking talented and motivated So",
+      "form_controls": [
+        {
+          "aria_label": "What",
+          "control_type": "",
+          "element_id": "",
+          "name": "",
+          "placeholder": "Job title, keywords, or company",
+          "required": false,
+          "sensitive": false,
+          "tag": "input"
+        },
+        {
+          "aria_label": "Where",
+          "control_type": "",
+          "element_id": "",
+          "name": "",
+          "placeholder": "City, state, zip code, or \"remote\"",
+          "required": false,
+          "sensitive": false,
+          "tag": "input"
+        }
+      ],
+      "iframes": [
+        {
+          "src": "",
+          "title": ""
+        }
+      ],
+      "job_id": "34d831dd8cdbce9e",
+      "jsonld_keys": [
+        "@context",
+        "@type",
+        "datePosted",
+        "description",
+        "directApply",
+        "hiringOrganization",
+        "jobLocation",
+        "title",
+        "validThrough"
+      ],
+      "landed_url": "https://www.indeed.com/viewjob?jk=34d831dd8cdbce9e",
+      "listing_fields": {
+        "directApply": true,
+        "hiringOrganization": "Changeis",
+        "validThrough": "2027-02-16T21:55:42.781Z"
+      },
+      "ontology_rows": [],
+      "provider_coverage": {
+        "observations": 1,
+        "provider": "indeed",
+        "question_observation_policy": "read-only listing inspection only; the apply route is never entered and no form is ever submitted",
+        "surfaces": {
+          "indeed_native": {
+            "application_questions_observed": 0,
+            "apply_target_hosts": [
+              "smartapply.indeed.com"
+            ],
+            "example_job_ids": [
+              "34d831dd8cdbce9e"
+            ],
+            "listings_observed": 1,
+            "note": "Indeed's native apply surface is a separate origin (smartapply.indeed.com) reached through the apply control. It is not entered by this repository, so its questions are not observed.",
+            "question_coverage": "not_observed"
+          }
+        }
+      },
+      "requested_url": "https://www.indeed.com/viewjob?jk=34d831dd8cdbce9e",
+      "title": "Software Engineer - Remote - Indeed.com"
+    },
+    {
+      "application_questions": [],
+      "apply_controls": [
+        {
+          "aria_label": "",
+          "href": "",
+          "selector": "text:apply",
+          "testid": "viewjob-apply",
+          "text": "Apply on company site"
+        }
+      ],
+      "apply_surface": "external_ats",
+      "apply_target_host": "",
+      "body_excerpt": "Skip to main content\nHome\nCompany reviews\nFind salaries\nSign in\n\ud83c\uddfa\ud83c\uddf8\nEn\nEmployers / Post Job\nStart of main content\nSearch\nSoftware Engineer, Product\nPrelim\n\u00b7\n4.0\nSeattle, WA\nRemote\n$140,000 - $230,000 a year\n -  \nFull-time\nApply on company site\nJob details\n$140,000 - $230,000 a year\nWork from home sti",
+      "form_controls": [
+        {
+          "aria_label": "What",
+          "control_type": "",
+          "element_id": "",
+          "name": "",
+          "placeholder": "Job title, keywords, or company",
+          "required": false,
+          "sensitive": false,
+          "tag": "input"
+        },
+        {
+          "aria_label": "Where",
+          "control_type": "",
+          "element_id": "",
+          "name": "",
+          "placeholder": "City, state, zip code, or \"remote\"",
+          "required": false,
+          "sensitive": false,
+          "tag": "input"
+        }
+      ],
+      "iframes": [
+        {
+          "src": "",
+          "title": ""
+        }
+      ],
+      "job_id": "a08fd8dcdb349cc3",
+      "jsonld_keys": [
+        "@context",
+        "@type",
+        "applicantLocationRequirements",
+        "baseSalary",
+        "datePosted",
+        "description",
+        "directApply",
+        "employmentType",
+        "hiringOrganization",
+        "jobLocation",
+        "jobLocationType",
+        "title",
+        "validThrough"
+      ],
+      "landed_url": "https://www.indeed.com/viewjob?jk=a08fd8dcdb349cc3",
+      "listing_fields": {
+        "applicantLocationRequirements": {
+          "@type": "Country",
+          "name": "United States"
+        },
+        "baseSalary": {
+          "@type": "MonetaryAmount",
+          "currency": "USD",
+          "value": {
+            "@type": "QuantitativeValue",
+            "maxValue": 230000,
+            "minValue": 140000,
+            "unitText": "YEAR"
+          }
+        },
+        "directApply": false,
+        "employmentType": [
+          "FULL_TIME"
+        ],
+        "hiringOrganization": "Prelim",
+        "jobLocationType": "TELECOMMUTE",
+        "validThrough": "2027-02-16T21:56:00.806Z"
+      },
+      "ontology_rows": [],
+      "provider_coverage": {
+        "observations": 1,
+        "provider": "indeed",
+        "question_observation_policy": "read-only listing inspection only; the apply route is never entered and no form is ever submitted",
+        "surfaces": {
+          "external_ats": {
+            "application_questions_observed": 0,
+            "apply_target_hosts": [],
+            "example_job_ids": [
+              "a08fd8dcdb349cc3"
+            ],
+            "listings_observed": 1,
+            "note": "'Apply on company site' leaves Indeed; the questions live on the employer's own application form (ATS), which is not rendered on the Indeed listing page.",
+            "question_coverage": "not_observed"
+          }
+        }
+      },
+      "requested_url": "https://www.indeed.com/viewjob?jk=a08fd8dcdb349cc3",
+      "title": "Software Engineer, Product - Seattle, WA - Indeed.com"
+    },
+    {
+      "application_questions": [],
+      "apply_controls": [
+        {
+          "aria_label": "",
+          "href": "",
+          "selector": "text:apply",
+          "testid": "viewjob-apply",
+          "text": "Apply on company site"
+        }
+      ],
+      "apply_surface": "external_ats",
+      "apply_target_host": "",
+      "body_excerpt": "Skip to main content\nHome\nCompany reviews\nFind salaries\nSign in\n\ud83c\uddfa\ud83c\uddf8\nEn\nEmployers / Post Job\nStart of main content\nSearch\nSenior Software Engineer\nBuildertrend Solutions, Inc.\n\u00b7\n3.6\nOmaha, NE 68137\nRemote\n$130,000 - $200,000 a year\n -  \nFull-time\nApply on company site\nJob details navigation\nJob\nJob\n1 ",
+      "form_controls": [
+        {
+          "aria_label": "What",
+          "control_type": "",
+          "element_id": "",
+          "name": "",
+          "placeholder": "Job title, keywords, or company",
+          "required": false,
+          "sensitive": false,
+          "tag": "input"
+        },
+        {
+          "aria_label": "Where",
+          "control_type": "",
+          "element_id": "",
+          "name": "",
+          "placeholder": "City, state, zip code, or \"remote\"",
+          "required": false,
+          "sensitive": false,
+          "tag": "input"
+        }
+      ],
+      "iframes": [
+        {
+          "src": "",
+          "title": ""
+        }
+      ],
+      "job_id": "be863b3ae8cb5be7",
+      "jsonld_keys": [
+        "@context",
+        "@type",
+        "applicantLocationRequirements",
+        "baseSalary",
+        "datePosted",
+        "description",
+        "directApply",
+        "employmentType",
+        "hiringOrganization",
+        "jobLocation",
+        "jobLocationType",
+        "title",
+        "validThrough"
+      ],
+      "landed_url": "https://www.indeed.com/viewjob?jk=be863b3ae8cb5be7",
+      "listing_fields": {
+        "applicantLocationRequirements": {
+          "@type": "Country",
+          "name": "United States"
+        },
+        "baseSalary": {
+          "@type": "MonetaryAmount",
+          "currency": "USD",
+          "value": {
+            "@type": "QuantitativeValue",
+            "maxValue": 200000,
+            "minValue": 130000,
+            "unitText": "YEAR"
+          }
+        },
+        "directApply": false,
+        "employmentType": [
+          "FULL_TIME"
+        ],
+        "hiringOrganization": "Buildertrend Solutions, Inc.",
+        "jobLocationType": "TELECOMMUTE",
+        "validThrough": "2027-02-16T21:55:33.539Z"
+      },
+      "ontology_rows": [],
+      "provider_coverage": {
+        "observations": 1,
+        "provider": "indeed",
+        "question_observation_policy": "read-only listing inspection only; the apply route is never entered and no form is ever submitted",
+        "surfaces": {
+          "external_ats": {
+            "application_questions_observed": 0,
+            "apply_target_hosts": [],
+            "example_job_ids": [
+              "be863b3ae8cb5be7"
+            ],
+            "listings_observed": 1,
+            "note": "'Apply on company site' leaves Indeed; the questions live on the employer's own application form (ATS), which is not rendered on the Indeed listing page.",
+            "question_coverage": "not_observed"
+          }
+        }
+      },
+      "requested_url": "https://www.indeed.com/viewjob?jk=be863b3ae8cb5be7",
+      "title": "Senior Software Engineer - Omaha, NE 68137 - Indeed.com"
+    }
+  ],
+  "source": "live read-only inspection, 2026-10-19/20 (scripts/inspect_indeed_surface.py)"
+}

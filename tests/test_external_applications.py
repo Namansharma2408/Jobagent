@@ -283,7 +283,7 @@ class TestWorkerIsolation:
 
         assert calls == [1, 2]
         first = ExternalApplication.objects.get(id=1)
-        second = ExternalApplication.objects.get(id=2)
+        ExternalApplication.objects.get(id=2)
         assert first.status in (
             ExternalApplication.Status.PENDING,
             ExternalApplication.Status.FAILED,

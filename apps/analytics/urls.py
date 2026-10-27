@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
-from .views import urlpatterns
+
+
+from .views import urlpatterns  # noqa: F401
 
 app_name = "analytics"

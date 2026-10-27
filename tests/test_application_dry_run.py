@@ -16,6 +16,7 @@ from apps.discovery.models import DiscoveredJob
 from apps.forms.models import FieldKind, FormField, FormSnapshot
 from apps.pacing.idempotency import IdempotencyStore
 from apps.pacing.state_machine import ApplicationState
+from apps.applications.readiness import approve
 
 
 def _queued_job(**over):
@@ -192,14 +193,17 @@ def _worker_job(**over):
 def test_worker_idempotency_prevents_second_submission(tmp_path):
     store = IdempotencyStore(db_path=str(tmp_path / "idem.db"))
     job = _worker_job()
+    ledger = tmp_path / "approvals.jsonl"
     worker = ApplicationWorker(
         {"fake": _FakeProvider(
             outcome=ApplicationOutcome(status="SUBMITTED", verified=True))},
         idempotency=store,
         worker_id=build_worker_id(),
+        approval_ledger=ledger,
     )
     claimed = discovery_queue.claim_next(worker.worker_id)
     assert len(claimed) == 1
+    approve(claimed[0].id, "test", ledger)
     worker.process_job(claimed[0])
     assert DiscoveredJob.objects.get(pk=job.pk).status == (
         ApplicationState.SUBMITTED.value
@@ -210,11 +214,13 @@ def test_worker_idempotency_prevents_second_submission(tmp_path):
     worker2 = ApplicationWorker(
         {"fake": provider2}, idempotency=store,
         worker_id=build_worker_id(),
+        approval_ledger=ledger,
     )
     DiscoveredJob.objects.filter(pk=job.pk).update(
         status=ApplicationState.QUEUED.value
     )
     claimed2 = discovery_queue.claim_next(worker2.worker_id)
+    # already approved in first run; re-approval not needed for idempotency check
     worker2.process_job(claimed2[0])
     assert provider2.applies == 0
     assert DiscoveredJob.objects.get(pk=job.pk).status == (
@@ -229,12 +235,15 @@ def test_worker_ambiguous_outcome_becomes_unknown_and_vetoes_reclaim(tmp_path):
     store = IdempotencyStore(db_path=str(tmp_path / "idem.db"))
     job = _worker_job(external_job_id="w2",
                       canonical_url="https://jobs.example.com/fake/w2")
+    ledger = tmp_path / "approvals.jsonl"
     worker = ApplicationWorker(
         {"fake": _FakeProvider(error=ApplicationUnknownOutcome("lost"))},
         idempotency=store,
         worker_id=build_worker_id(),
+        approval_ledger=ledger,
     )
     claimed = discovery_queue.claim_next(worker.worker_id)
+    approve(claimed[0].id, "test", ledger)
     outcome = worker.process_job(claimed[0])
     assert outcome.status == "UNKNOWN_SUBMISSION_STATE"
     live = DiscoveredJob.objects.get(pk=job.pk)
@@ -250,13 +259,16 @@ def test_worker_unverified_success_demoted_to_unknown(tmp_path):
     store = IdempotencyStore(db_path=str(tmp_path / "idem.db"))
     job = _worker_job(external_job_id="w3",
                       canonical_url="https://jobs.example.com/fake/w3")
+    ledger = tmp_path / "approvals.jsonl"
     worker = ApplicationWorker(
         {"fake": _FakeProvider(
             outcome=ApplicationOutcome(status="SUBMITTED", verified=False))},
         idempotency=store,
         worker_id=build_worker_id(),
+        approval_ledger=ledger,
     )
     claimed = discovery_queue.claim_next(worker.worker_id)
+    approve(claimed[0].id, "test", ledger)
     outcome = worker.process_job(claimed[0])
     assert outcome.status == "UNKNOWN_SUBMISSION_STATE"
     assert DiscoveredJob.objects.get(pk=job.pk).status == (

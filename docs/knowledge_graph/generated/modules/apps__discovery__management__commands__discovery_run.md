@@ -1,0 +1,87 @@
+---
+kind: source-module
+source_path: apps/discovery/management/commands/discovery_run.py
+generated: true
+status: indexed
+evidence_type: static_analysis
+subsystem: discovery
+language: python
+extraction: exact
+sha256: eab12193fc942b405371b09734219ed1b47c8fcde463d6ebe1bc863d63ee15bc
+---
+
+# apps/discovery/management/commands/discovery_run.py
+
+Generated structural note. Source file is authoritative: `apps/discovery/management/commands/discovery_run.py` (sha256 `eab12193fc942b40…`).
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Repository path | `apps/discovery/management/commands/discovery_run.py` |
+| Subsystem | `discovery` |
+| Language | `python` |
+| Extraction | `exact` |
+| Role | `module` |
+| Source size | 1730 bytes |
+| Source sha256 | `eab12193fc942b405371b09734219ed1b47c8fcde463d6ebe1bc863d63ee15bc` |
+
+## Entry points
+
+- `Command` (public_class, line 9)
+- `discovery_run` (management_command, line 1) — via `django.management`
+
+## Classes
+
+- `Command` (line 9) — inherits BaseCommand
+  - methods: `add_arguments`, `handle`
+
+## Functions
+
+- None.
+
+## Imports (first-party)
+
+- [[apps__configs__models|apps/configs/models.py]] — evidence: `static_import`
+- [[apps__discovery__planner|apps/discovery/planner.py]] — evidence: `static_import`
+- [[apps__discovery__providers__fake|apps/discovery/providers/fake.py]] — evidence: `static_import`
+- [[apps__discovery__service|apps/discovery/service.py]] — evidence: `static_import`
+
+## Dependents
+
+- No first-party module imports this file directly (it may still be reached dynamically).
+
+## Related tests
+
+- No test imports this module directly.
+
+Name-based candidates (weak evidence, not verified by imports):
+- [[tests__test_discovery_concurrency|tests/test_discovery_concurrency.py]] — evidence: `name_heuristic`
+- [[tests__test_discovery_dedup|tests/test_discovery_dedup.py]] — evidence: `name_heuristic`
+- [[tests__test_discovery_engine|tests/test_discovery_engine.py]] — evidence: `name_heuristic`
+- [[tests__test_discovery_identity|tests/test_discovery_identity.py]] — evidence: `name_heuristic`
+- [[tests__test_discovery_persistence|tests/test_discovery_persistence.py]] — evidence: `name_heuristic`
+- [[tests__test_discovery_pipeline|tests/test_discovery_pipeline.py]] — evidence: `name_heuristic`
+- [[tests__test_discovery_queue|tests/test_discovery_queue.py]] — evidence: `name_heuristic`
+- [[tests__test_discovery_state|tests/test_discovery_state.py]] — evidence: `name_heuristic`
+- [[tests__test_indeed_browser_discovery|tests/test_indeed_browser_discovery.py]] — evidence: `name_heuristic`
+- [[tests__test_indeed_discovery_persistence|tests/test_indeed_discovery_persistence.py]] — evidence: `name_heuristic`
+- [[tests__test_leadgen_discovery|tests/test_leadgen_discovery.py]] — evidence: `name_heuristic`
+- [[tests__test_leadgen_web_discovery|tests/test_leadgen_web_discovery.py]] — evidence: `name_heuristic`
+- [[tests__test_linkedin_discovery|tests/test_linkedin_discovery.py]] — evidence: `name_heuristic`
+- [[tests__test_linkedin_discovery_integration|tests/test_linkedin_discovery_integration.py]] — evidence: `name_heuristic`
+
+## Configuration referenced
+
+- None detected statically.
+
+## Architecture notes
+
+- Subsystem: [[docs/knowledge_graph/systems/Discovery]]
+- [[docs/knowledge_graph/SYSTEM_MAP]]
+- [[docs/knowledge_graph/ARCHITECTURE]]
+
+## Extraction limitations
+
+Static analysis only. Import edges prove a module reference, not that a symbol is executed at runtime. Decorated, injected and dynamically dispatched call sites are not resolved.
+
