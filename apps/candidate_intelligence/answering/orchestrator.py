@@ -27,11 +27,13 @@ class AnswerOrchestrator:
         evidence_repo: EvidenceRepository,
         approved_answers: dict[str, ApprovedAnswer] = None,
         ollama_model: str = "qwen3.5:9b",
+        enable_llm: bool = False,
     ):
         self.profile = profile
         self.evidence_repo = evidence_repo
         self.approved_answers = approved_answers or {}
         self.ollama_model = ollama_model
+        self.enable_llm = enable_llm
 
         # Strategy handlers (lazy loaded)
         self._strategies = {}
@@ -147,34 +149,32 @@ class AnswerOrchestrator:
             if question_category in ("PREFERENCES", "WORK_AUTHORIZATION", "COMPENSATION"):
                 return AnswerStrategy.TEMPLATE_GENERATION
 
-        # TECHNICAL_EXPERIENCE, PROJECT_EXPERIENCE → LLM with evidence
-        if question_category in ("TECHNICAL_EXPERIENCE", "PROJECT_EXPERIENCE"):
-            if evidence_packet.get_high_relevance():
+        # Narrative answers require either explicit LLM opt-in or review.
+        # The default application path can reuse grounded evidence through
+        # templates, but must not invent or synthesize personal claims.
+        narrative_categories = {
+            "TECHNICAL_EXPERIENCE",
+            "PROJECT_EXPERIENCE",
+            "PROFESSIONAL_EXPERIENCE",
+            "BEHAVIORAL",
+            "MOTIVATION",
+        }
+        if question_category in narrative_categories:
+            if self.enable_llm and (
+                evidence_packet.get_high_relevance()
+                or question_category == "MOTIVATION"
+            ):
                 return AnswerStrategy.LLM_GENERATION
-            else:
-                return AnswerStrategy.HUMAN_REVIEW
-
-        # PROFESSIONAL_EXPERIENCE (narrative) → LLM with evidence
-        if question_category == "PROFESSIONAL_EXPERIENCE":
-            if evidence_packet.get_high_relevance():
-                return AnswerStrategy.LLM_GENERATION
-            else:
-                return AnswerStrategy.HUMAN_REVIEW
-
-        # BEHAVIORAL, MOTIVATION → LLM with evidence
-        if question_category in ("BEHAVIORAL", "MOTIVATION"):
-            if evidence_packet.get_high_relevance() or question_category == "MOTIVATION":
-                return AnswerStrategy.LLM_GENERATION
-            else:
-                return AnswerStrategy.HUMAN_REVIEW
+            if evidence_packet.retrieved_evidence:
+                return AnswerStrategy.TEMPLATE_GENERATION
+            return AnswerStrategy.HUMAN_REVIEW
 
         # Default: try LLM if evidence exists, else human review
-        if evidence_packet.get_high_relevance():
+        if evidence_packet.get_high_relevance() and self.enable_llm:
             return AnswerStrategy.LLM_GENERATION
-        elif evidence_packet.retrieved_evidence:
+        if evidence_packet.retrieved_evidence:
             return AnswerStrategy.TEMPLATE_GENERATION
-        else:
-            return AnswerStrategy.HUMAN_REVIEW
+        return AnswerStrategy.HUMAN_REVIEW
 
     def _execute_strategy(
         self,

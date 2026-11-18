@@ -5,8 +5,8 @@ Examples:
     # Offline: parse a saved directory capture (no network, no browser)
     python manage.py company_intel_discover --from-file capture.html --dry-run
 
-    # Live: fetch the Waas directory through the discovery browser profile.
-    # Requires a one-time manual Waas sign-in inside the discovery profile.
+    # Live: fetch the Waas directory through the shared browser profile.
+    # Requires a one-time manual Waas sign-in in that profile.
     python manage.py company_intel_discover --limit 25
 
     # Live + hydrate each company from its detail page (jobs + founders)
@@ -200,7 +200,7 @@ class Command(BaseCommand):
                 raise CommandError(
                     "Work at a Startup access unavailable. "
                     "If using --interactive-login, ensure you are signed in. "
-                    "Otherwise, sign into Waas once inside the discovery browser profile, then retry."
+                    "Otherwise, sign into Waas once in the shared browser profile, then retry."
                 )
             return
 

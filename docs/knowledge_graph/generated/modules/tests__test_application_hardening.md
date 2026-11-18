@@ -150,6 +150,7 @@ Name-based candidates (weak evidence, not verified by imports):
 - [[tests__test_application_dry_run|tests/test_application_dry_run.py]] — evidence: `name_heuristic`
 - [[tests__test_application_exploration|tests/test_application_exploration.py]] — evidence: `name_heuristic`
 - [[tests__test_application_hardening|tests/test_application_hardening.py]] — evidence: `name_heuristic`
+- [[tests__test_application_llm_disabled|tests/test_application_llm_disabled.py]] — evidence: `name_heuristic`
 - [[tests__test_application_matrix|tests/test_application_matrix.py]] — evidence: `name_heuristic`
 - [[tests__test_application_worker|tests/test_application_worker.py]] — evidence: `name_heuristic`
 - [[tests__test_approval_ledger_isolation|tests/test_approval_ledger_isolation.py]] — evidence: `name_heuristic`

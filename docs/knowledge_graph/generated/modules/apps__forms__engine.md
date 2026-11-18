@@ -7,12 +7,12 @@ evidence_type: static_analysis
 subsystem: forms
 language: python
 extraction: exact
-sha256: f2db9480ab7ca46894edf67f5acbca20d7d9d76cf38f9891f4e6c719e68ecf3b
+sha256: 982cfbbebcee089908aa84be542626e096ff84f665d9294e6e7590b3e88ec272
 ---
 
 # apps/forms/engine.py
 
-Generated structural note. Source file is authoritative: `apps/forms/engine.py` (sha256 `f2db9480ab7ca468…`).
+Generated structural note. Source file is authoritative: `apps/forms/engine.py` (sha256 `982cfbbebcee0899…`).
 
 ## Metadata
 
@@ -23,8 +23,8 @@ Generated structural note. Source file is authoritative: `apps/forms/engine.py` 
 | Language | `python` |
 | Extraction | `exact` |
 | Role | `module` |
-| Source size | 3099 bytes |
-| Source sha256 | `f2db9480ab7ca46894edf67f5acbca20d7d9d76cf38f9891f4e6c719e68ecf3b` |
+| Source size | 3169 bytes |
+| Source sha256 | `982cfbbebcee089908aa84be542626e096ff84f665d9294e6e7590b3e88ec272` |
 
 ## Entry points
 

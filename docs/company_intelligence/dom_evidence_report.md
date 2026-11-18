@@ -180,7 +180,7 @@ HTML-escaped, e.g. `&#39;`.)
 ## Implications for implementation
 
 1. Parse `data-page` JSON first, DOM as fallback. Never rely on Tailwind classes alone.
-2. Discovery must run against the **existing browser infrastructure** (discovery profile) or a
+2. Discovery must run against the **existing shared browser profile** or a
    saved-session HTTP fetch — both must honor Waas's signed-in requirement. Bulk anonymous
    HTTP scraping is not evidence-backed and must not be assumed to work.
 3. Company identity on Waas (`id`/`slug`) is source-scoped provenance — it must be stored as a

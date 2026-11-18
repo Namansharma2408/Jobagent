@@ -44,7 +44,7 @@ class OllamaQuestionResolver:
         self.enabled = (
             os.getenv(
                 "OLLAMA_ENABLED",
-                "true",
+                "false",
             ).lower()
             not in {"0", "false", "no", "off"}
         )

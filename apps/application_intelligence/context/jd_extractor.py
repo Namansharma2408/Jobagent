@@ -83,7 +83,7 @@ class JDExporter:
         ollama_model: str = "qwen3.5:9b",
         ollama_base_url: str = "http://127.0.0.1:11434",
         ollama_timeout: float = 120.0,
-        enable_llm: bool = True,
+        enable_llm: bool = False,
     ):
         self.ollama_model = ollama_model
         self.ollama_base_url = ollama_base_url
@@ -587,7 +587,7 @@ def extract_job_context(
     job_id: str = "",
     title: str = "",
     company_name: str = "",
-    enable_llm: bool = True,
+    enable_llm: bool = False,
 ) -> ExtractionResult:
     """Convenience function to extract job context."""
     extractor = JDExporter(enable_llm=enable_llm)

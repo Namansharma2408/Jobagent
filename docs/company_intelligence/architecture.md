@@ -227,7 +227,7 @@ admin + existing JSON API pattern) → **Phase 7**: hardening, regression (`make
 ## 10. Risks and unresolved questions
 
 1. **Waas auth requirement.** Captures are signed-in; anonymous access unverified. Phase 1
-   discovery will use the **discovery browser profile** for live runs. Pure-HTTP fetch is
+   discovery will use the **shared configured browser profile** for live runs. Pure-HTTP fetch is
    only viable with an operator-supplied session cookie; default to browser.
 2. **Waas pagination** unknown (no links in capture). Implementation: record `--max-pages`
    checkpointing; start with the server-rendered page; live-validate infinite scroll before

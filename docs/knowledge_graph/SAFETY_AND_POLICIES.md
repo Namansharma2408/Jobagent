@@ -217,18 +217,18 @@ stealth and no proxy evasion — see [[docs/knowledge_graph/KNOWN_ISSUES]] #K17.
 
 ---
 
-## S9 — Browser profiles are physically separate
+## S9 — Browser workflows use the configured shared profile
 
 **Status:** `verified_from_source`
 
-`apps/browser/manager.py` maintains two separate persistent profiles:
+`apps/browser/manager.py` uses one configured persistent profile for every
+browser workflow:
 
-- **discovery** — search and extract only, no application session,
-- **application** — the operator's authenticated profile, no discovery
-  search.
+- **discovery** — search and extract,
+- **application** — authenticated workflows.
 
-`JOBAGENT_BROWSER_USER_DATA_DIR` points the application profile at a
-browser user-data root instead of the isolated JobAgent directory.
+`JOBAGENT_BROWSER_USER_DATA_DIR` points all browser workflows at the
+configured browser user-data root.
 `manager._clear_stale_lock()` removes a `SingletonLock` left by a crashed
 browser, and `_chrome_profile_in_use()` refuses to touch a profile whose
 lock points at a live process.

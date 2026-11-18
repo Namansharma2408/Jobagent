@@ -460,7 +460,7 @@ def classify_questions_with_job_context(
     job_context: Any,
     ollama_model: str = "qwen3.5:9b",
     ollama_base_url: str = "http://127.0.0.1:11434",
-    enable_llm: bool = True,
+    enable_llm: bool = False,
 ) -> Any:
     """Classify questions using JobContext for context-aware classification."""
     from apps.application_intelligence.questions import QuestionClassifier
@@ -529,7 +529,7 @@ class ApplicationIntelligenceEngine:
         ollama_model: str = "qwen3.5:9b",
         ollama_base_url: str = "http://127.0.0.1:11434",
         ollama_timeout: float = 120.0,
-        enable_llm: bool = True,
+        enable_llm: bool = False,
         confidence_threshold: float = 0.6,
     ):
         # Lazy load components to avoid circular imports
@@ -562,6 +562,7 @@ class ApplicationIntelligenceEngine:
         self.candidate_orchestrator_factory = candidate_intel['CandidateIntelligenceOrchestrator']
 
         self.enabled = True
+        self.enable_llm = enable_llm
         self.ollama_model = ollama_model
         self.confidence_threshold = confidence_threshold
 
@@ -579,7 +580,9 @@ class ApplicationIntelligenceEngine:
         )
         # Initialize candidate orchestrator
         try:
-            ctx.candidate_orchestrator = self.candidate_orchestrator_factory()
+            ctx.candidate_orchestrator = self.candidate_orchestrator_factory(
+                enable_llm=self.enable_llm
+            )
             logger.info(f"CandidateIntelligenceOrchestrator initialized for {job_id}")
         except Exception as e:
             logger.error(f"Failed to initialize CandidateIntelligenceOrchestrator: {e}")
@@ -714,7 +717,7 @@ class ApplicationIntelligenceEngine:
                 ctx.job_context,
                 ollama_model=self.ollama_model,
                 ollama_base_url="http://127.0.0.1:11434",
-                enable_llm=True,
+                enable_llm=self.enable_llm,
             )
             ctx.question_classification_result = classification_result
             ctx.question_set = classification_result.question_set
@@ -1085,7 +1088,7 @@ def get_application_intelligence(
     ollama_model: str = "qwen3.5:9b",
     ollama_base_url: str = "http://127.0.0.1:11434",
     ollama_timeout: float = 120.0,
-    enable_llm: bool = True,
+    enable_llm: bool = False,
     confidence_threshold: float = 0.6,
 ) -> ApplicationIntelligenceEngine:
     """Get or create the global Application Intelligence Engine."""
@@ -1121,7 +1124,7 @@ def extract_job_intelligence(
     job_url: str = "",
     title: str = "",
     company_name: str = "",
-    enable_llm: bool = True,
+    enable_llm: bool = False,
 ) -> tuple[Any, Any]:
     """Convenience function to extract and classify job intelligence."""
     engine = get_application_intelligence(enable_llm=enable_llm)
@@ -1151,7 +1154,7 @@ def extract_question_intelligence(
     page: Page,
     job_id: str,
     job_url: str = "",
-    enable_llm: bool = True,
+    enable_llm: bool = False,
 ) -> tuple[Any, dict[str, Any]]:
     """Convenience function to extract and classify question intelligence."""
     engine = get_application_intelligence(enable_llm=enable_llm)

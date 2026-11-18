@@ -20,6 +20,14 @@ def _env(name: str, default: str = "") -> str:
     return value if value else default
 
 
+def _browser_user_data_root() -> str:
+    """Return the single configured persistent browser root for all commands."""
+    return _env(
+        "JOBAGENT_BROWSER_USER_DATA_DIR",
+        _env("JOBAGENT_APPLICATION_PROFILE", "data/browser_profile"),
+    )
+
+
 def _env_bool(name: str, default: bool = False) -> bool:
     raw = os.getenv(name, "").strip().lower()
     if not raw:
@@ -130,19 +138,15 @@ class Settings:
         default_factory=lambda: _env("GOOGLE_FORMS_RESUME_PATH", "")
     )
     google_forms_profile_dir: str = field(
-        default_factory=lambda: _env(
-            "GOOGLE_FORMS_PROFILE_DIR", "data/browser_profile_google_forms"
-        )
+        default_factory=_browser_user_data_root
     )
 
-    # Discovery/application browser isolation.
+    # All browser workflows use the same persistent user-data root.
     application_profile_dir: str = field(
-        default_factory=lambda: _env("JOBAGENT_APPLICATION_PROFILE", "data/browser_profile")
+        default_factory=_browser_user_data_root
     )
     discovery_profile_dir: str = field(
-        default_factory=lambda: _env(
-            "JOBAGENT_DISCOVERY_PROFILE", "data/browser_profile_discovery"
-        )
+        default_factory=_browser_user_data_root
     )
     discovery_headless: bool = field(
         default_factory=lambda: _env_bool("JOBAGENT_DISCOVERY_HEADLESS", True)

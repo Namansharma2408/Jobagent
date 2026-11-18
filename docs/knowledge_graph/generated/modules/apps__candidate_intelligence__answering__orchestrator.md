@@ -7,14 +7,14 @@ evidence_type: static_analysis
 subsystem: candidate_intelligence
 language: python
 extraction: exact
-sha256: c4ef5524322bdc2a8c0d1ae5e5859d53026e72cc6471c44d29b72c06818deb04
+sha256: 0668e5723b777b4f831c6b00fc1bb2732e94e4e2d6c1e828e9dfd704d57b9cd5
 ---
 
 # apps/candidate_intelligence/answering/orchestrator.py
 
 > Candidate Intelligence — Answer Orchestrator. Routes questions to appropriate answer strategies based on category, evidence, and risk.
 
-Generated structural note. Source file is authoritative: `apps/candidate_intelligence/answering/orchestrator.py` (sha256 `c4ef5524322bdc2a…`).
+Generated structural note. Source file is authoritative: `apps/candidate_intelligence/answering/orchestrator.py` (sha256 `0668e5723b777b4f…`).
 
 ## Metadata
 
@@ -25,8 +25,8 @@ Generated structural note. Source file is authoritative: `apps/candidate_intelli
 | Language | `python` |
 | Extraction | `exact` |
 | Role | `module` |
-| Source size | 29692 bytes |
-| Source sha256 | `c4ef5524322bdc2a8c0d1ae5e5859d53026e72cc6471c44d29b72c06818deb04` |
+| Source size | 29648 bytes |
+| Source sha256 | `0668e5723b777b4f831c6b00fc1bb2732e94e4e2d6c1e828e9dfd704d57b9cd5` |
 
 ## Entry points
 
@@ -53,10 +53,11 @@ Generated structural note. Source file is authoritative: `apps/candidate_intelli
 
 - [[apps__candidate_intelligence__init|apps/candidate_intelligence/__init__.py]] — evidence: `static_import`
 - [[apps__candidate_intelligence__orchestrator|apps/candidate_intelligence/orchestrator.py]] — evidence: `static_import`
+- [[tests__test_application_llm_disabled|tests/test_application_llm_disabled.py]] — evidence: `static_import`
 
 ## Related tests
 
-- No test imports this module directly.
+- [[tests__test_application_llm_disabled|tests/test_application_llm_disabled.py]] — evidence: `test_reference`
 
 Name-based candidates (weak evidence, not verified by imports):
 - [[tests__test_wellfound_dom_orchestrator|tests/test_wellfound_dom_orchestrator.py]] — evidence: `name_heuristic`

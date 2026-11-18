@@ -166,9 +166,6 @@ Read that note before touching anything in `apps/browser/`,
   submit flag.
 - **Discovery-only never applies.** `--discover-only` must not call
   `apply_to_job` and must not take a queue claim.
-- **Keep the two browser profiles separate.** The discovery profile and
-  the application profile are physically distinct. Never point discovery
-  at the operator's authenticated session.
 - **Never commit credentials.** The browser profile lives in
   `data/browser_profile/` and is git-ignored. The LinkedIn password does
   not belong in `config/profile.json`.

@@ -32,6 +32,7 @@ class CandidateIntelligenceOrchestrator:
         profile: CandidateProfile = None,
         ollama_model: str = "qwen3.5:9b",
         approved_answers_path: str = "/home/naman/CodeFiles/Jobagent/data/approved_answers.jsonl",
+        enable_llm: bool = False,
     ):
         # Load profile
         self.profile = profile or load_candidate_profile()
@@ -52,6 +53,7 @@ class CandidateIntelligenceOrchestrator:
             evidence_repo=self.evidence_repo,
             approved_answers=self.approved_memory.answers,
             ollama_model=ollama_model,
+            enable_llm=enable_llm,
         )
 
         self.validator = AnswerValidator(

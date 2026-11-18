@@ -7,14 +7,14 @@ evidence_type: static_analysis
 subsystem: company_intel
 language: python
 extraction: exact
-sha256: ec3e9d9ff96b628c109babee9a0d218bd686d870f228ed776dc550488e290f7f
+sha256: 0ee7dbe627ab379f722fab00069e89aca42de895b32a52831f8a7839ba365c43
 ---
 
 # apps/company_intel/sources/workatastartup.py
 
 > Work at a Startup (YC) source adapter. Evidence: ``ycombinator/*.html`` (see docs/company_intelligence/ dom_evidence_report.md and the sanitized fixtures under ``tests/fixtures/company_intel/``). Key facts used: * Pages are server-rendered Inertia/React; the ``data-page`` JSON attribute carries the full props object (``rawCompany`` for company pages). * The directory page does NOT embed ``rawComp…
 
-Generated structural note. Source file is authoritative: `apps/company_intel/sources/workatastartup.py` (sha256 `ec3e9d9ff96b628c…`).
+Generated structural note. Source file is authoritative: `apps/company_intel/sources/workatastartup.py` (sha256 `0ee7dbe627ab379f…`).
 
 ## Metadata
 
@@ -25,8 +25,8 @@ Generated structural note. Source file is authoritative: `apps/company_intel/sou
 | Language | `python` |
 | Extraction | `exact` |
 | Role | `module` |
-| Source size | 43790 bytes |
-| Source sha256 | `ec3e9d9ff96b628c109babee9a0d218bd686d870f228ed776dc550488e290f7f` |
+| Source size | 43788 bytes |
+| Source sha256 | `0ee7dbe627ab379f722fab00069e89aca42de895b32a52831f8a7839ba365c43` |
 
 ## Entry points
 

@@ -325,39 +325,17 @@ Existing safety policies in `docs/knowledge_graph/SAFETY_AND_POLICIES.md`.
 
 ---
 
-## ADR-009: Browser Profiles Remain Platform-Isolated
+## ADR-009: Browser Profile Isolation (Superseded)
 
 **Date**: 2026-11-03
-**Status**: PROPOSED
+**Status**: Superseded by the shared configured profile in `apps/browser/manager.py`.
 **Deciders**: Principal Architect
 
-### Context
-Currently:
-- `data/browser_profile_chrome/` - LinkedIn authenticated
-- `data/browser_profile_discovery/` - Discovery (read-only)
-- `data/browser_profile_indeed_cdp/` - Indeed CDP
-
-### Decision
-**Each platform owns its browser profile directory.** No sharing.
-
-| Platform | Profile | Auth Mode |
-|----------|---------|-----------|
-| LinkedIn | `browser_profile_chrome/` | Persistent authenticated |
-| Wellfound | `browser_profile_wellfound/` | Logged-out + optional auth |
-| Indeed | `browser_profile_indeed_cdp/` | CDP, manual login only |
-| Discovery | `browser_profile_discovery/` | Read-only, shared |
-| ATS | `browser_profile_{provider}/` | Provider-specific |
-
-Infrastructure provides neutral `BrowserLifecycle` utilities only.
-
-### Consequences
-- **Positive**: No cross-contamination, independent sessions, clear ownership
-- **Negative**: More profile directories, duplicated login logic per platform
-- **Migration**: Wave 3 implements per-platform session management
-
-### Related
-- `platform_isolation_policy.md` - session management
-- `dependency_rules.md` - infrastructure browser access
+### Resolution
+This proposal was superseded. The current implementation uses the one profile
+configured by `JOBAGENT_BROWSER_USER_DATA_DIR` and
+`JOBAGENT_BROWSER_PROFILE_DIRECTORY` for every browser workflow. Do not create
+or select per-platform profiles based on this historical proposal.
 
 ---
 

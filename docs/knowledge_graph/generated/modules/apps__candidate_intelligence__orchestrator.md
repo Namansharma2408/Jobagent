@@ -7,14 +7,14 @@ evidence_type: static_analysis
 subsystem: candidate_intelligence
 language: python
 extraction: exact
-sha256: b9b93863f3b0cc8c15b06d11eca7434b2b2151b228823d213147d876b2aa0c8e
+sha256: 68cde61845c36bbb41773876a53e2a59125e4627ee6dc50119e0faf0a525fd2d
 ---
 
 # apps/candidate_intelligence/orchestrator.py
 
 > Candidate Intelligence — Main Orchestrator. Coordinates the complete candidate intelligence pipeline: profile loading → evidence building → retrieval → answer generation → validation
 
-Generated structural note. Source file is authoritative: `apps/candidate_intelligence/orchestrator.py` (sha256 `b9b93863f3b0cc8c…`).
+Generated structural note. Source file is authoritative: `apps/candidate_intelligence/orchestrator.py` (sha256 `68cde61845c36bbb…`).
 
 ## Metadata
 
@@ -25,14 +25,14 @@ Generated structural note. Source file is authoritative: `apps/candidate_intelli
 | Language | `python` |
 | Extraction | `exact` |
 | Role | `module` |
-| Source size | 12213 bytes |
-| Source sha256 | `b9b93863f3b0cc8c15b06d11eca7434b2b2151b228823d213147d876b2aa0c8e` |
+| Source size | 12282 bytes |
+| Source sha256 | `68cde61845c36bbb41773876a53e2a59125e4627ee6dc50119e0faf0a525fd2d` |
 
 ## Entry points
 
 - `CandidateIntelligenceOrchestrator` (public_class, line 27)
-- `create_orchestrator` (public_function, line 277)
-- `quick_answer` (public_function, line 288)
+- `create_orchestrator` (public_function, line 279)
+- `quick_answer` (public_function, line 290)
 
 ## Classes
 
@@ -41,8 +41,8 @@ Generated structural note. Source file is authoritative: `apps/candidate_intelli
 
 ## Functions
 
-- `create_orchestrator(ollama_model: str='qwen3.5:9b', approved_answers_path: str='/home/naman/CodeFiles/Jobagent/data/approved_answers.jsonl')` (line 277) — Create a fully initialized orchestrator.
-- `quick_answer(question: str, category: str='TECHNICAL_EXPERIENCE', subcategory: str='PROGRAMMING_LANGUAGE', job_context: JobContext=None)` (line 288) — Quick answer generation for testing.
+- `create_orchestrator(ollama_model: str='qwen3.5:9b', approved_answers_path: str='/home/naman/CodeFiles/Jobagent/data/approved_answers.jsonl')` (line 279) — Create a fully initialized orchestrator.
+- `quick_answer(question: str, category: str='TECHNICAL_EXPERIENCE', subcategory: str='PROGRAMMING_LANGUAGE', job_context: JobContext=None)` (line 290) — Quick answer generation for testing.
 
 ## Imports (first-party)
 

@@ -7,14 +7,14 @@ evidence_type: static_analysis
 subsystem: company_intel
 language: python
 extraction: exact
-sha256: d75dd7f92ef8bf76c3ea73935abcfb64e1d822028cf659202ccea39a3b9c3c14
+sha256: acf752547aa74fb3a64c6c5175780a096c19f1f860f1759a3344aef25353d61e
 ---
 
 # apps/company_intel/management/commands/company_intel_discover.py
 
-> YC/Waas company discovery (Phase 1). Examples: # Offline: parse a saved directory capture (no network, no browser) python manage.py company_intel_discover --from-file capture.html --dry-run # Live: fetch the Waas directory through the discovery browser profile. # Requires a one-time manual Waas sign-in inside the discovery profile. python manage.py company_intel_discover --limit 25 # Live + hydra…
+> YC/Waas company discovery (Phase 1). Examples: # Offline: parse a saved directory capture (no network, no browser) python manage.py company_intel_discover --from-file capture.html --dry-run # Live: fetch the Waas directory through the shared browser profile. # Requires a one-time manual Waas sign-in in that profile. python manage.py company_intel_discover --limit 25 # Live + hydrate each company…
 
-Generated structural note. Source file is authoritative: `apps/company_intel/management/commands/company_intel_discover.py` (sha256 `d75dd7f92ef8bf76…`).
+Generated structural note. Source file is authoritative: `apps/company_intel/management/commands/company_intel_discover.py` (sha256 `acf752547aa74fb3…`).
 
 ## Metadata
 
@@ -25,8 +25,8 @@ Generated structural note. Source file is authoritative: `apps/company_intel/man
 | Language | `python` |
 | Extraction | `exact` |
 | Role | `module` |
-| Source size | 14484 bytes |
-| Source sha256 | `d75dd7f92ef8bf76c3ea73935abcfb64e1d822028cf659202ccea39a3b9c3c14` |
+| Source size | 14461 bytes |
+| Source sha256 | `acf752547aa74fb3a64c6c5175780a096c19f1f860f1759a3344aef25353d61e` |
 
 ## Entry points
 

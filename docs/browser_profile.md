@@ -1,7 +1,8 @@
 # Browser Profile Configuration
 
-JobAgent uses the shared `apps.browser.manager` for authenticated browser
-work. Discovery and application contexts stay physically separate.
+All JobAgent browser commands use one persistent browser profile, including
+discovery and application workflows. Sign in to that profile once with
+`namansharma.techwork@gmail.com`; all commands then share its session.
 
 ## Why not the normal Chrome profile?
 
@@ -22,17 +23,17 @@ Environment variables (loaded from `.env` via Django settings):
 
 | Variable | Purpose |
 | --- | --- |
-| `JOBAGENT_BROWSER_USER_DATA_DIR` | Browser user-data root. Must not be Chrome's default directory. |
+| `JOBAGENT_BROWSER_USER_DATA_DIR` | Shared browser user-data root. Must not be Chrome's default directory. |
 | `JOBAGENT_BROWSER_PROFILE_DIRECTORY` | Profile subdirectory inside the root, e.g. `Profile 1`. |
 | `JOBAGENT_BROWSER_EXECUTABLE_PATH` | Optional browser executable, e.g. `/usr/bin/google-chrome-stable`. |
 | `JOBAGENT_BROWSER_CHANNEL` | Optional Playwright channel, e.g. `chrome`. |
-| `JOBAGENT_APPLICATION_PROFILE` | Legacy isolated JobAgent profile, used when no Chrome root is configured. |
+| `JOBAGENT_APPLICATION_PROFILE` | Shared JobAgent profile, used when no Chrome root is configured. |
 | `JOBAGENT_APPLICATION_HEADLESS` | `false` keeps the authenticated browser visible. |
 
-When `JOBAGENT_BROWSER_USER_DATA_DIR` is unset, the application role keeps
-using the isolated `JOBAGENT_APPLICATION_PROFILE` directory
-(`data/browser_profile` by default). The discovery role always uses
-`JOBAGENT_DISCOVERY_PROFILE`.
+When `JOBAGENT_BROWSER_USER_DATA_DIR` is unset, every role uses
+`JOBAGENT_APPLICATION_PROFILE` (`data/browser_profile` by default).
+`JOBAGENT_DISCOVERY_PROFILE` is ignored for compatibility; it cannot redirect
+browser commands to another profile.
 
 ## Concurrency and locks
 
@@ -47,8 +48,8 @@ Locks are never deleted or rewritten by JobAgent.
 
 ## Manual sign-in
 
-The authenticated profile is persistent. If a site needs a one-time manual
-sign-in, open the dedicated profile in a visible window and sign in there:
+The shared profile is persistent. If a site needs a one-time manual
+sign-in, open it in a visible window and sign in there:
 
 ```bash
 venv/bin/python main.py --browser-login
@@ -58,6 +59,17 @@ The command opens the configured profile, prints the resolved profile path,
 and waits for you to press ENTER before closing the browser. It **never**
 reads, types or stores a credential — the operator signs in by hand and
 Chrome persists the session in the profile.
+
+Discovery sites use the same session. `--discovery-browser-login` is retained
+as a compatibility alias, but the standard sign-in command is:
+
+```bash
+venv/bin/python main.py --browser-login
+```
+
+This opens the configured shared profile visibly. Sign into
+`namansharma.techwork@gmail.com` there; discovery and application commands
+will use that session.
 
 The same applies to the Indeed board: the adapter never types credentials
 into a login form. If the Indeed session is missing, the run reports it and

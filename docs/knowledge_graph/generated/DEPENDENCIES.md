@@ -10,7 +10,7 @@ scope: dependency-edges
 
 Directed first-party import edges (`importer` -> `imported`). Evidence category: `static_import`. An import proves a reference, not an executed call.
 
-Total edges: **1914**
+Total edges: **1917**
 
 - [[apps__analytics__urls|apps/analytics/urls.py]] → [[apps__analytics__views|apps/analytics/views.py]]
 - [[apps__analytics__views|apps/analytics/views.py]] → [[apps__core__api|apps/core/api.py]]
@@ -1378,6 +1378,9 @@ Total edges: **1914**
 - [[tests__test_application_hardening|tests/test_application_hardening.py]] → [[apps__forms__verifier|apps/forms/verifier.py]]
 - [[tests__test_application_hardening|tests/test_application_hardening.py]] → [[apps__knowledge__resolution__answer_cache|apps/knowledge/resolution/answer_cache.py]]
 - [[tests__test_application_hardening|tests/test_application_hardening.py]] → [[apps__knowledge__store|apps/knowledge/store.py]]
+- [[tests__test_application_llm_disabled|tests/test_application_llm_disabled.py]] → [[apps__application_intelligence__context__jd_extractor|apps/application_intelligence/context/jd_extractor.py]]
+- [[tests__test_application_llm_disabled|tests/test_application_llm_disabled.py]] → [[apps__candidate_intelligence__answering__orchestrator|apps/candidate_intelligence/answering/orchestrator.py]]
+- [[tests__test_application_llm_disabled|tests/test_application_llm_disabled.py]] → [[apps__candidate_intelligence__answering__schemas|apps/candidate_intelligence/answering/schemas.py]]
 - [[tests__test_application_matrix|tests/test_application_matrix.py]] → [[apps__applications__application|apps/applications/application.py]]
 - [[tests__test_application_matrix|tests/test_application_matrix.py]] → [[apps__applications__application_method|apps/applications/application_method.py]]
 - [[tests__test_application_matrix|tests/test_application_matrix.py]] → [[apps__applications__sqlite_logger|apps/applications/sqlite_logger.py]]

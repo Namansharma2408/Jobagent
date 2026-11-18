@@ -7,14 +7,14 @@ evidence_type: static_analysis
 subsystem: applications
 language: python
 extraction: exact
-sha256: 5a9cc5a89afaa317be41b830eda852bcf3c8f8de7b0c58e744caab86458def92
+sha256: a2e141fd6b34acff6e6bf1f016869da27fd3aed1112afe51f569661553995f05
 ---
 
 # apps/applications/intelligence/integration.py
 
 > Application Intelligence Integration - ties JD and Question intelligence into the application workflow. This module provides the main integration point for the Application Intelligence Engine, connecting it with the existing DeterministicApplicationAgent workflow.
 
-Generated structural note. Source file is authoritative: `apps/applications/intelligence/integration.py` (sha256 `5a9cc5a89afaa317…`).
+Generated structural note. Source file is authoritative: `apps/applications/intelligence/integration.py` (sha256 `a2e141fd6b34acff…`).
 
 ## Metadata
 
@@ -25,8 +25,8 @@ Generated structural note. Source file is authoritative: `apps/applications/inte
 | Language | `python` |
 | Extraction | `exact` |
 | Role | `module` |
-| Source size | 44778 bytes |
-| Source sha256 | `5a9cc5a89afaa317be41b830eda852bcf3c8f8de7b0c58e744caab86458def92` |
+| Source size | 44887 bytes |
+| Source sha256 | `a2e141fd6b34acff6e6bf1f016869da27fd3aed1112afe51f569661553995f05` |
 
 ## Entry points
 
@@ -38,10 +38,10 @@ Generated structural note. Source file is authoritative: `apps/applications/inte
 - `classify_questions_with_job_context` (public_function, line 458)
 - `ApplicationIntelligenceContext` (public_class, line 482) — via `dataclass`
 - `ApplicationIntelligenceEngine` (public_class, line 524)
-- `get_application_intelligence` (public_function, line 1084)
-- `reset_application_intelligence` (public_function, line 1104)
-- `extract_job_intelligence` (public_function, line 1118)
-- `extract_question_intelligence` (public_function, line 1150)
+- `get_application_intelligence` (public_function, line 1087)
+- `reset_application_intelligence` (public_function, line 1107)
+- `extract_job_intelligence` (public_function, line 1121)
+- `extract_question_intelligence` (public_function, line 1153)
 
 ## Classes
 
@@ -64,11 +64,11 @@ Generated structural note. Source file is authoritative: `apps/applications/inte
 - `_extract_greenhouse_jd(page: Page)` (line 301) — Extract JD from Greenhouse-hosted job page (often in iframe).
 - `_extract_lever_jd(page: Page)` (line 366) — Extract JD from Lever-hosted job page.
 - `_extract_generic_jd(page: Page)` (line 416) — Generic JD extraction fallback.
-- `classify_questions_with_job_context(question_set: Any, job_context: Any, ollama_model: str='qwen3.5:9b', ollama_base_url: str='http://127.0.0.1:11434', enable_llm: bool=True)` (line 458) — Classify questions using JobContext for context-aware classification.
-- `get_application_intelligence(ollama_model: str='qwen3.5:9b', ollama_base_url: str='http://127.0.0.1:11434', ollama_timeout: float=120.0, enable_llm: bool=True, confidence_threshold: float=0.6)` (line 1084) — Get or create the global Application Intelligence Engine.
-- `reset_application_intelligence()` (line 1104) — Reset the global engine (for testing).
-- `extract_job_intelligence(jd_text: str, job_id: str, job_url: str='', title: str='', company_name: str='', enable_llm: bool=True)` (line 1118) — Convenience function to extract and classify job intelligence.
-- `extract_question_intelligence(page: Page, job_id: str, job_url: str='', enable_llm: bool=True)` (line 1150) — Convenience function to extract and classify question intelligence.
+- `classify_questions_with_job_context(question_set: Any, job_context: Any, ollama_model: str='qwen3.5:9b', ollama_base_url: str='http://127.0.0.1:11434', enable_llm: bool=False)` (line 458) — Classify questions using JobContext for context-aware classification.
+- `get_application_intelligence(ollama_model: str='qwen3.5:9b', ollama_base_url: str='http://127.0.0.1:11434', ollama_timeout: float=120.0, enable_llm: bool=False, confidence_threshold: float=0.6)` (line 1087) — Get or create the global Application Intelligence Engine.
+- `reset_application_intelligence()` (line 1107) — Reset the global engine (for testing).
+- `extract_job_intelligence(jd_text: str, job_id: str, job_url: str='', title: str='', company_name: str='', enable_llm: bool=False)` (line 1121) — Convenience function to extract and classify job intelligence.
+- `extract_question_intelligence(page: Page, job_id: str, job_url: str='', enable_llm: bool=False)` (line 1153) — Convenience function to extract and classify question intelligence.
 
 ## Imports (first-party)
 

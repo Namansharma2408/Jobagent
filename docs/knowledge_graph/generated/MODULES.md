@@ -111,7 +111,7 @@ Every indexed first-party source file, grouped by subsystem. Each entry links to
 - [[apps__browser__browser|apps/browser/browser.py]]
 - [[apps__browser__detector|apps/browser/detector.py]]
 - [[apps__browser__dom|apps/browser/dom.py]]
-- [[apps__browser__manager|apps/browser/manager.py]] — Isolated browser profile manager. Two physically separate persistent profiles are used: * discovery — search/…
+- [[apps__browser__manager|apps/browser/manager.py]] — Shared persistent browser profile manager. Every browser workflow uses the configured authenticated user-data…
 - [[apps__browser__state|apps/browser/state.py]]
 - [[apps__browser__validator|apps/browser/validator.py]]
 
@@ -643,6 +643,7 @@ Every indexed first-party source file, grouped by subsystem. Each entry links to
 - [[tests__test_application_dry_run|tests/test_application_dry_run.py]] — Application dry-run: claim, scan, fill, validate — never submit.
 - [[tests__test_application_exploration|tests/test_application_exploration.py]] — Fixture tests for the application exploration runner (no live websites).
 - [[tests__test_application_hardening|tests/test_application_hardening.py]] — Production-hardening regression suite (30-flow exploration follow-up). Real headless Chromium with inline fix…
+- [[tests__test_application_llm_disabled|tests/test_application_llm_disabled.py]]
 - [[tests__test_application_matrix|tests/test_application_matrix.py]] — Phase-2 application-engine test matrix. Detection ......... agent routing per application method (fakes) Form…
 - [[tests__test_application_worker|tests/test_application_worker.py]]
 - [[tests__test_approval_ledger_isolation|tests/test_approval_ledger_isolation.py]] — Regression tests: the test suite must never touch the operator's real approval ledger. ``data/review_approval…

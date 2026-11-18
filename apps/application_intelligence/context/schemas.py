@@ -250,6 +250,7 @@ class SkillRequirement(BaseModel):
 class TechnicalRequirements(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
+    evidence: EvidenceBundle = Field(default_factory=EvidenceBundle)
     required_programming_languages: list[SkillRequirement] = Field(default_factory=list)
     preferred_programming_languages: list[SkillRequirement] = Field(default_factory=list)
     frameworks: list[SkillRequirement] = Field(default_factory=list)

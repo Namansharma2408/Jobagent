@@ -135,7 +135,7 @@ class WorkAtAStartupAdapter(CompanySourceAdapter):
             "auth_required": True,
             "auth_notes": (
                 "Live discovery requires JOBAGENT_WAAS_AUTHORIZED_BROWSER=1 and a "
-                "signed-in session in the discovery browser profile. Use "
+                "signed-in session in the shared browser profile. Use "
                 "--interactive-login to authenticate manually."
             ),
             "pagination": (

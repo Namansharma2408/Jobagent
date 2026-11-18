@@ -145,6 +145,14 @@ def _goto(
             f"{type(exc).__name__}: {exc}"
         )
 
+        # Navigation timeouts after a commit are tolerated, but a closed
+        # target cannot be used for the next keyword.
+        try:
+            if page.is_closed():
+                return False
+        except Exception:
+            return False
+
     try:
         page.wait_for_timeout(
             settle_ms
@@ -152,7 +160,10 @@ def _goto(
     except Exception:
         pass
 
-    return True
+    try:
+        return not page.is_closed()
+    except Exception:
+        return False
 
 
 def _extract_cards(
@@ -615,10 +626,12 @@ class WellfoundBoard(JobBoard):
                 f"\n[wellfound] {keyword}"
             )
 
-            _goto(
+            if not _goto(
                 page,
                 search_url,
-            )
+            ):
+                print("[wellfound] browser page closed; stopping discovery.")
+                return
 
             # --------------------------------------------
             # Fallback URL if the role route is empty.
@@ -643,10 +656,12 @@ class WellfoundBoard(JobBoard):
                         "to keyword search."
                     )
 
-                    _goto(
+                    if not _goto(
                         page,
                         fallback,
-                    )
+                    ):
+                        print("[wellfound] browser page closed; stopping discovery.")
+                        return
 
             except Exception:
                 pass
@@ -777,6 +792,14 @@ class WellfoundBoard(JobBoard):
                         "failed: "
                         f"{type(exc).__name__}"
                     )
+
+                    try:
+                        if page.is_closed():
+                            print("[wellfound] browser page closed; stopping discovery.")
+                            return
+                    except Exception:
+                        print("[wellfound] browser page closed; stopping discovery.")
+                        return
 
                     break
 

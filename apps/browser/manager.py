@@ -1,14 +1,9 @@
-"""Isolated browser profile manager.
+"""Shared persistent browser profile manager.
 
-Two physically separate persistent profiles are used:
-
-* discovery   — search/extract only, no application session
-* application — the user's authenticated profile, no discovery search
-
-The application profile defaults to the isolated JobAgent directory. When
-``JOBAGENT_BROWSER_USER_DATA_DIR`` is set it points at a browser user-data
-root instead (for example a dedicated copy of a Chrome profile), because
-Chrome 136+ blocks remote debugging against its default directory.
+Every browser workflow uses the configured authenticated user-data root and
+profile directory so discovery and application commands share one session.
+Chrome 136+ blocks remote debugging against Chrome's default directory, so
+the configured root must be a dedicated automation profile.
 
 Proxy configuration is optional and comes from ``apps.core.config``.
 Never log cookies, storage, or credentials.
@@ -34,7 +29,7 @@ def mandatory_browser_context(*, headless: bool | None = None):
     """Compatibility entry point for application workflows.
 
     New code should choose ``discovery_context`` or ``application_context``
-    explicitly so browser sessions remain isolated.
+    explicitly to make workflow intent clear; both use the same profile.
     """
     with application_context(headless=headless) as context:
         yield context
@@ -89,11 +84,11 @@ def _clear_stale_lock(profile_dir: Path) -> None:
 
 @contextmanager
 def discovery_context(*, headless: bool | None = None):
-    """Launch the discovery browser (separate profile)."""
+    """Launch discovery in the shared configured browser profile."""
     with _launch(
-        profile_dir=settings.discovery_profile_dir,
+        profile_dir=settings.application_profile_dir,
         headless=settings.discovery_headless if headless is None else headless,
-        proxy=discovery_proxy(),
+        proxy=application_proxy(),
         role="discovery",
     ) as context:
         yield context
@@ -101,27 +96,25 @@ def discovery_context(*, headless: bool | None = None):
 
 @contextmanager
 def application_context(*, headless: bool | None = None, profile_dir=None):
-    """Launch the application browser (user's authenticated profile).
+    """Launch the application browser in the shared configured profile.
 
-    When the ``JOBAGENT_BROWSER_USER_DATA_DIR`` configuration is set, the
-    application role runs against that browser user-data root (a normal
-    Chrome install) instead of the isolated JobAgent profile. An explicit
-    ``profile_dir`` that differs from the configured application profile
-    is a deliberate override and keeps the legacy isolated launch.
+    ``profile_dir`` remains accepted for compatibility, but cannot redirect
+    a workflow to another browser profile.
     """
-    override = (
-        profile_dir is not None
-        and Path(profile_dir).expanduser()
-        != Path(settings.application_profile_dir).expanduser()
-    )
+    if profile_dir is not None and "@" in str(profile_dir):
+        raise ValueError(
+            "browser profile directory must be a filesystem path, "
+            "not an email address"
+        )
+    if profile_dir is not None and Path(profile_dir).expanduser() != Path(
+        settings.application_profile_dir
+    ).expanduser():
+        logger.warning("Ignoring per-call browser profile override")
     with _launch(
-        profile_dir=(
-            str(profile_dir) if override else settings.application_profile_dir
-        ),
+        profile_dir=settings.application_profile_dir,
         headless=settings.application_headless if headless is None else headless,
         proxy=application_proxy(),
         role="application",
-        force_legacy_profile=override,
     ) as context:
         yield context
 
@@ -305,6 +298,13 @@ def manual_signin_context(*, headless: bool = False):
     modifies the profile beyond what Chrome itself writes.
     """
     with application_context(headless=headless) as context:
+        yield context
+
+
+@contextmanager
+def manual_discovery_signin_context(*, headless: bool = False):
+    """Compatibility alias for signing in to the shared browser profile."""
+    with manual_signin_context(headless=headless) as context:
         yield context
 
 
@@ -531,12 +531,11 @@ def install_dialog_guard(page) -> None:
 
 
 @contextmanager
-def _launch(*, profile_dir, headless, proxy, role, force_legacy_profile=False):
+def _launch(*, profile_dir, headless, proxy, role):
     from playwright.sync_api import sync_playwright
 
     use_chrome_profile = (
-        role == "application"
-        and not force_legacy_profile
+        role in {"application", "discovery"}
         and bool(getattr(settings, "browser_user_data_dir", ""))
     )
 

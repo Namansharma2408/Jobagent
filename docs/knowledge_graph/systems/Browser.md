@@ -23,37 +23,28 @@ that keeps discovery out of the operator's authenticated session.
 | `apps/authagent/auth.py` | `LinkedInAuth` — LinkedIn-specific login |
 | `apps/authagent/auth_universal.py` | `UniversalAuth` — generic login/signup engine + `universal_login_fallback()` |
 
-## The two profiles
+## Shared profile
 
-`apps/browser/manager.py` keeps two **physically separate** persistent
-Chrome profiles:
+`apps/browser/manager.py` uses one persistent Chrome profile for every
+workflow:
 
 | Profile | Config field | Default directory | Purpose |
 | --- | --- | --- | --- |
-| **discovery** | `settings.discovery_profile_dir` (`JOBAGENT_DISCOVERY_PROFILE`) | `data/browser_profile_discovery` | Search and extract only — no application session |
-| **application** | `settings.application_profile_dir` (`JOBAGENT_APPLICATION_PROFILE`) | `data/browser_profile` | The operator's authenticated session — no discovery search |
+| **discovery and application** | `settings.application_profile_dir` (`JOBAGENT_APPLICATION_PROFILE`) | `data/browser_profile` | The operator's authenticated session, shared across workflows |
 
-A third directory exists for the external-applications worker:
-`settings.google_forms_profile_dir` (`GOOGLE_FORMS_PROFILE_DIR`), default
-`data/browser_profile_google_forms`.
+`discovery_context()` and `application_context()` both launch the configured
+shared profile. `application_page()` yields the first page of the context.
 
-`discovery_context()` and `application_context()` launch them.
-`application_page()` is the convenience wrapper that yields the first
-page of the application context.
-
-`application_context(headless=..., profile_dir=...)` accepts an explicit
-`profile_dir`. A directory that differs from the configured application
-profile is a **deliberate override** and keeps the legacy isolated
-launch (`force_legacy_profile=True`).
+`application_context(headless=..., profile_dir=...)` accepts the old
+`profile_dir` argument for compatibility, but ignores a different path.
 
 `JOBAGENT_BROWSER_USER_DATA_DIR` (`settings.browser_user_data_dir`)
-points the application role at a browser user-data root instead of the
-isolated JobAgent directory. Chrome 136+ blocks remote debugging against
+points every browser role at a browser user-data root. Chrome 136+ blocks remote debugging against
 the *default* Chrome directory, which is why
 `manager._is_default_chrome_user_data_dir()` refuses it explicitly.
 
-Headless defaults differ by role: `settings.discovery_headless` is
-`True`, `settings.application_headless` is `False`.
+Headless defaults differ by role: `settings.discovery_headless` is `True`,
+`settings.application_headless` is `False`.
 
 Other settings in the same block: `browser_type`,
 `browser_executable_path`, `browser_channel`,
@@ -67,10 +58,12 @@ Helpers worth knowing about:
   (the configured directory, the profile in use, the headless flag).
   It is read-only and never contains secrets — no cookies, tokens,
   passwords or account material.
-- `manual_signin_context(headless=False)` opens the configured dedicated
+- `manual_signin_context(headless=False)` opens the configured shared
   profile **visibly** for a manual sign-in. The operator completes the
   login in the real browser window; the helper never types credentials,
   never reads cookies and never modifies the session.
+- `manual_discovery_signin_context(headless=False)` is a compatibility alias
+  for the shared manual sign-in context.
 - `_clear_stale_lock(profile_dir)` — removes a `SingletonLock` left by a
   crashed browser.
 - `_chrome_profile_in_use(profile_root)` — checks whether Chrome's lock
@@ -84,11 +77,12 @@ Helpers worth knowing about:
   state, and a human-readable `blocker`). It reads no cookies, tokens,
   passwords or account material.
 - `manual_signin_context(headless=False)` — opens the configured
-  dedicated profile in a visible window so the operator can sign in by
+  application profile in a visible window so the operator can sign in by
   hand. It never types a credential.
 
-Both are surfaced on the CLI as `python main.py --browser-profile-status`
-and `python main.py --browser-login`.
+Application helpers are surfaced as `python main.py --browser-profile-status`
+and `python main.py --browser-login`. The discovery sign-in command remains
+as an alias, and all commands use the same configured account profile.
 
 ## Proxy configuration
 
@@ -141,10 +135,9 @@ path used by board adapters when their site-specific flow fails.
 - Never run a submission the surrounding code has not authorised
   (`auto_submit` guards in `apps/browser/browser.py:204`,
   `apps/applications/application.py:2109` and every board adapter).
-- Never point a *default* discovery run at the operator's authenticated
-  session (see [[docs/knowledge_graph/KNOWN_ISSUES]] #K16 for the single,
-  operator-enabled exception: the authorized Indeed browser mode, which
-  uses a dedicated automation copy, never the everyday Chrome profile).
+- Never point a default discovery run at the operator's authenticated
+  application session. The authorized Indeed mode uses a dedicated
+  automation copy and never the everyday Chrome profile.
 
 ## Related
 

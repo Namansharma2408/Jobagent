@@ -10,7 +10,7 @@ scope: source-tests
 
 Test files and the first-party modules they import. The import link is the strongest available static signal; it does not prove the test exercises every symbol in the module.
 
-Indexed test files: **127**
+Indexed test files: **128**
 
 ## [[tests__test_application_dry_run|tests/test_application_dry_run.py]]
 
@@ -69,6 +69,15 @@ Imports under test:
 - [[apps__knowledge__store|apps/knowledge/store.py]] — evidence: `test_reference`
 
 Test functions: 45
+
+## [[tests__test_application_llm_disabled|tests/test_application_llm_disabled.py]]
+
+Imports under test:
+- [[apps__application_intelligence__context__jd_extractor|apps/application_intelligence/context/jd_extractor.py]] — evidence: `test_reference`
+- [[apps__candidate_intelligence__answering__orchestrator|apps/candidate_intelligence/answering/orchestrator.py]] — evidence: `test_reference`
+- [[apps__candidate_intelligence__answering__schemas|apps/candidate_intelligence/answering/schemas.py]] — evidence: `test_reference`
+
+Test functions: 3
 
 ## [[tests__test_application_matrix|tests/test_application_matrix.py]]
 
@@ -251,7 +260,7 @@ Imports under test:
 - [[apps__browser__manager|apps/browser/manager.py]] — evidence: `test_reference`
 - [[apps__core__config|apps/core/config.py]] — evidence: `test_reference`
 
-Test functions: 6
+Test functions: 7
 
 ## [[tests__test_browser_profile_config|tests/test_browser_profile_config.py]]
 
@@ -263,7 +272,7 @@ Imports under test:
 - [[apps__browser__manager|apps/browser/manager.py]] — evidence: `test_reference`
 - [[apps__core__config|apps/core/config.py]] — evidence: `test_reference`
 
-Test functions: 24
+Test functions: 25
 
 ## [[tests__test_career_pages|tests/test_career_pages.py]]
 

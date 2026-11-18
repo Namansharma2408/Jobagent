@@ -7,12 +7,12 @@ evidence_type: static_analysis
 subsystem: applications
 language: python
 extraction: exact
-sha256: e0c0f0fe05ad9f921e6597ab1ccfc7f7f3ad4a5817d7702cc620c294638c6449
+sha256: 315513ba3ee100db640e71817e8800dce7ff24e1956eea323de4e9c1f4442dd0
 ---
 
 # apps/applications/application.py
 
-Generated structural note. Source file is authoritative: `apps/applications/application.py` (sha256 `e0c0f0fe05ad9f92…`).
+Generated structural note. Source file is authoritative: `apps/applications/application.py` (sha256 `315513ba3ee100db…`).
 
 ## Metadata
 
@@ -23,8 +23,8 @@ Generated structural note. Source file is authoritative: `apps/applications/appl
 | Language | `python` |
 | Extraction | `exact` |
 | Role | `module` |
-| Source size | 76554 bytes |
-| Source sha256 | `e0c0f0fe05ad9f921e6597ab1ccfc7f7f3ad4a5817d7702cc620c294638c6449` |
+| Source size | 76252 bytes |
+| Source sha256 | `315513ba3ee100db640e71817e8800dce7ff24e1956eea323de4e9c1f4442dd0` |
 
 ## Entry points
 
@@ -39,7 +39,7 @@ Generated structural note. Source file is authoritative: `apps/applications/appl
 
 ## Functions
 
-- `_send_telegram_hitl_question(pending_question_id: int, application_id: int)` (line 2357) — Send a HITL question to the authorized Telegram user. This function is normally called after the pending question has been persisted, often through ``transaction.on_commit``. Args: pending_question_i…
+- `_send_telegram_hitl_question(pending_question_id: int, application_id: int)` (line 2347) — Send a HITL question to the authorized Telegram user. This function is normally called after the pending question has been persisted, often through ``transaction.on_commit``. Args: pending_question_i…
 
 ## Imports (first-party)
 
@@ -82,6 +82,7 @@ Name-based candidates (weak evidence, not verified by imports):
 - [[tests__test_application_dry_run|tests/test_application_dry_run.py]] — evidence: `name_heuristic`
 - [[tests__test_application_exploration|tests/test_application_exploration.py]] — evidence: `name_heuristic`
 - [[tests__test_application_hardening|tests/test_application_hardening.py]] — evidence: `name_heuristic`
+- [[tests__test_application_llm_disabled|tests/test_application_llm_disabled.py]] — evidence: `name_heuristic`
 - [[tests__test_application_worker|tests/test_application_worker.py]] — evidence: `name_heuristic`
 - [[tests__test_external_applications|tests/test_external_applications.py]] — evidence: `name_heuristic`
 

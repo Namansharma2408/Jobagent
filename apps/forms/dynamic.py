@@ -260,6 +260,7 @@ class DynamicFormRunner:
         max_passes: int = 5,
         resolver_hints: Any = None,
         verified_cache_path: Any = None,
+        enable_llm: bool = False,
     ) -> None:
 
         if not isinstance(profile, dict):
@@ -284,6 +285,7 @@ class DynamicFormRunner:
         self.classifier = get_classifier()
         self.country_resolver = create_country_resolver(profile)
         self.llm_resolver = StructuredLLMResolver(model=ollama_model)
+        self.llm_resolver.enabled = bool(enable_llm)
         self.context_builder = ContextPackBuilder(self.knowledge, profile, timing_ctx=None)
 
         self.max_passes = max(1, max_passes)

@@ -7,12 +7,12 @@ evidence_type: static_analysis
 subsystem: jobboards
 language: python
 extraction: exact
-sha256: 8557a13bf136b22f0de4c809348f019fe4e838b2770c20694cb2b6b3a256c6a8
+sha256: b3cc36859ad1663556e7d4bacbffd96824f36dd39cfd5226e95f6dc1819b3ac5
 ---
 
 # apps/jobboards/boards/wellfound.py
 
-Generated structural note. Source file is authoritative: `apps/jobboards/boards/wellfound.py` (sha256 `8557a13bf136b22f…`).
+Generated structural note. Source file is authoritative: `apps/jobboards/boards/wellfound.py` (sha256 `b3cc36859ad16635…`).
 
 ## Metadata
 
@@ -23,17 +23,17 @@ Generated structural note. Source file is authoritative: `apps/jobboards/boards/
 | Language | `python` |
 | Extraction | `exact` |
 | Role | `module` |
-| Source size | 31593 bytes |
-| Source sha256 | `8557a13bf136b22f0de4c809348f019fe4e838b2770c20694cb2b6b3a256c6a8` |
+| Source size | 32504 bytes |
+| Source sha256 | `b3cc36859ad1663556e7d4bacbffd96824f36dd39cfd5226e95f6dc1819b3ac5` |
 
 ## Entry points
 
-- `WellfoundBoard` (public_class, line 422) — via `register_board`
-- `WellfoundBoard` (registered, line 422) — via `register_board`
+- `WellfoundBoard` (public_class, line 433) — via `register_board`
+- `WellfoundBoard` (registered, line 433) — via `register_board`
 
 ## Classes
 
-- `WellfoundBoard` (line 422) — inherits JobBoard
+- `WellfoundBoard` (line 433) — inherits JobBoard
   - methods: `__init__`, `login`, `stream_jobs`, `apply_to_job`, `_fill_visible_inputs`, `_handle_choices`
 
 ## Functions
@@ -42,9 +42,9 @@ Generated structural note. Source file is authoritative: `apps/jobboards/boards/
 - `_job_id_from_href(href: str)` (line 63)
 - `_is_login_wall(page: Page)` (line 89)
 - `_goto(page: Page, url: str, *, timeout_ms: int=30000, settle_ms: int=1500)` (line 119) — Tolerant navigation. Wellfound keeps long-lived network activity, so we treat a commit (or a post-commit timeout) as success.
-- `_extract_cards(page: Page)` (line 158) — Extract raw job card info from the current results view.
-- `_card_location_hint(text: str)` (line 315) — Derive a workplace/location hint from the card text, e.g. "Onsite or remote • New York City" "Remote • India"
-- `_parse_card(entry: dict[str, str], keyword: str)` (line 352)
+- `_extract_cards(page: Page)` (line 169) — Extract raw job card info from the current results view.
+- `_card_location_hint(text: str)` (line 326) — Derive a workplace/location hint from the card text, e.g. "Onsite or remote • New York City" "Remote • India"
+- `_parse_card(entry: dict[str, str], keyword: str)` (line 363)
 
 ## Imports (first-party)
 

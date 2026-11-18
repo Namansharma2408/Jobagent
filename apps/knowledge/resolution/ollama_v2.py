@@ -103,7 +103,7 @@ class StructuredLLMResolver:
         self.max_total_llm_time_per_app = max_total_llm_time_per_app
         
         self.enabled = (
-            os.getenv("OLLAMA_ENABLED", "true").lower()
+            os.getenv("OLLAMA_ENABLED", "false").lower()
             not in {"0", "false", "no", "off"}
         )
         

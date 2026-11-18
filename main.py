@@ -350,6 +350,12 @@ def parse_args():
     )
 
     parser.add_argument(
+        "--discovery-browser-login",
+        action="store_true",
+        help="Compatibility alias for --browser-login (shared profile).",
+    )
+
+    parser.add_argument(
         "--browser-profile-status",
         action="store_true",
         help=(
@@ -1519,7 +1525,7 @@ def run_browser_profile_status() -> int:
 
 
 def run_browser_login() -> int:
-    """Open the dedicated browser profile for MANUAL sign-in.
+    """Open the configured shared browser profile for manual sign-in.
 
     This command never reads, types or stores a credential: the operator
     signs in inside the visible browser window. The profile is closed
@@ -1529,19 +1535,20 @@ def run_browser_login() -> int:
     from apps.browser import manager
 
     status = manager.browser_profile_status()
-    print("[browser] configured profile status")
+    print("[browser] shared profile sign-in")
     print(f"[browser]   profile_path: {status.profile_path or '-'}")
     print(f"[browser]   executable_path: {status.executable_path or '-'}")
     if status.blocker:
         print(f"[browser] BLOCKED: {status.blocker}")
         return 2
+    context_factory = manager.manual_signin_context
 
     print(
-        "[browser] opening the dedicated profile in a visible window. "
+        "[browser] opening the configured shared profile in a visible window. "
         "Sign in manually, then return here and press ENTER to close it."
     )
     try:
-        with manager.manual_signin_context(headless=False) as context:
+        with context_factory(headless=False) as context:
             pages = getattr(context, "pages", [])
             page = pages[0] if pages else context.new_page()
             try:
@@ -1646,9 +1653,8 @@ def run_discovery_only(
 
     if attach_cdp:
         print(
-            "[discover-only] --attach-cdp is disabled because it could point "
-            "discovery at the application browser profile. Use the isolated "
-            "discovery profile instead."
+            "[discover-only] --attach-cdp is disabled; discovery uses the "
+            "configured shared profile and cannot attach to an arbitrary CDP browser."
         )
         return 2
 
@@ -2906,6 +2912,9 @@ def main():
         return run_browser_profile_status()
 
     if args.browser_login:
+        return run_browser_login()
+
+    if args.discovery_browser_login:
         return run_browser_login()
 
     # ------------------------------------------------------------

@@ -68,10 +68,11 @@ Generated structural note. Source file is authoritative: `apps/candidate_intelli
 - [[apps__candidate_intelligence__memory__approved_answers|apps/candidate_intelligence/memory/approved_answers.py]] — evidence: `static_import`
 - [[apps__candidate_intelligence__orchestrator|apps/candidate_intelligence/orchestrator.py]] — evidence: `static_import`
 - [[apps__candidate_intelligence__validation__validator|apps/candidate_intelligence/validation/validator.py]] — evidence: `static_import`
+- [[tests__test_application_llm_disabled|tests/test_application_llm_disabled.py]] — evidence: `static_import`
 
 ## Related tests
 
-- No test imports this module directly.
+- [[tests__test_application_llm_disabled|tests/test_application_llm_disabled.py]] — evidence: `test_reference`
 
 ## Configuration referenced
 

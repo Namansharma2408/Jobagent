@@ -569,9 +569,8 @@ Any exception in agent.run()
 
 ### 9.2 Browser Sessions
 
-- **Discovery profile**: `data/browser_profile_discovery/` - read-only, shared
-- **Application profile**: `data/browser_profile_chrome/` - authenticated, isolated
-- **Indeed CDP profile**: `data/browser_profile_indeed_cdp/` - authorized only
+- **Shared browser profile**: `JOBAGENT_BROWSER_USER_DATA_DIR` and
+  `JOBAGENT_BROWSER_PROFILE_DIRECTORY` - used by every browser workflow
 
 ### 9.3 Rate Limiting
 

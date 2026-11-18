@@ -117,11 +117,10 @@ These two paths persist to **different stores** — see [[docs/knowledge_graph/D
 
 ### Browser management
 
-`apps.browser.manager` keeps two physically separate persistent Chrome
-profiles: a *discovery* profile (search/extract only, no application
-session) and an *application* profile (the operator's authenticated
-session). `JOBAGENT_BROWSER_USER_DATA_DIR` redirects the application
-profile to a browser user-data root. Detail: [[docs/knowledge_graph/systems/Browser]].
+`apps.browser.manager` uses one configured persistent Chrome profile for
+discovery and application workflows. `JOBAGENT_BROWSER_USER_DATA_DIR`
+provides the shared browser user-data root. Detail:
+[[docs/knowledge_graph/systems/Browser]].
 
 ### Authentication
 

@@ -100,7 +100,7 @@ python main.py --monitor --scan-only
 3. **Drop blocked boards.** `_drop_blocked_boards` (`main.py:554`) removes
    `indeed` unless `JOBAGENT_INDEED_AUTHORIZED_BROWSER` is set.
 4. **Start the browser.** `apps.browser.manager.application_context()` /
-   `discovery_context()` — two physically separate persistent profiles.
+   `discovery_context()` — the same configured persistent profile as application workflows.
 5. **Authenticate.** `board.login()`; `apps.authagent.auth.LinkedInAuth`
    for LinkedIn, `auth_universal` as the fallback.
 6. **Stream jobs.** `board.stream_jobs(...)` →

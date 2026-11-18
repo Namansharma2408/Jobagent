@@ -838,11 +838,6 @@ class DeterministicApplicationAgent:
                 # Do NOT wait another 8 seconds here.
                 self.state = WorkflowState.APPLICATION_FORM
 
-                if self.intel_context:
-                    self.intelligence.on_application_opening(
-                        self.intel_context
-                    )
-
                 return None
 
             if self.external_applications:
@@ -1001,11 +996,6 @@ class DeterministicApplicationAgent:
             )
 
         self.state = WorkflowState.APPLICATION_FORM
-
-        if self.intel_context:
-            self.intelligence.on_application_opening(
-                self.intel_context
-            )
 
         return None
 

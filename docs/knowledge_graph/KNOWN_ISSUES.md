@@ -305,32 +305,15 @@ both switches, and this repository never sets the apply switch.
 
 ---
 
-## K16 — The Indeed browser discovery runs on the *application-role* profile
+## K16 — Indeed browser discovery shares the configured profile
 
 **Confidence:** high — `verified_from_source`
 
-[[docs/knowledge_graph/SAFETY_AND_POLICIES]] #S9 says the discovery
-profile must never be the operator's authenticated session. That rule
-holds for the **default** discovery path: `manager.discovery_context()`
-uses the isolated `data/browser_profile_discovery` directory and
-`manager.application_context()` uses the separate application profile.
-
-The **authorized Indeed browser mode** is a deliberate exception: the
-board needs a real, visible Chrome session, so `main.run_discovery_only`
-launches the *application-role* context for it. Two things keep the
-exception bounded:
-
-- the operator's everyday Chrome profile is never used — Chrome 136+
-  blocks remote debugging against the default user-data directory, and
-  `manager._is_default_chrome_user_data_dir()` refuses it explicitly;
-- the profile used is a **dedicated automation copy**
-  (`data/browser_profile_chrome`), not the live daily profile.
-
-**Consequence:** the Indeed board shares the application profile with the
-LinkedIn board during a discovery-only run. If the two must never share
-one user-data directory, the Indeed route needs its own
-`discovery_context()`-style profile — an open design decision, not a
-bug. See [[docs/knowledge_graph/sources/Indeed]].
+All browser commands use the same configured profile, including authorized
+Indeed discovery. Chrome's default user-data directory remains refused because
+Chrome 136+ blocks remote debugging there. Configure
+`JOBAGENT_BROWSER_USER_DATA_DIR` to the owner's dedicated profile and sign in
+once. See [[docs/knowledge_graph/sources/Indeed]].
 
 ---
 
@@ -410,25 +393,13 @@ operator's tab rather than opening one of its own.
 
 ---
 
-## K18 — `tests/test_browser_manager.py::test_discovery_and_application_profiles_are_isolated` needs external network access
+## K18 — Resolved: browser-profile isolation test uses a local server
 
-**Confidence:** high — `verified_by_test` (observed repeatedly)
+**Status:** resolved 2026-11-19 — verified by test.
 
-The test opens a real headless Chromium and navigates to
-`https://example.com`. When the network is unavailable or slow, the
-navigation raises a Playwright connection error and the test fails. It
-passes in isolation and fails intermittently in a full `make test-e2e`
-run.
-
-Observed while building this graph: 3 of 6 consecutive `-m e2e` runs
-failed this way. The same failure was reproduced with the knowledge-graph
-files removed entirely, so it is **pre-existing and unrelated** to the
-knowledge-graph work. It is an environment condition (external network
-reachability), not a regression in `apps/browser/`.
-
-**Consequence:** a red `e2e` profile on this machine may be a network
-condition rather than a code defect. Re-run the single test in isolation
-before treating it as a regression.
+The test now starts a standard-library HTTP server on loopback and checks
+that local storage and cookies written by discovery are absent from the
+application profile. It no longer depends on external network access.
 
 ---
 
@@ -601,7 +572,7 @@ in this installation, and the report says so.
 * **Waas capture is signed-in evidence.** All four captures in
   `ycombinator/` are from a signed-in session; anonymous access to the
   directory/company/job pages is unverified. Live discovery requires a
-  one-time Waas sign-in inside the discovery browser profile; the
+  one-time Waas sign-in in the configured shared browser profile; the
   adapter raises `SourceAccessBlocked` (detection only) otherwise.
 * **Directory pagination is unverified.** The saved directory page has no
   pagination links (React state + server-rendered cards).

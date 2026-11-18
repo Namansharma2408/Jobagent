@@ -7,12 +7,12 @@ evidence_type: static_analysis
 subsystem: core
 language: python
 extraction: exact
-sha256: 537f73b66418345b2aa213e03711629f6f65638d0503e01f0cb1af922ce0f9fe
+sha256: 49097f60f79d398f0bcdb6eeebbcb4bd646f10c296e951ab8b22fd1c50690b52
 ---
 
 # apps/core/management/commands/jobagent_health.py
 
-Generated structural note. Source file is authoritative: `apps/core/management/commands/jobagent_health.py` (sha256 `537f73b66418345b…`).
+Generated structural note. Source file is authoritative: `apps/core/management/commands/jobagent_health.py` (sha256 `49097f60f79d398f…`).
 
 ## Metadata
 
@@ -23,8 +23,8 @@ Generated structural note. Source file is authoritative: `apps/core/management/c
 | Language | `python` |
 | Extraction | `exact` |
 | Role | `module` |
-| Source size | 1623 bytes |
-| Source sha256 | `537f73b66418345b2aa213e03711629f6f65638d0503e01f0cb1af922ce0f9fe` |
+| Source size | 1559 bytes |
+| Source sha256 | `49097f60f79d398f0bcdb6eeebbcb4bd646f10c296e951ab8b22fd1c50690b52` |
 
 ## Entry points
 

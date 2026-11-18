@@ -91,8 +91,8 @@ def recorder(monkeypatch):
 def _configured(tmp_path, **overrides):
     base = dataclasses.replace(
         settings,
-        discovery_profile_dir=str(tmp_path / "discovery"),
-        application_profile_dir=str(tmp_path / "application"),
+        discovery_profile_dir=str(tmp_path / "shared"),
+        application_profile_dir=str(tmp_path / "shared"),
         discovery_headless=True,
         application_headless=True,
         browser_user_data_dir="",
@@ -146,7 +146,7 @@ def test_application_context_uses_configured_chrome_profile(
     assert recorder.playwrights[0].stopped is True
 
 
-def test_discovery_context_ignores_chrome_profile(
+def test_discovery_context_uses_configured_chrome_profile(
     tmp_path, monkeypatch, recorder
 ):
     root = _chrome_root(tmp_path)
@@ -166,10 +166,10 @@ def test_discovery_context_ignores_chrome_profile(
         pass
 
     kwargs = recorder.calls[0]
-    assert kwargs["user_data_dir"] == str(tmp_path / "discovery")
-    assert "args" not in kwargs
-    assert "executable_path" not in kwargs
-    assert "channel" not in kwargs
+    assert kwargs["user_data_dir"] == str(root)
+    assert kwargs["args"] == ["--profile-directory=Profile 1"]
+    assert kwargs["executable_path"] == "/usr/bin/google-chrome-stable"
+    assert kwargs["channel"] == "chrome"
 
 
 def test_email_as_user_data_dir_is_rejected(tmp_path, monkeypatch, recorder):
@@ -347,13 +347,13 @@ def test_legacy_application_profile_when_chrome_not_configured(
         pass
 
     kwargs = recorder.calls[0]
-    assert kwargs["user_data_dir"] == str(tmp_path / "application")
+    assert kwargs["user_data_dir"] == str(tmp_path / "shared")
     assert "args" not in kwargs
     assert "executable_path" not in kwargs
     assert "channel" not in kwargs
 
 
-def test_explicit_profile_dir_override_keeps_legacy_launch(
+def test_explicit_profile_dir_override_cannot_change_shared_profile(
     tmp_path, monkeypatch, recorder
 ):
     root = _chrome_root(tmp_path)
@@ -374,9 +374,9 @@ def test_explicit_profile_dir_override_keeps_legacy_launch(
         pass
 
     kwargs = recorder.calls[0]
-    assert kwargs["user_data_dir"] == str(custom)
-    assert "args" not in kwargs
-    assert "channel" not in kwargs
+    assert kwargs["user_data_dir"] == str(root)
+    assert kwargs["args"] == ["--profile-directory=Profile 1"]
+    assert kwargs["channel"] == "chrome"
 
 
 def test_application_page_yields_first_page(
@@ -418,7 +418,7 @@ def test_linkedin_auth_delegates_to_application_context(monkeypatch):
     assert fake_context.closed is True
 
 
-def test_linkedin_auth_passes_explicit_profile_dir(monkeypatch):
+def test_linkedin_auth_profile_override_is_ignored_by_manager(monkeypatch):
     from apps.authagent.auth import LinkedInAuth
 
     recorded = {}
@@ -438,7 +438,26 @@ def test_linkedin_auth_passes_explicit_profile_dir(monkeypatch):
     )
     auth.start()
 
+    # Auth can still pass the compatibility argument; the browser manager
+    # ignores it whenever it differs from the configured shared profile.
     assert recorded["profile_dir"] == Path("/tmp/jobagent-explicit-profile")
+
+
+def test_manual_discovery_signin_uses_shared_profile(monkeypatch):
+    fake_context = FakeContext()
+    recorded = {}
+
+    @contextmanager
+    def fake_discovery_context(*, headless=None):
+        recorded["headless"] = headless
+        yield fake_context
+
+    monkeypatch.setattr(manager, "manual_signin_context", fake_discovery_context)
+
+    with manager.manual_discovery_signin_context(headless=False) as context:
+        assert context is fake_context
+
+    assert recorded == {"headless": False}
 
 
 def test_manager_has_no_submission_side_effects():

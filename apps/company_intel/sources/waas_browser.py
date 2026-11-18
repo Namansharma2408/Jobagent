@@ -31,7 +31,7 @@ WAAS_INTEGRATION_DOC = "docs/linkedin_jobs_integration.md"  # updated in Phase 6
 WAAS_BLOCKED_MESSAGE = (
     "Work at a Startup live browser flows are disabled. "
     "Enable with JOBAGENT_WAAS_AUTHORIZED_BROWSER=1 after the operator "
-    "has signed into Waas once inside the discovery browser profile. "
+    "has signed into Waas once in the shared browser profile. "
     "See the company intelligence docs for the authentication procedure."
 )
 
@@ -805,7 +805,7 @@ def waas_authenticated_browser(
     """Yield an authenticated WaaS browser.
 
     When cdp_url is provided, attach to an existing dedicated Chrome
-    instance. Otherwise, use the isolated discovery profile.
+    instance. Otherwise, use the configured shared browser profile.
     """
     browser = WaasAuthenticatedBrowser(
         headless=headless,

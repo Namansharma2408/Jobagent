@@ -7,14 +7,14 @@ evidence_type: static_analysis
 subsystem: core
 language: python
 extraction: exact
-sha256: cfcfc2bacbcfe1723f8b9db6b32d3127fd15d5ddf993774f5e0c05736974b0a0
+sha256: 5f690acb1e0bcc36f04c84436a404f4f1c472b02c826a9ab81d05a5fbaeb7c94
 ---
 
 # apps/core/config.py
 
 > Centralized configuration with strict environment parsing and validation. All environment-driven settings live here so configuration failures are reported once, clearly, instead of surfacing later in unrelated workers. Auto-submit remains disabled unless explicitly enabled.
 
-Generated structural note. Source file is authoritative: `apps/core/config.py` (sha256 `cfcfc2bacbcfe172…`).
+Generated structural note. Source file is authoritative: `apps/core/config.py` (sha256 `5f690acb1e0bcc36…`).
 
 ## Metadata
 
@@ -25,26 +25,27 @@ Generated structural note. Source file is authoritative: `apps/core/config.py` (
 | Language | `python` |
 | Extraction | `exact` |
 | Role | `module` |
-| Source size | 8678 bytes |
-| Source sha256 | `cfcfc2bacbcfe1723f8b9db6b32d3127fd15d5ddf993774f5e0c05736974b0a0` |
+| Source size | 8759 bytes |
+| Source sha256 | `5f690acb1e0bcc36f04c84436a404f4f1c472b02c826a9ab81d05a5fbaeb7c94` |
 
 ## Entry points
 
-- `RetrievalWeights` (public_class, line 72) — via `dataclass(frozen=True)`
-- `Settings` (public_class, line 85) — via `dataclass(frozen=True)`
+- `RetrievalWeights` (public_class, line 80) — via `dataclass(frozen=True)`
+- `Settings` (public_class, line 93) — via `dataclass(frozen=True)`
 
 ## Classes
 
-- `RetrievalWeights` (line 72) — Hybrid ranking weights (workplan §10).
-- `Settings` (line 85)
+- `RetrievalWeights` (line 80) — Hybrid ranking weights (workplan §10).
+- `Settings` (line 93)
   - methods: `__post_init__`, `ollama_chat_url`, `ollama_embeddings_url`, `ollama_base_url`
 
 ## Functions
 
 - `_env(name: str, default: str='')` (line 18)
-- `_env_bool(name: str, default: bool=False)` (line 23)
-- `_env_int(name: str, default: int, *, minimum: int | None=None, maximum: int | None=None)` (line 35)
-- `_env_float(name: str, default: float, *, minimum: float | None=None, maximum: float | None=None)` (line 52)
+- `_browser_user_data_root()` (line 23) — Return the single configured persistent browser root for all commands.
+- `_env_bool(name: str, default: bool=False)` (line 31)
+- `_env_int(name: str, default: int, *, minimum: int | None=None, maximum: int | None=None)` (line 43)
+- `_env_float(name: str, default: float, *, minimum: float | None=None, maximum: float | None=None)` (line 60)
 
 ## Imports (first-party)
 

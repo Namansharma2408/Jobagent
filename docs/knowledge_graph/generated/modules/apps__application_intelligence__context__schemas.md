@@ -7,14 +7,14 @@ evidence_type: static_analysis
 subsystem: application_intelligence
 language: python
 extraction: exact
-sha256: 76d5ddd609aefd5ed87634923cbb9b681584a087291485dcab235250c8f747a4
+sha256: 8c7cf83d49b69644a960ebd835e469ebb5b9e33cf9390c0f40249790311f5a09
 ---
 
 # apps/application_intelligence/context/schemas.py
 
 > Pydantic schemas for Job Intelligence Engine. Canonical data models for structured job understanding.
 
-Generated structural note. Source file is authoritative: `apps/application_intelligence/context/schemas.py` (sha256 `76d5ddd609aefd5e…`).
+Generated structural note. Source file is authoritative: `apps/application_intelligence/context/schemas.py` (sha256 `8c7cf83d49b69644…`).
 
 ## Metadata
 
@@ -25,8 +25,8 @@ Generated structural note. Source file is authoritative: `apps/application_intel
 | Language | `python` |
 | Extraction | `exact` |
 | Role | `module` |
-| Source size | 17272 bytes |
-| Source sha256 | `76d5ddd609aefd5ed87634923cbb9b681584a087291485dcab235250c8f747a4` |
+| Source size | 17342 bytes |
+| Source sha256 | `8c7cf83d49b69644a960ebd835e469ebb5b9e33cf9390c0f40249790311f5a09` |
 
 ## Entry points
 
@@ -49,14 +49,14 @@ Generated structural note. Source file is authoritative: `apps/application_intel
 - `ExperienceRequirements` (public_class, line 222)
 - `SkillRequirement` (public_class, line 240)
 - `TechnicalRequirements` (public_class, line 250)
-- `EducationRequirement` (public_class, line 295)
-- `EducationRequirements` (public_class, line 304)
-- `LegalEligibility` (public_class, line 319)
-- `Compensation` (public_class, line 337)
-- `JobClassification` (public_class, line 355)
-- `JobRequirement` (public_class, line 387)
-- `JobAnalysis` (public_class, line 402)
-- `JobContext` (public_class, line 428)
+- `EducationRequirement` (public_class, line 296)
+- `EducationRequirements` (public_class, line 305)
+- `LegalEligibility` (public_class, line 320)
+- `Compensation` (public_class, line 338)
+- `JobClassification` (public_class, line 356)
+- `JobRequirement` (public_class, line 388)
+- `JobAnalysis` (public_class, line 403)
+- `JobContext` (public_class, line 429)
 
 ## Classes
 
@@ -81,14 +81,14 @@ Generated structural note. Source file is authoritative: `apps/application_intel
 - `SkillRequirement` (line 240) — inherits BaseModel
 - `TechnicalRequirements` (line 250) — inherits BaseModel
   - methods: `all_skills`, `required_skills`, `preferred_skills`
-- `EducationRequirement` (line 295) — inherits BaseModel
-- `EducationRequirements` (line 304) — inherits BaseModel
-- `LegalEligibility` (line 319) — inherits BaseModel
-- `Compensation` (line 337) — inherits BaseModel
-- `JobClassification` (line 355) — inherits BaseModel
-- `JobRequirement` (line 387) — inherits BaseModel — Individual job requirement with classification and priority.
-- `JobAnalysis` (line 402) — inherits BaseModel — Complete JD analysis output for resume generation.
-- `JobContext` (line 428) — inherits BaseModel — Complete structured understanding of a job posting.
+- `EducationRequirement` (line 296) — inherits BaseModel
+- `EducationRequirements` (line 305) — inherits BaseModel
+- `LegalEligibility` (line 320) — inherits BaseModel
+- `Compensation` (line 338) — inherits BaseModel
+- `JobClassification` (line 356) — inherits BaseModel
+- `JobRequirement` (line 388) — inherits BaseModel — Individual job requirement with classification and priority.
+- `JobAnalysis` (line 403) — inherits BaseModel — Complete JD analysis output for resume generation.
+- `JobContext` (line 429) — inherits BaseModel — Complete structured understanding of a job posting.
   - methods: `to_summary_dict`
 
 ## Functions

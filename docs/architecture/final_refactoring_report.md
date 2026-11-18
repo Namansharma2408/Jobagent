@@ -62,7 +62,7 @@ apps/
 │   └── ats/               # Provider framework (Greenhouse, Lever + 8 more)
 │
 └── infrastructure/        # ✅ Neutral utilities
-    ├── browser/           # CDP lifecycle (per-platform profiles)
+    ├── browser/           # CDP lifecycle (shared configured profile)
     ├── llm/               # Provider abstraction
     ├── logging/           # Structured logging
     └── config/            # Centralized automation.yaml

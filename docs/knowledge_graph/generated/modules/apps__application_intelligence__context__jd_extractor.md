@@ -7,14 +7,14 @@ evidence_type: static_analysis
 subsystem: application_intelligence
 language: python
 extraction: exact
-sha256: e7c74a483e48808e66464b7faecb3fc171efd7516b7cef0efd2edd79b0ada3a1
+sha256: 936809efaa8489da72b5a09618a6c9411b794f26fcf880738cf6926a8b899101
 ---
 
 # apps/application_intelligence/context/jd_extractor.py
 
 > Job Description Extractor - orchestrates deterministic + LLM extraction. This module coordinates the extraction pipeline: 1. Deterministic extraction (regex-based, fast, high precision) 2. LLM extraction (for complex/ambiguous fields) 3. Normalization and validation 4. Evidence aggregation
 
-Generated structural note. Source file is authoritative: `apps/application_intelligence/context/jd_extractor.py` (sha256 `e7c74a483e48808e…`).
+Generated structural note. Source file is authoritative: `apps/application_intelligence/context/jd_extractor.py` (sha256 `936809efaa8489da…`).
 
 ## Metadata
 
@@ -25,8 +25,8 @@ Generated structural note. Source file is authoritative: `apps/application_intel
 | Language | `python` |
 | Extraction | `exact` |
 | Role | `module` |
-| Source size | 24137 bytes |
-| Source sha256 | `e7c74a483e48808e66464b7faecb3fc171efd7516b7cef0efd2edd79b0ada3a1` |
+| Source size | 24139 bytes |
+| Source sha256 | `936809efaa8489da72b5a09618a6c9411b794f26fcf880738cf6926a8b899101` |
 
 ## Entry points
 
@@ -43,7 +43,7 @@ Generated structural note. Source file is authoritative: `apps/application_intel
 ## Functions
 
 - `_convert_evidence_bundle(bundle: EvidenceEvidenceBundle)` (line 48) — Convert evidence bundle from evidence module to schemas module.
-- `extract_job_context(raw_text: str, source_url: str='', job_id: str='', title: str='', company_name: str='', enable_llm: bool=True)` (line 584) — Convenience function to extract job context.
+- `extract_job_context(raw_text: str, source_url: str='', job_id: str='', title: str='', company_name: str='', enable_llm: bool=False)` (line 584) — Convenience function to extract job context.
 
 ## Imports (first-party)
 
@@ -56,10 +56,11 @@ Generated structural note. Source file is authoritative: `apps/application_intel
 
 - [[apps__application_intelligence__context__init|apps/application_intelligence/context/__init__.py]] — evidence: `static_import`
 - [[apps__application_intelligence__context__jd_intelligence|apps/application_intelligence/context/jd_intelligence.py]] — evidence: `static_import`
+- [[tests__test_application_llm_disabled|tests/test_application_llm_disabled.py]] — evidence: `static_import`
 
 ## Related tests
 
-- No test imports this module directly.
+- [[tests__test_application_llm_disabled|tests/test_application_llm_disabled.py]] — evidence: `test_reference`
 
 ## Configuration referenced
 

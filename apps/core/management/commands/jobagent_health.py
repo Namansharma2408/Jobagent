@@ -22,8 +22,7 @@ class Command(BaseCommand):
             self.stdout.write(f"Database:                FAIL ({exc})")
 
         for role, path in (
-            ("Application profile", settings.application_profile_dir),
-            ("Discovery profile", settings.discovery_profile_dir),
+            ("Shared browser profile", settings.application_profile_dir),
         ):
             try:
                 Path(path).expanduser().mkdir(parents=True, exist_ok=True)

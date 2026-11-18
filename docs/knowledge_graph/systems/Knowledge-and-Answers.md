@@ -28,7 +28,7 @@ Resolution
    ├── deterministic path   apps.forms.resolver.FormResolver
    ├── rules                apps.knowledge.rules.engine.RuleEngine
    ├── hybrid retrieval     apps.knowledge.resolution.hybrid_retriever
-   ├── LLM fallback         apps.knowledge.resolution.ollama_v2
+   ├── optional LLM fallback apps.knowledge.resolution.ollama_v2
    └── cache                apps.knowledge.resolution.answer_cache
 ```
 
@@ -88,6 +88,12 @@ before assuming.
 
 `apps/knowledge/truth_resolver.py` is explicit about the rule: *"Never
 invents personal facts."*
+
+The normal application path now disables LLM extraction and answer
+generation by default. It uses deterministic extraction, profile/knowledge
+resolution and approved templates; if those cannot answer a required field,
+the field remains unresolved for human review. LLM support remains available
+only to callers that explicitly opt in.
 
 The pipeline, in order: normalize → classify (`AnswerMode`) → semantic
 question match → candidate facts → application/job context →

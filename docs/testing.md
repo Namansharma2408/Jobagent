@@ -28,9 +28,8 @@ a release.
   subsystem: two assertions in `tests/test_application_worker.py` expect the
   note `"already"` while the operator's uncommitted change in
   `apps/applications/worker.py` now returns `"already verified"`.
-  (`tests/test_browser_manager.py::test_discovery_and_application_profiles_are_isolated`
-  needs external network access - see KNOWN_ISSUES #K18 - and passed in this
-  run.)
+  The browser-profile isolation test now uses a loopback HTTP server and does
+  not require external network access (KNOWN_ISSUES #K18).
 - The complete suite (`make test-full`, ~36 min) was **not** re-measured for
   this change; the 2026-10-17 baseline above still describes it.
 

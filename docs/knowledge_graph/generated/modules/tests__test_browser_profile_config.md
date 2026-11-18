@@ -7,14 +7,14 @@ evidence_type: static_analysis
 subsystem: tests
 language: python
 extraction: exact
-sha256: dd6ed1c296924f73d29a9f57714e318053aced03a9d269eeaa9e8c813d204a98
+sha256: c2da7148b53180e44bfb066c2294e790d6fbe22f4f627e5a1e2fc589d1cff63b
 ---
 
 # tests/test_browser_profile_config.py
 
 > Browser profile selection through the shared browser manager. These tests never launch a real browser. Playwright is replaced with a recorder so the exact ``launch_persistent_context`` arguments can be asserted, including Chrome user-data root, profile directory, executable, channel, and the live/stale lock handling.
 
-Generated structural note. Source file is authoritative: `tests/test_browser_profile_config.py` (sha256 `dd6ed1c296924f73…`).
+Generated structural note. Source file is authoritative: `tests/test_browser_profile_config.py` (sha256 `c2da7148b53180e4…`).
 
 ## Metadata
 
@@ -25,8 +25,8 @@ Generated structural note. Source file is authoritative: `tests/test_browser_pro
 | Language | `python` |
 | Extraction | `exact` |
 | Role | `test` |
-| Source size | 12408 bytes |
-| Source sha256 | `dd6ed1c296924f73d29a9f57714e318053aced03a9d269eeaa9e8c813d204a98` |
+| Source size | 13155 bytes |
+| Source sha256 | `c2da7148b53180e44bfb066c2294e790d6fbe22f4f627e5a1e2fc589d1cff63b` |
 
 ## Entry points
 
@@ -37,7 +37,7 @@ Generated structural note. Source file is authoritative: `tests/test_browser_pro
 - `Recorder` (public_class, line 68)
 - `recorder` (public_function, line 76) — via `pytest.fixture`
 - `test_application_context_uses_configured_chrome_profile` (public_function, line 118)
-- `test_discovery_context_ignores_chrome_profile` (public_function, line 149)
+- `test_discovery_context_uses_configured_chrome_profile` (public_function, line 149)
 - `test_email_as_user_data_dir_is_rejected` (public_function, line 175)
 - `test_email_as_profile_dir_is_rejected` (public_function, line 192)
 - `test_missing_chrome_user_data_dir_is_rejected` (public_function, line 202)
@@ -47,11 +47,12 @@ Generated structural note. Source file is authoritative: `tests/test_browser_pro
 - `test_live_chrome_lock_prevents_launch` (public_function, line 295)
 - `test_stale_chrome_lock_is_taken_over` (public_function, line 318)
 - `test_legacy_application_profile_when_chrome_not_configured` (public_function, line 341)
-- `test_explicit_profile_dir_override_keeps_legacy_launch` (public_function, line 356)
+- `test_explicit_profile_dir_override_cannot_change_shared_profile` (public_function, line 356)
 - `test_application_page_yields_first_page` (public_function, line 382)
 - `test_linkedin_auth_delegates_to_application_context` (public_function, line 393)
-- `test_linkedin_auth_passes_explicit_profile_dir` (public_function, line 421)
-- `test_manager_has_no_submission_side_effects` (public_function, line 444)
+- `test_linkedin_auth_profile_override_is_ignored_by_manager` (public_function, line 421)
+- `test_manual_discovery_signin_uses_shared_profile` (public_function, line 446)
+- `test_manager_has_no_submission_side_effects` (public_function, line 463)
 
 ## Classes
 
@@ -72,7 +73,7 @@ Generated structural note. Source file is authoritative: `tests/test_browser_pro
 - `_configured(tmp_path, **overrides)` (line 91)
 - `_chrome_root(tmp_path, profile_directory: str='Profile 1')` (line 112)
 - `test_application_context_uses_configured_chrome_profile(tmp_path, monkeypatch, recorder)` (line 118)
-- `test_discovery_context_ignores_chrome_profile(tmp_path, monkeypatch, recorder)` (line 149)
+- `test_discovery_context_uses_configured_chrome_profile(tmp_path, monkeypatch, recorder)` (line 149)
 - `test_email_as_user_data_dir_is_rejected(tmp_path, monkeypatch, recorder)` (line 175)
 - `test_email_as_profile_dir_is_rejected(tmp_path, monkeypatch, recorder)` (line 192)
 - `test_missing_chrome_user_data_dir_is_rejected(tmp_path, monkeypatch, recorder)` (line 202)
@@ -82,11 +83,12 @@ Generated structural note. Source file is authoritative: `tests/test_browser_pro
 - `test_live_chrome_lock_prevents_launch(tmp_path, monkeypatch, recorder)` (line 295)
 - `test_stale_chrome_lock_is_taken_over(tmp_path, monkeypatch, recorder)` (line 318)
 - `test_legacy_application_profile_when_chrome_not_configured(tmp_path, monkeypatch, recorder)` (line 341)
-- `test_explicit_profile_dir_override_keeps_legacy_launch(tmp_path, monkeypatch, recorder)` (line 356)
+- `test_explicit_profile_dir_override_cannot_change_shared_profile(tmp_path, monkeypatch, recorder)` (line 356)
 - `test_application_page_yields_first_page(tmp_path, monkeypatch, recorder)` (line 382)
 - `test_linkedin_auth_delegates_to_application_context(monkeypatch)` (line 393)
-- `test_linkedin_auth_passes_explicit_profile_dir(monkeypatch)` (line 421)
-- `test_manager_has_no_submission_side_effects()` (line 444) — Profile selection must not reach application submission paths.
+- `test_linkedin_auth_profile_override_is_ignored_by_manager(monkeypatch)` (line 421)
+- `test_manual_discovery_signin_uses_shared_profile(monkeypatch)` (line 446)
+- `test_manager_has_no_submission_side_effects()` (line 463) — Profile selection must not reach application submission paths.
 
 ## Imports (first-party)
 
@@ -107,6 +109,7 @@ Name-based candidates (weak evidence, not verified by imports):
 - [[tests__test_application_dry_run|tests/test_application_dry_run.py]] — evidence: `name_heuristic`
 - [[tests__test_application_exploration|tests/test_application_exploration.py]] — evidence: `name_heuristic`
 - [[tests__test_application_hardening|tests/test_application_hardening.py]] — evidence: `name_heuristic`
+- [[tests__test_application_llm_disabled|tests/test_application_llm_disabled.py]] — evidence: `name_heuristic`
 - [[tests__test_application_matrix|tests/test_application_matrix.py]] — evidence: `name_heuristic`
 - [[tests__test_application_worker|tests/test_application_worker.py]] — evidence: `name_heuristic`
 - [[tests__test_approval_ledger_isolation|tests/test_approval_ledger_isolation.py]] — evidence: `name_heuristic`

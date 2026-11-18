@@ -27,6 +27,7 @@ class FormEngine:
         knowledge_path: str = "config/knowledge.json",
         ollama_model: str = "gpt-oss:20b",
         max_passes: int = 5,
+        enable_llm: bool = False,
     ) -> None:
         if not isinstance(profile, dict):
             raise TypeError(
@@ -48,6 +49,7 @@ class FormEngine:
             knowledge_path=self.knowledge_path,
             ollama_model=self.ollama_model,
             max_passes=self.max_passes,
+            enable_llm=enable_llm,
         )
 
     def set_scanner_hints(

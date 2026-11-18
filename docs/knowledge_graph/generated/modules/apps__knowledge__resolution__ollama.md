@@ -7,12 +7,12 @@ evidence_type: static_analysis
 subsystem: knowledge
 language: python
 extraction: exact
-sha256: 5b95f9f109f9ebbc9469446c0617877c47370088fb010fd6092e43e5f97ff1e9
+sha256: 450cf02a900e0040a308c7f732c052d3e2082144468e76c5ab175f2970112d98
 ---
 
 # apps/knowledge/resolution/ollama.py
 
-Generated structural note. Source file is authoritative: `apps/knowledge/resolution/ollama.py` (sha256 `5b95f9f109f9ebbc…`).
+Generated structural note. Source file is authoritative: `apps/knowledge/resolution/ollama.py` (sha256 `450cf02a900e0040…`).
 
 ## Metadata
 
@@ -23,8 +23,8 @@ Generated structural note. Source file is authoritative: `apps/knowledge/resolut
 | Language | `python` |
 | Extraction | `exact` |
 | Role | `module` |
-| Source size | 18117 bytes |
-| Source sha256 | `5b95f9f109f9ebbc9469446c0617877c47370088fb010fd6092e43e5f97ff1e9` |
+| Source size | 18119 bytes |
+| Source sha256 | `450cf02a900e0040a308c7f732c052d3e2082144468e76c5ab175f2970112d98` |
 
 ## Entry points
 

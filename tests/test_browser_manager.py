@@ -1,5 +1,7 @@
 import dataclasses
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from threading import Thread
 
 import pytest
 
@@ -24,8 +26,8 @@ requires_headless_shell = pytest.mark.skipif(
 def _settings_with_profiles(tmp_path):
     return dataclasses.replace(
         settings,
-        discovery_profile_dir=str(tmp_path / "discovery"),
-        application_profile_dir=str(tmp_path / "application"),
+        discovery_profile_dir=str(tmp_path / "shared"),
+        application_profile_dir=str(tmp_path / "shared"),
         discovery_headless=True,
         application_headless=True,
         # Never let a developer's .env point tests at a real Chrome
@@ -37,33 +39,42 @@ def _settings_with_profiles(tmp_path):
     )
 
 
+class _ProfileTestHandler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        body = b"<!doctype html><title>profile test</title>"
+        self.send_response(200)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def log_message(self, format, *args):
+        pass
+
+
 @requires_headless_shell
-def test_discovery_and_application_profiles_are_isolated(tmp_path, monkeypatch):
+def test_discovery_and_application_share_persistent_profile(tmp_path, monkeypatch):
     monkeypatch.setattr(manager, "settings", _settings_with_profiles(tmp_path))
+    server = ThreadingHTTPServer(("127.0.0.1", 0), _ProfileTestHandler)
+    thread = Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    url = f"http://127.0.0.1:{server.server_port}/"
 
-    with manager.discovery_context() as dctx:
-        dpage = dctx.new_page()
-        dpage.goto("https://example.com")
-        dpage.evaluate(
-            "() => localStorage.setItem('role', 'discovery')"
-        )
-        dctx.add_cookies(
-            [
-                {
-                    "name": "role",
-                    "value": "discovery",
-                    "url": "https://example.com",
-                }
-            ]
-        )
+    try:
+        with manager.discovery_context() as dctx:
+            dpage = dctx.new_page()
+            dpage.goto(url)
+            dpage.evaluate("() => localStorage.setItem('role', 'shared')")
 
-    with manager.application_context() as actx:
-        apage = actx.new_page()
-        apage.goto("https://example.com")
-        value = apage.evaluate("() => localStorage.getItem('role')")
-        assert value is None
-        cookies = actx.cookies(urls=["https://example.com"])
-        assert all(c["name"] != "role" for c in cookies)
+        with manager.application_context() as actx:
+            apage = actx.new_page()
+            apage.goto(url)
+            value = apage.evaluate("() => localStorage.getItem('role')")
+            assert value == "shared"
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join(timeout=2)
 
 
 def test_proxy_config_disabled_by_default(monkeypatch, tmp_path):

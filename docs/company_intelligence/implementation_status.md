@@ -82,5 +82,5 @@ supporting notes below.
   in-flight `config/knowledge.json`/`profile.json` edits (pre-existing; A/B
   verified at HEAD → 63/63 pass). Not caused by this work.
 - Honest limitation: live runs (Waas browsing, LinkedIn people discovery,
-  outreach) not executed — no Waas session in the discovery profile, and no
+  outreach) not executed — no Waas session in the shared browser profile, and no
   operator data should be written outside the operator's intent.
