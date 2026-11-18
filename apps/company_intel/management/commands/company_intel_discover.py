@@ -37,7 +37,6 @@ from apps.company_intel.sources.base import SourceError
 from apps.company_intel.sources.workatastartup import (
     DIRECTORY_URL,
     DiscoveryResult,
-    WaasAdapterConfig,
     WaasAuthOutcome,
     WorkAtAStartupAdapter,
     run_interactive_discovery,
@@ -107,12 +106,6 @@ class Command(BaseCommand):
             type=int,
             default=300,
             help="Timeout in seconds for interactive authentication (default: 300).",
-        )
-        parser.add_argument(
-            "--cdp-url",
-            type=str,
-            default=None,
-            help="Attach to an existing authenticated Chrome CDP endpoint.",
         )
 
     def handle(self, *args, **options):
@@ -241,7 +234,6 @@ class Command(BaseCommand):
             dry_run=options["dry_run"],
             headless=headless,
             auth_timeout_s=auth_timeout,
-            cdp_url=options.get("cdp_url"),
         )
 
         # Display results.
@@ -292,33 +284,6 @@ class Command(BaseCommand):
     @staticmethod
     def _collect_live(*, headless: bool, options) -> DiscoveryCollection:
         """Collect Waas data using the selected browser mode."""
-
-        cdp_url = options.get("cdp_url")
-
-        if cdp_url:
-            if os.getenv("JOBAGENT_WAAS_AUTHORIZED_BROWSER", "").strip().lower() not in {
-                "1", "true", "yes", "on",
-            }:
-                raise SourceError(
-                    "authorization_required",
-                    "CDP discovery requires JOBAGENT_WAAS_AUTHORIZED_BROWSER=1.",
-                )
-
-            adapter = WorkAtAStartupAdapter(
-                config=WaasAdapterConfig(
-                    use_authenticated_browser=True,
-                    cdp_url=cdp_url,
-                )
-            )
-
-            try:
-                return collect_sightings(
-                    adapter,
-                    limit=options["limit"],
-                    fetch_details=options["company_details"],
-                )
-            finally:
-                adapter.close()
 
         from apps.company_intel.sources.waas_site import waas_browser_fetcher
 

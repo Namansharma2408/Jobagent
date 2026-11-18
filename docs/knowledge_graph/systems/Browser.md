@@ -7,14 +7,17 @@ evidence_type: verified_from_source
 
 # System — Browser and profile management
 
-Everything that drives a real browser, and the two-profile separation
-that keeps discovery out of the operator's authenticated session.
+Browser access is centralized on one fixed profile, verified for the required
+Google account before workflows proceed.
 
 ## Modules
 
 | Module | Role |
 | --- | --- |
-| `apps/browser/manager.py` | Persistent context lifecycle, profile selection, proxy config, stale-lock handling |
+| `apps/browser/manager.py` | Sole Playwright context launch and lifecycle |
+| `apps/browser/profile_policy.py` | Fixed profile path, lock checks, and forbidden-override errors |
+| `apps/browser/identity.py` | Required account verification and six-hour marker |
+| `apps/browser/login.py` | Manual sign-in through plain Chrome |
 | `apps/browser/browser.py` | `BrowserExecutor` — structured action execution. **Not currently called** (see [[docs/knowledge_graph/KNOWN_ISSUES]] #K5) |
 | `apps/browser/validator.py` | `ActionValidator` — validates a proposed action against the observed page state |
 | `apps/browser/dom.py` | Semantic DOM extraction: `observe(page)`, `extract_application_controls`, `extract_navigation_controls`, `extract_form_fields`, `detect_security`, `detect_confirmation`, `classify_page` |
@@ -23,66 +26,34 @@ that keeps discovery out of the operator's authenticated session.
 | `apps/authagent/auth.py` | `LinkedInAuth` — LinkedIn-specific login |
 | `apps/authagent/auth_universal.py` | `UniversalAuth` — generic login/signup engine + `universal_login_fallback()` |
 
-## Shared profile
+## Fixed, verified profile
 
-`apps/browser/manager.py` uses one persistent Chrome profile for every
-workflow:
+Every browser context uses `<repository>/data/browser_profile`, Chrome's
+`Default` profile directory, and the required account
+`namansharma.techwork@gmail.com`. Profile paths and profile directories are
+not configurable. `apps/browser/profile_policy.py` rejects redirecting
+environment overrides, Chrome's default user-data directories, missing
+profiles, and Chrome locks.
 
-| Profile | Config field | Default directory | Purpose |
-| --- | --- | --- | --- |
-| **discovery and application** | `settings.application_profile_dir` (`JOBAGENT_APPLICATION_PROFILE`) | `data/browser_profile` | The operator's authenticated session, shared across workflows |
+`apps/browser/manager.py:shared_browser_context()` is the only Playwright
+context launch point. It launches system Chrome with
+`--password-store=basic` and calls `apps/browser/identity.py` before yielding
+the context. A successful account check is cached in
+`data/browser_profile/.jobagent_profile.json` for six hours. Failures close
+the browser context and abort the command. Login stays manual:
+`--browser-login` opens plain Chrome from `apps/browser/login.py`, then
+verifies the account. `--discovery-browser-login` is an alias. There is no
+CDP attach route.
 
-`discovery_context()` and `application_context()` both launch the configured
-shared profile. `application_page()` yields the first page of the context.
+`browser_profile_status()` reports the fixed path, executable/channel,
+existence, default-directory check, lock state, launchability, marker email
+and age, and required email. It does not read cookies or page content.
+`discovery_context()`, `application_context()`, and
+`mandatory_browser_context()` are compatibility wrappers around
+`shared_browser_context()`.
 
-`application_context(headless=..., profile_dir=...)` accepts the old
-`profile_dir` argument for compatibility, but ignores a different path.
-
-`JOBAGENT_BROWSER_USER_DATA_DIR` (`settings.browser_user_data_dir`)
-points every browser role at a browser user-data root. Chrome 136+ blocks remote debugging against
-the *default* Chrome directory, which is why
-`manager._is_default_chrome_user_data_dir()` refuses it explicitly.
-
-Headless defaults differ by role: `settings.discovery_headless` is `True`,
-`settings.application_headless` is `False`.
-
-Other settings in the same block: `browser_type`,
-`browser_executable_path`, `browser_channel`,
-`browser_profile_directory`, and the per-role proxy settings
-(`DISCOVERY_PROXY_SERVER` / `APPLICATION_PROXY_SERVER` and their
-credentials).
-
-Helpers worth knowing about:
-
-- `browser_profile_status()` returns a `BrowserProfileStatus` snapshot
-  (the configured directory, the profile in use, the headless flag).
-  It is read-only and never contains secrets — no cookies, tokens,
-  passwords or account material.
-- `manual_signin_context(headless=False)` opens the configured shared
-  profile **visibly** for a manual sign-in. The operator completes the
-  login in the real browser window; the helper never types credentials,
-  never reads cookies and never modifies the session.
-- `manual_discovery_signin_context(headless=False)` is a compatibility alias
-  for the shared manual sign-in context.
-- `_clear_stale_lock(profile_dir)` — removes a `SingletonLock` left by a
-  crashed browser.
-- `_chrome_profile_in_use(profile_root)` — checks whether Chrome's lock
-  symlink points at a live process, so a real browser is never disturbed.
-- `_launch(*, profile_dir, headless, proxy, role, force_legacy_profile)`
-  — the single launch path, tagged with the role so the logs show which
-  profile is in use.
-- `browser_profile_status()` — a **read-only** description of the
-  configured profile (user-data root, profile directory, resolved profile
-  path, executable, channel, existence, default-directory check, lock
-  state, and a human-readable `blocker`). It reads no cookies, tokens,
-  passwords or account material.
-- `manual_signin_context(headless=False)` — opens the configured
-  application profile in a visible window so the operator can sign in by
-  hand. It never types a credential.
-
-Application helpers are surfaced as `python main.py --browser-profile-status`
-and `python main.py --browser-login`. The discovery sign-in command remains
-as an alias, and all commands use the same configured account profile.
+Headless defaults remain workflow-specific. Per-role proxy settings remain
+supported, but cannot change the profile or Chrome channel.
 
 ## Proxy configuration
 

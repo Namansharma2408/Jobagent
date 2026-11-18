@@ -10,7 +10,39 @@ scope: source-tests
 
 Test files and the first-party modules they import. The import link is the strongest available static signal; it does not prove the test exercises every symbol in the module.
 
-Indexed test files: **128**
+Indexed test files: **131**
+
+## [[tests__browser__test_identity|tests/browser/test_identity.py]]
+
+Imports under test:
+- apps/browser/__init__.py — evidence: `test_reference`
+- [[apps__browser__identity|apps/browser/identity.py]] — evidence: `test_reference`
+- [[apps__browser__profile_policy|apps/browser/profile_policy.py]] — evidence: `test_reference`
+
+Test functions: 7
+
+## [[tests__browser__test_manager_launch|tests/browser/test_manager_launch.py]]
+
+Imports under test:
+- apps/browser/__init__.py — evidence: `test_reference`
+- [[apps__browser__manager|apps/browser/manager.py]] — evidence: `test_reference`
+- [[apps__browser__profile_policy|apps/browser/profile_policy.py]] — evidence: `test_reference`
+
+Test functions: 6
+
+## [[tests__browser__test_profile_policy|tests/browser/test_profile_policy.py]]
+
+Imports under test:
+- apps/browser/__init__.py — evidence: `test_reference`
+- [[apps__browser__profile_policy|apps/browser/profile_policy.py]] — evidence: `test_reference`
+
+Test functions: 7
+
+## [[tests__browser__test_single_launch_point|tests/browser/test_single_launch_point.py]]
+
+No first-party imports detected (dynamic or fixture-driven test).
+
+Test functions: 1
 
 ## [[tests__test_application_dry_run|tests/test_application_dry_run.py]]
 
@@ -260,19 +292,7 @@ Imports under test:
 - [[apps__browser__manager|apps/browser/manager.py]] — evidence: `test_reference`
 - [[apps__core__config|apps/core/config.py]] — evidence: `test_reference`
 
-Test functions: 7
-
-## [[tests__test_browser_profile_config|tests/test_browser_profile_config.py]]
-
-> Browser profile selection through the shared browser manager. These tests never launch a real browser. Playwright is replaced with a recorder so the exact ``la…
-
-Imports under test:
-- [[apps__authagent__auth|apps/authagent/auth.py]] — evidence: `test_reference`
-- apps/browser/__init__.py — evidence: `test_reference`
-- [[apps__browser__manager|apps/browser/manager.py]] — evidence: `test_reference`
-- [[apps__core__config|apps/core/config.py]] — evidence: `test_reference`
-
-Test functions: 25
+Test functions: 2
 
 ## [[tests__test_career_pages|tests/test_career_pages.py]]
 
@@ -718,9 +738,6 @@ Test functions: 1
 > Authorized-browser Indeed discovery: guards, parsing, enrichment, DB. Scope of this file (offline, no network, no browser): * the two independent authorization…
 
 Imports under test:
-- apps/browser/__init__.py — evidence: `test_reference`
-- [[apps__browser__manager|apps/browser/manager.py]] — evidence: `test_reference`
-- [[apps__core__config|apps/core/config.py]] — evidence: `test_reference`
 - [[apps__discovery__ats__indeed|apps/discovery/ats/indeed.py]] — evidence: `test_reference`
 - [[apps__discovery__ats__types|apps/discovery/ats/types.py]] — evidence: `test_reference`
 - [[apps__jobboards__boards__base|apps/jobboards/boards/base.py]] — evidence: `test_reference`
@@ -729,7 +746,7 @@ Imports under test:
 - [[apps__jobboards__remote_filter|apps/jobboards/remote_filter.py]] — evidence: `test_reference`
 - [[apps__jobboards__search|apps/jobboards/search.py]] — evidence: `test_reference`
 
-Test functions: 11
+Test functions: 10
 
 ## [[tests__test_indeed_card_accounting|tests/test_indeed_card_accounting.py]]
 

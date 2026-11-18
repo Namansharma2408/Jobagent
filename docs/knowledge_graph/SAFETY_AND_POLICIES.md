@@ -217,32 +217,22 @@ stealth and no proxy evasion — see [[docs/knowledge_graph/KNOWN_ISSUES]] #K17.
 
 ---
 
-## S9 — Browser workflows use the configured shared profile
+## S9 — Browser workflows use one fixed, verified profile
 
 **Status:** `verified_from_source`
 
-`apps/browser/manager.py` uses one configured persistent profile for every
-browser workflow:
+All browser access goes through `apps/browser/manager.py`; the profile is
+fixed and verified. `shared_browser_context()` launches only
+`<repository>/data/browser_profile` with Chrome's `Default` profile and
+requires `namansharma.techwork@gmail.com`. `profile_policy.py` refuses
+redirecting environment overrides, Chrome default directories, missing
+profiles, and active Chrome locks. The account marker is cached for six hours;
+identity failures close the context and stop the workflow.
 
-- **discovery** — search and extract,
-- **application** — authenticated workflows.
-
-`JOBAGENT_BROWSER_USER_DATA_DIR` points all browser workflows at the
-configured browser user-data root.
-`manager._clear_stale_lock()` removes a `SingletonLock` left by a crashed
-browser, and `_chrome_profile_in_use()` refuses to touch a profile whose
-lock points at a live process.
-
-One bounded exception exists: the **operator-enabled authorized Indeed
-browser mode** runs board discovery on the application-role context,
-because that mode is defined as "a real, visible, operator-driven Chrome
-session". The operator's everyday Chrome profile is still never used
-(Chrome 136+ blocks remote debugging against the default user-data
-directory, and the manager refuses it explicitly); the profile used is a
-dedicated automation copy. See [[docs/knowledge_graph/KNOWN_ISSUES]] #K16.
-
-The profile directory is `data/browser_profile/`, which is git-ignored.
-Credentials never go into `config/profile.json`.
+Manual Google sign-in uses ordinary Chrome through `apps/browser/login.py`.
+There is no CDP attach route and no alternate Playwright launch path. The
+profile directory is git-ignored. Credentials never go into
+`config/profile.json`.
 
 Detail: [[docs/knowledge_graph/systems/Browser]] and `docs/browser_profile.md`.
 

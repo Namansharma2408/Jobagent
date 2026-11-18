@@ -19,11 +19,18 @@ python main.py --browser-profile-status
 python scripts/knowledge_graph.py check
 ```
 
-`--browser-profile-status` reports the one configured profile and lock state.
-Every browser command uses this same profile, including discovery. Sign in
-once with the required `namansharma.techwork@gmail.com` account using
-`python main.py --browser-login`. `--discovery-browser-login` remains as a
-compatibility alias for the same shared profile.
+Every browser command uses the fixed `<repository>/data/browser_profile`
+and verifies `namansharma.techwork@gmail.com` before starting. Profile path
+overrides fail closed. `--browser-profile-status` reports the resolved path,
+Chrome executable/channel, existence, default-directory check, lock state,
+launchability, marker email/age, and required email.
+
+`python main.py --browser-login` opens ordinary Chrome (not Playwright) for
+manual sign-in, then verifies the account. `--discovery-browser-login` is an
+alias. If you see `ProfileInUseError`, close Chrome using the JobAgent profile.
+For `ForbiddenProfileError`, unset the named redirecting environment variable.
+For `WrongAccountError`, sign in manually as the required account. Browser
+workflows stop on these errors; there is no CDP attach mode.
 
 ## Job discovery
 

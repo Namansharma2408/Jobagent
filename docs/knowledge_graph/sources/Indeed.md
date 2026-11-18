@@ -200,7 +200,8 @@ The parsing surfaces are pure functions over the repository's
 | Test | Focus |
 | --- | --- |
 | `tests/test_indeed_integration.py` | The fail-closed guards (switch off), the authorization switches, the offline parsing |
-| `tests/test_indeed_browser_discovery.py` | Both switches, the session classifier, detail extraction and identity verification, the enrichment merge, the remote-only gate, the browser-profile status helper |
+| `tests/test_indeed_browser_discovery.py` | Both switches, the session classifier, detail extraction, enrichment merge and remote-only gate |
+| `tests/browser/test_profile_policy.py` | Fixed profile policy shared by Indeed and other browser workflows |
 | `tests/test_indeed_discovery_persistence.py` | The discovery-only persistence chain: recording, dedup, sparse updates, enriched descriptions, no application side effects |
 | `tests/test_indeed_card_accounting.py` | The card-outcome counters and the reconciliation identities |
 | `tests/test_indeed_surface_observation.py` | The read-only application-surface observation, its sanitization and the ontology / answer-source mapping |
@@ -236,6 +237,6 @@ The parsing surfaces are pure functions over the repository's
 
 - [[docs/knowledge_graph/decisions/ADR-0005]] — the fail-closed decision.
 - [[docs/knowledge_graph/decisions/ADR-0007]] — a refused source is paused,
-  not retried; the operator's own browser may be driven (`--attach-cdp`).
+  not retried. Its historical CDP attach proposal is no longer supported.
 - [[docs/knowledge_graph/SOURCE_REGISTRY]] — the registry entry.
 - [[docs/knowledge_graph/SAFETY_AND_POLICIES]] #S10 — protection handling.

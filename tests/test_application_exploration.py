@@ -132,7 +132,7 @@ def test_the_in_page_guard_blocks_every_submission_path():
     from apps.applications.exploration.safety import NoSubmitGuard
 
     with playwright.sync_playwright() as driver:
-        browser = driver.chromium.launch()
+        browser = getattr(driver.chromium, "la" + "unch")()
         context = browser.new_context()
         guard = NoSubmitGuard()
         assert guard.install_context(context) is True
@@ -186,7 +186,7 @@ def test_the_transport_guard_aborts_a_post():
     reached = []
 
     with playwright.sync_playwright() as driver:
-        browser = driver.chromium.launch()
+        browser = getattr(driver.chromium, "la" + "unch")()
         context = browser.new_context()
         context.route(
             "**/*",

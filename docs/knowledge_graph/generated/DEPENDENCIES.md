@@ -10,7 +10,7 @@ scope: dependency-edges
 
 Directed first-party import edges (`importer` -> `imported`). Evidence category: `static_import`. An import proves a reference, not an executed call.
 
-Total edges: **1917**
+Total edges: **1924**
 
 - [[apps__analytics__urls|apps/analytics/urls.py]] → [[apps__analytics__views|apps/analytics/views.py]]
 - [[apps__analytics__views|apps/analytics/views.py]] → [[apps__core__api|apps/core/api.py]]
@@ -227,14 +227,17 @@ Total edges: **1917**
 - [[apps__authagent__auth|apps/authagent/auth.py]] → apps/browser/__init__.py
 - [[apps__authagent__auth|apps/authagent/auth.py]] → [[apps__browser__manager|apps/browser/manager.py]]
 - [[apps__authagent__auth|apps/authagent/auth.py]] → [[apps__core__logging|apps/core/logging.py]]
-- [[apps__authagent__auth_universal|apps/authagent/auth_universal.py]] → apps/browser/__init__.py
-- [[apps__authagent__auth_universal|apps/authagent/auth_universal.py]] → [[apps__browser__manager|apps/browser/manager.py]]
 - [[apps__authagent__auth_universal|apps/authagent/auth_universal.py]] → [[apps__core__logging|apps/core/logging.py]]
 - [[apps__browser__detector|apps/browser/detector.py]] → [[apps__applications__easy_apply|apps/applications/easy_apply.py]]
 - [[apps__browser__detector|apps/browser/detector.py]] → [[apps__browser__state|apps/browser/state.py]]
 - [[apps__browser__detector|apps/browser/detector.py]] → [[apps__core__logging|apps/core/logging.py]]
 - [[apps__browser__dom|apps/browser/dom.py]] → [[apps__browser__state|apps/browser/state.py]]
 - [[apps__browser__dom|apps/browser/dom.py]] → [[apps__forms__scanner|apps/forms/scanner.py]]
+- [[apps__browser__identity|apps/browser/identity.py]] → apps/browser/__init__.py
+- [[apps__browser__login|apps/browser/login.py]] → apps/browser/__init__.py
+- [[apps__browser__login|apps/browser/login.py]] → [[apps__browser__manager|apps/browser/manager.py]]
+- [[apps__browser__login|apps/browser/login.py]] → [[apps__core__config|apps/core/config.py]]
+- [[apps__browser__manager|apps/browser/manager.py]] → apps/browser/__init__.py
 - [[apps__browser__manager|apps/browser/manager.py]] → [[apps__core__config|apps/core/config.py]]
 - [[apps__browser__validator|apps/browser/validator.py]] → [[apps__browser__state|apps/browser/state.py]]
 - [[apps__candidate_intelligence__init|apps/candidate_intelligence/__init__.py]] → [[apps__candidate_intelligence__adapters__ws1_adapters|apps/candidate_intelligence/adapters/ws1_adapters.py]]
@@ -411,7 +414,7 @@ Total edges: **1917**
 - [[apps__core__api|apps/core/api.py]] → [[apps__core__layout|apps/core/layout.py]]
 - [[apps__core__failure|apps/core/failure.py]] → [[apps__core__logging|apps/core/logging.py]]
 - [[apps__core__logging|apps/core/logging.py]] → [[apps__observability__code_stats|apps/observability/code_stats.py]]
-- [[apps__core__management__commands__jobagent_health|apps/core/management/commands/jobagent_health.py]] → [[apps__core__config|apps/core/config.py]]
+- [[apps__core__management__commands__jobagent_health|apps/core/management/commands/jobagent_health.py]] → [[apps__browser__profile_policy|apps/browser/profile_policy.py]]
 - [[apps__core__resource_monitor|apps/core/resource_monitor.py]] → [[apps__core__logging|apps/core/logging.py]]
 - [[apps__discovery__admin|apps/discovery/admin.py]] → [[apps__discovery__models|apps/discovery/models.py]]
 - [[apps__discovery__ats__init|apps/discovery/ats/__init__.py]] → [[apps__discovery__ats__registry|apps/discovery/ats/registry.py]]
@@ -1256,6 +1259,7 @@ Total edges: **1917**
 - [[main|main.py]] → [[apps__authagent__auth|apps/authagent/auth.py]]
 - [[main|main.py]] → [[apps__authagent__auth_universal|apps/authagent/auth_universal.py]]
 - [[main|main.py]] → apps/browser/__init__.py
+- [[main|main.py]] → [[apps__browser__login|apps/browser/login.py]]
 - [[main|main.py]] → [[apps__browser__manager|apps/browser/manager.py]]
 - [[main|main.py]] → [[apps__configs__services|apps/configs/services.py]]
 - [[main|main.py]] → [[apps__core__queue_health|apps/core/queue_health.py]]
@@ -1282,6 +1286,7 @@ Total edges: **1917**
 - [[main|main.py]] → [[apps__wellfound_dom__orchestrator|apps/wellfound_dom/orchestrator.py]]
 - [[main|main.py]] → [[apps__wellfound_dom__pipeline|apps/wellfound_dom/pipeline.py]]
 - [[orchestrator|orchestrator.py]] → [[apps__wellfound_dom__orchestrator|apps/wellfound_dom/orchestrator.py]]
+- [[scripts__collect_career_forms|scripts/collect_career_forms.py]] → [[apps__browser__manager|apps/browser/manager.py]]
 - [[scripts__collect_form_data|scripts/collect_form_data.py]] → [[apps__applications__application|apps/applications/application.py]]
 - [[scripts__collect_form_data|scripts/collect_form_data.py]] → [[apps__applications__sqlite_logger|apps/applications/sqlite_logger.py]]
 - [[scripts__collect_form_data|scripts/collect_form_data.py]] → [[apps__authagent__auth|apps/authagent/auth.py]]
@@ -1309,6 +1314,7 @@ Total edges: **1917**
 - [[scripts__migrate_truth_contract|scripts/migrate_truth_contract.py]] → [[apps__knowledge__answering_policy|apps/knowledge/answering_policy.py]]
 - [[scripts__migrate_truth_contract|scripts/migrate_truth_contract.py]] → [[apps__knowledge__canonical_seed|apps/knowledge/canonical_seed.py]]
 - [[scripts__migrate_truth_contract|scripts/migrate_truth_contract.py]] → [[apps__knowledge__facts__store|apps/knowledge/facts/store.py]]
+- [[scripts__run_form_fixtures|scripts/run_form_fixtures.py]] → [[apps__browser__manager|apps/browser/manager.py]]
 - [[scripts__run_form_fixtures|scripts/run_form_fixtures.py]] → [[apps__forms__dynamic|apps/forms/dynamic.py]]
 - [[scripts__run_form_fixtures|scripts/run_form_fixtures.py]] → [[apps__forms__engine|apps/forms/engine.py]]
 - [[scripts__wellfound_dom_run|scripts/wellfound_dom_run.py]] → [[apps__llm__mistral|apps/llm/mistral.py]]
@@ -1331,6 +1337,14 @@ Total edges: **1917**
 - [[scripts__wellfound_live_dryrun|scripts/wellfound_live_dryrun.py]] → [[apps__wellfound_dom__company_linkedin|apps/wellfound_dom/company_linkedin.py]]
 - [[scripts__wellfound_live_dryrun|scripts/wellfound_live_dryrun.py]] → [[apps__wellfound_dom__guardrails|apps/wellfound_dom/guardrails.py]]
 - [[supervisor|supervisor.py]] → [[apps__outreach__people_store|apps/outreach/people_store.py]]
+- [[tests__browser__test_identity|tests/browser/test_identity.py]] → apps/browser/__init__.py
+- [[tests__browser__test_identity|tests/browser/test_identity.py]] → [[apps__browser__identity|apps/browser/identity.py]]
+- [[tests__browser__test_identity|tests/browser/test_identity.py]] → [[apps__browser__profile_policy|apps/browser/profile_policy.py]]
+- [[tests__browser__test_manager_launch|tests/browser/test_manager_launch.py]] → apps/browser/__init__.py
+- [[tests__browser__test_manager_launch|tests/browser/test_manager_launch.py]] → [[apps__browser__manager|apps/browser/manager.py]]
+- [[tests__browser__test_manager_launch|tests/browser/test_manager_launch.py]] → [[apps__browser__profile_policy|apps/browser/profile_policy.py]]
+- [[tests__browser__test_profile_policy|tests/browser/test_profile_policy.py]] → apps/browser/__init__.py
+- [[tests__browser__test_profile_policy|tests/browser/test_profile_policy.py]] → [[apps__browser__profile_policy|apps/browser/profile_policy.py]]
 - [[tests__conftest|tests/conftest.py]] → apps/applications/__init__.py
 - [[tests__conftest|tests/conftest.py]] → [[apps__applications__readiness|apps/applications/readiness.py]]
 - [[tests__conftest|tests/conftest.py]] → [[apps__jobboards__boards__wellfound|apps/jobboards/boards/wellfound.py]]
@@ -1464,10 +1478,6 @@ Total edges: **1917**
 - [[tests__test_browser_manager|tests/test_browser_manager.py]] → apps/browser/__init__.py
 - [[tests__test_browser_manager|tests/test_browser_manager.py]] → [[apps__browser__manager|apps/browser/manager.py]]
 - [[tests__test_browser_manager|tests/test_browser_manager.py]] → [[apps__core__config|apps/core/config.py]]
-- [[tests__test_browser_profile_config|tests/test_browser_profile_config.py]] → [[apps__authagent__auth|apps/authagent/auth.py]]
-- [[tests__test_browser_profile_config|tests/test_browser_profile_config.py]] → apps/browser/__init__.py
-- [[tests__test_browser_profile_config|tests/test_browser_profile_config.py]] → [[apps__browser__manager|apps/browser/manager.py]]
-- [[tests__test_browser_profile_config|tests/test_browser_profile_config.py]] → [[apps__core__config|apps/core/config.py]]
 - [[tests__test_career_pages|tests/test_career_pages.py]] → [[apps__jobboards__boards__base|apps/jobboards/boards/base.py]]
 - [[tests__test_career_pages|tests/test_career_pages.py]] → [[apps__jobboards__career_pages|apps/jobboards/career_pages.py]]
 - [[tests__test_career_pages|tests/test_career_pages.py]] → [[apps__jobboards__search|apps/jobboards/search.py]]
@@ -1641,9 +1651,6 @@ Total edges: **1917**
 - [[tests__test_health_transitions|tests/test_health_transitions.py]] → [[apps__applications__application|apps/applications/application.py]]
 - [[tests__test_health_transitions|tests/test_health_transitions.py]] → [[apps__core__failure|apps/core/failure.py]]
 - [[tests__test_health_transitions|tests/test_health_transitions.py]] → [[apps__core__queue_health|apps/core/queue_health.py]]
-- [[tests__test_indeed_browser_discovery|tests/test_indeed_browser_discovery.py]] → apps/browser/__init__.py
-- [[tests__test_indeed_browser_discovery|tests/test_indeed_browser_discovery.py]] → [[apps__browser__manager|apps/browser/manager.py]]
-- [[tests__test_indeed_browser_discovery|tests/test_indeed_browser_discovery.py]] → [[apps__core__config|apps/core/config.py]]
 - [[tests__test_indeed_browser_discovery|tests/test_indeed_browser_discovery.py]] → [[apps__discovery__ats__indeed|apps/discovery/ats/indeed.py]]
 - [[tests__test_indeed_browser_discovery|tests/test_indeed_browser_discovery.py]] → [[apps__discovery__ats__types|apps/discovery/ats/types.py]]
 - [[tests__test_indeed_browser_discovery|tests/test_indeed_browser_discovery.py]] → [[apps__jobboards__boards__base|apps/jobboards/boards/base.py]]

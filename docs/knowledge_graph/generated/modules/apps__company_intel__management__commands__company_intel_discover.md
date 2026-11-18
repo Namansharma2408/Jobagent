@@ -7,14 +7,14 @@ evidence_type: static_analysis
 subsystem: company_intel
 language: python
 extraction: exact
-sha256: acf752547aa74fb3a64c6c5175780a096c19f1f860f1759a3344aef25353d61e
+sha256: f265fe1e3806d01011bfbaaf6f09056aad0d2a3cfc661caa2257384eddf9abc7
 ---
 
 # apps/company_intel/management/commands/company_intel_discover.py
 
 > YC/Waas company discovery (Phase 1). Examples: # Offline: parse a saved directory capture (no network, no browser) python manage.py company_intel_discover --from-file capture.html --dry-run # Live: fetch the Waas directory through the shared browser profile. # Requires a one-time manual Waas sign-in in that profile. python manage.py company_intel_discover --limit 25 # Live + hydrate each company…
 
-Generated structural note. Source file is authoritative: `apps/company_intel/management/commands/company_intel_discover.py` (sha256 `acf752547aa74fb3…`).
+Generated structural note. Source file is authoritative: `apps/company_intel/management/commands/company_intel_discover.py` (sha256 `f265fe1e3806d010…`).
 
 ## Metadata
 
@@ -25,17 +25,17 @@ Generated structural note. Source file is authoritative: `apps/company_intel/man
 | Language | `python` |
 | Extraction | `exact` |
 | Role | `module` |
-| Source size | 14461 bytes |
-| Source sha256 | `acf752547aa74fb3a64c6c5175780a096c19f1f860f1759a3344aef25353d61e` |
+| Source size | 13339 bytes |
+| Source sha256 | `f265fe1e3806d01011bfbaaf6f09056aad0d2a3cfc661caa2257384eddf9abc7` |
 
 ## Entry points
 
-- `Command` (public_class, line 47)
+- `Command` (public_class, line 46)
 - `company_intel_discover` (management_command, line 1) — via `django.management`
 
 ## Classes
 
-- `Command` (line 47) — inherits BaseCommand
+- `Command` (line 46) — inherits BaseCommand
   - methods: `add_arguments`, `handle`, `_run_interactive`, `_display_result`, `_probe_source_access`, `_collect_live`, `_run`, `_sighting_dict`
 
 ## Functions

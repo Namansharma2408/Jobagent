@@ -111,7 +111,10 @@ Every indexed first-party source file, grouped by subsystem. Each entry links to
 - [[apps__browser__browser|apps/browser/browser.py]]
 - [[apps__browser__detector|apps/browser/detector.py]]
 - [[apps__browser__dom|apps/browser/dom.py]]
-- [[apps__browser__manager|apps/browser/manager.py]] — Shared persistent browser profile manager. Every browser workflow uses the configured authenticated user-data…
+- [[apps__browser__identity|apps/browser/identity.py]] — Verify and cache the Google account attached to the shared profile.
+- [[apps__browser__login|apps/browser/login.py]] — Manual sign-in using an ordinary Chrome process, never Playwright login.
+- [[apps__browser__manager|apps/browser/manager.py]] — Shared persistent browser profile manager. Every browser workflow uses the fixed, identity-verified profile u…
+- [[apps__browser__profile_policy|apps/browser/profile_policy.py]] — Fail-closed policy for JobAgent's sole persistent Chrome profile.
 - [[apps__browser__state|apps/browser/state.py]]
 - [[apps__browser__validator|apps/browser/validator.py]]
 
@@ -636,6 +639,10 @@ Every indexed first-party source file, grouped by subsystem. Each entry links to
 
 ## `tests` — [[docs/knowledge_graph/TESTING_MAP]]
 
+- [[tests__browser__test_identity|tests/browser/test_identity.py]]
+- [[tests__browser__test_manager_launch|tests/browser/test_manager_launch.py]]
+- [[tests__browser__test_profile_policy|tests/browser/test_profile_policy.py]]
+- [[tests__browser__test_single_launch_point|tests/browser/test_single_launch_point.py]]
 - [[tests__conftest|tests/conftest.py]]
 - [[tests__django_db_fixture|tests/django_db_fixture.py]] — Test-database helpers for the Django ORM models. The JobAgent domain models are ``managed = False`` (they mir…
 - [[tests__fakes|tests/fakes.py]] — Playwright-free fake browser harness for the job-agent test suite. Implements just enough of the sync Playwri…
@@ -657,7 +664,6 @@ Every indexed first-party source file, grouped by subsystem. Each entry links to
 - [[tests__test_board_config_overrides|tests/test_board_config_overrides.py]] — Per-board configuration overrides. A board may need different values from the shared ones. Indeed, for exampl…
 - [[tests__test_boards_registry|tests/test_boards_registry.py]] — Tests for core/boards/base.py: registry, context, results, stop().
 - [[tests__test_browser_manager|tests/test_browser_manager.py]]
-- [[tests__test_browser_profile_config|tests/test_browser_profile_config.py]] — Browser profile selection through the shared browser manager. These tests never launch a real browser. Playwr…
 - [[tests__test_career_pages|tests/test_career_pages.py]] — Tests for core/career_pages.py CareerPageAgent.
 - [[tests__test_company_intel_admin_api|tests/test_company_intel_admin_api.py]] — Admin API + dashboard smoke tests for company intelligence.
 - [[tests__test_company_intel_async_boundary|tests/test_company_intel_async_boundary.py]] — Regression tests for the async/sync execution boundary in company_intel. Background: Playwright's *sync* faça…

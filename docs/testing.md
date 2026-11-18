@@ -4,6 +4,14 @@ This document defines the cost-separated test profiles. A green `fast` profile i
 **never** proof that all tests pass; run `full` (or the relevant profile) before
 a release.
 
+## Latest browser-profile verification (2026-11-19)
+
+- `venv/bin/python -m pytest -q`: **2,607 passed, 1 warning**, 2,203.16 s.
+- `venv/bin/python -m pytest -q tests/browser tests/test_browser_manager.py tests/test_indeed_browser_discovery.py`: **69 passed**.
+- `venv/bin/python manage.py check`: **no issues**.
+- `venv/bin/python scripts/knowledge_graph.py check`: **fresh**, no stale/missing notes or unresolved links; one existing `dom_debug` source-note collision warning.
+- Changed Python scope passed Ruff with `E402` ignored for existing Django/bootstrap and script path setup. Repository-wide `python -m ruff check .` still reports **129 findings**, mostly existing repository issues; the whole-repository lint profile is not green.
+
 ## Measured baseline (2026-10-17)
 
 - Complete suite: **1575 tests passed, 1 warning, exit 0**, in **2168.19 s (36:08)**.
@@ -28,8 +36,8 @@ a release.
   subsystem: two assertions in `tests/test_application_worker.py` expect the
   note `"already"` while the operator's uncommitted change in
   `apps/applications/worker.py` now returns `"already verified"`.
-  The browser-profile isolation test now uses a loopback HTTP server and does
-  not require external network access (KNOWN_ISSUES #K18).
+  Browser profile policy tests use fake Playwright contexts and do not require
+  a live browser or external network access.
 - The complete suite (`make test-full`, ~36 min) was **not** re-measured for
   this change; the 2026-10-17 baseline above still describes it.
 

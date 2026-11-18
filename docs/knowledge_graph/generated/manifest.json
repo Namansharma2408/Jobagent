@@ -37,10 +37,10 @@
   },
   "counts": {
     "config_files": 5,
-    "non_code_assets": 26,
-    "notes": 679,
-    "source_files": 679,
-    "test_files": 128
+    "non_code_assets": 27,
+    "notes": 685,
+    "source_files": 685,
+    "test_files": 131
   },
   "files": {
     "apps/analytics/apps.py": {
@@ -7737,7 +7737,7 @@
       "entry_points": [
         {
           "kind": "public_class",
-          "line": 187,
+          "line": 159,
           "name": "Command",
           "via": ""
         },
@@ -7753,52 +7753,52 @@
       "import_details": [
         {
           "dotted": "apps.applications.exploration.indeed",
-          "line": 30,
+          "line": 29,
           "target": "apps/applications/exploration/indeed.py"
         },
         {
           "dotted": "apps.applications.exploration.indeed_report",
-          "line": 34,
+          "line": 33,
           "target": "apps/applications/exploration/indeed_report.py"
         },
         {
           "dotted": "apps.applications.exploration.safety",
-          "line": 35,
+          "line": 34,
           "target": "apps/applications/exploration/safety.py"
         },
         {
           "dotted": "apps.jobboards.boards.base",
-          "line": 36,
+          "line": 35,
           "target": "apps/jobboards/boards/base.py"
         },
         {
           "dotted": "apps.jobboards.rate_limit",
-          "line": 37,
+          "line": 36,
           "target": "apps/jobboards/rate_limit.py"
         },
         {
           "dotted": "apps.browser",
-          "line": 56,
+          "line": 46,
           "target": "apps/browser/__init__.py"
         },
         {
           "dotted": "apps.browser",
-          "line": 56,
+          "line": 46,
           "target": "apps/browser/manager.py"
         },
         {
           "dotted": "apps.configs.services",
-          "line": 250,
+          "line": 213,
           "target": "apps/configs/services.py"
         },
         {
           "dotted": "apps.applications.scoring.indeed_eligibility",
-          "line": 318,
+          "line": 280,
           "target": "apps/applications/scoring/indeed_eligibility.py"
         },
         {
           "dotted": "apps.jobboards.boards.indeed_surface",
-          "line": 367,
+          "line": 329,
           "target": "apps/jobboards/boards/indeed_surface.py"
         }
       ],
@@ -7819,31 +7819,31 @@
       "limitations": "Static analysis only. Import edges prove a module reference, not that a symbol is executed at runtime. Decorated, injected and dynamically dispatched call sites are not resolved.",
       "models": [],
       "path": "apps/applications/management/commands/explore_indeed_applications.py",
-      "sha256": "f03ae3f2861bff91d77fb1848ab1a0d934dcbc08bd1c87630762b5e7038a04aa",
-      "size": 18962,
+      "sha256": "b581a545db0b49a9d9b932c5d0e334b4dc760469eaaca76d54fc3075ad7dec18",
+      "size": 17458,
       "subsystem": "applications",
       "symbols": [
         {
           "decorators": [
             "contextmanager"
           ],
-          "doc": "Yield ``(context, page)`` from the configured browser route. Three routes, in order of preference: * ``--attach-cdp URL`` \u2014 drive the browser the operator opened. This is the only route that reaches\u2026",
+          "doc": "Yield a page from the shared, account-verified browser context.",
           "kind": "function",
-          "line": 45,
+          "line": 44,
           "name": "_page_session",
-          "signature": "_page_session(*, headless: bool, attach_cdp: str)"
+          "signature": "_page_session(*, headless: bool)"
         },
         {
           "doc": "Previously discovered Indeed listings (real job ids, real URLs).",
           "kind": "function",
-          "line": 89,
+          "line": 61,
           "name": "_stored_candidates",
           "signature": "_stored_candidates(limit: int)"
         },
         {
           "doc": "Produce real job listings with the existing Indeed board adapter.",
           "kind": "function",
-          "line": 127,
+          "line": 99,
           "name": "_discover_candidates",
           "signature": "_discover_candidates(*, context, page, profile: dict, search_config: dict, keyword: str, location: str, limit: int, headless: bool)"
         },
@@ -7852,7 +7852,7 @@
             "BaseCommand"
           ],
           "kind": "class",
-          "line": 187,
+          "line": 159,
           "methods": [
             "add_arguments",
             "handle",
@@ -9546,12 +9546,6 @@
           "line": 1248,
           "name": "universal_login_fallback",
           "via": ""
-        },
-        {
-          "kind": "public_function",
-          "line": 1265,
-          "name": "start_persistent_context",
-          "via": ""
         }
       ],
       "env_vars": [
@@ -9564,21 +9558,9 @@
           "dotted": "apps.core.logging",
           "line": 48,
           "target": "apps/core/logging.py"
-        },
-        {
-          "dotted": "apps.browser",
-          "line": 1287,
-          "target": "apps/browser/__init__.py"
-        },
-        {
-          "dotted": "apps.browser",
-          "line": 1287,
-          "target": "apps/browser/manager.py"
         }
       ],
       "imports": [
-        "apps/browser/__init__.py",
-        "apps/browser/manager.py",
         "apps/core/logging.py"
       ],
       "kind": "module",
@@ -9586,8 +9568,8 @@
       "limitations": "Static analysis only. Import edges prove a module reference, not that a symbol is executed at runtime. Decorated, injected and dynamically dispatched call sites are not resolved.",
       "models": [],
       "path": "apps/authagent/auth_universal.py",
-      "sha256": "2dffb92a82304ced8e163eb4ab4dbd7fe346f10ed4578179af5a421936897f4d",
-      "size": 47219,
+      "sha256": "6ce3e822a4768c6f584407a9a5c19a3c375068d07df8ca3830e43b2bab8a862d",
+      "size": 44619,
       "subsystem": "authagent",
       "symbols": [
         {
@@ -9726,13 +9708,6 @@
           "line": 1248,
           "name": "universal_login_fallback",
           "signature": "universal_login_fallback(context, page: Page, site: str, headless: bool=False)"
-        },
-        {
-          "doc": "DEPRECATED: This function is deprecated and now uses the MANDATORY Chrome profile. All browser operations must use the operator's main Chrome profile configured via JOBAGENT_BROWSER_USER_DATA_DIR and\u2026",
-          "kind": "function",
-          "line": 1265,
-          "name": "start_persistent_context",
-          "signature": "start_persistent_context(user_data_dir: str | Path='data/browser_profile', headless: bool=False)"
         }
       ],
       "tables": []
@@ -10244,13 +10219,150 @@
       ],
       "tables": []
     },
+    "apps/browser/identity.py": {
+      "config_refs": [],
+      "docstring": "Verify and cache the Google account attached to the shared profile.",
+      "entry_points": [
+        {
+          "kind": "public_function",
+          "line": 17,
+          "name": "read_marker",
+          "via": ""
+        },
+        {
+          "kind": "public_function",
+          "line": 25,
+          "name": "write_marker",
+          "via": ""
+        },
+        {
+          "kind": "public_function",
+          "line": 51,
+          "name": "invalidate_marker",
+          "via": ""
+        },
+        {
+          "kind": "public_function",
+          "line": 73,
+          "name": "verify_account",
+          "via": ""
+        }
+      ],
+      "env_vars": [],
+      "extraction": "exact",
+      "import_details": [
+        {
+          "dotted": ".",
+          "line": 11,
+          "target": "apps/browser/__init__.py"
+        }
+      ],
+      "imports": [
+        "apps/browser/__init__.py"
+      ],
+      "kind": "module",
+      "language": "python",
+      "limitations": "Static analysis only. Import edges prove a module reference, not that a symbol is executed at runtime. Decorated, injected and dynamically dispatched call sites are not resolved.",
+      "models": [],
+      "path": "apps/browser/identity.py",
+      "sha256": "f863b0e90157884eeb34c64002be1d55586aa0b8196ac61bd700f98f48bc7299",
+      "size": 3623,
+      "subsystem": "browser",
+      "symbols": [
+        {
+          "kind": "function",
+          "line": 17,
+          "name": "read_marker",
+          "signature": "read_marker()"
+        },
+        {
+          "kind": "function",
+          "line": 25,
+          "name": "write_marker",
+          "signature": "write_marker()"
+        },
+        {
+          "kind": "function",
+          "line": 51,
+          "name": "invalidate_marker",
+          "signature": "invalidate_marker()"
+        },
+        {
+          "kind": "function",
+          "line": 58,
+          "name": "_marker_is_fresh",
+          "signature": "_marker_is_fresh(marker: dict | None)"
+        },
+        {
+          "doc": "Require the profile to be signed in as the configured owner account.",
+          "kind": "function",
+          "line": 73,
+          "name": "verify_account",
+          "signature": "verify_account(context, *, force: bool=False)"
+        }
+      ],
+      "tables": []
+    },
+    "apps/browser/login.py": {
+      "config_refs": [],
+      "docstring": "Manual sign-in using an ordinary Chrome process, never Playwright login.",
+      "entry_points": [
+        {
+          "kind": "public_function",
+          "line": 15,
+          "name": "manual_sign_in",
+          "via": ""
+        }
+      ],
+      "env_vars": [],
+      "extraction": "exact",
+      "import_details": [
+        {
+          "dotted": "apps.core.config",
+          "line": 9,
+          "target": "apps/core/config.py"
+        },
+        {
+          "dotted": ".",
+          "line": 11,
+          "target": "apps/browser/__init__.py"
+        },
+        {
+          "dotted": "manager",
+          "line": 12,
+          "target": "apps/browser/manager.py"
+        }
+      ],
+      "imports": [
+        "apps/browser/__init__.py",
+        "apps/browser/manager.py",
+        "apps/core/config.py"
+      ],
+      "kind": "module",
+      "language": "python",
+      "limitations": "Static analysis only. Import edges prove a module reference, not that a symbol is executed at runtime. Decorated, injected and dynamically dispatched call sites are not resolved.",
+      "models": [],
+      "path": "apps/browser/login.py",
+      "sha256": "ecf657d43f3922d467be3b69488432101456d572d0777ffd5125845ad03ff5ce",
+      "size": 1902,
+      "subsystem": "browser",
+      "symbols": [
+        {
+          "kind": "function",
+          "line": 15,
+          "name": "manual_sign_in",
+          "signature": "manual_sign_in()"
+        }
+      ],
+      "tables": []
+    },
     "apps/browser/manager.py": {
       "config_refs": [],
       "docstring": "Shared persistent browser profile manager.",
       "entry_points": [
         {
           "kind": "public_function",
-          "line": 28,
+          "line": 27,
           "name": "mandatory_browser_context",
           "via": "contextmanager"
         },
@@ -10274,78 +10386,63 @@
         },
         {
           "kind": "public_function",
-          "line": 86,
+          "line": 75,
           "name": "discovery_context",
           "via": "contextmanager"
         },
         {
           "kind": "public_function",
-          "line": 98,
+          "line": 85,
           "name": "application_context",
           "via": "contextmanager"
         },
         {
           "kind": "public_function",
-          "line": 123,
+          "line": 103,
+          "name": "shared_browser_context",
+          "via": "contextmanager"
+        },
+        {
+          "kind": "public_function",
+          "line": 114,
           "name": "application_page",
           "via": "contextmanager"
         },
         {
           "kind": "public_class",
-          "line": 202,
+          "line": 122,
           "name": "BrowserProfileStatus",
           "via": "dataclass(frozen=True)"
         },
         {
           "kind": "public_function",
-          "line": 228,
+          "line": 147,
           "name": "browser_profile_status",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 293,
-          "name": "manual_signin_context",
-          "via": "contextmanager"
-        },
-        {
-          "kind": "public_function",
-          "line": 305,
-          "name": "manual_discovery_signin_context",
-          "via": "contextmanager"
-        },
-        {
-          "kind": "public_function",
-          "line": 394,
-          "name": "assert_cdp_profile_is_dedicated",
-          "via": ""
-        },
-        {
-          "kind": "public_function",
-          "line": 473,
-          "name": "attach_cdp_context",
-          "via": "contextmanager"
-        },
-        {
-          "kind": "public_function",
-          "line": 515,
+          "line": 189,
           "name": "install_dialog_guard",
           "via": ""
         }
       ],
-      "env_vars": [
-        "LOCALAPPDATA",
-        "XDG_CONFIG_HOME"
-      ],
+      "env_vars": [],
       "extraction": "exact",
       "import_details": [
         {
           "dotted": "apps.core.config",
-          "line": 22,
+          "line": 19,
           "target": "apps/core/config.py"
+        },
+        {
+          "dotted": ".",
+          "line": 21,
+          "target": "apps/browser/__init__.py"
         }
       ],
       "imports": [
+        "apps/browser/__init__.py",
         "apps/core/config.py"
       ],
       "kind": "module",
@@ -10353,8 +10450,8 @@
       "limitations": "Static analysis only. Import edges prove a module reference, not that a symbol is executed at runtime. Decorated, injected and dynamically dispatched call sites are not resolved.",
       "models": [],
       "path": "apps/browser/manager.py",
-      "sha256": "06a2c0b9cbb986f3a232f736fc4c8eb96766652639ef1935a1e933d9183f3147",
-      "size": 21875,
+      "sha256": "b55855826b5e70c804e712b753956d8d3d4aeb5c4a1049b4182fa531e159057f",
+      "size": 8446,
       "subsystem": "browser",
       "symbols": [
         {
@@ -10363,7 +10460,7 @@
           ],
           "doc": "Compatibility entry point for application workflows. New code should choose ``discovery_context`` or ``application_context`` explicitly to make workflow intent clear; both use the same profile.",
           "kind": "function",
-          "line": 28,
+          "line": 27,
           "name": "mandatory_browser_context",
           "signature": "mandatory_browser_context(*, headless: bool | None=None)"
         },
@@ -10391,19 +10488,12 @@
           "signature": "application_proxy()"
         },
         {
-          "doc": "Remove a stale SingletonLock left by a crashed browser.",
-          "kind": "function",
-          "line": 74,
-          "name": "_clear_stale_lock",
-          "signature": "_clear_stale_lock(profile_dir: Path)"
-        },
-        {
           "decorators": [
             "contextmanager"
           ],
           "doc": "Launch discovery in the shared configured browser profile.",
           "kind": "function",
-          "line": 86,
+          "line": 75,
           "name": "discovery_context",
           "signature": "discovery_context(*, headless: bool | None=None)"
         },
@@ -10413,7 +10503,7 @@
           ],
           "doc": "Launch the application browser in the shared configured profile. ``profile_dir`` remains accepted for compatibility, but cannot redirect a workflow to another browser profile.",
           "kind": "function",
-          "line": 98,
+          "line": 85,
           "name": "application_context",
           "signature": "application_context(*, headless: bool | None=None, profile_dir=None)"
         },
@@ -10421,38 +10511,21 @@
           "decorators": [
             "contextmanager"
           ],
+          "doc": "The sole sanctioned way to acquire a JobAgent browser context.",
+          "kind": "function",
+          "line": 103,
+          "name": "shared_browser_context",
+          "signature": "shared_browser_context(*, headless: bool=False, verify: bool=True, role: str='application')"
+        },
+        {
+          "decorators": [
+            "contextmanager"
+          ],
           "doc": "Convenience: launch the application context and yield its first page.",
           "kind": "function",
-          "line": 123,
+          "line": 114,
           "name": "application_page",
           "signature": "application_page(*, headless: bool | None=None)"
-        },
-        {
-          "doc": "OS-default Chrome/Chromium user-data roots. Chrome 136+ ignores ``--remote-debugging-port``/``--remote-debugging-pipe`` when the user-data directory is the default one, so Playwright can never attach\u2026",
-          "kind": "function",
-          "line": 130,
-          "name": "_default_chrome_user_data_dirs",
-          "signature": "_default_chrome_user_data_dirs()"
-        },
-        {
-          "kind": "function",
-          "line": 155,
-          "name": "_is_default_chrome_user_data_dir",
-          "signature": "_is_default_chrome_user_data_dir(path: Path)"
-        },
-        {
-          "doc": "Best-effort liveness check that does not touch the process.",
-          "kind": "function",
-          "line": 163,
-          "name": "_pid_alive",
-          "signature": "_pid_alive(pid: int)"
-        },
-        {
-          "doc": "Whether Chrome's SingletonLock points at a live process. Chrome stores the lock as a ``<hostname>-<pid>`` symlink. A dead local PID means the lock is stale and Chrome will take it over itself; we nev\u2026",
-          "kind": "function",
-          "line": 176,
-          "name": "_chrome_profile_in_use",
-          "signature": "_chrome_profile_in_use(profile_root: Path)"
         },
         {
           "decorators": [
@@ -10460,101 +10533,20 @@
           ],
           "doc": "Read-only description of the configured browser profile. Never contains secrets: no cookies, tokens, passwords or account material are read. It answers three operator questions: which user-data root/\u2026",
           "kind": "class",
-          "line": 202,
-          "methods": [
-            "launchable"
-          ],
+          "line": 122,
           "name": "BrowserProfileStatus"
         },
         {
-          "doc": "Describe the currently configured browser profile (read-only).",
+          "doc": "Describe the fixed browser profile and its cached identity (read-only).",
           "kind": "function",
-          "line": 228,
+          "line": 147,
           "name": "browser_profile_status",
           "signature": "browser_profile_status()"
         },
         {
-          "decorators": [
-            "contextmanager"
-          ],
-          "doc": "Open the configured dedicated profile visibly for manual sign-in. The operator completes the login in the real browser window; this helper never types credentials, never reads cookies and never modif\u2026",
-          "kind": "function",
-          "line": 293,
-          "name": "manual_signin_context",
-          "signature": "manual_signin_context(*, headless: bool=False)"
-        },
-        {
-          "decorators": [
-            "contextmanager"
-          ],
-          "doc": "Compatibility alias for signing in to the shared browser profile.",
-          "kind": "function",
-          "line": 305,
-          "name": "manual_discovery_signin_context",
-          "signature": "manual_discovery_signin_context(*, headless: bool=False)"
-        },
-        {
-          "doc": "The TCP port of a CDP endpoint URL, or None when it has none.",
-          "kind": "function",
-          "line": 318,
-          "name": "_cdp_port",
-          "signature": "_cdp_port(cdp_url: str)"
-        },
-        {
-          "doc": "The ``--user-data-dir`` value in one process command line. Chrome repacks its own ``argv`` into a single space-separated string, so the raw text is inspected as well as the NUL-separated parts.",
-          "kind": "function",
-          "line": 335,
-          "name": "_user_data_dir_from_cmdline",
-          "signature": "_user_data_dir_from_cmdline(raw: str)"
-        },
-        {
-          "doc": "The ``--user-data-dir`` of the browser listening on ``cdp_port``. Read from the process table. The CDP endpoint itself does not expose the command line, so this is the only way to prove which profile\u2026",
-          "kind": "function",
-          "line": 354,
-          "name": "_cdp_target_profile",
-          "signature": "_cdp_target_profile(cdp_port: int)"
-        },
-        {
-          "doc": "The profile the agent is allowed to drive.",
-          "kind": "function",
-          "line": 384,
-          "name": "_expected_profile_dir",
-          "signature": "_expected_profile_dir()"
-        },
-        {
-          "doc": "Refuse to drive a browser that does not use the dedicated profile. The operator's everyday Chrome profile must never be automated (see ``docs/knowledge_graph/SAFETY_AND_POLICIES.md``). Attaching to a\u2026",
-          "kind": "function",
-          "line": 394,
-          "name": "assert_cdp_profile_is_dedicated",
-          "signature": "assert_cdp_profile_is_dedicated(cdp_url: str)"
-        },
-        {
-          "doc": "A view of the operator's browser that exposes only one page. A board closes its own page in ``stop()``. When the agent drives the operator's browser, the board must not close the operator's tab \u2014 clo\u2026",
-          "kind": "class",
-          "line": 431,
-          "methods": [
-            "__init__",
-            "pages",
-            "new_page",
-            "close",
-            "__getattr__"
-          ],
-          "name": "_AgentTabContext"
-        },
-        {
-          "decorators": [
-            "contextmanager"
-          ],
-          "doc": "Drive a browser the operator already opened. The operator signs in and resolves challenges by hand in that window; the agent drives the *same* browser instead of launching a second one. Nothing about\u2026",
-          "kind": "function",
-          "line": 473,
-          "name": "attach_cdp_context",
-          "signature": "attach_cdp_context(cdp_url: str=CDP_DEFAULT_URL)"
-        },
-        {
           "doc": "Dismiss blocking JavaScript dialogs without submitting forms.",
           "kind": "function",
-          "line": 515,
+          "line": 189,
           "name": "install_dialog_guard",
           "signature": "install_dialog_guard(page)"
         },
@@ -10563,9 +10555,180 @@
             "contextmanager"
           ],
           "kind": "function",
-          "line": 534,
-          "name": "_launch",
-          "signature": "_launch(*, profile_dir, headless, proxy, role)"
+          "line": 208,
+          "name": "_launch_shared",
+          "signature": "_launch_shared(*, headless: bool, role: str, verify: bool)"
+        }
+      ],
+      "tables": []
+    },
+    "apps/browser/profile_policy.py": {
+      "config_refs": [],
+      "docstring": "Fail-closed policy for JobAgent's sole persistent Chrome profile.",
+      "entry_points": [
+        {
+          "kind": "public_class",
+          "line": 24,
+          "name": "BrowserProfileError",
+          "via": ""
+        },
+        {
+          "kind": "public_class",
+          "line": 28,
+          "name": "ProfileMissingError",
+          "via": ""
+        },
+        {
+          "kind": "public_class",
+          "line": 32,
+          "name": "ProfileInUseError",
+          "via": ""
+        },
+        {
+          "kind": "public_class",
+          "line": 36,
+          "name": "ForbiddenProfileError",
+          "via": ""
+        },
+        {
+          "kind": "public_class",
+          "line": 40,
+          "name": "WrongAccountError",
+          "via": ""
+        },
+        {
+          "kind": "public_function",
+          "line": 44,
+          "name": "profile_dir",
+          "via": ""
+        },
+        {
+          "kind": "public_function",
+          "line": 49,
+          "name": "marker_path",
+          "via": ""
+        },
+        {
+          "kind": "public_function",
+          "line": 53,
+          "name": "default_chrome_dirs",
+          "via": ""
+        },
+        {
+          "kind": "public_function",
+          "line": 62,
+          "name": "is_locked",
+          "via": ""
+        },
+        {
+          "kind": "public_function",
+          "line": 70,
+          "name": "assert_no_env_override",
+          "via": ""
+        },
+        {
+          "kind": "public_function",
+          "line": 87,
+          "name": "assert_profile_launchable",
+          "via": ""
+        }
+      ],
+      "env_vars": [],
+      "extraction": "exact",
+      "import_details": [],
+      "imports": [],
+      "kind": "module",
+      "language": "python",
+      "limitations": "Static analysis only. Import edges prove a module reference, not that a symbol is executed at runtime. Decorated, injected and dynamically dispatched call sites are not resolved.",
+      "models": [],
+      "path": "apps/browser/profile_policy.py",
+      "sha256": "f9c02119dcbc73627a054113d580dba783845436068eb74b7ce022e8c5b3668d",
+      "size": 3212,
+      "subsystem": "browser",
+      "symbols": [
+        {
+          "bases": [
+            "RuntimeError"
+          ],
+          "doc": "Base error for a browser profile that must not be used.",
+          "kind": "class",
+          "line": 24,
+          "name": "BrowserProfileError"
+        },
+        {
+          "bases": [
+            "BrowserProfileError"
+          ],
+          "doc": "The required profile directory does not exist.",
+          "kind": "class",
+          "line": 28,
+          "name": "ProfileMissingError"
+        },
+        {
+          "bases": [
+            "BrowserProfileError"
+          ],
+          "doc": "Chrome already holds the required profile lock.",
+          "kind": "class",
+          "line": 32,
+          "name": "ProfileInUseError"
+        },
+        {
+          "bases": [
+            "BrowserProfileError"
+          ],
+          "doc": "A default or redirected browser profile was requested.",
+          "kind": "class",
+          "line": 36,
+          "name": "ForbiddenProfileError"
+        },
+        {
+          "bases": [
+            "BrowserProfileError"
+          ],
+          "doc": "The required Google account could not be verified.",
+          "kind": "class",
+          "line": 40,
+          "name": "WrongAccountError"
+        },
+        {
+          "doc": "Return the one allowed profile directory as an absolute path.",
+          "kind": "function",
+          "line": 44,
+          "name": "profile_dir",
+          "signature": "profile_dir()"
+        },
+        {
+          "kind": "function",
+          "line": 49,
+          "name": "marker_path",
+          "signature": "marker_path()"
+        },
+        {
+          "kind": "function",
+          "line": 53,
+          "name": "default_chrome_dirs",
+          "signature": "default_chrome_dirs()"
+        },
+        {
+          "doc": "Check Chrome's lock paths without following dangling symlinks.",
+          "kind": "function",
+          "line": 62,
+          "name": "is_locked",
+          "signature": "is_locked(path: Path)"
+        },
+        {
+          "kind": "function",
+          "line": 70,
+          "name": "assert_no_env_override",
+          "signature": "assert_no_env_override()"
+        },
+        {
+          "doc": "Validate every invariant before starting Chrome.",
+          "kind": "function",
+          "line": 87,
+          "name": "assert_profile_launchable",
+          "signature": "assert_profile_launchable(*, require_exists: bool=True)"
         }
       ],
       "tables": []
@@ -13862,7 +14025,7 @@
       "entry_points": [
         {
           "kind": "public_class",
-          "line": 47,
+          "line": 46,
           "name": "Command",
           "via": ""
         },
@@ -13900,22 +14063,22 @@
         },
         {
           "dotted": "apps.company_intel.sources.waas_site",
-          "line": 277,
+          "line": 269,
           "target": "apps/company_intel/sources/waas_site.py"
         },
         {
           "dotted": "apps.company_intel.sources.waas_browser",
-          "line": 278,
+          "line": 270,
           "target": "apps/company_intel/sources/waas_browser.py"
         },
         {
           "dotted": "apps.company_intel.sources.waas_site",
-          "line": 323,
+          "line": 288,
           "target": "apps/company_intel/sources/waas_site.py"
         },
         {
           "dotted": "apps.company_intel.enrichment",
-          "line": 349,
+          "line": 314,
           "target": "apps/company_intel/enrichment.py"
         }
       ],
@@ -13933,8 +14096,8 @@
       "limitations": "Static analysis only. Import edges prove a module reference, not that a symbol is executed at runtime. Decorated, injected and dynamically dispatched call sites are not resolved.",
       "models": [],
       "path": "apps/company_intel/management/commands/company_intel_discover.py",
-      "sha256": "acf752547aa74fb3a64c6c5175780a096c19f1f860f1759a3344aef25353d61e",
-      "size": 14461,
+      "sha256": "f265fe1e3806d01011bfbaaf6f09056aad0d2a3cfc661caa2257384eddf9abc7",
+      "size": 13339,
       "subsystem": "company_intel",
       "symbols": [
         {
@@ -13942,7 +14105,7 @@
             "BaseCommand"
           ],
           "kind": "class",
-          "line": 47,
+          "line": 46,
           "methods": [
             "add_arguments",
             "handle",
@@ -15819,13 +15982,13 @@
         },
         {
           "kind": "public_class",
-          "line": 697,
+          "line": 695,
           "name": "WaasAuthenticatedBrowser",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 799,
+          "line": 767,
           "name": "waas_authenticated_browser",
           "via": "contextmanager"
         }
@@ -15854,11 +16017,6 @@
           "dotted": "apps.browser.manager",
           "line": 23,
           "target": "apps/browser/manager.py"
-        },
-        {
-          "dotted": "apps.browser.manager",
-          "line": 719,
-          "target": "apps/browser/manager.py"
         }
       ],
       "imports": [
@@ -15871,8 +16029,8 @@
       "limitations": "Static analysis only. Import edges prove a module reference, not that a symbol is executed at runtime. Decorated, injected and dynamically dispatched call sites are not resolved.",
       "models": [],
       "path": "apps/company_intel/sources/waas_browser.py",
-      "sha256": "666d294468e08bc3c311b3eb5b3289725882d7e1b0816123a4df30bf2b0f9824",
-      "size": 27247,
+      "sha256": "f4c8044d9218b31db2e762350103d369b24ad7669142dde2cf551230872e16ba",
+      "size": 25980,
       "subsystem": "company_intel",
       "symbols": [
         {
@@ -15986,19 +16144,19 @@
           "kind": "function",
           "line": 409,
           "name": "run_interactive_waas_login",
-          "signature": "run_interactive_waas_login(*, headless: bool=False, auth_timeout_s: int=DEFAULT_AUTH_TIMEOUT_S, verification_poll_s: int=DEFAULT_VERIFICATION_POLL_S, directory_url: str='https://www.workatastartup.com/companies', cdp_url: str | None=None)"
+          "signature": "run_interactive_waas_login(*, headless: bool=False, auth_timeout_s: int=DEFAULT_AUTH_TIMEOUT_S, verification_poll_s: int=DEFAULT_VERIFICATION_POLL_S, directory_url: str='https://www.workatastartup.com/companies')"
         },
         {
           "doc": "Count company cards using the currently verified directory selector. Returns zero when the expected card structure is absent.",
           "kind": "function",
-          "line": 674,
+          "line": 672,
           "name": "_count_companies_in_html",
           "signature": "_count_companies_in_html(html: str)"
         },
         {
           "doc": "Authenticated WaaS browser using either an isolated profile or CDP.",
           "kind": "class",
-          "line": 697,
+          "line": 695,
           "methods": [
             "__init__",
             "__enter__",
@@ -16016,11 +16174,11 @@
           "decorators": [
             "contextmanager"
           ],
-          "doc": "Yield an authenticated WaaS browser. When cdp_url is provided, attach to an existing dedicated Chrome instance. Otherwise, use the configured shared browser profile.",
+          "doc": "Yield an authenticated WaaS browser on the shared profile.",
           "kind": "function",
-          "line": 799,
+          "line": 767,
           "name": "waas_authenticated_browser",
-          "signature": "waas_authenticated_browser(headless: bool | None=None, directory_url: str='https://www.workatastartup.com/companies', *, cdp_url: str | None=None)"
+          "signature": "waas_authenticated_browser(headless: bool | None=None, directory_url: str='https://www.workatastartup.com/companies')"
         }
       ],
       "tables": []
@@ -16135,19 +16293,19 @@
         },
         {
           "kind": "public_class",
-          "line": 112,
+          "line": 108,
           "name": "WorkAtAStartupAdapter",
           "via": ""
         },
         {
           "kind": "public_class",
-          "line": 1029,
+          "line": 1023,
           "name": "DiscoveryResult",
           "via": "dataclass"
         },
         {
           "kind": "public_function",
-          "line": 1038,
+          "line": 1032,
           "name": "run_interactive_discovery",
           "via": ""
         }
@@ -16187,7 +16345,7 @@
         },
         {
           "dotted": "apps.company_intel.models",
-          "line": 1084,
+          "line": 1076,
           "target": "apps/company_intel/models.py"
         }
       ],
@@ -16204,8 +16362,8 @@
       "limitations": "Static analysis only. Import edges prove a module reference, not that a symbol is executed at runtime. Decorated, injected and dynamically dispatched call sites are not resolved.",
       "models": [],
       "path": "apps/company_intel/sources/workatastartup.py",
-      "sha256": "0ee7dbe627ab379f722fab00069e89aca42de895b32a52831f8a7839ba365c43",
-      "size": 43788,
+      "sha256": "4d9e0da5a57a8dcdde48b84afb4c01bc21c93e9be916ee840d79f7897f852375",
+      "size": 43445,
       "subsystem": "company_intel",
       "symbols": [
         {
@@ -16236,7 +16394,7 @@
             "CompanySourceAdapter"
           ],
           "kind": "class",
-          "line": 112,
+          "line": 108,
           "methods": [
             "__init__",
             "source_metadata",
@@ -16270,13 +16428,13 @@
         },
         {
           "kind": "function",
-          "line": 1005,
+          "line": 999,
           "name": "_num_or_none",
           "signature": "_num_or_none(value: Any)"
         },
         {
           "kind": "function",
-          "line": 1017,
+          "line": 1011,
           "name": "_jobs_for_slug",
           "signature": "_jobs_for_slug(jobs_by_slug: dict[str, list[JobSighting]], slug: str)"
         },
@@ -16286,15 +16444,15 @@
           ],
           "doc": "Result of a full interactive discovery run.",
           "kind": "class",
-          "line": 1029,
+          "line": 1023,
           "name": "DiscoveryResult"
         },
         {
           "doc": "Run a complete interactive WaaS discovery. 1. Run interactive login (if needed). 2. If successful, create adapter with authenticated browser. 3. Run sync_from_adapter to persist results. 4. Return ou\u2026",
           "kind": "function",
-          "line": 1038,
+          "line": 1032,
           "name": "run_interactive_discovery",
-          "signature": "run_interactive_discovery(*, limit: int | None=None, company_details: bool=False, ingest_jobs: bool=False, dry_run: bool=False, headless: bool=False, auth_timeout_s: int=300, cdp_url: str | None=None)"
+          "signature": "run_interactive_discovery(*, limit: int | None=None, company_details: bool=False, ingest_jobs: bool=False, dry_run: bool=False, headless: bool=False, auth_timeout_s: int=300)"
         }
       ],
       "tables": []
@@ -18410,13 +18568,13 @@
       "entry_points": [
         {
           "kind": "public_class",
-          "line": 80,
+          "line": 81,
           "name": "RetrievalWeights",
           "via": "dataclass(frozen=True)"
         },
         {
           "kind": "public_class",
-          "line": 93,
+          "line": 94,
           "name": "Settings",
           "via": "dataclass(frozen=True)"
         }
@@ -18430,38 +18588,38 @@
       "limitations": "Static analysis only. Import edges prove a module reference, not that a symbol is executed at runtime. Decorated, injected and dynamically dispatched call sites are not resolved.",
       "models": [],
       "path": "apps/core/config.py",
-      "sha256": "5f690acb1e0bcc36f04c84436a404f4f1c472b02c826a9ab81d05a5fbaeb7c94",
-      "size": 8759,
+      "sha256": "8206fc2c3f45d991439d88b9c2c2514cc482e94612c8cb7b5b70b615d02dec6e",
+      "size": 8305,
       "subsystem": "core",
       "symbols": [
         {
           "kind": "function",
-          "line": 18,
+          "line": 19,
           "name": "_env",
           "signature": "_env(name: str, default: str='')"
         },
         {
-          "doc": "Return the single configured persistent browser root for all commands.",
+          "doc": "Return the fixed repository-owned browser root.",
           "kind": "function",
-          "line": 23,
+          "line": 24,
           "name": "_browser_user_data_root",
           "signature": "_browser_user_data_root()"
         },
         {
           "kind": "function",
-          "line": 31,
+          "line": 32,
           "name": "_env_bool",
           "signature": "_env_bool(name: str, default: bool=False)"
         },
         {
           "kind": "function",
-          "line": 43,
+          "line": 44,
           "name": "_env_int",
           "signature": "_env_int(name: str, default: int, *, minimum: int | None=None, maximum: int | None=None)"
         },
         {
           "kind": "function",
-          "line": 60,
+          "line": 61,
           "name": "_env_float",
           "signature": "_env_float(name: str, default: float, *, minimum: float | None=None, maximum: float | None=None)"
         },
@@ -18471,7 +18629,7 @@
           ],
           "doc": "Hybrid ranking weights (workplan \u00a710).",
           "kind": "class",
-          "line": 80,
+          "line": 81,
           "name": "RetrievalWeights"
         },
         {
@@ -18479,7 +18637,7 @@
             "dataclass(frozen=True)"
           ],
           "kind": "class",
-          "line": 93,
+          "line": 94,
           "methods": [
             "__post_init__",
             "ollama_chat_url",
@@ -18990,21 +19148,21 @@
       "extraction": "exact",
       "import_details": [
         {
-          "dotted": "apps.core.config",
+          "dotted": "apps.browser.profile_policy",
           "line": 7,
-          "target": "apps/core/config.py"
+          "target": "apps/browser/profile_policy.py"
         }
       ],
       "imports": [
-        "apps/core/config.py"
+        "apps/browser/profile_policy.py"
       ],
       "kind": "module",
       "language": "python",
       "limitations": "Static analysis only. Import edges prove a module reference, not that a symbol is executed at runtime. Decorated, injected and dynamically dispatched call sites are not resolved.",
       "models": [],
       "path": "apps/core/management/commands/jobagent_health.py",
-      "sha256": "49097f60f79d398f0bcdb6eeebbcb4bd646f10c296e951ab8b22fd1c50690b52",
-      "size": 1559,
+      "sha256": "81103b25d5363190c582a9d0a8415cebec0f240843bc85b84262390ecc1701e2",
+      "size": 1537,
       "subsystem": "core",
       "symbols": [
         {
@@ -28965,31 +29123,31 @@
         },
         {
           "kind": "public_function",
-          "line": 34,
+          "line": 32,
           "name": "board_config_overrides",
           "via": ""
         },
         {
           "kind": "public_class",
-          "line": 61,
+          "line": 59,
           "name": "ApplyResult",
           "via": "dataclass"
         },
         {
           "kind": "public_class",
-          "line": 67,
+          "line": 65,
           "name": "JobBoard",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 131,
+          "line": 129,
           "name": "register_board",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 136,
+          "line": 134,
           "name": "get_board",
           "via": ""
         }
@@ -29011,8 +29169,8 @@
       "limitations": "Static analysis only. Import edges prove a module reference, not that a symbol is executed at runtime. Decorated, injected and dynamically dispatched call sites are not resolved.",
       "models": [],
       "path": "apps/jobboards/boards/base.py",
-      "sha256": "664422943acbb4c7c706cd5e4601ba83f257206ec9ae5f5307e07fc8653db386",
-      "size": 4270,
+      "sha256": "7fcad68b42a9fa990238a67bff16e4da3a98b239ac4776df7a922f202e7e6505",
+      "size": 4145,
       "subsystem": "jobboards",
       "symbols": [
         {
@@ -29027,7 +29185,7 @@
         {
           "doc": "The per-board overrides that apply to ``board_name``. A board may need different values from the shared ones. Indeed, for example, needs a much slower cadence and fewer pages because it answers a bur\u2026",
           "kind": "function",
-          "line": 34,
+          "line": 32,
           "name": "board_config_overrides",
           "signature": "board_config_overrides(search_config: dict[str, Any] | None, board_name: str)"
         },
@@ -29036,7 +29194,7 @@
             "dataclass"
           ],
           "kind": "class",
-          "line": 61,
+          "line": 59,
           "name": "ApplyResult"
         },
         {
@@ -29045,7 +29203,7 @@
           ],
           "doc": "Contract every job board adapter must fulfil. Lifecycle: board = GlassdoorBoard(ctx) board.login() for job in board.stream_jobs(keywords=..., location=...): result = board.apply_to_job(job) Boards th\u2026",
           "kind": "class",
-          "line": 67,
+          "line": 65,
           "methods": [
             "__init__",
             "login",
@@ -29057,13 +29215,13 @@
         },
         {
           "kind": "function",
-          "line": 131,
+          "line": 129,
           "name": "register_board",
           "signature": "register_board(cls: type[JobBoard])"
         },
         {
           "kind": "function",
-          "line": 136,
+          "line": 134,
           "name": "get_board",
           "signature": "get_board(name: str)"
         }
@@ -55859,91 +56017,91 @@
       "entry_points": [
         {
           "kind": "public_function",
-          "line": 67,
+          "line": 66,
           "name": "parse_args",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 538,
+          "line": 524,
           "name": "load_json",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 665,
+          "line": 651,
           "name": "run_board",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 1296,
+          "line": 1282,
           "name": "run_career_pages",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 1499,
+          "line": 1485,
           "name": "run_browser_profile_status",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 1527,
+          "line": 1521,
           "name": "run_browser_login",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 1576,
+          "line": 1547,
           "name": "reconcile_discovery_counts",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 1631,
+          "line": 1602,
           "name": "run_discovery_only",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 2086,
+          "line": 2022,
           "name": "run_outreach",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 2128,
+          "line": 2064,
           "name": "run_people_outreach",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 2316,
+          "line": 2252,
           "name": "run_people_outreach_command",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 2739,
+          "line": 2675,
           "name": "run_wellfound_dom_command",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 2827,
+          "line": 2763,
           "name": "print_wellfound_dom_summary",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 2852,
+          "line": 2788,
           "name": "run_auth",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 2895,
+          "line": 2831,
           "name": "main",
           "via": ""
         },
@@ -55959,262 +56117,257 @@
       "import_details": [
         {
           "dotted": "apps.authagent.auth",
-          "line": 17,
+          "line": 16,
           "target": "apps/authagent/auth.py"
         },
         {
           "dotted": "apps.authagent.auth_universal",
-          "line": 19,
+          "line": 18,
           "target": "apps/authagent/auth_universal.py"
         },
         {
           "dotted": "apps.jobboards.boards.base",
-          "line": 21,
+          "line": 20,
           "target": "apps/jobboards/boards/base.py"
         },
         {
           "dotted": "apps.jobboards.boards.indeed",
-          "line": 27,
+          "line": 26,
           "target": "apps/jobboards/boards/indeed.py"
         },
         {
           "dotted": "apps.jobboards.boards.linkedin_board",
-          "line": 32,
+          "line": 31,
           "target": "apps/jobboards/boards/linkedin_board.py"
         },
         {
           "dotted": "apps.jobboards.boards.glassdoor",
-          "line": 33,
+          "line": 32,
           "target": "apps/jobboards/boards/glassdoor.py"
         },
         {
           "dotted": "apps.jobboards.boards.indeed",
-          "line": 34,
+          "line": 33,
           "target": "apps/jobboards/boards/indeed.py"
         },
         {
           "dotted": "apps.jobboards.boards.wellfound",
-          "line": 35,
+          "line": 34,
           "target": "apps/jobboards/boards/wellfound.py"
         },
         {
           "dotted": "apps.jobboards.boards.ats_board",
-          "line": 36,
+          "line": 35,
           "target": "apps/jobboards/boards/ats_board.py"
         },
         {
           "dotted": "apps.jobboards.boards.naukri",
-          "line": 37,
+          "line": 36,
           "target": "apps/jobboards/boards/naukri.py"
         },
         {
           "dotted": "apps.jobboards.career_pages",
-          "line": 39,
+          "line": 38,
           "target": "apps/jobboards/career_pages.py"
         },
         {
           "dotted": "apps.applications.sqlite_logger",
-          "line": 41,
+          "line": 40,
           "target": "apps/applications/sqlite_logger.py"
         },
         {
           "dotted": "apps.outreach.linkedin_hr",
-          "line": 43,
+          "line": 42,
           "target": "apps/outreach/linkedin_hr.py"
         },
         {
           "dotted": "apps.jobboards.remote_filter",
-          "line": 45,
+          "line": 44,
           "target": "apps/jobboards/remote_filter.py"
         },
         {
           "dotted": "apps.jobboards.rate_limit",
-          "line": 53,
+          "line": 52,
           "target": "apps/jobboards/rate_limit.py"
         },
         {
           "dotted": "apps.core.queue_health",
-          "line": 55,
+          "line": 54,
           "target": "apps/core/queue_health.py"
         },
         {
           "dotted": "apps.core.resource_monitor",
-          "line": 56,
+          "line": 55,
           "target": "apps/core/resource_monitor.py"
         },
         {
           "dotted": "apps.configs.services",
-          "line": 57,
+          "line": 56,
           "target": "apps/configs/services.py"
         },
         {
           "dotted": "apps.jobboards.boards.indeed",
-          "line": 588,
+          "line": 574,
           "target": "apps/jobboards/boards/indeed.py"
         },
         {
           "dotted": "apps.browser",
-          "line": 1504,
+          "line": 1490,
           "target": "apps/browser/__init__.py"
         },
         {
           "dotted": "apps.browser",
-          "line": 1504,
+          "line": 1490,
           "target": "apps/browser/manager.py"
         },
         {
           "dotted": "apps.browser",
-          "line": 1535,
+          "line": 1529,
           "target": "apps/browser/__init__.py"
         },
         {
           "dotted": "apps.browser",
-          "line": 1535,
+          "line": 1529,
           "target": "apps/browser/manager.py"
+        },
+        {
+          "dotted": "apps.browser.login",
+          "line": 1530,
+          "target": "apps/browser/login.py"
         },
         {
           "dotted": "apps.authagent.auth",
-          "line": 1664,
+          "line": 1627,
           "target": "apps/authagent/auth.py"
         },
         {
           "dotted": "apps.outreach.people_config",
-          "line": 2130,
+          "line": 2066,
           "target": "apps/outreach/people_config.py"
         },
         {
           "dotted": "apps.outreach.people_workflow",
-          "line": 2134,
+          "line": 2070,
           "target": "apps/outreach/people_workflow.py"
         },
         {
           "dotted": "apps.outreach.people_store",
-          "line": 2135,
+          "line": 2071,
           "target": "apps/outreach/people_store.py"
         },
         {
           "dotted": "apps.outreach.people_config",
-          "line": 2322,
+          "line": 2258,
           "target": "apps/outreach/people_config.py"
         },
         {
           "dotted": "apps.pacing.linkedin",
-          "line": 2325,
+          "line": 2261,
           "target": "apps/pacing/linkedin.py"
         },
         {
           "dotted": "apps.outreach.people_store",
-          "line": 2482,
+          "line": 2418,
           "target": "apps/outreach/people_store.py"
         },
         {
           "dotted": "apps.outreach.people_workflow",
-          "line": 2587,
+          "line": 2523,
           "target": "apps/outreach/people_workflow.py"
         },
         {
           "dotted": "apps.wellfound_dom.orchestrator",
-          "line": 2743,
+          "line": 2679,
           "target": "apps/wellfound_dom/orchestrator.py"
         },
         {
           "dotted": "apps.wellfound_dom.pipeline",
-          "line": 2744,
+          "line": 2680,
           "target": "apps/wellfound_dom/pipeline.py"
         },
         {
           "dotted": "apps.browser",
-          "line": 2867,
+          "line": 2803,
           "target": "apps/browser/__init__.py"
         },
         {
           "dotted": "apps.browser",
-          "line": 2867,
+          "line": 2803,
           "target": "apps/browser/manager.py"
         },
         {
           "dotted": "apps.jobboards.search",
-          "line": 772,
+          "line": 758,
           "target": "apps/jobboards/search.py"
         },
         {
           "dotted": "apps.outreach.people_store",
-          "line": 2621,
+          "line": 2557,
           "target": "apps/outreach/people_store.py"
         },
         {
           "dotted": "apps.configs.services",
-          "line": 2925,
+          "line": 2861,
           "target": "apps/configs/services.py"
         },
         {
           "dotted": "apps.outreach.people_store",
-          "line": 3002,
+          "line": 2937,
           "target": "apps/outreach/people_store.py"
         },
         {
           "dotted": "apps.outreach.people_store",
-          "line": 3009,
+          "line": 2944,
           "target": "apps/outreach/people_store.py"
         },
         {
           "dotted": "apps.outreach.people_store",
-          "line": 3016,
+          "line": 2951,
           "target": "apps/outreach/people_store.py"
         },
         {
           "dotted": "apps.outreach.people_store",
-          "line": 3023,
+          "line": 2958,
           "target": "apps/outreach/people_store.py"
         },
         {
           "dotted": "apps.outreach.people_store",
-          "line": 3034,
+          "line": 2969,
           "target": "apps/outreach/people_store.py"
         },
         {
           "dotted": "apps.outreach.people_store",
-          "line": 3041,
+          "line": 2976,
           "target": "apps/outreach/people_store.py"
         },
         {
           "dotted": "apps.outreach.people_store",
-          "line": 3052,
+          "line": 2987,
           "target": "apps/outreach/people_store.py"
         },
         {
           "dotted": "apps.outreach.people_store",
-          "line": 3063,
+          "line": 2998,
           "target": "apps/outreach/people_store.py"
         },
         {
           "dotted": "apps.jobboards.daily_runner",
-          "line": 3117,
+          "line": 3052,
           "target": "apps/jobboards/daily_runner.py"
         },
         {
           "dotted": "apps.observability.code_stats",
-          "line": 3729,
+          "line": 3664,
           "target": "apps/observability/code_stats.py"
         },
         {
-          "dotted": "apps.browser",
-          "line": 1719,
-          "target": "apps/browser/__init__.py"
-        },
-        {
-          "dotted": "apps.browser",
-          "line": 1719,
-          "target": "apps/browser/manager.py"
-        },
-        {
           "dotted": "apps.llm.mistral",
-          "line": 2778,
+          "line": 2714,
           "target": "apps/llm/mistral.py"
         },
         {
           "dotted": "apps.observability.code_stats",
-          "line": 1280,
+          "line": 1266,
           "target": "apps/observability/code_stats.py"
         }
       ],
@@ -56223,6 +56376,7 @@
         "apps/authagent/auth.py",
         "apps/authagent/auth_universal.py",
         "apps/browser/__init__.py",
+        "apps/browser/login.py",
         "apps/browser/manager.py",
         "apps/configs/services.py",
         "apps/core/queue_health.py",
@@ -56254,205 +56408,205 @@
       "limitations": "Static analysis only. Import edges prove a module reference, not that a symbol is executed at runtime. Decorated, injected and dynamically dispatched call sites are not resolved.",
       "models": [],
       "path": "main.py",
-      "sha256": "7b3f5acfdd3544d18af7c14e5251a8f3075f9bdf5dac4cfb2aa7726cb116f76a",
-      "size": 122195,
+      "sha256": "a7e6c7f3d1858f210c5e2344d64e997b49292f3eae88ae1922a5d9aeb6b2d3ed",
+      "size": 119814,
       "subsystem": "root",
       "symbols": [
         {
           "kind": "function",
-          "line": 67,
+          "line": 66,
           "name": "parse_args",
           "signature": "parse_args()"
         },
         {
           "doc": "cap of 0 (or None) means unlimited.",
           "kind": "function",
-          "line": 525,
+          "line": 511,
           "name": "_limit_reached",
           "signature": "_limit_reached(applied: int, cap: int | None)"
         },
         {
           "doc": "Load a JSON object from disk.",
           "kind": "function",
-          "line": 538,
+          "line": 524,
           "name": "load_json",
           "signature": "load_json(path: Path)"
         },
         {
           "doc": "Decide whether final submission is permitted. --dry-run always wins: it forces dry-run mode even when --auto-submit or search_config auto_submit request submission.",
           "kind": "function",
-          "line": 560,
+          "line": 546,
           "name": "_resolve_auto_submit",
           "signature": "_resolve_auto_submit(args, search_config: dict)"
         },
         {
           "doc": "Remove boards whose live flow is not authorized (currently: indeed). Fail-closed by default. When the operator explicitly enables ``JOBAGENT_INDEED_AUTHORIZED_BROWSER``, Indeed is treated as a runnab\u2026",
           "kind": "function",
-          "line": 578,
+          "line": 564,
           "name": "_drop_blocked_boards",
           "signature": "_drop_blocked_boards(board_names: list[str])"
         },
         {
           "doc": "Pass only the stream_jobs params a board actually accepts. Boards evolve independently; without this, a LinkedIn-only parameter (e.g. experience_levels) crashes other boards with TypeError and kills\u2026",
           "kind": "function",
-          "line": 604,
+          "line": 590,
           "name": "_filter_stream_kwargs",
           "signature": "_filter_stream_kwargs(board, kwargs: dict)"
         },
         {
           "doc": "Stream a board's jobs over its configured location dimensions. LinkedIn's search adapter consumes the full matrix internally so its query scheduler can rotate across pairs. Legacy adapters accept a s\u2026",
           "kind": "function",
-          "line": 632,
+          "line": 618,
           "name": "_stream_board_jobs",
           "signature": "_stream_board_jobs(board, kwargs: dict, board_name: str)"
         },
         {
           "kind": "function",
-          "line": 665,
+          "line": 651,
           "name": "run_board",
           "signature": "run_board(board_name: str, ctx: BoardContext, search_config: dict, logger: AppliedJobsLogger, max_applications: int | None=None, target_confirmed: int | None=None, max_attempts: int | None=None, confirmed_count: int=0, attempted_count: int=0)"
         },
         {
           "kind": "function",
-          "line": 1296,
+          "line": 1282,
           "name": "run_career_pages",
           "signature": "run_career_pages(ctx: BoardContext, search_config: dict, logger: AppliedJobsLogger, max_applications: int, career_urls: list[str] | None=None, only_url: str | None=None)"
         },
         {
-          "doc": "Print the configured browser profile and whether it is launchable. Read-only: no cookies, tokens or account material are read.",
+          "doc": "Print the configured browser profile and whether it is launchable. Read-only: only the account marker metadata is read, never cookies or tokens.",
           "kind": "function",
-          "line": 1499,
+          "line": 1485,
           "name": "run_browser_profile_status",
           "signature": "run_browser_profile_status()"
         },
         {
           "doc": "Open the configured shared browser profile for manual sign-in. This command never reads, types or stores a credential: the operator signs in inside the visible browser window. The profile is closed o\u2026",
           "kind": "function",
-          "line": 1527,
+          "line": 1521,
           "name": "run_browser_login",
           "signature": "run_browser_login()"
         },
         {
           "doc": "Check that a discovery run's card accounting adds up. Two identities must hold: ``cards_parsed`` ``= cards_duplicate_in_search + cards_rejected_remote + cards_below_min_salary + cards_accepted`` ``ca\u2026",
           "kind": "function",
-          "line": 1576,
+          "line": 1547,
           "name": "reconcile_discovery_counts",
           "signature": "reconcile_discovery_counts(board_counters: dict, *, discovered: int, recorded: int, duplicates: int, rejected_non_remote: int, dropped_by_cap: int)"
         },
         {
           "doc": "Discover and persist jobs from one board WITHOUT applying. Discovery-only is structurally incapable of submitting an application: ``apply_to_job`` is never called and no queue claim is taken. Each jo\u2026",
           "kind": "function",
-          "line": 1631,
+          "line": 1602,
           "name": "run_discovery_only",
-          "signature": "run_discovery_only(board_name: str, search_config: dict, *, profile: dict, headless: bool=False, enrich_details: bool=False, max_discoveries: int | None=None, attach_cdp: str='')"
+          "signature": "run_discovery_only(board_name: str, search_config: dict, *, profile: dict, headless: bool=False, enrich_details: bool=False, max_discoveries: int | None=None)"
         },
         {
           "kind": "function",
-          "line": 2086,
+          "line": 2022,
           "name": "run_outreach",
           "signature": "run_outreach(page, profile: dict, search_config: dict)"
         },
         {
           "doc": "Run the isolated company People workflow.",
           "kind": "function",
-          "line": 2128,
+          "line": 2064,
           "name": "run_people_outreach",
           "signature": "run_people_outreach(page, *, config=None, store=None)"
         },
         {
           "doc": "Run People Outreach using the existing persistent LinkedIn session.",
           "kind": "function",
-          "line": 2316,
+          "line": 2252,
           "name": "run_people_outreach_command",
           "signature": "run_people_outreach_command(*, headless: bool=False, dry_run: bool=False)"
         },
         {
           "doc": "Show queue status and outstanding counts.",
           "kind": "function",
-          "line": 2484,
+          "line": 2420,
           "name": "_people_queue_status",
           "signature": "_people_queue_status(store: PeopleCandidateStore)"
         },
         {
           "doc": "List candidates filtered by queue state.",
           "kind": "function",
-          "line": 2501,
+          "line": 2437,
           "name": "_people_queue_list",
           "signature": "_people_queue_list(store: PeopleCandidateStore, state_filter: str | None)"
         },
         {
           "doc": "Check whether a new exploration run is permitted.",
           "kind": "function",
-          "line": 2548,
+          "line": 2484,
           "name": "_people_gate_check",
           "signature": "_people_gate_check(store: PeopleCandidateStore)"
         },
         {
           "doc": "Resume offline processing of already-persisted candidates. Drains ``classified``/``queued``/``failed`` rows in configurable batches toward ``in_review`` for human review, using only validated state-m\u2026",
           "kind": "function",
-          "line": 2571,
+          "line": 2507,
           "name": "_people_queue_resume",
           "signature": "_people_queue_resume(store: PeopleCandidateStore, *, batch_size: int=25, limit: int | None=None)"
         },
         {
           "doc": "List outstanding candidates for manual review (read-only).",
           "kind": "function",
-          "line": 2615,
+          "line": 2551,
           "name": "_people_review",
           "signature": "_people_review(store: PeopleCandidateStore, state_filter: str | None)"
         },
         {
           "doc": "Apply one explicit manual resolve/skip decision.",
           "kind": "function",
-          "line": 2652,
+          "line": 2588,
           "name": "_people_manual_decision",
           "signature": "_people_manual_decision(store: PeopleCandidateStore, *, profile_url: str, action: str, reason: str | None)"
         },
         {
           "doc": "Deterministic session classification; detection only, no bypass.",
           "kind": "function",
-          "line": 2681,
+          "line": 2617,
           "name": "_classify_linkedin_session_state",
           "signature": "_classify_linkedin_session_state(*, url_lower: str, signal_event: str='')"
         },
         {
           "doc": "Deterministic diagnostics for the startup session check. Never logs secrets.",
           "kind": "function",
-          "line": 2704,
+          "line": 2640,
           "name": "_log_linkedin_session_check",
           "signature": "_log_linkedin_session_check(*, page, signal_event: str='', signal_matched: str='', reason: str='', auth_state: str='')"
         },
         {
           "doc": "Offline Wellfound DOM bulk run. Safe defaults: dry-run, no submit.",
           "kind": "function",
-          "line": 2739,
+          "line": 2675,
           "name": "run_wellfound_dom_command",
           "signature": "run_wellfound_dom_command(args)"
         },
         {
           "doc": "Concise, single-screen run summary (stdout only).",
           "kind": "function",
-          "line": 2827,
+          "line": 2763,
           "name": "print_wellfound_dom_summary",
           "signature": "print_wellfound_dom_summary(mode: str, summary: dict, files_created: list[str] | None=None)"
         },
         {
           "doc": "Standalone auth mode: log in / sign up on any URL using .env credentials and the MANDATORY Chrome profile.",
           "kind": "function",
-          "line": 2852,
+          "line": 2788,
           "name": "run_auth",
           "signature": "run_auth(args)"
         },
         {
           "kind": "function",
-          "line": 2895,
+          "line": 2831,
           "name": "main",
           "signature": "main()"
         },
         {
           "doc": "Print comprehensive batch execution report.",
           "kind": "function",
-          "line": 3529,
+          "line": 3464,
           "name": "_print_batch_report",
           "signature": "_print_batch_report(target_confirmed: int, max_attempts: int | str, dry_run: bool, auto_submit: bool, logger: AppliedJobsLogger, search_config: dict, queue_tracker, resource_monitor, current_run_attempted: int=0, current_run_confirmed: int=0, current_run_discovered: int=0, current_run_statuses: dict | None=None)"
         }
@@ -57425,151 +57579,151 @@
       "entry_points": [
         {
           "kind": "public_function",
-          "line": 76,
+          "line": 74,
           "name": "now_iso",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 82,
+          "line": 80,
           "name": "normalize_text",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 100,
+          "line": 98,
           "name": "canonical_url",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 113,
+          "line": 111,
           "name": "hostname",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 125,
+          "line": 123,
           "name": "is_http_url",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 143,
+          "line": 141,
           "name": "safe_filename",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 163,
+          "line": 161,
           "name": "question_key",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 223,
+          "line": 221,
           "name": "detect_ats",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 249,
+          "line": 247,
           "name": "is_allowed_application_url",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 298,
+          "line": 296,
           "name": "default_data",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 321,
+          "line": 319,
           "name": "load_data",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 375,
+          "line": 373,
           "name": "save_data",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 442,
+          "line": 440,
           "name": "discover_himalayas_jobs",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 635,
+          "line": 633,
           "name": "parse_greenhouse_job_url",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 708,
+          "line": 706,
           "name": "collect_greenhouse",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 981,
+          "line": 979,
           "name": "parse_ashby_job",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 1016,
+          "line": 1014,
           "name": "collect_ashby",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 1053,
+          "line": 1051,
           "name": "parse_lever_job",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 1090,
+          "line": 1088,
           "name": "collect_lever",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 1127,
+          "line": 1125,
           "name": "get_element_label",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 1280,
+          "line": 1278,
           "name": "extract_browser_form",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 1471,
+          "line": 1469,
           "name": "browser_collect",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 1576,
+          "line": 1574,
           "name": "merge_question",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 1758,
+          "line": 1756,
           "name": "process_job",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 1984,
+          "line": 1982,
           "name": "main",
           "via": ""
         },
@@ -57582,167 +57736,175 @@
       ],
       "env_vars": [],
       "extraction": "exact",
-      "import_details": [],
-      "imports": [],
+      "import_details": [
+        {
+          "dotted": "apps.browser.manager",
+          "line": 15,
+          "target": "apps/browser/manager.py"
+        }
+      ],
+      "imports": [
+        "apps/browser/manager.py"
+      ],
       "kind": "script",
       "language": "python",
       "limitations": "Static analysis only. Import edges prove a module reference, not that a symbol is executed at runtime. Decorated, injected and dynamically dispatched call sites are not resolved.",
       "models": [],
       "path": "scripts/collect_career_forms.py",
-      "sha256": "09860487af5696dac326fa7cebe9501c480ab72fd40df014cf3407d27746ad95",
-      "size": 41404,
+      "sha256": "577f4136190f630b3abd91ab2828a50fb8deaaaa7b5968a9a451e21bed9604bb",
+      "size": 41145,
       "subsystem": "scripts",
       "symbols": [
         {
           "kind": "function",
-          "line": 76,
+          "line": 74,
           "name": "now_iso",
           "signature": "now_iso()"
         },
         {
           "kind": "function",
-          "line": 82,
+          "line": 80,
           "name": "normalize_text",
           "signature": "normalize_text(value)"
         },
         {
           "kind": "function",
-          "line": 100,
+          "line": 98,
           "name": "canonical_url",
           "signature": "canonical_url(url: str)"
         },
         {
           "kind": "function",
-          "line": 113,
+          "line": 111,
           "name": "hostname",
           "signature": "hostname(url: str)"
         },
         {
           "kind": "function",
-          "line": 125,
+          "line": 123,
           "name": "is_http_url",
           "signature": "is_http_url(url: str)"
         },
         {
           "kind": "function",
-          "line": 143,
+          "line": 141,
           "name": "safe_filename",
           "signature": "safe_filename(value: str)"
         },
         {
           "kind": "function",
-          "line": 163,
+          "line": 161,
           "name": "question_key",
           "signature": "question_key(question: str)"
         },
         {
           "kind": "function",
-          "line": 223,
+          "line": 221,
           "name": "detect_ats",
           "signature": "detect_ats(url: str)"
         },
         {
           "doc": "Only accept URLs which appear to belong to a recognized career/application platform. This intentionally rejects arbitrary external websites returned by a job aggregator.",
           "kind": "function",
-          "line": 249,
+          "line": 247,
           "name": "is_allowed_application_url",
           "signature": "is_allowed_application_url(url: str)"
         },
         {
           "kind": "function",
-          "line": 298,
+          "line": 296,
           "name": "default_data",
           "signature": "default_data()"
         },
         {
           "kind": "function",
-          "line": 321,
+          "line": 319,
           "name": "load_data",
           "signature": "load_data()"
         },
         {
           "kind": "function",
-          "line": 375,
+          "line": 373,
           "name": "save_data",
           "signature": "save_data(data: dict)"
         },
         {
           "doc": "Discover legitimate public jobs through Himalayas' public API. We do NOT crawl Himalayas HTML. We use the API's application link as the next-stage URL.",
           "kind": "function",
-          "line": 442,
+          "line": 440,
           "name": "discover_himalayas_jobs",
           "signature": "discover_himalayas_jobs(max_jobs: int)"
         },
         {
           "doc": "Supports URLs such as: https://job-boards.greenhouse.io/company/jobs/123 https://boards.greenhouse.io/company/jobs/123 Returns: board_token, job_id",
           "kind": "function",
-          "line": 635,
+          "line": 633,
           "name": "parse_greenhouse_job_url",
           "signature": "parse_greenhouse_job_url(url: str)"
         },
         {
           "kind": "function",
-          "line": 708,
+          "line": 706,
           "name": "collect_greenhouse",
           "signature": "collect_greenhouse(job: dict)"
         },
         {
           "kind": "function",
-          "line": 981,
+          "line": 979,
           "name": "parse_ashby_job",
           "signature": "parse_ashby_job(url: str)"
         },
         {
           "kind": "function",
-          "line": 1016,
+          "line": 1014,
           "name": "collect_ashby",
           "signature": "collect_ashby(job: dict)"
         },
         {
           "kind": "function",
-          "line": 1053,
+          "line": 1051,
           "name": "parse_lever_job",
           "signature": "parse_lever_job(url: str)"
         },
         {
           "kind": "function",
-          "line": 1090,
+          "line": 1088,
           "name": "collect_lever",
           "signature": "collect_lever(job: dict)"
         },
         {
           "kind": "function",
-          "line": 1127,
+          "line": 1125,
           "name": "get_element_label",
           "signature": "get_element_label(page, element)"
         },
         {
           "kind": "function",
-          "line": 1280,
+          "line": 1278,
           "name": "extract_browser_form",
           "signature": "extract_browser_form(page, job: dict)"
         },
         {
           "kind": "function",
-          "line": 1471,
+          "line": 1469,
           "name": "browser_collect",
           "signature": "browser_collect(browser, job: dict)"
         },
         {
           "kind": "function",
-          "line": 1576,
+          "line": 1574,
           "name": "merge_question",
           "signature": "merge_question(data: dict, form: dict)"
         },
         {
           "kind": "function",
-          "line": 1758,
+          "line": 1756,
           "name": "process_job",
           "signature": "process_job(browser, data: dict, job: dict)"
         },
         {
           "kind": "function",
-          "line": 1984,
+          "line": 1982,
           "name": "main",
           "signature": "main()"
         }
@@ -61311,55 +61473,55 @@
       "entry_points": [
         {
           "kind": "public_class",
-          "line": 43,
+          "line": 40,
           "name": "FormRunResult",
           "via": "dataclass"
         },
         {
           "kind": "public_class",
-          "line": 69,
+          "line": 66,
           "name": "FormLogger",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 140,
+          "line": 137,
           "name": "visible_button",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 205,
+          "line": 202,
           "name": "page_submitted",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 241,
+          "line": 238,
           "name": "fixture_status_text",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 275,
+          "line": 272,
           "name": "find_submit_control",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 427,
+          "line": 424,
           "name": "run_single_form",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 1435,
+          "line": 1432,
           "name": "run_form_task",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 1569,
+          "line": 1537,
           "name": "main",
           "via": ""
         },
@@ -61375,16 +61537,22 @@
       "import_details": [
         {
           "dotted": "apps.forms.engine",
-          "line": 29,
+          "line": 25,
           "target": "apps/forms/engine.py"
         },
         {
+          "dotted": "apps.browser.manager",
+          "line": 26,
+          "target": "apps/browser/manager.py"
+        },
+        {
           "dotted": "apps.forms.dynamic",
-          "line": 30,
+          "line": 27,
           "target": "apps/forms/dynamic.py"
         }
       ],
       "imports": [
+        "apps/browser/manager.py",
         "apps/forms/dynamic.py",
         "apps/forms/engine.py"
       ],
@@ -61393,8 +61561,8 @@
       "limitations": "Static analysis only. Import edges prove a module reference, not that a symbol is executed at runtime. Decorated, injected and dynamically dispatched call sites are not resolved.",
       "models": [],
       "path": "scripts/run_form_fixtures.py",
-      "sha256": "e7d7f49218bbbe69c57cd4ac744f9346490ffcf52484a1e9fe30790d01ddccb6",
-      "size": 50840,
+      "sha256": "db4432b8d49bf8af4be32a3da99c93fdbbf605e3ad4af4b4d948c68699032bc3",
+      "size": 50418,
       "subsystem": "scripts",
       "symbols": [
         {
@@ -61402,7 +61570,7 @@
             "dataclass"
           ],
           "kind": "class",
-          "line": 43,
+          "line": 40,
           "methods": [
             "__post_init__"
           ],
@@ -61410,7 +61578,7 @@
         },
         {
           "kind": "class",
-          "line": 69,
+          "line": 66,
           "methods": [
             "__init__",
             "start",
@@ -61421,45 +61589,45 @@
         },
         {
           "kind": "function",
-          "line": 140,
+          "line": 137,
           "name": "visible_button",
           "signature": "visible_button(page, labels: tuple[str, ...])"
         },
         {
           "kind": "function",
-          "line": 205,
+          "line": 202,
           "name": "page_submitted",
           "signature": "page_submitted(page)"
         },
         {
           "doc": "Best-effort extraction of the form's own validation/status message so failures can explain WHY navigation or submission was refused (for example 'Required fields are incomplete.').",
           "kind": "function",
-          "line": 241,
+          "line": 238,
           "name": "fixture_status_text",
           "signature": "fixture_status_text(page)"
         },
         {
           "doc": "Locate the active submit control using progressively broader strategies: 1. Dedicated semantic submit controls (input/button of type=submit). 2. Any clickable element whose text matches the shared su\u2026",
           "kind": "function",
-          "line": 275,
+          "line": 272,
           "name": "find_submit_control",
           "signature": "find_submit_control(page)"
         },
         {
           "kind": "function",
-          "line": 427,
+          "line": 424,
           "name": "run_single_form",
           "signature": "run_single_form(*, page, form_path: Path, logger: FormLogger, profile: dict, knowledge_path: str, ollama_model: str, max_passes: int, max_pages: int, screenshots_dir: Path)"
         },
         {
           "kind": "function",
-          "line": 1435,
+          "line": 1432,
           "name": "run_form_task",
           "signature": "run_form_task(*, form_path: Path, index: int, total: int, logs_root: Path, screenshots_dir: Path, profile: dict, knowledge_path: str, ollama_model: str, max_passes: int, max_pages: int, headless: bool)"
         },
         {
           "kind": "function",
-          "line": 1569,
+          "line": 1537,
           "name": "main",
           "signature": "main()"
         }
@@ -61557,49 +61725,49 @@
         },
         {
           "kind": "public_function",
-          "line": 139,
+          "line": 138,
           "name": "decide_submission_outcome",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 179,
+          "line": 178,
           "name": "classify_candidate_error",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 193,
+          "line": 192,
           "name": "should_abort_batch",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 198,
+          "line": 197,
           "name": "save_candidate_diagnostics",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 238,
+          "line": 237,
           "name": "summarize_batch",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 297,
+          "line": 296,
           "name": "log_batch_summary",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 330,
+          "line": 329,
           "name": "submit_application",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 359,
+          "line": 358,
           "name": "main",
           "via": ""
         },
@@ -61622,27 +61790,27 @@
         },
         {
           "dotted": "apps.wellfound_dom.guardrails",
-          "line": 448,
+          "line": 447,
           "target": "apps/wellfound_dom/guardrails.py"
         },
         {
           "dotted": "apps.wellfound_dom.answer_generator",
-          "line": 449,
+          "line": 448,
           "target": "apps/wellfound_dom/answer_generator.py"
         },
         {
           "dotted": "apps.wellfound_dom.job_context",
-          "line": 455,
+          "line": 454,
           "target": "apps/wellfound_dom/job_context.py"
         },
         {
           "dotted": "apps.wellfound_dom.llm_policy",
-          "line": 387,
+          "line": 386,
           "target": "apps/wellfound_dom/llm_policy.py"
         },
         {
           "dotted": "apps.applications.sqlite_logger",
-          "line": 1051,
+          "line": 1050,
           "target": "apps/applications/sqlite_logger.py"
         }
       ],
@@ -61659,8 +61827,8 @@
       "limitations": "Static analysis only. Import edges prove a module reference, not that a symbol is executed at runtime. Decorated, injected and dynamically dispatched call sites are not resolved.",
       "models": [],
       "path": "scripts/wellfound_live_apply.py",
-      "sha256": "4f59cdea850ef84d3722cacaded553b4b1c7c22c3bf7df65ce990940087ea7dc",
-      "size": 48376,
+      "sha256": "52a2917acb42237472fcfe85d2550db999a9181516f0fd94012679f7359aa2f4",
+      "size": 48326,
       "subsystem": "scripts",
       "symbols": [
         {
@@ -61677,68 +61845,68 @@
         },
         {
           "kind": "function",
-          "line": 120,
+          "line": 119,
           "name": "_form_success_visible",
           "signature": "_form_success_visible(page)"
         },
         {
           "kind": "function",
-          "line": 131,
+          "line": 130,
           "name": "_dialog_open",
           "signature": "_dialog_open(page)"
         },
         {
           "doc": "Map click + confirmation evidence to (status, outcome, verified). - A click is NOT proof; a network request is NOT proof. - ``confirmed`` (status ``applied``) requires visible success text. - ``unkno\u2026",
           "kind": "function",
-          "line": 139,
+          "line": 138,
           "name": "decide_submission_outcome",
           "signature": "decide_submission_outcome(clicked: bool, success_text: str | None, dialog_open: bool)"
         },
         {
           "doc": "Map a per-candidate exception to (reason_code, retryable, unexpected). - Playwright timeouts are expected + transient -> retryable once. - Other Playwright errors are expected but deterministic -> sk\u2026",
           "kind": "function",
-          "line": 179,
+          "line": 178,
           "name": "classify_candidate_error",
           "signature": "classify_candidate_error(exc: BaseException)"
         },
         {
           "doc": "True when unexpected failures indicate a global integrity problem.",
           "kind": "function",
-          "line": 193,
+          "line": 192,
           "name": "should_abort_batch",
           "signature": "should_abort_batch(consecutive_unexpected: int)"
         },
         {
           "doc": "Best-effort screenshot + URL snapshot for a skipped candidate. Never raises. ``extra`` carries sanitized reason/identity context only (no secrets; job pages are public).",
           "kind": "function",
-          "line": 198,
+          "line": 197,
           "name": "save_candidate_diagnostics",
           "signature": "save_candidate_diagnostics(page, outdir: Path, tag: str, extra: dict | None=None)"
         },
         {
           "doc": "Aggregate independent selection/submission counters for the run log. Every count is derived, never fabricated: identity/context exclusions come from recorded per-candidate reasons, submission outcome\u2026",
           "kind": "function",
-          "line": 238,
+          "line": 237,
           "name": "summarize_batch",
           "signature": "summarize_batch(results: list[dict], *, shortlisted: int=0)"
         },
         {
           "doc": "Print the independent run counters (selection vs submission).",
           "kind": "function",
-          "line": 297,
+          "line": 296,
           "name": "log_batch_summary",
           "signature": "log_batch_summary(summary: dict, selection_stats: dict | None=None)"
         },
         {
           "doc": "Click the submit control once. Never retries the click.",
           "kind": "function",
-          "line": 330,
+          "line": 329,
           "name": "submit_application",
           "signature": "submit_application(page, outdir: Path, net: dict)"
         },
         {
           "kind": "function",
-          "line": 359,
+          "line": 358,
           "name": "main",
           "signature": "main()"
         }
@@ -61760,109 +61928,109 @@
         },
         {
           "kind": "public_function",
-          "line": 128,
+          "line": 127,
           "name": "check_mistral",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 177,
+          "line": 176,
           "name": "check_openrouter",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 220,
+          "line": 219,
           "name": "select_llm",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 276,
+          "line": 275,
           "name": "check_opencode",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 382,
+          "line": 381,
           "name": "pick_job",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 445,
+          "line": 444,
           "name": "mandatory_browser_context",
           "via": "contextmanager"
         },
         {
           "kind": "public_function",
-          "line": 458,
+          "line": 456,
           "name": "looks_like_challenge",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 484,
+          "line": 482,
           "name": "extract_job_details",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 711,
+          "line": 709,
           "name": "validate_job_identity",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 778,
+          "line": 776,
           "name": "find_apply_cta",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 794,
+          "line": 792,
           "name": "open_application_form",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 985,
+          "line": 983,
           "name": "scan_fields",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 995,
+          "line": 993,
           "name": "scan_fields_scoped",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 1049,
+          "line": 1047,
           "name": "list_candidate_jobs",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 1192,
+          "line": 1190,
           "name": "visit_and_verify",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 1282,
+          "line": 1280,
           "name": "install_submission_guard",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 1296,
+          "line": 1294,
           "name": "guard_verified",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 1307,
+          "line": 1305,
           "name": "main",
           "via": ""
         },
@@ -61882,87 +62050,87 @@
       "import_details": [
         {
           "dotted": "apps.llm.mistral",
-          "line": 130,
+          "line": 129,
           "target": "apps/llm/mistral.py"
         },
         {
           "dotted": "apps.llm.openrouter",
-          "line": 179,
+          "line": 178,
           "target": "apps/llm/openrouter.py"
         },
         {
           "dotted": "apps.llm.opencode_provider",
-          "line": 278,
+          "line": 277,
           "target": "apps/llm/opencode_provider.py"
         },
         {
           "dotted": "apps.discovery.models",
-          "line": 383,
+          "line": 382,
           "target": "apps/discovery/models.py"
         },
         {
           "dotted": "apps.browser",
-          "line": 452,
+          "line": 450,
           "target": "apps/browser/__init__.py"
         },
         {
           "dotted": "apps.browser",
-          "line": 452,
+          "line": 450,
           "target": "apps/browser/manager.py"
         },
         {
           "dotted": "apps.discovery.models",
-          "line": 1073,
+          "line": 1071,
           "target": "apps/discovery/models.py"
         },
         {
           "dotted": "apps.wellfound_dom.guardrails",
-          "line": 1074,
+          "line": 1072,
           "target": "apps/wellfound_dom/guardrails.py"
         },
         {
           "dotted": "apps.applications.sqlite_logger",
-          "line": 1333,
+          "line": 1331,
           "target": "apps/applications/sqlite_logger.py"
         },
         {
           "dotted": "apps.applications.sqlite_logger",
-          "line": 350,
+          "line": 349,
           "target": "apps/applications/sqlite_logger.py"
         },
         {
           "dotted": "apps.wellfound_dom.guardrails",
-          "line": 675,
+          "line": 673,
           "target": "apps/wellfound_dom/guardrails.py"
         },
         {
           "dotted": "apps.wellfound_dom.guardrails",
-          "line": 685,
+          "line": 683,
           "target": "apps/wellfound_dom/guardrails.py"
         },
         {
           "dotted": "apps.wellfound_dom.guardrails",
-          "line": 1423,
+          "line": 1421,
           "target": "apps/wellfound_dom/guardrails.py"
         },
         {
           "dotted": "apps.wellfound_dom.company_linkedin",
-          "line": 1551,
+          "line": 1549,
           "target": "apps/wellfound_dom/company_linkedin.py"
         },
         {
           "dotted": "apps.wellfound_dom.answer_generator",
-          "line": 1602,
+          "line": 1600,
           "target": "apps/wellfound_dom/answer_generator.py"
         },
         {
           "dotted": "apps.wellfound_dom.answer_generator",
-          "line": 1731,
+          "line": 1729,
           "target": "apps/wellfound_dom/answer_generator.py"
         },
         {
           "dotted": "apps.discovery.models",
-          "line": 1812,
+          "line": 1810,
           "target": "apps/discovery/models.py"
         }
       ],
@@ -61983,8 +62151,8 @@
       "limitations": "Static analysis only. Import edges prove a module reference, not that a symbol is executed at runtime. Decorated, injected and dynamically dispatched call sites are not resolved.",
       "models": [],
       "path": "scripts/wellfound_live_dryrun.py",
-      "sha256": "3da25ce1ef28975c6c5053b90ae31c9c0ee28a0cd8abd4c98fd3aa8c0c671f71",
-      "size": 77321,
+      "sha256": "dc42ff0326492643e23d6f54c7b1ced46cb091f7713120b833c9186d9d0fcde5",
+      "size": 77207,
       "subsystem": "scripts",
       "symbols": [
         {
@@ -61996,40 +62164,40 @@
         {
           "doc": "Single small test request. Returns status dict; never raises.",
           "kind": "function",
-          "line": 128,
+          "line": 127,
           "name": "check_mistral",
           "signature": "check_mistral(model_override: str | None=None)"
         },
         {
           "doc": "Single small test request against OpenRouter. Never raises.",
           "kind": "function",
-          "line": 177,
+          "line": 176,
           "name": "check_openrouter",
           "signature": "check_openrouter(model_override: str | None=None)"
         },
         {
           "doc": "Return (status_dict, provider_name). Fallbacks are explicit and logged, never silent: Mistral -> OpenRouter -> OpenCode CLI.",
           "kind": "function",
-          "line": 220,
+          "line": 219,
           "name": "select_llm",
           "signature": "select_llm(args)"
         },
         {
           "doc": "Single small test request via the OpenCode CLI. Never raises.",
           "kind": "function",
-          "line": 276,
+          "line": 275,
           "name": "check_opencode",
           "signature": "check_opencode(model_override: str | None=None)"
         },
         {
           "kind": "function",
-          "line": 348,
+          "line": 347,
           "name": "_applied_canonicals",
           "signature": "_applied_canonicals()"
         },
         {
           "kind": "function",
-          "line": 382,
+          "line": 381,
           "name": "pick_job",
           "signature": "pick_job(job_url: str | None, job_id: str | None)"
         },
@@ -62037,142 +62205,142 @@
           "decorators": [
             "contextmanager"
           ],
-          "doc": "Launch the MANDATORY Chrome profile browser context. All browser operations must use the operator's main Chrome profile configured via JOBAGENT_BROWSER_USER_DATA_DIR and JOBAGENT_BROWSER_PROFILE_DIRE\u2026",
+          "doc": "Launch the MANDATORY Chrome profile browser context. All browser operations use the fixed, account-verified profile through apps.browser.manager. No isolated profiles or fallbacks.",
           "kind": "function",
-          "line": 445,
+          "line": 444,
           "name": "mandatory_browser_context",
           "signature": "mandatory_browser_context(headless: bool=False)"
         },
         {
           "kind": "function",
-          "line": 458,
+          "line": 456,
           "name": "looks_like_challenge",
           "signature": "looks_like_challenge(page)"
         },
         {
           "doc": "Condition-based extraction of title/company/description from live page. The JD is scoped to the \"About the job\" section only. Wellfound renders company-sidebar boilerplate (\"Visa Sponsorship: Not Ava\u2026",
           "kind": "function",
-          "line": 484,
+          "line": 482,
           "name": "extract_job_details",
           "signature": "extract_job_details(page)"
         },
         {
           "kind": "function",
-          "line": 673,
+          "line": 671,
           "name": "_slug_has_senior_token",
           "signature": "_slug_has_senior_token(slug: str)"
         },
         {
           "kind": "function",
-          "line": 683,
+          "line": 681,
           "name": "_title_has_senior_token",
           "signature": "_title_has_senior_token(title: str)"
         },
         {
           "doc": "Canonical numeric id from a Wellfound URL or external job id.",
           "kind": "function",
-          "line": 692,
+          "line": 690,
           "name": "_numeric_job_id",
           "signature": "_numeric_job_id(url_or_id: str | None)"
         },
         {
           "kind": "function",
-          "line": 702,
+          "line": 700,
           "name": "_url_slug",
           "signature": "_url_slug(url: str | None)"
         },
         {
           "kind": "function",
-          "line": 707,
+          "line": 705,
           "name": "_word_tokens",
           "signature": "_word_tokens(text: str)"
         },
         {
           "doc": "Validate the live page still describes the expected job record. Checks (in order): navigation actually landed on a Wellfound job page, canonical numeric job id agreement, URL-slug senior-role agreeme\u2026",
           "kind": "function",
-          "line": 711,
+          "line": 709,
           "name": "validate_job_identity",
           "signature": "validate_job_identity(expected: dict, live_url: str | None, live_title: str | None, live_company: str | None)"
         },
         {
           "kind": "function",
-          "line": 778,
+          "line": 776,
           "name": "find_apply_cta",
           "signature": "find_apply_cta(page)"
         },
         {
           "doc": "Click Apply and classify the outcome. Returns dict with kind + fields. kinds: \"form\" (Wellfound-hosted inputs found), \"external\" (company site), \"login_required\", \"disabled\" (Apply CTA present but no\u2026",
           "kind": "function",
-          "line": 794,
+          "line": 792,
           "name": "open_application_form",
           "signature": "open_application_form(page, outdir: Path, max_field_rounds: int=3)"
         },
         {
           "doc": "Split a scan payload into (fields, scoped_to_dialog). Accepts the ``{scoped, controls}`` shape and, for back-compat, a bare list (treated as unscoped).",
           "kind": "function",
-          "line": 970,
+          "line": 968,
           "name": "_parse_scan_result",
           "signature": "_parse_scan_result(raw: object)"
         },
         {
           "doc": "Visible-field scan restricted to the application dialog when present. Returns ``(fields, scoped)`` via :func:`scan_fields_scoped`; this wrapper keeps the plain list return for callers that don't care.",
           "kind": "function",
-          "line": 985,
+          "line": 983,
           "name": "scan_fields",
           "signature": "scan_fields(page)"
         },
         {
           "doc": "Scan fields, scoped to the open application dialog when one exists.",
           "kind": "function",
-          "line": 995,
+          "line": 993,
           "name": "scan_fields_scoped",
           "signature": "scan_fields_scoped(page)"
         },
         {
           "doc": "Top eligible Wellfound jobs from DB, pre-screened (no applied, http URL). Selection (``--limit``) and submission (``--max-jobs``) are independent: - ``limit`` caps how many *eligible* candidates this\u2026",
           "kind": "function",
-          "line": 1049,
+          "line": 1047,
           "name": "list_candidate_jobs",
           "signature": "list_candidate_jobs(limit: int=12, return_stats: bool=False)"
         },
         {
           "doc": "Print the independent selection/submission counters for this run.",
           "kind": "function",
-          "line": 1173,
+          "line": 1171,
           "name": "_log_selection_stats",
           "signature": "_log_selection_stats(stats: dict)"
         },
         {
           "doc": "Navigate to the job page, return (updated_job, challenge_marker). Playwright navigation/extraction errors propagate to the caller, which must handle them per candidate (retry/abort policy) instead of\u2026",
           "kind": "function",
-          "line": 1192,
+          "line": 1190,
           "name": "visit_and_verify",
           "signature": "visit_and_verify(page, job: dict, timeout_ms: int=45000)"
         },
         {
           "doc": "Log the exact text behind sponsorship / experience decisions.",
           "kind": "function",
-          "line": 1263,
+          "line": 1261,
           "name": "_log_fit_evidence",
           "signature": "_log_fit_evidence(dec)"
         },
         {
           "doc": "Install network interception. Returns True only when installed. Fail-closed: any installation error returns False and the caller must abort before opening an application form.",
           "kind": "function",
-          "line": 1282,
+          "line": 1280,
           "name": "install_submission_guard",
           "signature": "install_submission_guard(context, guard_fn)"
         },
         {
           "doc": "True when interception provably observed traffic (handler ran).",
           "kind": "function",
-          "line": 1296,
+          "line": 1294,
           "name": "guard_verified",
           "signature": "guard_verified(stats: dict)"
         },
         {
           "kind": "function",
-          "line": 1307,
+          "line": 1305,
           "name": "main",
           "signature": "main()"
         }
@@ -62234,6 +62402,420 @@
             "_run_outreach"
           ],
           "name": "JobagentSupervisor"
+        }
+      ],
+      "tables": []
+    },
+    "tests/browser/test_identity.py": {
+      "config_refs": [],
+      "docstring": "",
+      "entry_points": [
+        {
+          "kind": "public_class",
+          "line": 11,
+          "name": "FakePage",
+          "via": ""
+        },
+        {
+          "kind": "public_class",
+          "line": 31,
+          "name": "FakeContext",
+          "via": ""
+        },
+        {
+          "kind": "public_function",
+          "line": 42,
+          "name": "marker_location",
+          "via": "pytest.fixture"
+        },
+        {
+          "kind": "public_function",
+          "line": 51,
+          "name": "test_live_identity_writes_marker_and_closes_page",
+          "via": ""
+        },
+        {
+          "kind": "public_function",
+          "line": 71,
+          "name": "test_redirect_or_wrong_identity_fails_closed",
+          "via": "pytest.mark.parametrize(('url', 'html'), [('https://accounts.google.com/signin', ''), ('https://myaccount.google.com/', 'someone-else@example.com')])"
+        },
+        {
+          "kind": "public_function",
+          "line": 83,
+          "name": "test_fresh_marker_skips_network",
+          "via": ""
+        },
+        {
+          "kind": "public_function",
+          "line": 96,
+          "name": "test_stale_or_wrong_path_marker_forces_live_check",
+          "via": "pytest.mark.parametrize('mismatch', ['stale', 'path'])"
+        }
+      ],
+      "env_vars": [],
+      "extraction": "exact",
+      "import_details": [
+        {
+          "dotted": "apps.browser",
+          "line": 8,
+          "target": "apps/browser/__init__.py"
+        },
+        {
+          "dotted": "apps.browser",
+          "line": 8,
+          "target": "apps/browser/identity.py"
+        },
+        {
+          "dotted": "apps.browser",
+          "line": 8,
+          "target": "apps/browser/profile_policy.py"
+        }
+      ],
+      "imports": [
+        "apps/browser/__init__.py",
+        "apps/browser/identity.py",
+        "apps/browser/profile_policy.py"
+      ],
+      "kind": "test",
+      "language": "python",
+      "limitations": "Static analysis only. Import edges prove a module reference, not that a symbol is executed at runtime. Decorated, injected and dynamically dispatched call sites are not resolved.",
+      "models": [],
+      "path": "tests/browser/test_identity.py",
+      "sha256": "1349b393751b8f8f7285827edb17dff52b8fed24bc03c9546beccc249d6d4d21",
+      "size": 3176,
+      "subsystem": "tests",
+      "symbols": [
+        {
+          "kind": "class",
+          "line": 11,
+          "methods": [
+            "__init__",
+            "goto",
+            "wait_for_timeout",
+            "content",
+            "close"
+          ],
+          "name": "FakePage"
+        },
+        {
+          "kind": "class",
+          "line": 31,
+          "methods": [
+            "__init__",
+            "new_page"
+          ],
+          "name": "FakeContext"
+        },
+        {
+          "decorators": [
+            "pytest.fixture"
+          ],
+          "kind": "function",
+          "line": 42,
+          "name": "marker_location",
+          "signature": "marker_location(monkeypatch, tmp_path)"
+        },
+        {
+          "kind": "function",
+          "line": 51,
+          "name": "test_live_identity_writes_marker_and_closes_page",
+          "signature": "test_live_identity_writes_marker_and_closes_page(marker_location)"
+        },
+        {
+          "decorators": [
+            "pytest.mark.parametrize(('url', 'html'), [('https://accounts.google.com/signin', ''), ('https://myaccount.google.com/', 'someone-else@example.com')])"
+          ],
+          "kind": "function",
+          "line": 71,
+          "name": "test_redirect_or_wrong_identity_fails_closed",
+          "signature": "test_redirect_or_wrong_identity_fails_closed(marker_location, url, html)"
+        },
+        {
+          "kind": "function",
+          "line": 83,
+          "name": "test_fresh_marker_skips_network",
+          "signature": "test_fresh_marker_skips_network(marker_location)"
+        },
+        {
+          "decorators": [
+            "pytest.mark.parametrize('mismatch', ['stale', 'path'])"
+          ],
+          "kind": "function",
+          "line": 96,
+          "name": "test_stale_or_wrong_path_marker_forces_live_check",
+          "signature": "test_stale_or_wrong_path_marker_forces_live_check(marker_location, mismatch)"
+        }
+      ],
+      "tables": []
+    },
+    "tests/browser/test_manager_launch.py": {
+      "config_refs": [],
+      "docstring": "",
+      "entry_points": [
+        {
+          "kind": "public_class",
+          "line": 8,
+          "name": "FakeContext",
+          "via": ""
+        },
+        {
+          "kind": "public_class",
+          "line": 16,
+          "name": "FakeChromium",
+          "via": ""
+        },
+        {
+          "kind": "public_class",
+          "line": 29,
+          "name": "FakePlaywright",
+          "via": ""
+        },
+        {
+          "kind": "public_function",
+          "line": 38,
+          "name": "test_shared_manager_uses_only_required_profile",
+          "via": ""
+        },
+        {
+          "kind": "public_function",
+          "line": 58,
+          "name": "test_context_closes_when_identity_verification_fails",
+          "via": ""
+        }
+      ],
+      "env_vars": [],
+      "extraction": "exact",
+      "import_details": [
+        {
+          "dotted": "apps.browser",
+          "line": 5,
+          "target": "apps/browser/__init__.py"
+        },
+        {
+          "dotted": "apps.browser",
+          "line": 5,
+          "target": "apps/browser/manager.py"
+        },
+        {
+          "dotted": "apps.browser",
+          "line": 5,
+          "target": "apps/browser/profile_policy.py"
+        }
+      ],
+      "imports": [
+        "apps/browser/__init__.py",
+        "apps/browser/manager.py",
+        "apps/browser/profile_policy.py"
+      ],
+      "kind": "test",
+      "language": "python",
+      "limitations": "Static analysis only. Import edges prove a module reference, not that a symbol is executed at runtime. Decorated, injected and dynamically dispatched call sites are not resolved.",
+      "models": [],
+      "path": "tests/browser/test_manager_launch.py",
+      "sha256": "cbab8037f9579ea0db4c1d7dcd5c87d4154292cfeac765d8a95d3aabbbebe16b",
+      "size": 2431,
+      "subsystem": "tests",
+      "symbols": [
+        {
+          "kind": "class",
+          "line": 8,
+          "methods": [
+            "__init__",
+            "close"
+          ],
+          "name": "FakeContext"
+        },
+        {
+          "kind": "class",
+          "line": 16,
+          "methods": [
+            "__init__",
+            "launch_persistent"
+          ],
+          "name": "FakeChromium"
+        },
+        {
+          "kind": "class",
+          "line": 29,
+          "methods": [
+            "__init__",
+            "stop"
+          ],
+          "name": "FakePlaywright"
+        },
+        {
+          "kind": "function",
+          "line": 38,
+          "name": "test_shared_manager_uses_only_required_profile",
+          "signature": "test_shared_manager_uses_only_required_profile(monkeypatch, tmp_path)"
+        },
+        {
+          "kind": "function",
+          "line": 58,
+          "name": "test_context_closes_when_identity_verification_fails",
+          "signature": "test_context_closes_when_identity_verification_fails(monkeypatch, tmp_path)"
+        },
+        {
+          "kind": "function",
+          "line": 77,
+          "name": "_starter",
+          "signature": "_starter(playwright)"
+        }
+      ],
+      "tables": []
+    },
+    "tests/browser/test_profile_policy.py": {
+      "config_refs": [],
+      "docstring": "",
+      "entry_points": [
+        {
+          "kind": "public_function",
+          "line": 9,
+          "name": "clear_profile_overrides",
+          "via": "pytest.fixture(autouse=True)"
+        },
+        {
+          "kind": "public_function",
+          "line": 15,
+          "name": "test_profile_path_is_absolute_and_fixed",
+          "via": ""
+        },
+        {
+          "kind": "public_function",
+          "line": 21,
+          "name": "test_default_chrome_directory_is_rejected",
+          "via": ""
+        },
+        {
+          "kind": "public_function",
+          "line": 30,
+          "name": "test_missing_profile_is_rejected",
+          "via": ""
+        },
+        {
+          "kind": "public_function",
+          "line": 36,
+          "name": "test_dangling_singleton_lock_is_treated_as_in_use",
+          "via": ""
+        },
+        {
+          "kind": "public_function",
+          "line": 46,
+          "name": "test_conflicting_profile_environment_override_is_rejected",
+          "via": ""
+        },
+        {
+          "kind": "public_function",
+          "line": 55,
+          "name": "test_same_path_environment_override_is_allowed",
+          "via": ""
+        }
+      ],
+      "env_vars": [],
+      "extraction": "exact",
+      "import_details": [
+        {
+          "dotted": "apps.browser",
+          "line": 5,
+          "target": "apps/browser/__init__.py"
+        },
+        {
+          "dotted": "apps.browser",
+          "line": 5,
+          "target": "apps/browser/profile_policy.py"
+        }
+      ],
+      "imports": [
+        "apps/browser/__init__.py",
+        "apps/browser/profile_policy.py"
+      ],
+      "kind": "test",
+      "language": "python",
+      "limitations": "Static analysis only. Import edges prove a module reference, not that a symbol is executed at runtime. Decorated, injected and dynamically dispatched call sites are not resolved.",
+      "models": [],
+      "path": "tests/browser/test_profile_policy.py",
+      "sha256": "e45bcc43a64ae47a60f7047af5c884aebd36bacc95d10982590868b199f23a92",
+      "size": 2370,
+      "subsystem": "tests",
+      "symbols": [
+        {
+          "decorators": [
+            "pytest.fixture(autouse=True)"
+          ],
+          "kind": "function",
+          "line": 9,
+          "name": "clear_profile_overrides",
+          "signature": "clear_profile_overrides(monkeypatch)"
+        },
+        {
+          "kind": "function",
+          "line": 15,
+          "name": "test_profile_path_is_absolute_and_fixed",
+          "signature": "test_profile_path_is_absolute_and_fixed(monkeypatch, tmp_path)"
+        },
+        {
+          "kind": "function",
+          "line": 21,
+          "name": "test_default_chrome_directory_is_rejected",
+          "signature": "test_default_chrome_directory_is_rejected(monkeypatch, tmp_path)"
+        },
+        {
+          "kind": "function",
+          "line": 30,
+          "name": "test_missing_profile_is_rejected",
+          "signature": "test_missing_profile_is_rejected(monkeypatch, tmp_path)"
+        },
+        {
+          "kind": "function",
+          "line": 36,
+          "name": "test_dangling_singleton_lock_is_treated_as_in_use",
+          "signature": "test_dangling_singleton_lock_is_treated_as_in_use(monkeypatch, tmp_path)"
+        },
+        {
+          "kind": "function",
+          "line": 46,
+          "name": "test_conflicting_profile_environment_override_is_rejected",
+          "signature": "test_conflicting_profile_environment_override_is_rejected(monkeypatch, tmp_path)"
+        },
+        {
+          "kind": "function",
+          "line": 55,
+          "name": "test_same_path_environment_override_is_allowed",
+          "signature": "test_same_path_environment_override_is_allowed(monkeypatch, tmp_path)"
+        }
+      ],
+      "tables": []
+    },
+    "tests/browser/test_single_launch_point.py": {
+      "config_refs": [],
+      "docstring": "",
+      "entry_points": [
+        {
+          "kind": "public_function",
+          "line": 6,
+          "name": "test_runtime_browser_launch_apis_are_confined_to_manager",
+          "via": ""
+        }
+      ],
+      "env_vars": [],
+      "extraction": "exact",
+      "import_details": [],
+      "imports": [],
+      "kind": "test",
+      "language": "python",
+      "limitations": "Static analysis only. Import edges prove a module reference, not that a symbol is executed at runtime. Decorated, injected and dynamically dispatched call sites are not resolved.",
+      "models": [],
+      "path": "tests/browser/test_single_launch_point.py",
+      "sha256": "98745484d5293dc977d60bd261c249c6b65a8a5f2e311c468102e6b5a1367ac8",
+      "size": 939,
+      "subsystem": "tests",
+      "symbols": [
+        {
+          "kind": "function",
+          "line": 6,
+          "name": "test_runtime_browser_launch_apis_are_confined_to_manager",
+          "signature": "test_runtime_browser_launch_apis_are_confined_to_manager()"
         }
       ],
       "tables": []
@@ -63194,8 +63776,8 @@
       "limitations": "Static analysis only. Import edges prove a module reference, not that a symbol is executed at runtime. Decorated, injected and dynamically dispatched call sites are not resolved.",
       "models": [],
       "path": "tests/test_application_exploration.py",
-      "sha256": "9e4570ad9c7a3f3c9acaf0035f50bd2d4bcd89f363137d111a214e2c6fb6ffca",
-      "size": 10848,
+      "sha256": "aba397f903e07b44c139388a27ba56e8aaa4a4c323609618c3d8329451584cbd",
+      "size": 10882,
       "subsystem": "tests",
       "symbols": [
         {
@@ -63657,8 +64239,8 @@
       "limitations": "Static analysis only. Import edges prove a module reference, not that a symbol is executed at runtime. Decorated, injected and dynamically dispatched call sites are not resolved.",
       "models": [],
       "path": "tests/test_application_hardening.py",
-      "sha256": "6ceffbdb8e0a5a0aca1eda8060325559d738040348e2922846263c3ef0ee0867",
-      "size": 25657,
+      "sha256": "1611a2f1ea363439fc35585ea211b3779592d4d4f9dd53018be7660581438cee",
+      "size": 25674,
       "subsystem": "tests",
       "symbols": [
         {
@@ -66769,26 +67351,14 @@
       "entry_points": [
         {
           "kind": "public_function",
-          "line": 56,
-          "name": "test_discovery_and_application_share_persistent_profile",
-          "via": "requires_headless_shell"
-        },
-        {
-          "kind": "public_function",
-          "line": 80,
+          "line": 7,
           "name": "test_proxy_config_disabled_by_default",
           "via": ""
         },
         {
-          "kind": "public_class",
-          "line": 91,
-          "name": "TestAttachCdpProfileCheck",
-          "via": ""
-        },
-        {
-          "kind": "public_class",
-          "line": 186,
-          "name": "TestAgentTabContext",
+          "kind": "public_function",
+          "line": 25,
+          "name": "test_proxy_config_keeps_roles_separate",
           "via": ""
         }
       ],
@@ -66797,17 +67367,17 @@
       "import_details": [
         {
           "dotted": "apps.browser",
-          "line": 8,
+          "line": 3,
           "target": "apps/browser/__init__.py"
         },
         {
           "dotted": "apps.browser",
-          "line": 8,
+          "line": 3,
           "target": "apps/browser/manager.py"
         },
         {
           "dotted": "apps.core.config",
-          "line": 9,
+          "line": 4,
           "target": "apps/core/config.py"
         }
       ],
@@ -66821,435 +67391,21 @@
       "limitations": "Static analysis only. Import edges prove a module reference, not that a symbol is executed at runtime. Decorated, injected and dynamically dispatched call sites are not resolved.",
       "models": [],
       "path": "tests/test_browser_manager.py",
-      "sha256": "018e302d44cd6c0b14f2e4200ff1693294baf581e99d508086190d6095ee1172",
-      "size": 8548,
+      "sha256": "fb52650c4f19a4dc44e70c60b1788e95505a31a2e0aeab38b48bea40100b22e0",
+      "size": 1567,
       "subsystem": "tests",
       "symbols": [
         {
           "kind": "function",
-          "line": 16,
-          "name": "_headless_shell_available",
-          "signature": "_headless_shell_available()"
-        },
-        {
-          "kind": "function",
-          "line": 26,
-          "name": "_settings_with_profiles",
-          "signature": "_settings_with_profiles(tmp_path)"
-        },
-        {
-          "bases": [
-            "BaseHTTPRequestHandler"
-          ],
-          "kind": "class",
-          "line": 42,
-          "methods": [
-            "do_GET",
-            "log_message"
-          ],
-          "name": "_ProfileTestHandler"
-        },
-        {
-          "decorators": [
-            "requires_headless_shell"
-          ],
-          "kind": "function",
-          "line": 56,
-          "name": "test_discovery_and_application_share_persistent_profile",
-          "signature": "test_discovery_and_application_share_persistent_profile(tmp_path, monkeypatch)"
-        },
-        {
-          "kind": "function",
-          "line": 80,
+          "line": 7,
           "name": "test_proxy_config_disabled_by_default",
-          "signature": "test_proxy_config_disabled_by_default(monkeypatch, tmp_path)"
+          "signature": "test_proxy_config_disabled_by_default(monkeypatch)"
         },
         {
-          "doc": "The attach must only ever drive the dedicated profile. The operator's everyday Chrome profile must never be automated (see ``docs/knowledge_graph/SAFETY_AND_POLICIES.md``). The CDP endpoint does not\u2026",
-          "kind": "class",
-          "line": 91,
-          "methods": [
-            "test_cdp_port_is_parsed",
-            "test_user_data_dir_is_read_from_a_normal_argv",
-            "test_user_data_dir_is_read_from_chromes_packed_argv",
-            "test_user_data_dir_is_absent_for_a_plain_process",
-            "test_attach_is_refused_without_a_matching_browser",
-            "test_attach_is_refused_for_a_foreign_profile",
-            "test_attach_is_allowed_for_the_dedicated_profile",
-            "test_the_configured_chrome_user_data_dir_wins"
-          ],
-          "name": "TestAttachCdpProfileCheck"
-        },
-        {
-          "doc": "The agent must never close the operator's own tab. A board closes its page in ``stop()``. Closing the operator's last tab would quit the browser the operator is using, so the agent reuses the operato\u2026",
-          "kind": "class",
-          "line": 186,
-          "methods": [
-            "test_the_operator_page_is_reused",
-            "test_a_tab_is_opened_when_the_operator_has_none",
-            "test_closing_the_view_leaves_the_operator_page_open",
-            "test_a_tab_the_agent_opened_is_closed"
-          ],
-          "name": "TestAgentTabContext"
-        }
-      ],
-      "tables": []
-    },
-    "tests/test_browser_profile_config.py": {
-      "config_refs": [],
-      "docstring": "Browser profile selection through the shared browser manager.",
-      "entry_points": [
-        {
-          "kind": "public_class",
+          "kind": "function",
           "line": 25,
-          "name": "FakePage",
-          "via": ""
-        },
-        {
-          "kind": "public_class",
-          "line": 33,
-          "name": "FakeContext",
-          "via": ""
-        },
-        {
-          "kind": "public_class",
-          "line": 47,
-          "name": "FakeChromium",
-          "via": ""
-        },
-        {
-          "kind": "public_class",
-          "line": 58,
-          "name": "FakePlaywright",
-          "via": ""
-        },
-        {
-          "kind": "public_class",
-          "line": 68,
-          "name": "Recorder",
-          "via": ""
-        },
-        {
-          "kind": "public_function",
-          "line": 76,
-          "name": "recorder",
-          "via": "pytest.fixture"
-        },
-        {
-          "kind": "public_function",
-          "line": 118,
-          "name": "test_application_context_uses_configured_chrome_profile",
-          "via": ""
-        },
-        {
-          "kind": "public_function",
-          "line": 149,
-          "name": "test_discovery_context_uses_configured_chrome_profile",
-          "via": ""
-        },
-        {
-          "kind": "public_function",
-          "line": 175,
-          "name": "test_email_as_user_data_dir_is_rejected",
-          "via": ""
-        },
-        {
-          "kind": "public_function",
-          "line": 192,
-          "name": "test_email_as_profile_dir_is_rejected",
-          "via": ""
-        },
-        {
-          "kind": "public_function",
-          "line": 202,
-          "name": "test_missing_chrome_user_data_dir_is_rejected",
-          "via": ""
-        },
-        {
-          "kind": "public_function",
-          "line": 221,
-          "name": "test_default_chrome_user_data_dir_is_rejected",
-          "via": ""
-        },
-        {
-          "kind": "public_function",
-          "line": 245,
-          "name": "test_symlink_to_default_chrome_dir_is_rejected",
-          "via": ""
-        },
-        {
-          "kind": "public_function",
-          "line": 273,
-          "name": "test_missing_profile_directory_is_rejected",
-          "via": ""
-        },
-        {
-          "kind": "public_function",
-          "line": 295,
-          "name": "test_live_chrome_lock_prevents_launch",
-          "via": ""
-        },
-        {
-          "kind": "public_function",
-          "line": 318,
-          "name": "test_stale_chrome_lock_is_taken_over",
-          "via": ""
-        },
-        {
-          "kind": "public_function",
-          "line": 341,
-          "name": "test_legacy_application_profile_when_chrome_not_configured",
-          "via": ""
-        },
-        {
-          "kind": "public_function",
-          "line": 356,
-          "name": "test_explicit_profile_dir_override_cannot_change_shared_profile",
-          "via": ""
-        },
-        {
-          "kind": "public_function",
-          "line": 382,
-          "name": "test_application_page_yields_first_page",
-          "via": ""
-        },
-        {
-          "kind": "public_function",
-          "line": 393,
-          "name": "test_linkedin_auth_delegates_to_application_context",
-          "via": ""
-        },
-        {
-          "kind": "public_function",
-          "line": 421,
-          "name": "test_linkedin_auth_profile_override_is_ignored_by_manager",
-          "via": ""
-        },
-        {
-          "kind": "public_function",
-          "line": 446,
-          "name": "test_manual_discovery_signin_uses_shared_profile",
-          "via": ""
-        },
-        {
-          "kind": "public_function",
-          "line": 463,
-          "name": "test_manager_has_no_submission_side_effects",
-          "via": ""
-        }
-      ],
-      "env_vars": [],
-      "extraction": "exact",
-      "import_details": [
-        {
-          "dotted": "apps.browser",
-          "line": 21,
-          "target": "apps/browser/__init__.py"
-        },
-        {
-          "dotted": "apps.browser",
-          "line": 21,
-          "target": "apps/browser/manager.py"
-        },
-        {
-          "dotted": "apps.core.config",
-          "line": 22,
-          "target": "apps/core/config.py"
-        },
-        {
-          "dotted": "apps.authagent.auth",
-          "line": 394,
-          "target": "apps/authagent/auth.py"
-        },
-        {
-          "dotted": "apps.authagent.auth",
-          "line": 422,
-          "target": "apps/authagent/auth.py"
-        }
-      ],
-      "imports": [
-        "apps/authagent/auth.py",
-        "apps/browser/__init__.py",
-        "apps/browser/manager.py",
-        "apps/core/config.py"
-      ],
-      "kind": "test",
-      "language": "python",
-      "limitations": "Static analysis only. Import edges prove a module reference, not that a symbol is executed at runtime. Decorated, injected and dynamically dispatched call sites are not resolved.",
-      "models": [],
-      "path": "tests/test_browser_profile_config.py",
-      "sha256": "c2da7148b53180e44bfb066c2294e790d6fbe22f4f627e5a1e2fc589d1cff63b",
-      "size": 13155,
-      "subsystem": "tests",
-      "symbols": [
-        {
-          "kind": "class",
-          "line": 25,
-          "methods": [
-            "__init__",
-            "set_default_timeout"
-          ],
-          "name": "FakePage"
-        },
-        {
-          "kind": "class",
-          "line": 33,
-          "methods": [
-            "__init__",
-            "new_page",
-            "close"
-          ],
-          "name": "FakeContext"
-        },
-        {
-          "kind": "class",
-          "line": 47,
-          "methods": [
-            "__init__",
-            "launch_persistent_context"
-          ],
-          "name": "FakeChromium"
-        },
-        {
-          "kind": "class",
-          "line": 58,
-          "methods": [
-            "__init__",
-            "stop"
-          ],
-          "name": "FakePlaywright"
-        },
-        {
-          "kind": "class",
-          "line": 68,
-          "methods": [
-            "__init__"
-          ],
-          "name": "Recorder"
-        },
-        {
-          "decorators": [
-            "pytest.fixture"
-          ],
-          "kind": "function",
-          "line": 76,
-          "name": "recorder",
-          "signature": "recorder(monkeypatch)"
-        },
-        {
-          "kind": "function",
-          "line": 91,
-          "name": "_configured",
-          "signature": "_configured(tmp_path, **overrides)"
-        },
-        {
-          "kind": "function",
-          "line": 112,
-          "name": "_chrome_root",
-          "signature": "_chrome_root(tmp_path, profile_directory: str='Profile 1')"
-        },
-        {
-          "kind": "function",
-          "line": 118,
-          "name": "test_application_context_uses_configured_chrome_profile",
-          "signature": "test_application_context_uses_configured_chrome_profile(tmp_path, monkeypatch, recorder)"
-        },
-        {
-          "kind": "function",
-          "line": 149,
-          "name": "test_discovery_context_uses_configured_chrome_profile",
-          "signature": "test_discovery_context_uses_configured_chrome_profile(tmp_path, monkeypatch, recorder)"
-        },
-        {
-          "kind": "function",
-          "line": 175,
-          "name": "test_email_as_user_data_dir_is_rejected",
-          "signature": "test_email_as_user_data_dir_is_rejected(tmp_path, monkeypatch, recorder)"
-        },
-        {
-          "kind": "function",
-          "line": 192,
-          "name": "test_email_as_profile_dir_is_rejected",
-          "signature": "test_email_as_profile_dir_is_rejected(tmp_path, monkeypatch, recorder)"
-        },
-        {
-          "kind": "function",
-          "line": 202,
-          "name": "test_missing_chrome_user_data_dir_is_rejected",
-          "signature": "test_missing_chrome_user_data_dir_is_rejected(tmp_path, monkeypatch, recorder)"
-        },
-        {
-          "kind": "function",
-          "line": 221,
-          "name": "test_default_chrome_user_data_dir_is_rejected",
-          "signature": "test_default_chrome_user_data_dir_is_rejected(tmp_path, monkeypatch, recorder)"
-        },
-        {
-          "kind": "function",
-          "line": 245,
-          "name": "test_symlink_to_default_chrome_dir_is_rejected",
-          "signature": "test_symlink_to_default_chrome_dir_is_rejected(tmp_path, monkeypatch, recorder)"
-        },
-        {
-          "kind": "function",
-          "line": 273,
-          "name": "test_missing_profile_directory_is_rejected",
-          "signature": "test_missing_profile_directory_is_rejected(tmp_path, monkeypatch, recorder)"
-        },
-        {
-          "kind": "function",
-          "line": 295,
-          "name": "test_live_chrome_lock_prevents_launch",
-          "signature": "test_live_chrome_lock_prevents_launch(tmp_path, monkeypatch, recorder)"
-        },
-        {
-          "kind": "function",
-          "line": 318,
-          "name": "test_stale_chrome_lock_is_taken_over",
-          "signature": "test_stale_chrome_lock_is_taken_over(tmp_path, monkeypatch, recorder)"
-        },
-        {
-          "kind": "function",
-          "line": 341,
-          "name": "test_legacy_application_profile_when_chrome_not_configured",
-          "signature": "test_legacy_application_profile_when_chrome_not_configured(tmp_path, monkeypatch, recorder)"
-        },
-        {
-          "kind": "function",
-          "line": 356,
-          "name": "test_explicit_profile_dir_override_cannot_change_shared_profile",
-          "signature": "test_explicit_profile_dir_override_cannot_change_shared_profile(tmp_path, monkeypatch, recorder)"
-        },
-        {
-          "kind": "function",
-          "line": 382,
-          "name": "test_application_page_yields_first_page",
-          "signature": "test_application_page_yields_first_page(tmp_path, monkeypatch, recorder)"
-        },
-        {
-          "kind": "function",
-          "line": 393,
-          "name": "test_linkedin_auth_delegates_to_application_context",
-          "signature": "test_linkedin_auth_delegates_to_application_context(monkeypatch)"
-        },
-        {
-          "kind": "function",
-          "line": 421,
-          "name": "test_linkedin_auth_profile_override_is_ignored_by_manager",
-          "signature": "test_linkedin_auth_profile_override_is_ignored_by_manager(monkeypatch)"
-        },
-        {
-          "kind": "function",
-          "line": 446,
-          "name": "test_manual_discovery_signin_uses_shared_profile",
-          "signature": "test_manual_discovery_signin_uses_shared_profile(monkeypatch)"
-        },
-        {
-          "doc": "Profile selection must not reach application submission paths.",
-          "kind": "function",
-          "line": 463,
-          "name": "test_manager_has_no_submission_side_effects",
-          "signature": "test_manager_has_no_submission_side_effects()"
+          "name": "test_proxy_config_keeps_roles_separate",
+          "signature": "test_proxy_config_keeps_roles_separate(monkeypatch)"
         }
       ],
       "tables": []
@@ -73916,12 +74072,6 @@
           "line": 612,
           "name": "TestSourceCooldown",
           "via": ""
-        },
-        {
-          "kind": "public_class",
-          "line": 796,
-          "name": "TestBrowserProfileStatus",
-          "via": ""
         }
       ],
       "env_vars": [],
@@ -73971,57 +74121,9 @@
           "dotted": "apps.jobboards.rate_limit",
           "line": 667,
           "target": "apps/jobboards/rate_limit.py"
-        },
-        {
-          "dotted": "apps.core.config",
-          "line": 800,
-          "target": "apps/core/config.py"
-        },
-        {
-          "dotted": "apps.browser",
-          "line": 812,
-          "target": "apps/browser/__init__.py"
-        },
-        {
-          "dotted": "apps.browser",
-          "line": 812,
-          "target": "apps/browser/manager.py"
-        },
-        {
-          "dotted": "apps.browser",
-          "line": 830,
-          "target": "apps/browser/__init__.py"
-        },
-        {
-          "dotted": "apps.browser",
-          "line": 830,
-          "target": "apps/browser/manager.py"
-        },
-        {
-          "dotted": "apps.browser",
-          "line": 856,
-          "target": "apps/browser/__init__.py"
-        },
-        {
-          "dotted": "apps.browser",
-          "line": 856,
-          "target": "apps/browser/manager.py"
-        },
-        {
-          "dotted": "apps.browser",
-          "line": 876,
-          "target": "apps/browser/__init__.py"
-        },
-        {
-          "dotted": "apps.browser",
-          "line": 876,
-          "target": "apps/browser/manager.py"
         }
       ],
       "imports": [
-        "apps/browser/__init__.py",
-        "apps/browser/manager.py",
-        "apps/core/config.py",
         "apps/discovery/ats/indeed.py",
         "apps/discovery/ats/types.py",
         "apps/jobboards/boards/base.py",
@@ -74035,8 +74137,8 @@
       "limitations": "Static analysis only. Import edges prove a module reference, not that a symbol is executed at runtime. Decorated, injected and dynamically dispatched call sites are not resolved.",
       "models": [],
       "path": "tests/test_indeed_browser_discovery.py",
-      "sha256": "0291a773c33bf0c44d6bda37d5f8516cb59215713362b6898a1ed6a110812da2",
-      "size": 33081,
+      "sha256": "b5554282994d7479e79544b8697ae067f394a8e58cbcb898c4d38750fd5de2b3",
+      "size": 29996,
       "subsystem": "tests",
       "symbols": [
         {
@@ -74164,18 +74266,6 @@
             "test_shared_pacing_is_used_without_an_override"
           ],
           "name": "TestSourceCooldown"
-        },
-        {
-          "kind": "class",
-          "line": 796,
-          "methods": [
-            "_settings",
-            "test_missing_profile_is_reported_as_blocker",
-            "test_valid_profile_is_launchable",
-            "test_in_use_profile_is_reported",
-            "test_status_never_exposes_secrets"
-          ],
-          "name": "TestBrowserProfileStatus"
         }
       ],
       "tables": []
@@ -82732,8 +82822,8 @@
       "limitations": "Static analysis only. Import edges prove a module reference, not that a symbol is executed at runtime. Decorated, injected and dynamically dispatched call sites are not resolved.",
       "models": [],
       "path": "tests/test_linkedin_discovery_integration.py",
-      "sha256": "58c967eba2ecbf1828015caca2989822a034107f3d0b16ce6f61b461a3314c7b",
-      "size": 7846,
+      "sha256": "81ebe54c560a4ba34cd03cc49b83ffe264e96270b3f071c696d894afc4a0dd4f",
+      "size": 7863,
       "subsystem": "tests",
       "symbols": [
         {
@@ -82819,8 +82909,8 @@
       "limitations": "Static analysis only. Import edges prove a module reference, not that a symbol is executed at runtime. Decorated, injected and dynamically dispatched call sites are not resolved.",
       "models": [],
       "path": "tests/test_linkedin_dom_fixtures.py",
-      "sha256": "6de2998c6f67c49b33e555a2064c20a287cb1f9c4dd8994b00e41516e02ee5a5",
-      "size": 8459,
+      "sha256": "b83f398523e5b425818dd5978c7e38930247bf592fd8979001be661c7b2de149",
+      "size": 8476,
       "subsystem": "tests",
       "symbols": [
         {
@@ -90713,8 +90803,8 @@
       "limitations": "Static analysis only. Import edges prove a module reference, not that a symbol is executed at runtime. Decorated, injected and dynamically dispatched call sites are not resolved.",
       "models": [],
       "path": "tests/test_upload_validation.py",
-      "sha256": "f136b17e29386288795a76648ec0eec5efb66ddf4f9fdf828a137c0589b60ca6",
-      "size": 10092,
+      "sha256": "198aacdd120635446a7518237affa2d4e2a4187ec26329970ef94068f3efe78b",
+      "size": 10109,
       "subsystem": "tests",
       "symbols": [
         {
@@ -92538,7 +92628,10 @@
     "apps/browser/browser.py": "docs/knowledge_graph/generated/modules/apps__browser__browser.md",
     "apps/browser/detector.py": "docs/knowledge_graph/generated/modules/apps__browser__detector.md",
     "apps/browser/dom.py": "docs/knowledge_graph/generated/modules/apps__browser__dom.md",
+    "apps/browser/identity.py": "docs/knowledge_graph/generated/modules/apps__browser__identity.md",
+    "apps/browser/login.py": "docs/knowledge_graph/generated/modules/apps__browser__login.md",
     "apps/browser/manager.py": "docs/knowledge_graph/generated/modules/apps__browser__manager.md",
+    "apps/browser/profile_policy.py": "docs/knowledge_graph/generated/modules/apps__browser__profile_policy.md",
     "apps/browser/state.py": "docs/knowledge_graph/generated/modules/apps__browser__state.md",
     "apps/browser/validator.py": "docs/knowledge_graph/generated/modules/apps__browser__validator.md",
     "apps/candidate_intelligence/__init__.py": "docs/knowledge_graph/generated/modules/apps__candidate_intelligence__init.md",
@@ -92998,6 +93091,10 @@
     "scripts/wellfound_live_apply.py": "docs/knowledge_graph/generated/modules/scripts__wellfound_live_apply.md",
     "scripts/wellfound_live_dryrun.py": "docs/knowledge_graph/generated/modules/scripts__wellfound_live_dryrun.md",
     "supervisor.py": "docs/knowledge_graph/generated/modules/supervisor.md",
+    "tests/browser/test_identity.py": "docs/knowledge_graph/generated/modules/tests__browser__test_identity.md",
+    "tests/browser/test_manager_launch.py": "docs/knowledge_graph/generated/modules/tests__browser__test_manager_launch.md",
+    "tests/browser/test_profile_policy.py": "docs/knowledge_graph/generated/modules/tests__browser__test_profile_policy.md",
+    "tests/browser/test_single_launch_point.py": "docs/knowledge_graph/generated/modules/tests__browser__test_single_launch_point.md",
     "tests/conftest.py": "docs/knowledge_graph/generated/modules/tests__conftest.md",
     "tests/django_db_fixture.py": "docs/knowledge_graph/generated/modules/tests__django_db_fixture.md",
     "tests/fakes.py": "docs/knowledge_graph/generated/modules/tests__fakes.md",
@@ -93019,7 +93116,6 @@
     "tests/test_board_config_overrides.py": "docs/knowledge_graph/generated/modules/tests__test_board_config_overrides.md",
     "tests/test_boards_registry.py": "docs/knowledge_graph/generated/modules/tests__test_boards_registry.md",
     "tests/test_browser_manager.py": "docs/knowledge_graph/generated/modules/tests__test_browser_manager.md",
-    "tests/test_browser_profile_config.py": "docs/knowledge_graph/generated/modules/tests__test_browser_profile_config.md",
     "tests/test_career_pages.py": "docs/knowledge_graph/generated/modules/tests__test_career_pages.md",
     "tests/test_company_intel_admin_api.py": "docs/knowledge_graph/generated/modules/tests__test_company_intel_admin_api.md",
     "tests/test_company_intel_async_boundary.py": "docs/knowledge_graph/generated/modules/tests__test_company_intel_async_boundary.md",

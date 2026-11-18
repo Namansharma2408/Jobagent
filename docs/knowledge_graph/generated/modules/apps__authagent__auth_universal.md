@@ -7,14 +7,14 @@ evidence_type: static_analysis
 subsystem: authagent
 language: python
 extraction: exact
-sha256: 2dffb92a82304ced8e163eb4ab4dbd7fe346f10ed4578179af5a421936897f4d
+sha256: 6ce3e822a4768c6f584407a9a5c19a3c375068d07df8ca3830e43b2bab8a862d
 ---
 
 # apps/authagent/auth_universal.py
 
 > Universal authentication engine. Logs in or signs up on ANY website using credentials from the .env file, behaving as human-like as possible: EMAIL -> default login email (required) PASSWORD -> default password (required) <SITE>_EMAIL / <SITE>_PASSWORD -> optional per-site override, e.g. LINKEDIN_EMAIL=... INDEED_PASSWORD=... Capabilities ------------ - Detects email/username/password fields on a…
 
-Generated structural note. Source file is authoritative: `apps/authagent/auth_universal.py` (sha256 `2dffb92a82304ced…`).
+Generated structural note. Source file is authoritative: `apps/authagent/auth_universal.py` (sha256 `6ce3e822a4768c6f…`).
 
 ## Metadata
 
@@ -25,8 +25,8 @@ Generated structural note. Source file is authoritative: `apps/authagent/auth_un
 | Language | `python` |
 | Extraction | `exact` |
 | Role | `module` |
-| Source size | 47219 bytes |
-| Source sha256 | `2dffb92a82304ced8e163eb4ab4dbd7fe346f10ed4578179af5a421936897f4d` |
+| Source size | 44619 bytes |
+| Source sha256 | `6ce3e822a4768c6f584407a9a5c19a3c375068d07df8ca3830e43b2bab8a862d` |
 
 ## Entry points
 
@@ -42,7 +42,6 @@ Generated structural note. Source file is authoritative: `apps/authagent/auth_un
 - `left_login_path` (public_function, line 327)
 - `UniversalAuth` (public_class, line 415)
 - `universal_login_fallback` (public_function, line 1248)
-- `start_persistent_context` (public_function, line 1265)
 
 ## Classes
 
@@ -65,12 +64,9 @@ Generated structural note. Source file is authoritative: `apps/authagent/auth_un
 - `detect_challenge_terms(text: str, url: str='')` (line 321)
 - `left_login_path(before: str, after: str)` (line 327) — True when we moved off a login-ish URL onto something else.
 - `universal_login_fallback(context, page: Page, site: str, headless: bool=False)` (line 1248) — Drop-in rescue used by board adapters when their site-specific flow fails: runs the universal engine against whatever page is open.
-- `start_persistent_context(user_data_dir: str | Path='data/browser_profile', headless: bool=False)` (line 1265) — DEPRECATED: This function is deprecated and now uses the MANDATORY Chrome profile. All browser operations must use the operator's main Chrome profile configured via JOBAGENT_BROWSER_USER_DATA_DIR and…
 
 ## Imports (first-party)
 
-- apps/browser/__init__.py — evidence: `static_import`
-- [[apps__browser__manager|apps/browser/manager.py]] — evidence: `static_import`
 - [[apps__core__logging|apps/core/logging.py]] — evidence: `static_import`
 
 ## Dependents

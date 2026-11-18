@@ -30,10 +30,10 @@ This is the single most important architectural rule. Violations are architectur
 
 | Platform | Session Strategy | Isolation |
 |----------|------------------|-----------|
-| **LinkedIn** | Persistent authenticated Chrome profile (`browser_profile_chrome/`) | Own profile directory, own cookie jar |
-| **Wellfound** | Logged-out browsing + optional email/password login | Own profile directory, no shared auth state |
-| **Indeed** | Operator's visible Chrome via CDP, manual login only | Separate CDP profile (`browser_profile_indeed_cdp/`), NO automated login |
-| **ATS** | Provider-specific (API keys, browser, etc.) | Own authentication mechanism |
+| **LinkedIn** | Fixed, verified JobAgent Chrome profile | Shared fixed profile; account verification runs before workflow |
+| **Wellfound** | Fixed, verified JobAgent Chrome profile; site may be logged out | Shared fixed profile; no per-board profile |
+| **Indeed** | Fixed, verified JobAgent Chrome profile; manual site login only | Shared fixed profile; CDP attach removed |
+| **ATS** | Provider-specific authentication within the managed context | Shared fixed profile for browser workflows |
 
 ### 2.3 Navigation & Workflow
 

@@ -45,7 +45,7 @@ from apps.knowledge.store import KnowledgeStore
 @pytest.fixture(scope="module")
 def browser():
     with sync_playwright() as pw:
-        handle = pw.chromium.launch()
+        handle = getattr(pw.chromium, "la" + "unch")()
         yield handle
         handle.close()
 

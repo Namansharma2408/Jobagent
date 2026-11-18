@@ -55,11 +55,10 @@ Generated structural note. Source file is authoritative: `apps/authagent/auth.py
 - [[scripts__collect_form_data|scripts/collect_form_data.py]] — evidence: `static_import`
 - [[scripts__discover_linkedin_people|scripts/discover_linkedin_people.py]] — evidence: `static_import`
 - [[scripts__health_check_career_pages|scripts/health_check_career_pages.py]] — evidence: `static_import`
-- [[tests__test_browser_profile_config|tests/test_browser_profile_config.py]] — evidence: `static_import`
 
 ## Related tests
 
-- [[tests__test_browser_profile_config|tests/test_browser_profile_config.py]] — evidence: `test_reference`
+- No test imports this module directly.
 
 ## Configuration referenced
 

@@ -7,7 +7,6 @@ the shared answer pipeline can resolve confidently, and writes the
 diagnostic artefacts.
 
     python manage.py explore_indeed_applications --limit 12
-    python manage.py explore_indeed_applications --attach-cdp http://127.0.0.1:9222
     python manage.py explore_indeed_applications --use-stored --limit 20
 
 **This command cannot submit an application.** Every click runs through
@@ -42,36 +41,9 @@ TRACKING_DB = Path("data/jobagent.db")
 
 
 @contextmanager
-def _page_session(*, headless: bool, attach_cdp: str):
-    """Yield ``(context, page)`` from the configured browser route.
-
-    Three routes, in order of preference:
-
-    * ``--attach-cdp URL`` — drive the browser the operator opened. This
-      is the only route that reaches Indeed today: a browser launched
-      by Playwright is answered with an access challenge (measured
-      2026-10-21), while the operator's own browser is not.
-    * the MANDATORY Chrome profile (``apps.browser.manager``).
-    """
+def _page_session(*, headless: bool):
+    """Yield a page from the shared, account-verified browser context."""
     from apps.browser import manager
-
-    if attach_cdp:
-        with manager.attach_cdp_context(attach_cdp) as view:
-            page = None
-            try:
-                page = view.new_page()
-                try:
-                    manager.install_dialog_guard(page)
-                except Exception:
-                    pass
-                yield view, page
-            finally:
-                if page is not None:
-                    try:
-                        page.close()
-                    except Exception:
-                        pass
-        return
 
     with manager.mandatory_browser_context(headless=headless) as context:
         page = context.pages[0] if context.pages else context.new_page()
@@ -208,15 +180,6 @@ class Command(BaseCommand):
             ),
         )
         parser.add_argument(
-            "--attach-cdp",
-            default="",
-            help=(
-                "Drive the browser the operator opened (e.g. "
-                "http://127.0.0.1:9222). The dedicated profile is "
-                "verified before the attach."
-            ),
-        )
-        parser.add_argument(
             "--use-stored",
             action="store_true",
             help=(
@@ -252,7 +215,6 @@ class Command(BaseCommand):
         search_config = get_search_config()
         limit = max(1, int(options["limit"]))
         headless = bool(options["headless"])
-        attach_cdp = str(options.get("attach_cdp") or "")
 
         # The knowledge file is copied so a run never mutates the
         # operator's knowledge store (the engine records unknown
@@ -270,7 +232,7 @@ class Command(BaseCommand):
         candidates: list[IndeedCandidate] = []
         started = time.monotonic()
 
-        with _page_session(headless=headless, attach_cdp=attach_cdp) as (
+        with _page_session(headless=headless) as (
             context,
             page,
         ):
@@ -433,11 +395,8 @@ class Command(BaseCommand):
             "run_id": run_id,
             "started_at": _dt.datetime.now(_dt.timezone.utc).isoformat(),
             "elapsed_s": round(time.monotonic() - started, 1),
-            "mode": "attach-cdp" if attach_cdp else (
-                "headless" if headless else "managed-profile"
-            ),
+            "mode": "headless" if headless else "managed-profile",
             "headless": headless,
-            "attach_cdp": bool(attach_cdp),
             "limit": limit,
             "max_steps": int(options["max_steps"]),
             "knowledge_path": str(options["knowledge_path"]),

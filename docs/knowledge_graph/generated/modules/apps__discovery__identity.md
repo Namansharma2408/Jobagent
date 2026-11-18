@@ -67,6 +67,9 @@ Generated structural note. Source file is authoritative: `apps/discovery/identit
 - [[tests__test_discovery_identity|tests/test_discovery_identity.py]] — evidence: `test_reference`
 - [[tests__test_knowledge_graph|tests/test_knowledge_graph.py]] — evidence: `test_reference`
 
+Name-based candidates (weak evidence, not verified by imports):
+- [[tests__browser__test_identity|tests/browser/test_identity.py]] — evidence: `name_heuristic`
+
 ## Configuration referenced
 
 - None detected statically.

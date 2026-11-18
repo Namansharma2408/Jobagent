@@ -61,7 +61,6 @@ Generated structural note. Source file is authoritative: `apps/browser/browser.p
 
 Name-based candidates (weak evidence, not verified by imports):
 - [[tests__test_browser_manager|tests/test_browser_manager.py]] — evidence: `name_heuristic`
-- [[tests__test_browser_profile_config|tests/test_browser_profile_config.py]] — evidence: `name_heuristic`
 - [[tests__test_company_intel_waas_browser|tests/test_company_intel_waas_browser.py]] — evidence: `name_heuristic`
 - [[tests__test_indeed_browser_discovery|tests/test_indeed_browser_discovery.py]] — evidence: `name_heuristic`
 

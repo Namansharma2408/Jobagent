@@ -104,10 +104,6 @@ class WaasAdapterConfig:
     #: Directory URL (can be overridden for testing).
     directory_url: str = DIRECTORY_URL
 
-    #: Existing Chrome CDP endpoint.
-    #: Example: http://127.0.0.1:9222
-    #: None means use the configured browser mode without CDP.
-    cdp_url: str | None = None
 
 class WorkAtAStartupAdapter(CompanySourceAdapter):
     name = "workatastartup"
@@ -213,7 +209,6 @@ class WorkAtAStartupAdapter(CompanySourceAdapter):
             self._browser = WaasAuthenticatedBrowser(
                 headless=not self._config.interactive_login,
                 directory_url=self._config.directory_url,
-                cdp_url=self._config.cdp_url,
             )
             self._browser.__enter__()
 
@@ -619,7 +614,6 @@ class WorkAtAStartupAdapter(CompanySourceAdapter):
             self._browser = WaasAuthenticatedBrowser(
                 headless=not self._config.interactive_login,
                 directory_url=self._config.directory_url,
-                cdp_url=self._config.cdp_url,
             )
             self._browser.__enter__()
 
@@ -1043,7 +1037,6 @@ def run_interactive_discovery(
     dry_run: bool = False,
     headless: bool = False,
     auth_timeout_s: int = 300,
-    cdp_url: str | None = None,
 ) -> DiscoveryResult:
     """Run a complete interactive WaaS discovery.
 
@@ -1060,7 +1053,6 @@ def run_interactive_discovery(
         headless=headless,
         auth_timeout_s=auth_timeout_s,
         directory_url=DIRECTORY_URL,
-        cdp_url=cdp_url,
     )
 
     if auth_result.outcome == WaasAuthOutcome.EMPTY_SUCCESS:
@@ -1110,7 +1102,6 @@ def run_interactive_discovery(
         use_authenticated_browser=True,
         interactive_login=False,  # already authenticated
         directory_url=DIRECTORY_URL,
-        cdp_url=cdp_url,
     )
     adapter = WorkAtAStartupAdapter(config=config)
 

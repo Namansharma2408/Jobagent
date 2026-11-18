@@ -111,7 +111,8 @@ generic engine against whatever page is open.
 | `tests/test_linkedin_discovery.py` | Discovery semantics |
 | `tests/test_linkedin_discovery_integration.py` | End-to-end discovery |
 | `tests/test_linkedin_dom_fixtures.py` | DOM extraction against `tests/fixtures/linkedin_cards*.html` |
-| `tests/test_browser_profile_config.py` | Profile configuration |
+| `tests/browser/test_profile_policy.py` | Fixed browser profile policy |
+| `tests/browser/test_identity.py` | Required account verification |
 | `tests/test_board_adapters.py` | Cross-adapter contract |
 | `tests/test_browser_manager.py` | Browser lifecycle (e2e) |
 

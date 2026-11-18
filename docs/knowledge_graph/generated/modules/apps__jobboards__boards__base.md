@@ -7,12 +7,12 @@ evidence_type: static_analysis
 subsystem: jobboards
 language: python
 extraction: exact
-sha256: 664422943acbb4c7c706cd5e4601ba83f257206ec9ae5f5307e07fc8653db386
+sha256: 7fcad68b42a9fa990238a67bff16e4da3a98b239ac4776df7a922f202e7e6505
 ---
 
 # apps/jobboards/boards/base.py
 
-Generated structural note. Source file is authoritative: `apps/jobboards/boards/base.py` (sha256 `664422943acbb4c7…`).
+Generated structural note. Source file is authoritative: `apps/jobboards/boards/base.py` (sha256 `7fcad68b42a9fa99…`).
 
 ## Metadata
 
@@ -23,30 +23,30 @@ Generated structural note. Source file is authoritative: `apps/jobboards/boards/
 | Language | `python` |
 | Extraction | `exact` |
 | Role | `module` |
-| Source size | 4270 bytes |
-| Source sha256 | `664422943acbb4c7c706cd5e4601ba83f257206ec9ae5f5307e07fc8653db386` |
+| Source size | 4145 bytes |
+| Source sha256 | `7fcad68b42a9fa990238a67bff16e4da3a98b239ac4776df7a922f202e7e6505` |
 
 ## Entry points
 
 - `BoardContext` (public_class, line 13) — via `dataclass`
-- `board_config_overrides` (public_function, line 34)
-- `ApplyResult` (public_class, line 61) — via `dataclass`
-- `JobBoard` (public_class, line 67)
-- `register_board` (public_function, line 131)
-- `get_board` (public_function, line 136)
+- `board_config_overrides` (public_function, line 32)
+- `ApplyResult` (public_class, line 59) — via `dataclass`
+- `JobBoard` (public_class, line 65)
+- `register_board` (public_function, line 129)
+- `get_board` (public_function, line 134)
 
 ## Classes
 
 - `BoardContext` (line 13) — Everything a job board needs to operate. A single persistent browser context is shared across boards. Runtime job-search configuration comes from Django Admin.
-- `ApplyResult` (line 61)
-- `JobBoard` (line 67) — inherits ABC — Contract every job board adapter must fulfil. Lifecycle: board = GlassdoorBoard(ctx) board.login() for job in board.stream_jobs(keywords=..., location=...): result = board.apply_to_job(job) Boards th…
+- `ApplyResult` (line 59)
+- `JobBoard` (line 65) — inherits ABC — Contract every job board adapter must fulfil. Lifecycle: board = GlassdoorBoard(ctx) board.login() for job in board.stream_jobs(keywords=..., location=...): result = board.apply_to_job(job) Boards th…
   - methods: `__init__`, `login`, `stream_jobs`, `apply_to_job`, `stop`
 
 ## Functions
 
-- `board_config_overrides(search_config: dict[str, Any] | None, board_name: str)` (line 34) — The per-board overrides that apply to ``board_name``. A board may need different values from the shared ones. Indeed, for example, needs a much slower cadence and fewer pages because it answers a bur…
-- `register_board(cls: type[JobBoard])` (line 131)
-- `get_board(name: str)` (line 136)
+- `board_config_overrides(search_config: dict[str, Any] | None, board_name: str)` (line 32) — The per-board overrides that apply to ``board_name``. A board may need different values from the shared ones. Indeed, for example, needs a much slower cadence and fewer pages because it answers a bur…
+- `register_board(cls: type[JobBoard])` (line 129)
+- `get_board(name: str)` (line 134)
 
 ## Imports (first-party)
 

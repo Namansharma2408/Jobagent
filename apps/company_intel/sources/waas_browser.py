@@ -412,7 +412,6 @@ def run_interactive_waas_login(
     auth_timeout_s: int = DEFAULT_AUTH_TIMEOUT_S,
     verification_poll_s: int = DEFAULT_VERIFICATION_POLL_S,
     directory_url: str = "https://www.workatastartup.com/companies",
-    cdp_url: str | None = None,
 ) -> WaasAuthResult:
     """Run human-supervised WaaS authentication and verify the directory.
 
@@ -427,7 +426,6 @@ def run_interactive_waas_login(
     with waas_authenticated_browser(
         headless=headless,
         directory_url=directory_url,
-        cdp_url=cdp_url,
     ) as browser:
         page = browser.page
         if page is None:
@@ -701,12 +699,9 @@ class WaasAuthenticatedBrowser:
         self,
         headless: bool | None = None,
         directory_url: str = "https://www.workatastartup.com/companies",
-        *,
-        cdp_url: str | None = None,
     ) -> None:
         self._headless = headless
         self._directory_url = directory_url
-        self._cdp_url = cdp_url
         self._cm = None
         self._context = None
         self._page = None
@@ -715,40 +710,13 @@ class WaasAuthenticatedBrowser:
     def __enter__(self) -> "WaasAuthenticatedBrowser":
         assert_live_waas_access_authorized()
 
-        if self._cdp_url:
-            from apps.browser.manager import attach_cdp_context
-
-            self._cm = attach_cdp_context(self._cdp_url)
-            self._context = self._cm.__enter__()
-
-            # Reuse an already authenticated YC directory tab.
-            # Never navigate or close the operator's existing tabs.
-            self._page = next(
-                (
-                    page
-                    for page in self._context.all_pages()
-                    if (
-                        not page.is_closed()
-                        and "www.workatastartup.com/companies"
-                        in page.url
-                    )
-                ),
-                None,
-            )
-
-            # Only create a new tab if no YC directory tab exists.
-            if self._page is None:
-                self._page = self._context.new_page()
-                self._owns_page = True
-
-        else:
-            self._cm = manager.discovery_context(headless=self._headless)
-            self._context = self._cm.__enter__()
-            self._page = (
-                self._context.pages[0]
-                if self._context.pages
-                else self._context.new_page()
-            )
+        self._cm = manager.discovery_context(headless=self._headless)
+        self._context = self._cm.__enter__()
+        self._page = (
+            self._context.pages[0]
+            if self._context.pages
+            else self._context.new_page()
+        )
 
         install_dialog_guard(self._page)
         return self
@@ -799,18 +767,11 @@ class WaasAuthenticatedBrowser:
 def waas_authenticated_browser(
     headless: bool | None = None,
     directory_url: str = "https://www.workatastartup.com/companies",
-    *,
-    cdp_url: str | None = None,
 ):
-    """Yield an authenticated WaaS browser.
-
-    When cdp_url is provided, attach to an existing dedicated Chrome
-    instance. Otherwise, use the configured shared browser profile.
-    """
+    """Yield an authenticated WaaS browser on the shared profile."""
     browser = WaasAuthenticatedBrowser(
         headless=headless,
         directory_url=directory_url,
-        cdp_url=cdp_url,
     )
     with browser:
         yield browser

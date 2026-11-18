@@ -104,8 +104,7 @@ def parse_args() -> argparse.Namespace:
         help="Leave browser open (default).",
     )
     # MANDATORY: --profile-dir is removed. All browser operations use the
-    # mandatory Chrome profile configured via JOBAGENT_BROWSER_USER_DATA_DIR
-    # and JOBAGENT_BROWSER_PROFILE_DIRECTORY.
+    # fixed, account-verified Chrome profile under data/browser_profile.
     p.add_argument(
         "--limit",
         type=int,
@@ -445,9 +444,8 @@ def pick_job(job_url: str | None, job_id: str | None) -> dict:
 def mandatory_browser_context(headless: bool = False):
     """Launch the MANDATORY Chrome profile browser context.
 
-    All browser operations must use the operator's main Chrome profile
-    configured via JOBAGENT_BROWSER_USER_DATA_DIR and
-    JOBAGENT_BROWSER_PROFILE_DIRECTORY. No isolated profiles or fallbacks.
+    All browser operations use the fixed, account-verified profile through
+    apps.browser.manager. No isolated profiles or fallbacks.
     """
     from apps.browser import manager
 

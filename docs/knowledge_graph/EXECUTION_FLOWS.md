@@ -99,8 +99,8 @@ python main.py --monitor --scan-only
    when `--auto-submit` or the config asks for submission.
 3. **Drop blocked boards.** `_drop_blocked_boards` (`main.py:554`) removes
    `indeed` unless `JOBAGENT_INDEED_AUTHORIZED_BROWSER` is set.
-4. **Start the browser.** `apps.browser.manager.application_context()` /
-   `discovery_context()` — the same configured persistent profile as application workflows.
+4. **Start the browser.** `apps.browser.manager.shared_browser_context()`
+   launches the fixed profile and verifies the required Google account before yielding it.
 5. **Authenticate.** `board.login()`; `apps.authagent.auth.LinkedInAuth`
    for LinkedIn, `auth_universal` as the fallback.
 6. **Stream jobs.** `board.stream_jobs(...)` →

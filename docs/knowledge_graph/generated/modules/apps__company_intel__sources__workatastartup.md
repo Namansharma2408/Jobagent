@@ -7,14 +7,14 @@ evidence_type: static_analysis
 subsystem: company_intel
 language: python
 extraction: exact
-sha256: 0ee7dbe627ab379f722fab00069e89aca42de895b32a52831f8a7839ba365c43
+sha256: 4d9e0da5a57a8dcdde48b84afb4c01bc21c93e9be916ee840d79f7897f852375
 ---
 
 # apps/company_intel/sources/workatastartup.py
 
 > Work at a Startup (YC) source adapter. Evidence: ``ycombinator/*.html`` (see docs/company_intelligence/ dom_evidence_report.md and the sanitized fixtures under ``tests/fixtures/company_intel/``). Key facts used: * Pages are server-rendered Inertia/React; the ``data-page`` JSON attribute carries the full props object (``rawCompany`` for company pages). * The directory page does NOT embed ``rawComp…
 
-Generated structural note. Source file is authoritative: `apps/company_intel/sources/workatastartup.py` (sha256 `0ee7dbe627ab379f…`).
+Generated structural note. Source file is authoritative: `apps/company_intel/sources/workatastartup.py` (sha256 `4d9e0da5a57a8dcd…`).
 
 ## Metadata
 
@@ -25,32 +25,32 @@ Generated structural note. Source file is authoritative: `apps/company_intel/sou
 | Language | `python` |
 | Extraction | `exact` |
 | Role | `module` |
-| Source size | 43788 bytes |
-| Source sha256 | `0ee7dbe627ab379f722fab00069e89aca42de895b32a52831f8a7839ba365c43` |
+| Source size | 43445 bytes |
+| Source sha256 | `4d9e0da5a57a8dcdde48b84afb4c01bc21c93e9be916ee840d79f7897f852375` |
 
 ## Entry points
 
 - `collect_sightings` (public_function, line 63)
 - `persist_discovery_results` (public_function, line 70)
 - `WaasAdapterConfig` (public_class, line 91) — via `dataclass(frozen=True)`
-- `WorkAtAStartupAdapter` (public_class, line 112)
-- `DiscoveryResult` (public_class, line 1029) — via `dataclass`
-- `run_interactive_discovery` (public_function, line 1038)
+- `WorkAtAStartupAdapter` (public_class, line 108)
+- `DiscoveryResult` (public_class, line 1023) — via `dataclass`
+- `run_interactive_discovery` (public_function, line 1032)
 
 ## Classes
 
 - `WaasAdapterConfig` (line 91) — Configuration for the WaaS adapter's live browser behavior.
-- `WorkAtAStartupAdapter` (line 112) — inherits CompanySourceAdapter
+- `WorkAtAStartupAdapter` (line 108) — inherits CompanySourceAdapter
   - methods: `__init__`, `source_metadata`, `validate_source_access`, `list_directory`, `_ensure_authenticated_browser`, `_list_directory_algolia`, `_fetch_company_records`, `get_company_details`, `discover_company_jobs`, `_fetch_directory_html`, `_fetch_company_html`, `_fetch_with_legacy_browser`, `_fetch_with_legacy_browser_detail`, `_extract_body_text`, `_extract_title`, `_fetch_with_authenticated_browser`, `_raise_from_session`, `_raise_if_blocked_legacy`, `_slug_of`, `_parse_directory`, `_parse_company_card`, `_parse_job_rows`, `_directory_sighting`, `parse_company_page`, `parse_company_record`, `_job_from_raw`, `close`
-- `DiscoveryResult` (line 1029) — Result of a full interactive discovery run.
+- `DiscoveryResult` (line 1023) — Result of a full interactive discovery run.
 
 ## Functions
 
 - `collect_sightings(*args: Any, **kwargs: Any)` (line 63) — Lazy, patchable entry point for company discovery.
 - `persist_discovery_results(*args: Any, **kwargs: Any)` (line 70) — Lazy, patchable entry point for discovery persistence.
-- `_num_or_none(value: Any)` (line 1005)
-- `_jobs_for_slug(jobs_by_slug: dict[str, list[JobSighting]], slug: str)` (line 1017)
-- `run_interactive_discovery(*, limit: int | None=None, company_details: bool=False, ingest_jobs: bool=False, dry_run: bool=False, headless: bool=False, auth_timeout_s: int=300, cdp_url: str | None=None)` (line 1038) — Run a complete interactive WaaS discovery. 1. Run interactive login (if needed). 2. If successful, create adapter with authenticated browser. 3. Run sync_from_adapter to persist results. 4. Return ou…
+- `_num_or_none(value: Any)` (line 999)
+- `_jobs_for_slug(jobs_by_slug: dict[str, list[JobSighting]], slug: str)` (line 1011)
+- `run_interactive_discovery(*, limit: int | None=None, company_details: bool=False, ingest_jobs: bool=False, dry_run: bool=False, headless: bool=False, auth_timeout_s: int=300)` (line 1032) — Run a complete interactive WaaS discovery. 1. Run interactive login (if needed). 2. If successful, create adapter with authenticated browser. 3. Run sync_from_adapter to persist results. 4. Return ou…
 
 ## Imports (first-party)
 

@@ -56,6 +56,7 @@ Generated structural note. Source file is authoritative: `manage.py` (sha256 `0a
 - [[tests__test_leadgen_cli|tests/test_leadgen_cli.py]] — evidence: `test_reference`
 
 Name-based candidates (weak evidence, not verified by imports):
+- [[tests__browser__test_manager_launch|tests/browser/test_manager_launch.py]] — evidence: `name_heuristic`
 - [[tests__test_browser_manager|tests/test_browser_manager.py]] — evidence: `name_heuristic`
 
 ## Configuration referenced

@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import os
 from dataclasses import dataclass, field
+from pathlib import Path
 
 
 _TRUE_VALUES = {"1", "true", "yes", "on"}
@@ -21,10 +22,10 @@ def _env(name: str, default: str = "") -> str:
 
 
 def _browser_user_data_root() -> str:
-    """Return the single configured persistent browser root for all commands."""
-    return _env(
-        "JOBAGENT_BROWSER_USER_DATA_DIR",
-        _env("JOBAGENT_APPLICATION_PROFILE", "data/browser_profile"),
+    """Return the fixed repository-owned browser root."""
+    return str(
+        (Path(__file__).resolve().parents[2] / "data" / "browser_profile")
+        .resolve()
     )
 
 
@@ -155,18 +156,10 @@ class Settings:
         default_factory=lambda: _env_bool("JOBAGENT_APPLICATION_HEADLESS", False)
     )
 
-    # Optional system Chrome profile selection for the application browser.
-    browser_type: str = field(default_factory=lambda: _env("JOBAGENT_BROWSER_TYPE", ""))
-    browser_user_data_dir: str = field(
-        default_factory=lambda: _env("JOBAGENT_BROWSER_USER_DATA_DIR", "")
-    )
-    browser_profile_directory: str = field(
-        default_factory=lambda: _env("JOBAGENT_BROWSER_PROFILE_DIRECTORY", "")
-    )
+    # The profile location and Chrome channel are fixed in apps.browser.
     browser_executable_path: str = field(
         default_factory=lambda: _env("JOBAGENT_BROWSER_EXECUTABLE_PATH", "")
     )
-    browser_channel: str = field(default_factory=lambda: _env("JOBAGENT_BROWSER_CHANNEL", ""))
 
     discovery_proxy_server: str = field(default_factory=lambda: _env("DISCOVERY_PROXY_SERVER"))
     discovery_proxy_username: str = field(default_factory=lambda: _env("DISCOVERY_PROXY_USERNAME"))

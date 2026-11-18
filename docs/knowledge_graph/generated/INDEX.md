@@ -34,8 +34,8 @@ Machine-generated portion of the knowledge graph. Every note here is rewritten b
 
 ## Statistics
 
-- Indexed source files: **679**
-- Indexed test files: **128**
+- Indexed source files: **685**
+- Indexed test files: **131**
 - Configuration files: **5**
-- Non-code assets (counted, not indexed): **26**
+- Non-code assets (counted, not indexed): **27**
 

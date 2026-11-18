@@ -7,14 +7,14 @@ evidence_type: static_analysis
 subsystem: company_intel
 language: python
 extraction: exact
-sha256: 666d294468e08bc3c311b3eb5b3289725882d7e1b0816123a4df30bf2b0f9824
+sha256: f4c8044d9218b31db2e762350103d369b24ad7669142dde2cf551230872e16ba
 ---
 
 # apps/company_intel/sources/waas_browser.py
 
 > Work at a Startup (YC) browser session management — human-supervised access. This module mirrors the Indeed authorized-browser pattern (``apps.jobboards.boards.indeed``) but for WaaS: * Explicit opt-in via ``JOBAGENT_WAAS_AUTHORIZED_BROWSER=1``. * The operator logs in manually; the agent never types credentials. * Session state is classified from observable page evidence only. * Failures are expl…
 
-Generated structural note. Source file is authoritative: `apps/company_intel/sources/waas_browser.py` (sha256 `666d294468e08bc3…`).
+Generated structural note. Source file is authoritative: `apps/company_intel/sources/waas_browser.py` (sha256 `f4c8044d9218b31d…`).
 
 ## Metadata
 
@@ -25,8 +25,8 @@ Generated structural note. Source file is authoritative: `apps/company_intel/sou
 | Language | `python` |
 | Extraction | `exact` |
 | Role | `module` |
-| Source size | 27247 bytes |
-| Source sha256 | `666d294468e08bc3c311b3eb5b3289725882d7e1b0816123a4df30bf2b0f9824` |
+| Source size | 25980 bytes |
+| Source sha256 | `f4c8044d9218b31db2e762350103d369b24ad7669142dde2cf551230872e16ba` |
 
 ## Entry points
 
@@ -41,8 +41,8 @@ Generated structural note. Source file is authoritative: `apps/company_intel/sou
 - `WaasAuthOutcome` (public_class, line 289)
 - `WaasAuthResult` (public_class, line 305) — via `dataclass`
 - `run_interactive_waas_login` (public_function, line 409)
-- `WaasAuthenticatedBrowser` (public_class, line 697)
-- `waas_authenticated_browser` (public_function, line 799) — via `contextmanager`
+- `WaasAuthenticatedBrowser` (public_class, line 695)
+- `waas_authenticated_browser` (public_function, line 767) — via `contextmanager`
 
 ## Classes
 
@@ -54,7 +54,7 @@ Generated structural note. Source file is authoritative: `apps/company_intel/sou
   - methods: `is_usable`, `requires_manual_login`, `is_checkpoint`, `is_access_denied`, `is_rate_limited`
 - `WaasAuthOutcome` (line 289) — inherits Enum — Explicit outcomes for the authentication flow.
 - `WaasAuthResult` (line 305) — Result of the interactive authentication flow.
-- `WaasAuthenticatedBrowser` (line 697) — Authenticated WaaS browser using either an isolated profile or CDP.
+- `WaasAuthenticatedBrowser` (line 695) — Authenticated WaaS browser using either an isolated profile or CDP.
   - methods: `__init__`, `__enter__`, `__exit__`, `fetch`, `fetch_directory`, `fetch_company`, `fetch_job`, `page`, `context`
 
 ## Functions
@@ -65,9 +65,9 @@ Generated structural note. Source file is authoritative: `apps/company_intel/sou
 - `classify_waas_session(url: str='', text: str='', title: str='', *, has_data_page: bool=False)` (line 210) — Classify a rendered WaaS page using explicit observable evidence. Explicit rate-limit, checkpoint, access-denied and login-wall evidence takes precedence over the presence of an Inertia data-page att…
 - `_page_is_closed(page: Any)` (line 315) — Return True only when Playwright positively reports a closed page.
 - `_load_page_with_session_check(page, url: str | None=None, *, navigate: bool=True, wait_selector: str='[data-page]', timeout_ms: int=30000, selector_timeout_ms: int=15000)` (line 323) — Navigate to or inspect the current page and classify its session. ``navigate=False`` is used while the operator is signing in. It prevents polling from repeatedly navigating away from an in-progress…
-- `run_interactive_waas_login(*, headless: bool=False, auth_timeout_s: int=DEFAULT_AUTH_TIMEOUT_S, verification_poll_s: int=DEFAULT_VERIFICATION_POLL_S, directory_url: str='https://www.workatastartup.com/companies', cdp_url: str | None=None)` (line 409) — Run human-supervised WaaS authentication and verify the directory. The directory is opened once initially. During manual login, the current page is inspected without navigation. After authentication,…
-- `_count_companies_in_html(html: str)` (line 674) — Count company cards using the currently verified directory selector. Returns zero when the expected card structure is absent.
-- `waas_authenticated_browser(headless: bool | None=None, directory_url: str='https://www.workatastartup.com/companies', *, cdp_url: str | None=None)` (line 799) — Yield an authenticated WaaS browser. When cdp_url is provided, attach to an existing dedicated Chrome instance. Otherwise, use the configured shared browser profile.
+- `run_interactive_waas_login(*, headless: bool=False, auth_timeout_s: int=DEFAULT_AUTH_TIMEOUT_S, verification_poll_s: int=DEFAULT_VERIFICATION_POLL_S, directory_url: str='https://www.workatastartup.com/companies')` (line 409) — Run human-supervised WaaS authentication and verify the directory. The directory is opened once initially. During manual login, the current page is inspected without navigation. After authentication,…
+- `_count_companies_in_html(html: str)` (line 672) — Count company cards using the currently verified directory selector. Returns zero when the expected card structure is absent.
+- `waas_authenticated_browser(headless: bool | None=None, directory_url: str='https://www.workatastartup.com/companies')` (line 767) — Yield an authenticated WaaS browser on the shared profile.
 
 ## Imports (first-party)
 
@@ -90,7 +90,6 @@ Generated structural note. Source file is authoritative: `apps/company_intel/sou
 
 Name-based candidates (weak evidence, not verified by imports):
 - [[tests__test_browser_manager|tests/test_browser_manager.py]] — evidence: `name_heuristic`
-- [[tests__test_browser_profile_config|tests/test_browser_profile_config.py]] — evidence: `name_heuristic`
 - [[tests__test_indeed_browser_discovery|tests/test_indeed_browser_discovery.py]] — evidence: `name_heuristic`
 - [[tests__test_waas_algolia|tests/test_waas_algolia.py]] — evidence: `name_heuristic`
 

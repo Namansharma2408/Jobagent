@@ -60,7 +60,7 @@ Generated structural note. Source file is authoritative: `apps/profile/managemen
 - No test imports this module directly.
 
 Name-based candidates (weak evidence, not verified by imports):
-- [[tests__test_browser_profile_config|tests/test_browser_profile_config.py]] — evidence: `name_heuristic`
+- [[tests__browser__test_profile_policy|tests/browser/test_profile_policy.py]] — evidence: `name_heuristic`
 - [[tests__test_phase10_facts_rules|tests/test_phase10_facts_rules.py]] — evidence: `name_heuristic`
 - [[tests__test_profile_facts|tests/test_profile_facts.py]] — evidence: `name_heuristic`
 

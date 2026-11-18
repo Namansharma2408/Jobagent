@@ -7,14 +7,14 @@ evidence_type: static_analysis
 subsystem: tests
 language: python
 extraction: exact
-sha256: f136b17e29386288795a76648ec0eec5efb66ddf4f9fdf828a137c0589b60ca6
+sha256: 198aacdd120635446a7518237affa2d4e2a4187ec26329970ef94068f3efe78b
 ---
 
 # tests/test_upload_validation.py
 
 > Upload validation + lifecycle regression (live-Lever dry-run follow-up). Fixtures only — no live ATS sites, no submissions.
 
-Generated structural note. Source file is authoritative: `tests/test_upload_validation.py` (sha256 `f136b17e29386288…`).
+Generated structural note. Source file is authoritative: `tests/test_upload_validation.py` (sha256 `198aacdd12063544…`).
 
 ## Metadata
 
@@ -25,8 +25,8 @@ Generated structural note. Source file is authoritative: `tests/test_upload_vali
 | Language | `python` |
 | Extraction | `exact` |
 | Role | `test` |
-| Source size | 10092 bytes |
-| Source sha256 | `f136b17e29386288795a76648ec0eec5efb66ddf4f9fdf828a137c0589b60ca6` |
+| Source size | 10109 bytes |
+| Source sha256 | `198aacdd120635446a7518237affa2d4e2a4187ec26329970ef94068f3efe78b` |
 
 ## Entry points
 
@@ -113,6 +113,10 @@ Generated structural note. Source file is authoritative: `tests/test_upload_vali
 - No test imports this module directly.
 
 Name-based candidates (weak evidence, not verified by imports):
+- [[tests__browser__test_identity|tests/browser/test_identity.py]] — evidence: `name_heuristic`
+- [[tests__browser__test_manager_launch|tests/browser/test_manager_launch.py]] — evidence: `name_heuristic`
+- [[tests__browser__test_profile_policy|tests/browser/test_profile_policy.py]] — evidence: `name_heuristic`
+- [[tests__browser__test_single_launch_point|tests/browser/test_single_launch_point.py]] — evidence: `name_heuristic`
 - [[tests__test_application_dry_run|tests/test_application_dry_run.py]] — evidence: `name_heuristic`
 - [[tests__test_application_exploration|tests/test_application_exploration.py]] — evidence: `name_heuristic`
 - [[tests__test_application_hardening|tests/test_application_hardening.py]] — evidence: `name_heuristic`
@@ -130,7 +134,6 @@ Name-based candidates (weak evidence, not verified by imports):
 - [[tests__test_board_config_overrides|tests/test_board_config_overrides.py]] — evidence: `name_heuristic`
 - [[tests__test_boards_registry|tests/test_boards_registry.py]] — evidence: `name_heuristic`
 - [[tests__test_browser_manager|tests/test_browser_manager.py]] — evidence: `name_heuristic`
-- [[tests__test_browser_profile_config|tests/test_browser_profile_config.py]] — evidence: `name_heuristic`
 - [[tests__test_career_pages|tests/test_career_pages.py]] — evidence: `name_heuristic`
 - [[tests__test_company_intel_admin_api|tests/test_company_intel_admin_api.py]] — evidence: `name_heuristic`
 - [[tests__test_company_intel_async_boundary|tests/test_company_intel_async_boundary.py]] — evidence: `name_heuristic`

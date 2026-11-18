@@ -117,9 +117,9 @@ These two paths persist to **different stores** — see [[docs/knowledge_graph/D
 
 ### Browser management
 
-`apps.browser.manager` uses one configured persistent Chrome profile for
-discovery and application workflows. `JOBAGENT_BROWSER_USER_DATA_DIR`
-provides the shared browser user-data root. Detail:
+`apps.browser.manager.shared_browser_context()` uses one fixed, verified
+Chrome profile for every workflow. The profile is `<repo>/data/browser_profile`;
+profile redirects fail closed. Detail:
 [[docs/knowledge_graph/systems/Browser]].
 
 ### Authentication

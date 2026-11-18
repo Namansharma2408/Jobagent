@@ -569,8 +569,8 @@ Any exception in agent.run()
 
 ### 9.2 Browser Sessions
 
-- **Shared browser profile**: `JOBAGENT_BROWSER_USER_DATA_DIR` and
-  `JOBAGENT_BROWSER_PROFILE_DIRECTORY` - used by every browser workflow
+- **Shared browser profile**: fixed at `<repo>/data/browser_profile` and
+  verified as `namansharma.techwork@gmail.com` for every browser workflow
 
 ### 9.3 Rate Limiting
 

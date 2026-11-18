@@ -8,7 +8,6 @@ import json
 import random
 import sys
 import time
-from contextlib import ExitStack
 from pathlib import Path
 from typing import TYPE_CHECKING, cast
 
@@ -343,9 +342,9 @@ def parse_args():
         "--browser-login",
         action="store_true",
         help=(
-            "Open the dedicated browser profile in a visible window so "
-            "you can sign in manually. No credential is read, typed or "
-            "stored by this command."
+            "Open plain Chrome with the fixed profile for manual sign-in, "
+            "then verify the required Google account. No credential is "
+            "read or typed by JobAgent."
         ),
     )
 
@@ -359,21 +358,8 @@ def parse_args():
         "--browser-profile-status",
         action="store_true",
         help=(
-            "Print the configured browser profile (user-data root, "
-            "profile directory, executable, lock state) and exit."
-        ),
-    )
-
-    parser.add_argument(
-        "--attach-cdp",
-        default="",
-        metavar="URL",
-        help=(
-            "Drive a browser you opened yourself (e.g. "
-            "http://127.0.0.1:9222). You sign in and resolve any "
-            "challenge by hand in that window; the agent uses the same "
-            "browser. The dedicated profile is verified before the "
-            "attach, and your everyday Chrome is refused."
+            "Print the fixed browser profile, account marker, and lock "
+            "state, then exit."
         ),
     )
 
@@ -1499,7 +1485,7 @@ def run_career_pages(
 def run_browser_profile_status() -> int:
     """Print the configured browser profile and whether it is launchable.
 
-    Read-only: no cookies, tokens or account material are read.
+    Read-only: only the account marker metadata is read, never cookies or tokens.
     """
     from apps.browser import manager
 
@@ -1517,10 +1503,18 @@ def run_browser_profile_status() -> int:
         f"{status.is_default_chrome_dir}"
     )
     print(f"[browser]   in_use: {status.in_use}")
+    print(f"[browser]   launchable: {status.launchable}")
+    print(f"[browser]   marker_email: {status.marker_email or '-'}")
+    marker_age = (
+        f"{status.marker_age_seconds:.0f}s"
+        if status.marker_age_seconds is not None
+        else "-"
+    )
+    print(f"[browser]   marker_age: {marker_age}")
+    print(f"[browser]   required_email: {status.required_email}")
     if status.blocker:
         print(f"[browser]   BLOCKED: {status.blocker}")
         return 2
-    print("[browser]   launchable: True")
     return 0
 
 
@@ -1533,43 +1527,20 @@ def run_browser_login() -> int:
     Chrome itself.
     """
     from apps.browser import manager
+    from apps.browser.login import manual_sign_in
 
     status = manager.browser_profile_status()
     print("[browser] shared profile sign-in")
     print(f"[browser]   profile_path: {status.profile_path or '-'}")
     print(f"[browser]   executable_path: {status.executable_path or '-'}")
-    if status.blocker:
-        print(f"[browser] BLOCKED: {status.blocker}")
-        return 2
-    context_factory = manager.manual_signin_context
-
-    print(
-        "[browser] opening the configured shared profile in a visible window. "
-        "Sign in manually, then return here and press ENTER to close it."
-    )
     try:
-        with context_factory(headless=False) as context:
-            pages = getattr(context, "pages", [])
-            page = pages[0] if pages else context.new_page()
-            try:
-                page.goto(
-                    "chrome://version",
-                    wait_until="domcontentloaded",
-                    timeout=20_000,
-                )
-            except Exception:
-                pass
-            try:
-                input(
-                    "[browser] press ENTER here when you are done "
-                    "signing in... "
-                )
-            except EOFError:
-                print("[browser] no interactive input; closing the browser.")
+        manual_sign_in()
+    except EOFError:
+        print("[browser] interactive sign-in needs a terminal.")
+        return 2
     except Exception as exc:
         print(f"[browser] failed: {type(exc).__name__}: {exc}")
         return 1
-    print("[browser] browser closed; the session is persisted by Chrome.")
     return 0
 
 
@@ -1636,7 +1607,6 @@ def run_discovery_only(
     headless: bool = False,
     enrich_details: bool = False,
     max_discoveries: int | None = None,
-    attach_cdp: str = "",
 ) -> dict:
     """Discover and persist jobs from one board WITHOUT applying.
 
@@ -1650,13 +1620,6 @@ def run_discovery_only(
     ``--allow-retry`` on a later run re-attempts discovered jobs; a
     normal ``only_unseen`` run skips them because they are seen.
     """
-
-    if attach_cdp:
-        print(
-            "[discover-only] --attach-cdp is disabled; discovery uses the "
-            "configured shared profile and cannot attach to an arbitrary CDP browser."
-        )
-        return 2
 
     import uuid
     import time as _time
@@ -1684,11 +1647,6 @@ def run_discovery_only(
 
     # The adapter needs a persistent browser context before login().
     auth = LinkedInAuth(headless=headless, discovery=True)
-    #: The operator's own browser, when the run attaches to it instead
-    #: of launching a second one.
-    attached = None
-    stack = ExitStack()
-
     remote_only = bool(
         search_config.get("remote_only", remote_only_enabled())
     )
@@ -1712,26 +1670,8 @@ def run_discovery_only(
     dropped_by_cap = 0
 
     try:
-        if attach_cdp:
-            # The operator opened the browser and signed in (and resolves
-            # challenges) by hand. Driving that browser keeps a human in
-            # the loop and avoids a second instance on the same profile.
-            from apps.browser import manager
-
-            attached = stack.enter_context(
-                manager.attach_cdp_context(attach_cdp)
-            )
-            board.ctx.context = attached
-            # The operator is in front of this browser: the board may
-            # pause and let them clear a challenge by hand.
-            board.ctx.operator_attached = True
-            print(
-                f"[discover-only] attached to the operator's browser at "
-                f"{attach_cdp}"
-            )
-        else:
-            auth.start()
-            board.ctx.context = auth.context
+        auth.start()
+        board.ctx.context = auth.context
         # The source may be paused (a refusal recorded on an earlier run).
         # Refuse before ANY request is made — including the board's own
         # login navigation — so a paused source stays completely quiet.
@@ -1966,10 +1906,6 @@ def run_discovery_only(
             pass
         try:
             auth.stop()
-        except Exception:
-            pass
-        try:
-            stack.close()
         except Exception:
             pass
 
@@ -2977,7 +2913,6 @@ def main():
                 headless=args.headless,
                 enrich_details=bool(args.enrich),
                 max_discoveries=cap,
-                attach_cdp=str(getattr(args, "attach_cdp", "") or ""),
             )
             total_summary[board_name] = summary
 

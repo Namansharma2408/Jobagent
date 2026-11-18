@@ -110,6 +110,10 @@ Generated structural note. Source file is authoritative: `tests/test_indeed_surf
 - No test imports this module directly.
 
 Name-based candidates (weak evidence, not verified by imports):
+- [[tests__browser__test_identity|tests/browser/test_identity.py]] — evidence: `name_heuristic`
+- [[tests__browser__test_manager_launch|tests/browser/test_manager_launch.py]] — evidence: `name_heuristic`
+- [[tests__browser__test_profile_policy|tests/browser/test_profile_policy.py]] — evidence: `name_heuristic`
+- [[tests__browser__test_single_launch_point|tests/browser/test_single_launch_point.py]] — evidence: `name_heuristic`
 - [[tests__test_application_dry_run|tests/test_application_dry_run.py]] — evidence: `name_heuristic`
 - [[tests__test_application_exploration|tests/test_application_exploration.py]] — evidence: `name_heuristic`
 - [[tests__test_application_hardening|tests/test_application_hardening.py]] — evidence: `name_heuristic`
@@ -127,7 +131,6 @@ Name-based candidates (weak evidence, not verified by imports):
 - [[tests__test_board_config_overrides|tests/test_board_config_overrides.py]] — evidence: `name_heuristic`
 - [[tests__test_boards_registry|tests/test_boards_registry.py]] — evidence: `name_heuristic`
 - [[tests__test_browser_manager|tests/test_browser_manager.py]] — evidence: `name_heuristic`
-- [[tests__test_browser_profile_config|tests/test_browser_profile_config.py]] — evidence: `name_heuristic`
 - [[tests__test_career_pages|tests/test_career_pages.py]] — evidence: `name_heuristic`
 - [[tests__test_company_intel_admin_api|tests/test_company_intel_admin_api.py]] — evidence: `name_heuristic`
 - [[tests__test_company_intel_async_boundary|tests/test_company_intel_async_boundary.py]] — evidence: `name_heuristic`

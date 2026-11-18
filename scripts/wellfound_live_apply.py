@@ -78,8 +78,7 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--no-pause", action="store_true")
     p.add_argument("--keep-open", action="store_true", default=True)
     # MANDATORY: --profile-dir is removed. All browser operations use the
-    # mandatory Chrome profile configured via JOBAGENT_BROWSER_USER_DATA_DIR
-    # and JOBAGENT_BROWSER_PROFILE_DIRECTORY.
+    # fixed, account-verified Chrome profile under data/browser_profile.
     p.add_argument(
         "--max-jobs",
         type=int,

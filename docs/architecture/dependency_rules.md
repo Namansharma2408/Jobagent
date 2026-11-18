@@ -189,7 +189,7 @@ from apps.platforms.wellfound.workflow import WellfoundSteps  # FORBIDDEN
 - Owns: Authorized browser discovery, fail-closed submission
 - Capabilities: `JOB_DISCOVERY` (if `JOBAGENT_INDEED_AUTHORIZED_BROWSER=1`), `JOB_DETAIL_EXTRACTION`, `EXTERNAL_ATS_HANDOFF`
 - **NO** `NATIVE_APPLICATION`, **NO** `FORM_SCANNING` for Indeed Apply
-- Session: Operator's visible Chrome (CDP), manual login
+- Session: fixed account-verified JobAgent profile; manual login only
 
 #### ATS Providers (`apps/platforms/ats/`)
 - Each provider owns its complete workflow

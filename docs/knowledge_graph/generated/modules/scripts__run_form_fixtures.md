@@ -7,12 +7,12 @@ evidence_type: static_analysis
 subsystem: scripts
 language: python
 extraction: exact
-sha256: e7d7f49218bbbe69c57cd4ac744f9346490ffcf52484a1e9fe30790d01ddccb6
+sha256: db4432b8d49bf8af4be32a3da99c93fdbbf605e3ad4af4b4d948c68699032bc3
 ---
 
 # scripts/run_form_fixtures.py
 
-Generated structural note. Source file is authoritative: `scripts/run_form_fixtures.py` (sha256 `e7d7f49218bbbe69…`).
+Generated structural note. Source file is authoritative: `scripts/run_form_fixtures.py` (sha256 `db4432b8d49bf8af…`).
 
 ## Metadata
 
@@ -23,41 +23,42 @@ Generated structural note. Source file is authoritative: `scripts/run_form_fixtu
 | Language | `python` |
 | Extraction | `exact` |
 | Role | `script` |
-| Source size | 50840 bytes |
-| Source sha256 | `e7d7f49218bbbe69c57cd4ac744f9346490ffcf52484a1e9fe30790d01ddccb6` |
+| Source size | 50418 bytes |
+| Source sha256 | `db4432b8d49bf8af4be32a3da99c93fdbbf605e3ad4af4b4d948c68699032bc3` |
 
 ## Entry points
 
-- `FormRunResult` (public_class, line 43) — via `dataclass`
-- `FormLogger` (public_class, line 69)
-- `visible_button` (public_function, line 140)
-- `page_submitted` (public_function, line 205)
-- `fixture_status_text` (public_function, line 241)
-- `find_submit_control` (public_function, line 275)
-- `run_single_form` (public_function, line 427)
-- `run_form_task` (public_function, line 1435)
-- `main` (public_function, line 1569)
+- `FormRunResult` (public_class, line 40) — via `dataclass`
+- `FormLogger` (public_class, line 66)
+- `visible_button` (public_function, line 137)
+- `page_submitted` (public_function, line 202)
+- `fixture_status_text` (public_function, line 238)
+- `find_submit_control` (public_function, line 272)
+- `run_single_form` (public_function, line 424)
+- `run_form_task` (public_function, line 1432)
+- `main` (public_function, line 1537)
 - `__main__` (script, line 1) — via `__main__`
 
 ## Classes
 
-- `FormRunResult` (line 43)
+- `FormRunResult` (line 40)
   - methods: `__post_init__`
-- `FormLogger` (line 69)
+- `FormLogger` (line 66)
   - methods: `__init__`, `start`, `write`, `close`
 
 ## Functions
 
-- `visible_button(page, labels: tuple[str, ...])` (line 140)
-- `page_submitted(page)` (line 205)
-- `fixture_status_text(page)` (line 241) — Best-effort extraction of the form's own validation/status message so failures can explain WHY navigation or submission was refused (for example 'Required fields are incomplete.').
-- `find_submit_control(page)` (line 275) — Locate the active submit control using progressively broader strategies: 1. Dedicated semantic submit controls (input/button of type=submit). 2. Any clickable element whose text matches the shared su…
-- `run_single_form(*, page, form_path: Path, logger: FormLogger, profile: dict, knowledge_path: str, ollama_model: str, max_passes: int, max_pages: int, screenshots_dir: Path)` (line 427)
-- `run_form_task(*, form_path: Path, index: int, total: int, logs_root: Path, screenshots_dir: Path, profile: dict, knowledge_path: str, ollama_model: str, max_passes: int, max_pages: int, headless: bool)` (line 1435)
-- `main()` (line 1569)
+- `visible_button(page, labels: tuple[str, ...])` (line 137)
+- `page_submitted(page)` (line 202)
+- `fixture_status_text(page)` (line 238) — Best-effort extraction of the form's own validation/status message so failures can explain WHY navigation or submission was refused (for example 'Required fields are incomplete.').
+- `find_submit_control(page)` (line 272) — Locate the active submit control using progressively broader strategies: 1. Dedicated semantic submit controls (input/button of type=submit). 2. Any clickable element whose text matches the shared su…
+- `run_single_form(*, page, form_path: Path, logger: FormLogger, profile: dict, knowledge_path: str, ollama_model: str, max_passes: int, max_pages: int, screenshots_dir: Path)` (line 424)
+- `run_form_task(*, form_path: Path, index: int, total: int, logs_root: Path, screenshots_dir: Path, profile: dict, knowledge_path: str, ollama_model: str, max_passes: int, max_pages: int, headless: bool)` (line 1432)
+- `main()` (line 1537)
 
 ## Imports (first-party)
 
+- [[apps__browser__manager|apps/browser/manager.py]] — evidence: `static_import`
 - [[apps__forms__dynamic|apps/forms/dynamic.py]] — evidence: `static_import`
 - [[apps__forms__engine|apps/forms/engine.py]] — evidence: `static_import`
 

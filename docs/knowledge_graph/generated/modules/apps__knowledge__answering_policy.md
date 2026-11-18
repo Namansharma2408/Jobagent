@@ -91,6 +91,9 @@ Generated structural note. Source file is authoritative: `apps/knowledge/answeri
 
 - [[tests__test_truth_contract|tests/test_truth_contract.py]] — evidence: `test_reference`
 
+Name-based candidates (weak evidence, not verified by imports):
+- [[tests__browser__test_profile_policy|tests/browser/test_profile_policy.py]] — evidence: `name_heuristic`
+
 ## Configuration referenced
 
 - None detected statically.

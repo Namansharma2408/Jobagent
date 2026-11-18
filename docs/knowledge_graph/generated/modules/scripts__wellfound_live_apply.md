@@ -7,14 +7,14 @@ evidence_type: static_analysis
 subsystem: scripts
 language: python
 extraction: exact
-sha256: 4f59cdea850ef84d3722cacaded553b4b1c7c22c3bf7df65ce990940087ea7dc
+sha256: 52a2917acb42237472fcfe85d2550db999a9181516f0fd94012679f7359aa2f4
 ---
 
 # scripts/wellfound_live_apply.py
 
 > Live Wellfound REAL application submitter (sends applications). Real-submit contract (fail-closed): - Requires --confirm-submit AND (interactive ENTER confirmation showing the exact job + exact answers, unless --no-pause is also given with the flag — the flag alone is the explicit human authorization). - Submits ONLY when: job eligible live, form is Wellfound-hosted AND dialog-scoped, every REQUI…
 
-Generated structural note. Source file is authoritative: `scripts/wellfound_live_apply.py` (sha256 `4f59cdea850ef84d…`).
+Generated structural note. Source file is authoritative: `scripts/wellfound_live_apply.py` (sha256 `52a2917acb422374…`).
 
 ## Metadata
 
@@ -25,20 +25,20 @@ Generated structural note. Source file is authoritative: `scripts/wellfound_live
 | Language | `python` |
 | Extraction | `exact` |
 | Role | `script` |
-| Source size | 48376 bytes |
-| Source sha256 | `4f59cdea850ef84d3722cacaded553b4b1c7c22c3bf7df65ce990940087ea7dc` |
+| Source size | 48326 bytes |
+| Source sha256 | `52a2917acb42237472fcfe85d2550db999a9181516f0fd94012679f7359aa2f4` |
 
 ## Entry points
 
 - `parse_args` (public_function, line 63)
-- `decide_submission_outcome` (public_function, line 139)
-- `classify_candidate_error` (public_function, line 179)
-- `should_abort_batch` (public_function, line 193)
-- `save_candidate_diagnostics` (public_function, line 198)
-- `summarize_batch` (public_function, line 238)
-- `log_batch_summary` (public_function, line 297)
-- `submit_application` (public_function, line 330)
-- `main` (public_function, line 359)
+- `decide_submission_outcome` (public_function, line 138)
+- `classify_candidate_error` (public_function, line 178)
+- `should_abort_batch` (public_function, line 192)
+- `save_candidate_diagnostics` (public_function, line 197)
+- `summarize_batch` (public_function, line 237)
+- `log_batch_summary` (public_function, line 296)
+- `submit_application` (public_function, line 329)
+- `main` (public_function, line 358)
 - `__main__` (script, line 1) — via `__main__`
 
 ## Classes
@@ -49,16 +49,16 @@ Generated structural note. Source file is authoritative: `scripts/wellfound_live
 
 - `_load_dryrun()` (line 51)
 - `parse_args()` (line 63)
-- `_form_success_visible(page)` (line 120)
-- `_dialog_open(page)` (line 131)
-- `decide_submission_outcome(clicked: bool, success_text: str | None, dialog_open: bool)` (line 139) — Map click + confirmation evidence to (status, outcome, verified). - A click is NOT proof; a network request is NOT proof. - ``confirmed`` (status ``applied``) requires visible success text. - ``unkno…
-- `classify_candidate_error(exc: BaseException)` (line 179) — Map a per-candidate exception to (reason_code, retryable, unexpected). - Playwright timeouts are expected + transient -> retryable once. - Other Playwright errors are expected but deterministic -> sk…
-- `should_abort_batch(consecutive_unexpected: int)` (line 193) — True when unexpected failures indicate a global integrity problem.
-- `save_candidate_diagnostics(page, outdir: Path, tag: str, extra: dict | None=None)` (line 198) — Best-effort screenshot + URL snapshot for a skipped candidate. Never raises. ``extra`` carries sanitized reason/identity context only (no secrets; job pages are public).
-- `summarize_batch(results: list[dict], *, shortlisted: int=0)` (line 238) — Aggregate independent selection/submission counters for the run log. Every count is derived, never fabricated: identity/context exclusions come from recorded per-candidate reasons, submission outcome…
-- `log_batch_summary(summary: dict, selection_stats: dict | None=None)` (line 297) — Print the independent run counters (selection vs submission).
-- `submit_application(page, outdir: Path, net: dict)` (line 330) — Click the submit control once. Never retries the click.
-- `main()` (line 359)
+- `_form_success_visible(page)` (line 119)
+- `_dialog_open(page)` (line 130)
+- `decide_submission_outcome(clicked: bool, success_text: str | None, dialog_open: bool)` (line 138) — Map click + confirmation evidence to (status, outcome, verified). - A click is NOT proof; a network request is NOT proof. - ``confirmed`` (status ``applied``) requires visible success text. - ``unkno…
+- `classify_candidate_error(exc: BaseException)` (line 178) — Map a per-candidate exception to (reason_code, retryable, unexpected). - Playwright timeouts are expected + transient -> retryable once. - Other Playwright errors are expected but deterministic -> sk…
+- `should_abort_batch(consecutive_unexpected: int)` (line 192) — True when unexpected failures indicate a global integrity problem.
+- `save_candidate_diagnostics(page, outdir: Path, tag: str, extra: dict | None=None)` (line 197) — Best-effort screenshot + URL snapshot for a skipped candidate. Never raises. ``extra`` carries sanitized reason/identity context only (no secrets; job pages are public).
+- `summarize_batch(results: list[dict], *, shortlisted: int=0)` (line 237) — Aggregate independent selection/submission counters for the run log. Every count is derived, never fabricated: identity/context exclusions come from recorded per-candidate reasons, submission outcome…
+- `log_batch_summary(summary: dict, selection_stats: dict | None=None)` (line 296) — Print the independent run counters (selection vs submission).
+- `submit_application(page, outdir: Path, net: dict)` (line 329) — Click the submit control once. Never retries the click.
+- `main()` (line 358)
 
 ## Imports (first-party)
 

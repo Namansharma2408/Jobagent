@@ -4,7 +4,7 @@ from pathlib import Path
 from django.core.management.base import BaseCommand
 from django.db import connection
 
-from apps.core.config import settings
+from apps.browser.profile_policy import profile_dir
 
 
 class Command(BaseCommand):
@@ -21,9 +21,7 @@ class Command(BaseCommand):
             ok = False
             self.stdout.write(f"Database:                FAIL ({exc})")
 
-        for role, path in (
-            ("Shared browser profile", settings.application_profile_dir),
-        ):
+        for role, path in (("Shared browser profile", str(profile_dir())),):
             try:
                 Path(path).expanduser().mkdir(parents=True, exist_ok=True)
                 self.stdout.write(f"{role}: OK ({path})")

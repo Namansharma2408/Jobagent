@@ -22,11 +22,8 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from playwright.sync_api import (
-    sync_playwright,
-)
-
 from apps.forms.engine import FormEngine
+from apps.browser.manager import shared_browser_context
 from apps.forms.dynamic import (
     is_navigation_label,
     is_submit_label,
@@ -1464,26 +1461,13 @@ def run_form_task(
         f"({index}/{total})"
     )
 
-    browser = None
     context = None
     page = None
 
     try:
 
-        with sync_playwright() as playwright:
-
-            browser = playwright.chromium.launch(
-                headless=headless,
-            )
-
+        with shared_browser_context(headless=headless) as context:
             try:
-
-                context = browser.new_context(
-                    viewport={
-                        "width": 1440,
-                        "height": 1000,
-                    }
-                )
 
                 # One fresh page per fixture.
                 # This guarantees no DOM/state leakage.
@@ -1512,25 +1496,9 @@ def run_form_task(
                 )
 
             finally:
-
                 if page is not None:
-
                     try:
                         page.close()
-                    except Exception:
-                        pass
-
-                if context is not None:
-
-                    try:
-                        context.close()
-                    except Exception:
-                        pass
-
-                if browser is not None:
-
-                    try:
-                        browser.close()
                     except Exception:
                         pass
 
@@ -1660,6 +1628,14 @@ def main() -> int:
             file=sys.stderr,
         )
 
+        return 2
+
+    if args.parallel != 1:
+        print(
+            "[runner] The required shared Chrome profile allows one browser "
+            "task at a time; use --parallel 1.",
+            file=sys.stderr,
+        )
         return 2
 
     root = Path(".").resolve()

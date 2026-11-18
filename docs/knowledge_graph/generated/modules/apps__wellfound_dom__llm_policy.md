@@ -62,6 +62,9 @@ Generated structural note. Source file is authoritative: `apps/wellfound_dom/llm
 
 - [[tests__test_wellfound_hardening|tests/test_wellfound_hardening.py]] — evidence: `test_reference`
 
+Name-based candidates (weak evidence, not verified by imports):
+- [[tests__browser__test_profile_policy|tests/browser/test_profile_policy.py]] — evidence: `name_heuristic`
+
 ## Configuration referenced
 
 - None detected statically.

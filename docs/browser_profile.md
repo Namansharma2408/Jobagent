@@ -1,97 +1,56 @@
-# Browser Profile Configuration
+# Browser Profile
 
-All JobAgent browser commands use one persistent browser profile, including
-discovery and application workflows. Sign in to that profile once with
-`namansharma.techwork@gmail.com`; all commands then share its session.
+Every JobAgent browser workflow uses one fixed, verified Chrome profile:
 
-## Why not the normal Chrome profile?
+```text
+<repository>/data/browser_profile
+```
 
-Chrome 136+ ignores `--remote-debugging-port` and `--remote-debugging-pipe`
-when the user-data directory is Chrome's default
-(`~/.config/google-chrome` on Linux). This is a deliberate security change
-that protects profile cookies from remote-debugging attacks. Playwright
-therefore cannot attach to the default profile: Chrome opens, but the
-automation connection times out.
+The required Google account is `namansharma.techwork@gmail.com`. The path,
+Chrome profile directory (`Default`), and user-data directory are not
+configurable. Profile redirect variables are rejected unless they resolve to
+the same fixed path. Chrome's normal user-data directory is never used.
 
-The manager detects this case and fails fast with an explanatory
-`RuntimeError` instead of hanging (see
-`_default_chrome_user_data_dirs`).
-
-## Configuration
-
-Environment variables (loaded from `.env` via Django settings):
-
-| Variable | Purpose |
-| --- | --- |
-| `JOBAGENT_BROWSER_USER_DATA_DIR` | Shared browser user-data root. Must not be Chrome's default directory. |
-| `JOBAGENT_BROWSER_PROFILE_DIRECTORY` | Profile subdirectory inside the root, e.g. `Profile 1`. |
-| `JOBAGENT_BROWSER_EXECUTABLE_PATH` | Optional browser executable, e.g. `/usr/bin/google-chrome-stable`. |
-| `JOBAGENT_BROWSER_CHANNEL` | Optional Playwright channel, e.g. `chrome`. |
-| `JOBAGENT_APPLICATION_PROFILE` | Shared JobAgent profile, used when no Chrome root is configured. |
-| `JOBAGENT_APPLICATION_HEADLESS` | `false` keeps the authenticated browser visible. |
-
-When `JOBAGENT_BROWSER_USER_DATA_DIR` is unset, every role uses
-`JOBAGENT_APPLICATION_PROFILE` (`data/browser_profile` by default).
-`JOBAGENT_DISCOVERY_PROFILE` is ignored for compatibility; it cannot redirect
-browser commands to another profile.
-
-## Concurrency and locks
-
-Chrome's `SingletonLock` is treated as follows:
-
-- a lock pointing at a **live** local PID raises `RuntimeError`; close that
-  browser before launching JobAgent;
-- a lock pointing at a **dead** PID is logged as stale and left in place;
-  Chrome itself takes the stale lock over.
-
-Locks are never deleted or rewritten by JobAgent.
+All Playwright browser contexts are created by
+`apps/browser/manager.py:shared_browser_context()`. It checks the profile
+lock, launches system Chrome with `--password-store=basic`, and verifies the
+Google account before yielding the context. A successful verification is
+cached in the ignored marker file
+`data/browser_profile/.jobagent_profile.json` for six hours. The marker stores
+only the required email, verification time, and resolved profile path.
 
 ## Manual sign-in
 
-The shared profile is persistent. If a site needs a one-time manual
-sign-in, open it in a visible window and sign in there:
+Google sign-in must happen in ordinary Chrome because Google may reject a
+Playwright-launched sign-in. Run:
 
 ```bash
-venv/bin/python main.py --browser-login
+python main.py --browser-login
 ```
 
-The command opens the configured profile, prints the resolved profile path,
-and waits for you to press ENTER before closing the browser. It **never**
-reads, types or stores a credential — the operator signs in by hand and
-Chrome persists the session in the profile.
+This opens plain Chrome with the fixed profile and waits for you to sign in
+manually. It does not automate login or solve challenges. After Chrome closes,
+JobAgent verifies the account in the managed browser and writes the marker.
+`--discovery-browser-login` remains an alias.
 
-Discovery sites use the same session. `--discovery-browser-login` is retained
-as a compatibility alias, but the standard sign-in command is:
+## Status and errors
 
 ```bash
-venv/bin/python main.py --browser-login
+python main.py --browser-profile-status
 ```
 
-This opens the configured shared profile visibly. Sign into
-`namansharma.techwork@gmail.com` there; discovery and application commands
-will use that session.
+Status reports the resolved `user_data_dir` and `profile_path`, Chrome
+executable/channel, existence, default-directory check, lock state,
+`launchable`, cached marker email/age, and required email. It does not read
+cookies, tokens, or page contents.
 
-The same applies to the Indeed board: the adapter never types credentials
-into a login form. If the Indeed session is missing, the run reports it and
-continues with the public (signed-out) result cards; sign in manually with
-`--browser-login` when personalised results are required.
+- `ProfileMissingError`: run `python main.py --browser-login` to create and
+  sign in to the fixed profile.
+- `ProfileInUseError`: close Chrome using `data/browser_profile`, then retry.
+- `ForbiddenProfileError`: unset the conflicting profile environment variable;
+  the profile cannot be redirected.
+- `WrongAccountError`: sign in manually as the required account with
+  `python main.py --browser-login`. Commands stop before their workflow runs.
 
-## Verification
-
-`chrome://version` shows the active `Profile Path`. A run is using the
-configured profile only when that path is under
-`JOBAGENT_BROWSER_USER_DATA_DIR/<profile directory>`.
-
-`python main.py --browser-profile-status` prints the resolved profile
-(root, profile directory, executable, channel, existence, default-directory
-check, lock state) and whether the profile is launchable. It reads no
-cookies, tokens, passwords or account material.
-
-## Tests
-
-```bash
-venv/bin/python -m pytest tests/test_browser_profile_config.py \
-  tests/test_browser_manager.py tests/test_indeed_browser_discovery.py -q
-```
-
-The profile tests use a fake Playwright and never open a real browser.
+Browser challenges are detected and left for the operator. The project does
+not automate Google login, solve CAPTCHAs, or use stealth/bypass flags.

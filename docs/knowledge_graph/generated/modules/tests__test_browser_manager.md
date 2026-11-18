@@ -7,12 +7,12 @@ evidence_type: static_analysis
 subsystem: tests
 language: python
 extraction: exact
-sha256: 018e302d44cd6c0b14f2e4200ff1693294baf581e99d508086190d6095ee1172
+sha256: fb52650c4f19a4dc44e70c60b1788e95505a31a2e0aeab38b48bea40100b22e0
 ---
 
 # tests/test_browser_manager.py
 
-Generated structural note. Source file is authoritative: `tests/test_browser_manager.py` (sha256 `018e302d44cd6c0b…`).
+Generated structural note. Source file is authoritative: `tests/test_browser_manager.py` (sha256 `fb52650c4f19a4dc…`).
 
 ## Metadata
 
@@ -23,31 +23,22 @@ Generated structural note. Source file is authoritative: `tests/test_browser_man
 | Language | `python` |
 | Extraction | `exact` |
 | Role | `test` |
-| Source size | 8548 bytes |
-| Source sha256 | `018e302d44cd6c0b14f2e4200ff1693294baf581e99d508086190d6095ee1172` |
+| Source size | 1567 bytes |
+| Source sha256 | `fb52650c4f19a4dc44e70c60b1788e95505a31a2e0aeab38b48bea40100b22e0` |
 
 ## Entry points
 
-- `test_discovery_and_application_share_persistent_profile` (public_function, line 56) — via `requires_headless_shell`
-- `test_proxy_config_disabled_by_default` (public_function, line 80)
-- `TestAttachCdpProfileCheck` (public_class, line 91)
-- `TestAgentTabContext` (public_class, line 186)
+- `test_proxy_config_disabled_by_default` (public_function, line 7)
+- `test_proxy_config_keeps_roles_separate` (public_function, line 25)
 
 ## Classes
 
-- `_ProfileTestHandler` (line 42) — inherits BaseHTTPRequestHandler
-  - methods: `do_GET`, `log_message`
-- `TestAttachCdpProfileCheck` (line 91) — The attach must only ever drive the dedicated profile. The operator's everyday Chrome profile must never be automated (see ``docs/knowledge_graph/SAFETY_AND_POLICIES.md``). The CDP endpoint does not…
-  - methods: `test_cdp_port_is_parsed`, `test_user_data_dir_is_read_from_a_normal_argv`, `test_user_data_dir_is_read_from_chromes_packed_argv`, `test_user_data_dir_is_absent_for_a_plain_process`, `test_attach_is_refused_without_a_matching_browser`, `test_attach_is_refused_for_a_foreign_profile`, `test_attach_is_allowed_for_the_dedicated_profile`, `test_the_configured_chrome_user_data_dir_wins`
-- `TestAgentTabContext` (line 186) — The agent must never close the operator's own tab. A board closes its page in ``stop()``. Closing the operator's last tab would quit the browser the operator is using, so the agent reuses the operato…
-  - methods: `test_the_operator_page_is_reused`, `test_a_tab_is_opened_when_the_operator_has_none`, `test_closing_the_view_leaves_the_operator_page_open`, `test_a_tab_the_agent_opened_is_closed`
+- None.
 
 ## Functions
 
-- `_headless_shell_available()` (line 16)
-- `_settings_with_profiles(tmp_path)` (line 26)
-- `test_discovery_and_application_share_persistent_profile(tmp_path, monkeypatch)` (line 56)
-- `test_proxy_config_disabled_by_default(monkeypatch, tmp_path)` (line 80)
+- `test_proxy_config_disabled_by_default(monkeypatch)` (line 7)
+- `test_proxy_config_keeps_roles_separate(monkeypatch)` (line 25)
 
 ## Imports (first-party)
 
@@ -64,6 +55,10 @@ Generated structural note. Source file is authoritative: `tests/test_browser_man
 - No test imports this module directly.
 
 Name-based candidates (weak evidence, not verified by imports):
+- [[tests__browser__test_identity|tests/browser/test_identity.py]] — evidence: `name_heuristic`
+- [[tests__browser__test_manager_launch|tests/browser/test_manager_launch.py]] — evidence: `name_heuristic`
+- [[tests__browser__test_profile_policy|tests/browser/test_profile_policy.py]] — evidence: `name_heuristic`
+- [[tests__browser__test_single_launch_point|tests/browser/test_single_launch_point.py]] — evidence: `name_heuristic`
 - [[tests__test_application_dry_run|tests/test_application_dry_run.py]] — evidence: `name_heuristic`
 - [[tests__test_application_exploration|tests/test_application_exploration.py]] — evidence: `name_heuristic`
 - [[tests__test_application_hardening|tests/test_application_hardening.py]] — evidence: `name_heuristic`
@@ -81,7 +76,6 @@ Name-based candidates (weak evidence, not verified by imports):
 - [[tests__test_board_config_overrides|tests/test_board_config_overrides.py]] — evidence: `name_heuristic`
 - [[tests__test_boards_registry|tests/test_boards_registry.py]] — evidence: `name_heuristic`
 - [[tests__test_browser_manager|tests/test_browser_manager.py]] — evidence: `name_heuristic`
-- [[tests__test_browser_profile_config|tests/test_browser_profile_config.py]] — evidence: `name_heuristic`
 - [[tests__test_career_pages|tests/test_career_pages.py]] — evidence: `name_heuristic`
 - [[tests__test_company_intel_admin_api|tests/test_company_intel_admin_api.py]] — evidence: `name_heuristic`
 - [[tests__test_company_intel_async_boundary|tests/test_company_intel_async_boundary.py]] — evidence: `name_heuristic`

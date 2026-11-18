@@ -31,7 +31,6 @@ Configuration and data files that are part of the first-party repository. Secret
 - `LEADGEN_CONFIG` — read by [[apps__leadgen__config|apps/leadgen/config.py]]
 - `LINKEDIN_EMAIL` — read by [[apps__authagent__auth|apps/authagent/auth.py]]
 - `LINKEDIN_PASSWORD` — read by [[apps__authagent__auth|apps/authagent/auth.py]]
-- `LOCALAPPDATA` — read by [[apps__browser__manager|apps/browser/manager.py]]
 - `MISTRAL_API_KEY` — read by [[apps__knowledge__resolution__llm_resolver|apps/knowledge/resolution/llm_resolver.py]], [[apps__llm__mistral|apps/llm/mistral.py]], [[scripts__filter_greenhouse_jobs|scripts/filter_greenhouse_jobs.py]]
 - `MISTRAL_MODEL` — read by [[apps__llm__mistral|apps/llm/mistral.py]], [[scripts__wellfound_live_dryrun|scripts/wellfound_live_dryrun.py]]
 - `MISTRAL_TITLE` — read by [[apps__llm__mistral|apps/llm/mistral.py]]
@@ -60,7 +59,6 @@ Configuration and data files that are part of the first-party repository. Secret
 - `TELEGRAM_ALLOWED_USER_ID` — read by [[apps__applications__application|apps/applications/application.py]], [[apps__notifications__management__commands__check_telegram|apps/notifications/management/commands/check_telegram.py]], [[apps__notifications__management__commands__send_test_telegram|apps/notifications/management/commands/send_test_telegram.py]], [[apps__notifications__management__commands__telegram_poll|apps/notifications/management/commands/telegram_poll.py]], [[apps__notifications__webhook|apps/notifications/webhook.py]]
 - `TELEGRAM_BOT_TOKEN` — read by [[apps__notifications__management__commands__check_telegram|apps/notifications/management/commands/check_telegram.py]], [[apps__notifications__management__commands__configure_telegram_webhook|apps/notifications/management/commands/configure_telegram_webhook.py]], [[apps__notifications__management__commands__telegram_poll|apps/notifications/management/commands/telegram_poll.py]]
 - `TELEGRAM_WEBHOOK_SECRET` — read by [[apps__notifications__management__commands__check_telegram|apps/notifications/management/commands/check_telegram.py]], [[apps__notifications__webhook|apps/notifications/webhook.py]]
-- `XDG_CONFIG_HOME` — read by [[apps__browser__manager|apps/browser/manager.py]]
 
 ## Configuration files
 

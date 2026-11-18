@@ -305,15 +305,13 @@ both switches, and this repository never sets the apply switch.
 
 ---
 
-## K16 — Indeed browser discovery shares the configured profile
+## K16 — Indeed browser discovery shares the fixed profile
 
 **Confidence:** high — `verified_from_source`
 
-All browser commands use the same configured profile, including authorized
-Indeed discovery. Chrome's default user-data directory remains refused because
-Chrome 136+ blocks remote debugging there. Configure
-`JOBAGENT_BROWSER_USER_DATA_DIR` to the owner's dedicated profile and sign in
-once. See [[docs/knowledge_graph/sources/Indeed]].
+All browser commands use the fixed `<repo>/data/browser_profile`, including
+authorized Indeed discovery. Profile path overrides fail closed. See
+[[docs/knowledge_graph/sources/Indeed]] and `docs/browser_profile.md`.
 
 ---
 
@@ -365,10 +363,9 @@ Fixed by:
 
 **Consequence:** back-to-back Indeed runs on one profile will hit the
 interstitial or a 429. Wait for the backoff (`source_rate_limits` in
-`data/jobagent.db`) and re-run; do not add evasion. The supported way
-through a challenge is a human: `--attach-cdp` drives the browser the
-operator opened, so the operator resolves it by hand (see
-[[docs/knowledge_graph/SAFETY_AND_POLICIES]] #S10).
+`data/jobagent.db`) and re-run; do not add evasion. Stop on a challenge and
+let the operator resolve it manually. There is no browser attach or bypass
+mode (see [[docs/knowledge_graph/SAFETY_AND_POLICIES]] #S10).
 
 **A second cause of the same symptom, found on 2026-10-21 and fixed.**
 Every Indeed run reported `blocked=checkpoint` — including the 2026-10-19
@@ -388,18 +385,19 @@ function, so the regression is covered by unit tests.
 **Measured on 2026-10-21, from the operator's browser, same profile and
 same session:** a newly opened tab that navigated straight to the results
 URL was served a challenge, while the operator's **existing** tab loaded
-the results page with 17 result cards. The agent therefore reuses the
-operator's tab rather than opening one of its own.
+the results page with 17 result cards. This records a historical observation;
+the former CDP attach path was removed when browser access was consolidated
+through the fixed, verified profile.
 
 ---
 
-## K18 — Resolved: browser-profile isolation test uses a local server
+## K18 — Resolved: profile tests avoid real browser sessions
 
 **Status:** resolved 2026-11-19 — verified by test.
 
-The test now starts a standard-library HTTP server on loopback and checks
-that local storage and cookies written by discovery are absent from the
-application profile. It no longer depends on external network access.
+The former discovery/application storage-isolation test was removed with the
+per-role profiles. Profile policy and manager launch behavior now use fake
+Playwright contexts and do not access a real browser or network.
 
 ---
 

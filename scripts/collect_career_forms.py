@@ -11,10 +11,8 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 import requests
-from playwright.sync_api import (
-    TimeoutError as PlaywrightTimeoutError,
-    sync_playwright,
-)
+from playwright.sync_api import TimeoutError as PlaywrightTimeoutError
+from apps.browser.manager import shared_browser_context
 
 
 # ============================================================
@@ -2127,17 +2125,9 @@ def main() -> int:
 
     try:
 
-        with sync_playwright() as playwright:
-
-            browser = (
-                playwright.chromium.launch(
-                    headless=(
-                        not args.headed
-                    )
-                )
-            )
-
-            try:
+        with shared_browser_context(
+            headless=not args.headed, role="discovery"
+        ) as browser:
 
                 for job in jobs:
 
@@ -2189,16 +2179,6 @@ def main() -> int:
                     time.sleep(
                         REQUEST_DELAY
                     )
-
-            finally:
-
-                try:
-
-                    browser.close()
-
-                except Exception:
-
-                    pass
 
     except KeyboardInterrupt:
 

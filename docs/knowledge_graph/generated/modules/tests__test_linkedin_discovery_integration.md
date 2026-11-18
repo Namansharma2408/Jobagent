@@ -7,14 +7,14 @@ evidence_type: static_analysis
 subsystem: tests
 language: python
 extraction: exact
-sha256: 58c967eba2ecbf1828015caca2989822a034107f3d0b16ce6f61b461a3314c7b
+sha256: 81ebe54c560a4ba34cd03cc49b83ffe264e96270b3f071c696d894afc4a0dd4f
 ---
 
 # tests/test_linkedin_discovery_integration.py
 
 > Offline end-to-end: production DOM extraction → discovery-only → DB. Chain under test (no network, no login, no application flow): 1. Load ``tests/fixtures/linkedin_cards.html`` (sanitized real DOM from the LinkedIn Jobs page) into local Chromium via ``set_content``. 2. Run the PRODUCTION extraction functions (``_extract_job_links`` + ``_parse_search_link`` + stream-level dedup) over it. 3. Feed…
 
-Generated structural note. Source file is authoritative: `tests/test_linkedin_discovery_integration.py` (sha256 `58c967eba2ecbf18…`).
+Generated structural note. Source file is authoritative: `tests/test_linkedin_discovery_integration.py` (sha256 `81ebe54c560a4ba3…`).
 
 ## Metadata
 
@@ -25,8 +25,8 @@ Generated structural note. Source file is authoritative: `tests/test_linkedin_di
 | Language | `python` |
 | Extraction | `exact` |
 | Role | `test` |
-| Source size | 7846 bytes |
-| Source sha256 | `58c967eba2ecbf1828015caca2989822a034107f3d0b16ce6f61b461a3314c7b` |
+| Source size | 7863 bytes |
+| Source sha256 | `81ebe54c560a4ba34cd03cc49b83ffe264e96270b3f071c696d894afc4a0dd4f` |
 
 ## Entry points
 
@@ -58,6 +58,10 @@ Generated structural note. Source file is authoritative: `tests/test_linkedin_di
 - No test imports this module directly.
 
 Name-based candidates (weak evidence, not verified by imports):
+- [[tests__browser__test_identity|tests/browser/test_identity.py]] — evidence: `name_heuristic`
+- [[tests__browser__test_manager_launch|tests/browser/test_manager_launch.py]] — evidence: `name_heuristic`
+- [[tests__browser__test_profile_policy|tests/browser/test_profile_policy.py]] — evidence: `name_heuristic`
+- [[tests__browser__test_single_launch_point|tests/browser/test_single_launch_point.py]] — evidence: `name_heuristic`
 - [[tests__test_application_dry_run|tests/test_application_dry_run.py]] — evidence: `name_heuristic`
 - [[tests__test_application_exploration|tests/test_application_exploration.py]] — evidence: `name_heuristic`
 - [[tests__test_application_hardening|tests/test_application_hardening.py]] — evidence: `name_heuristic`
@@ -75,7 +79,6 @@ Name-based candidates (weak evidence, not verified by imports):
 - [[tests__test_board_config_overrides|tests/test_board_config_overrides.py]] — evidence: `name_heuristic`
 - [[tests__test_boards_registry|tests/test_boards_registry.py]] — evidence: `name_heuristic`
 - [[tests__test_browser_manager|tests/test_browser_manager.py]] — evidence: `name_heuristic`
-- [[tests__test_browser_profile_config|tests/test_browser_profile_config.py]] — evidence: `name_heuristic`
 - [[tests__test_career_pages|tests/test_career_pages.py]] — evidence: `name_heuristic`
 - [[tests__test_company_intel_admin_api|tests/test_company_intel_admin_api.py]] — evidence: `name_heuristic`
 - [[tests__test_company_intel_async_boundary|tests/test_company_intel_async_boundary.py]] — evidence: `name_heuristic`

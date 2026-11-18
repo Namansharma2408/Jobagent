@@ -7,14 +7,14 @@ evidence_type: static_analysis
 subsystem: applications
 language: python
 extraction: exact
-sha256: f03ae3f2861bff91d77fb1848ab1a0d934dcbc08bd1c87630762b5e7038a04aa
+sha256: b581a545db0b49a9d9b932c5d0e334b4dc760469eaaca76d54fc3075ad7dec18
 ---
 
 # apps/applications/management/commands/explore_indeed_applications.py
 
 > Explore Indeed application flows (instrumented dry run, never submits). Discovers real Indeed job listings with the **existing** Indeed board adapter, opens each application surface, inspects every reachable form, classifies every field against the question ontology, fills the fields the shared answer pipeline can resolve confidently, and writes the diagnostic artefacts. python manage.py explore_…
 
-Generated structural note. Source file is authoritative: `apps/applications/management/commands/explore_indeed_applications.py` (sha256 `f03ae3f2861bff91…`).
+Generated structural note. Source file is authoritative: `apps/applications/management/commands/explore_indeed_applications.py` (sha256 `b581a545db0b49a9…`).
 
 ## Metadata
 
@@ -25,24 +25,24 @@ Generated structural note. Source file is authoritative: `apps/applications/mana
 | Language | `python` |
 | Extraction | `exact` |
 | Role | `module` |
-| Source size | 18962 bytes |
-| Source sha256 | `f03ae3f2861bff91d77fb1848ab1a0d934dcbc08bd1c87630762b5e7038a04aa` |
+| Source size | 17458 bytes |
+| Source sha256 | `b581a545db0b49a9d9b932c5d0e334b4dc760469eaaca76d54fc3075ad7dec18` |
 
 ## Entry points
 
-- `Command` (public_class, line 187)
+- `Command` (public_class, line 159)
 - `explore_indeed_applications` (management_command, line 1) — via `django.management`
 
 ## Classes
 
-- `Command` (line 187) — inherits BaseCommand
+- `Command` (line 159) — inherits BaseCommand
   - methods: `add_arguments`, `handle`, `_sandbox_knowledge`
 
 ## Functions
 
-- `_page_session(*, headless: bool, attach_cdp: str)` (line 45) — Yield ``(context, page)`` from the configured browser route. Three routes, in order of preference: * ``--attach-cdp URL`` — drive the browser the operator opened. This is the only route that reaches…
-- `_stored_candidates(limit: int)` (line 89) — Previously discovered Indeed listings (real job ids, real URLs).
-- `_discover_candidates(*, context, page, profile: dict, search_config: dict, keyword: str, location: str, limit: int, headless: bool)` (line 127) — Produce real job listings with the existing Indeed board adapter.
+- `_page_session(*, headless: bool)` (line 44) — Yield a page from the shared, account-verified browser context.
+- `_stored_candidates(limit: int)` (line 61) — Previously discovered Indeed listings (real job ids, real URLs).
+- `_discover_candidates(*, context, page, profile: dict, search_config: dict, keyword: str, location: str, limit: int, headless: bool)` (line 99) — Produce real job listings with the existing Indeed board adapter.
 
 ## Imports (first-party)
 

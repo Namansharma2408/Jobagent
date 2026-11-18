@@ -158,7 +158,7 @@ RESULT RECORDING & STATUS UPDATE
 
 | Component | Location | Reusable? | Notes |
 |-----------|----------|-----------|-------|
-| Playwright browser management | `apps/browser/manager.py` | ✅ Yes | Persistent profile, CDP attach, manual sign-in |
+| Playwright browser management | `apps/browser/manager.py` | ✅ Yes | Fixed persistent profile, account verification, manual plain-Chrome sign-in |
 | Browser state detection | `apps/browser/detector.py` | ✅ Yes | Security challenge, submitted, review detection |
 | Form scanner (bulk extraction) | `apps/forms/scanner.py` | ✅ Yes | Single evaluate() call, rich metadata, radio grouping |
 | Form field models | `apps/forms/models.py` | ✅ Yes | `FormField`, `FormSnapshot`, `FormOption`, `FieldKind` |

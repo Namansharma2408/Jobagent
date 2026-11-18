@@ -7,14 +7,14 @@ evidence_type: static_analysis
 subsystem: tests
 language: python
 extraction: exact
-sha256: 0291a773c33bf0c44d6bda37d5f8516cb59215713362b6898a1ed6a110812da2
+sha256: b5554282994d7479e79544b8697ae067f394a8e58cbcb898c4d38750fd5de2b3
 ---
 
 # tests/test_indeed_browser_discovery.py
 
 > Authorized-browser Indeed discovery: guards, parsing, enrichment, DB. Scope of this file (offline, no network, no browser): * the two independent authorization switches (discovery vs. submission), * the pure session classifier (checkpoint / access denied / rate limit / login wall / usable), * job-detail extraction and identity verification, * the enrichment merge (observed fields only), * the dis…
 
-Generated structural note. Source file is authoritative: `tests/test_indeed_browser_discovery.py` (sha256 `0291a773c33bf0c4…`).
+Generated structural note. Source file is authoritative: `tests/test_indeed_browser_discovery.py` (sha256 `b5554282994d7479…`).
 
 ## Metadata
 
@@ -25,8 +25,8 @@ Generated structural note. Source file is authoritative: `tests/test_indeed_brow
 | Language | `python` |
 | Extraction | `exact` |
 | Role | `test` |
-| Source size | 33081 bytes |
-| Source sha256 | `0291a773c33bf0c44d6bda37d5f8516cb59215713362b6898a1ed6a110812da2` |
+| Source size | 29996 bytes |
+| Source sha256 | `b5554282994d7479e79544b8697ae067f394a8e58cbcb898c4d38750fd5de2b3` |
 
 ## Entry points
 
@@ -40,7 +40,6 @@ Generated structural note. Source file is authoritative: `tests/test_indeed_brow
 - `TestEligibility` (public_class, line 508)
 - `TestStopSourceSemantics` (public_class, line 540)
 - `TestSourceCooldown` (public_class, line 612)
-- `TestBrowserProfileStatus` (public_class, line 796)
 
 ## Classes
 
@@ -60,8 +59,6 @@ Generated structural note. Source file is authoritative: `tests/test_indeed_brow
   - methods: `_board`, `test_checkpoint_stops_the_source`, `test_rate_limit_stops_the_source`, `test_closed_browser_stops_the_source`, `test_empty_result_set_does_not_stop_the_source`
 - `TestSourceCooldown` (line 612) — A refusal must pause the source, not be retried immediately. Indeed answers a burst of requests with a challenge or a block page. That refusal is not an HTTP 429, so the shared rate limiter never bac…
   - methods: `_board`, `_checkpoint_page`, `test_checkpoint_pauses_the_source`, `test_the_cooldown_persists_for_the_next_run`, `test_no_limiter_does_not_break_the_run`, `test_the_operator_may_clear_the_challenge_by_hand`, `test_the_operator_is_not_asked_without_the_attached_route`, `test_per_board_pacing_override_wins`, `test_shared_pacing_is_used_without_an_override`
-- `TestBrowserProfileStatus` (line 796)
-  - methods: `_settings`, `test_missing_profile_is_reported_as_blocker`, `test_valid_profile_is_launchable`, `test_in_use_profile_is_reported`, `test_status_never_exposes_secrets`
 
 ## Functions
 
@@ -70,9 +67,6 @@ Generated structural note. Source file is authoritative: `tests/test_indeed_brow
 
 ## Imports (first-party)
 
-- apps/browser/__init__.py — evidence: `static_import`
-- [[apps__browser__manager|apps/browser/manager.py]] — evidence: `static_import`
-- [[apps__core__config|apps/core/config.py]] — evidence: `static_import`
 - [[apps__discovery__ats__indeed|apps/discovery/ats/indeed.py]] — evidence: `static_import`
 - [[apps__discovery__ats__types|apps/discovery/ats/types.py]] — evidence: `static_import`
 - [[apps__jobboards__boards__base|apps/jobboards/boards/base.py]] — evidence: `static_import`
@@ -90,6 +84,10 @@ Generated structural note. Source file is authoritative: `tests/test_indeed_brow
 - No test imports this module directly.
 
 Name-based candidates (weak evidence, not verified by imports):
+- [[tests__browser__test_identity|tests/browser/test_identity.py]] — evidence: `name_heuristic`
+- [[tests__browser__test_manager_launch|tests/browser/test_manager_launch.py]] — evidence: `name_heuristic`
+- [[tests__browser__test_profile_policy|tests/browser/test_profile_policy.py]] — evidence: `name_heuristic`
+- [[tests__browser__test_single_launch_point|tests/browser/test_single_launch_point.py]] — evidence: `name_heuristic`
 - [[tests__test_application_dry_run|tests/test_application_dry_run.py]] — evidence: `name_heuristic`
 - [[tests__test_application_exploration|tests/test_application_exploration.py]] — evidence: `name_heuristic`
 - [[tests__test_application_hardening|tests/test_application_hardening.py]] — evidence: `name_heuristic`
@@ -107,7 +105,6 @@ Name-based candidates (weak evidence, not verified by imports):
 - [[tests__test_board_config_overrides|tests/test_board_config_overrides.py]] — evidence: `name_heuristic`
 - [[tests__test_boards_registry|tests/test_boards_registry.py]] — evidence: `name_heuristic`
 - [[tests__test_browser_manager|tests/test_browser_manager.py]] — evidence: `name_heuristic`
-- [[tests__test_browser_profile_config|tests/test_browser_profile_config.py]] — evidence: `name_heuristic`
 - [[tests__test_career_pages|tests/test_career_pages.py]] — evidence: `name_heuristic`
 - [[tests__test_company_intel_admin_api|tests/test_company_intel_admin_api.py]] — evidence: `name_heuristic`
 - [[tests__test_company_intel_async_boundary|tests/test_company_intel_async_boundary.py]] — evidence: `name_heuristic`

@@ -11,7 +11,7 @@ Analogous to `docs/knowledge_graph/SOURCE_REGISTRY.md` (jobs) and
 
 | Provider | Source | `CompanySource.provider` | Access | Status |
 | --- | --- | --- | --- | --- |
-| workatastartup | YC Work at a Startup — company directory + company/job pages | `workatastartup` | Signed-in session in the **discovery** browser profile (one-time manual sign-in) | ✅ Parser + adapter implemented & fixture-tested; live fetch unverified (needs operator Waas sign-in) |
+| workatastartup | YC Work at a Startup — company directory + company/job pages | `workatastartup` | Signed-in session from the fixed, account-verified JobAgent profile (manual site sign-in if required) | ✅ Parser + adapter implemented & fixture-tested; live fetch unverified (needs operator Waas sign-in) |
 
 ## workatastartup — contract
 

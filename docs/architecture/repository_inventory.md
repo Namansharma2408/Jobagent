@@ -215,9 +215,7 @@ apps/jobboards/management/commands/
 | File | Size | Purpose |
 |------|------|---------|
 | `data/jobagent.db` | 45MB | Main SQLite database |
-| `data/browser_profile_chrome/` | - | Authenticated Chrome profile |
 | `data/browser_profile/` | - | Shared authenticated browser profile for all browser workflows |
-| `data/browser_profile_indeed_cdp/` | - | Indeed CDP profile |
 | `data/form_patterns.json` | 2.7MB | Form pattern cache |
 | `data/applied_jobs.json` | 29KB | Applied jobs tracking |
 | `data/pending_questions.jsonl` | 102KB | HITL questions |

@@ -332,10 +332,9 @@ Existing safety policies in `docs/knowledge_graph/SAFETY_AND_POLICIES.md`.
 **Deciders**: Principal Architect
 
 ### Resolution
-This proposal was superseded. The current implementation uses the one profile
-configured by `JOBAGENT_BROWSER_USER_DATA_DIR` and
-`JOBAGENT_BROWSER_PROFILE_DIRECTORY` for every browser workflow. Do not create
-or select per-platform profiles based on this historical proposal.
+This proposal was superseded. Every browser workflow now uses the fixed and
+account-verified `<repo>/data/browser_profile`. Do not create per-platform
+profiles or attach to another browser.
 
 ---
 

@@ -1,101 +1,59 @@
 ---
 kind: source-module
-source_path: tests/test_browser_profile_config.py
+source_path: tests/browser/test_manager_launch.py
 generated: true
 status: indexed
 evidence_type: static_analysis
 subsystem: tests
 language: python
 extraction: exact
-sha256: c2da7148b53180e44bfb066c2294e790d6fbe22f4f627e5a1e2fc589d1cff63b
+sha256: cbab8037f9579ea0db4c1d7dcd5c87d4154292cfeac765d8a95d3aabbbebe16b
 ---
 
-# tests/test_browser_profile_config.py
+# tests/browser/test_manager_launch.py
 
-> Browser profile selection through the shared browser manager. These tests never launch a real browser. Playwright is replaced with a recorder so the exact ``launch_persistent_context`` arguments can be asserted, including Chrome user-data root, profile directory, executable, channel, and the live/stale lock handling.
-
-Generated structural note. Source file is authoritative: `tests/test_browser_profile_config.py` (sha256 `c2da7148b53180e4…`).
+Generated structural note. Source file is authoritative: `tests/browser/test_manager_launch.py` (sha256 `cbab8037f9579ea0…`).
 
 ## Metadata
 
 | Property | Value |
 | --- | --- |
-| Repository path | `tests/test_browser_profile_config.py` |
+| Repository path | `tests/browser/test_manager_launch.py` |
 | Subsystem | `tests` |
 | Language | `python` |
 | Extraction | `exact` |
 | Role | `test` |
-| Source size | 13155 bytes |
-| Source sha256 | `c2da7148b53180e44bfb066c2294e790d6fbe22f4f627e5a1e2fc589d1cff63b` |
+| Source size | 2431 bytes |
+| Source sha256 | `cbab8037f9579ea0db4c1d7dcd5c87d4154292cfeac765d8a95d3aabbbebe16b` |
 
 ## Entry points
 
-- `FakePage` (public_class, line 25)
-- `FakeContext` (public_class, line 33)
-- `FakeChromium` (public_class, line 47)
-- `FakePlaywright` (public_class, line 58)
-- `Recorder` (public_class, line 68)
-- `recorder` (public_function, line 76) — via `pytest.fixture`
-- `test_application_context_uses_configured_chrome_profile` (public_function, line 118)
-- `test_discovery_context_uses_configured_chrome_profile` (public_function, line 149)
-- `test_email_as_user_data_dir_is_rejected` (public_function, line 175)
-- `test_email_as_profile_dir_is_rejected` (public_function, line 192)
-- `test_missing_chrome_user_data_dir_is_rejected` (public_function, line 202)
-- `test_default_chrome_user_data_dir_is_rejected` (public_function, line 221)
-- `test_symlink_to_default_chrome_dir_is_rejected` (public_function, line 245)
-- `test_missing_profile_directory_is_rejected` (public_function, line 273)
-- `test_live_chrome_lock_prevents_launch` (public_function, line 295)
-- `test_stale_chrome_lock_is_taken_over` (public_function, line 318)
-- `test_legacy_application_profile_when_chrome_not_configured` (public_function, line 341)
-- `test_explicit_profile_dir_override_cannot_change_shared_profile` (public_function, line 356)
-- `test_application_page_yields_first_page` (public_function, line 382)
-- `test_linkedin_auth_delegates_to_application_context` (public_function, line 393)
-- `test_linkedin_auth_profile_override_is_ignored_by_manager` (public_function, line 421)
-- `test_manual_discovery_signin_uses_shared_profile` (public_function, line 446)
-- `test_manager_has_no_submission_side_effects` (public_function, line 463)
+- `FakeContext` (public_class, line 8)
+- `FakeChromium` (public_class, line 16)
+- `FakePlaywright` (public_class, line 29)
+- `test_shared_manager_uses_only_required_profile` (public_function, line 38)
+- `test_context_closes_when_identity_verification_fails` (public_function, line 58)
 
 ## Classes
 
-- `FakePage` (line 25)
-  - methods: `__init__`, `set_default_timeout`
-- `FakeContext` (line 33)
-  - methods: `__init__`, `new_page`, `close`
-- `FakeChromium` (line 47)
-  - methods: `__init__`, `launch_persistent_context`
-- `FakePlaywright` (line 58)
+- `FakeContext` (line 8)
+  - methods: `__init__`, `close`
+- `FakeChromium` (line 16)
+  - methods: `__init__`, `launch_persistent`
+- `FakePlaywright` (line 29)
   - methods: `__init__`, `stop`
-- `Recorder` (line 68)
-  - methods: `__init__`
 
 ## Functions
 
-- `recorder(monkeypatch)` (line 76)
-- `_configured(tmp_path, **overrides)` (line 91)
-- `_chrome_root(tmp_path, profile_directory: str='Profile 1')` (line 112)
-- `test_application_context_uses_configured_chrome_profile(tmp_path, monkeypatch, recorder)` (line 118)
-- `test_discovery_context_uses_configured_chrome_profile(tmp_path, monkeypatch, recorder)` (line 149)
-- `test_email_as_user_data_dir_is_rejected(tmp_path, monkeypatch, recorder)` (line 175)
-- `test_email_as_profile_dir_is_rejected(tmp_path, monkeypatch, recorder)` (line 192)
-- `test_missing_chrome_user_data_dir_is_rejected(tmp_path, monkeypatch, recorder)` (line 202)
-- `test_default_chrome_user_data_dir_is_rejected(tmp_path, monkeypatch, recorder)` (line 221)
-- `test_symlink_to_default_chrome_dir_is_rejected(tmp_path, monkeypatch, recorder)` (line 245)
-- `test_missing_profile_directory_is_rejected(tmp_path, monkeypatch, recorder)` (line 273)
-- `test_live_chrome_lock_prevents_launch(tmp_path, monkeypatch, recorder)` (line 295)
-- `test_stale_chrome_lock_is_taken_over(tmp_path, monkeypatch, recorder)` (line 318)
-- `test_legacy_application_profile_when_chrome_not_configured(tmp_path, monkeypatch, recorder)` (line 341)
-- `test_explicit_profile_dir_override_cannot_change_shared_profile(tmp_path, monkeypatch, recorder)` (line 356)
-- `test_application_page_yields_first_page(tmp_path, monkeypatch, recorder)` (line 382)
-- `test_linkedin_auth_delegates_to_application_context(monkeypatch)` (line 393)
-- `test_linkedin_auth_profile_override_is_ignored_by_manager(monkeypatch)` (line 421)
-- `test_manual_discovery_signin_uses_shared_profile(monkeypatch)` (line 446)
-- `test_manager_has_no_submission_side_effects()` (line 463) — Profile selection must not reach application submission paths.
+- `test_shared_manager_uses_only_required_profile(monkeypatch, tmp_path)` (line 38)
+- `test_context_closes_when_identity_verification_fails(monkeypatch, tmp_path)` (line 58)
+- `_starter(playwright)` (line 77)
 
 ## Imports (first-party)
 
-- [[apps__authagent__auth|apps/authagent/auth.py]] — evidence: `static_import`
 - apps/browser/__init__.py — evidence: `static_import`
 - [[apps__browser__manager|apps/browser/manager.py]] — evidence: `static_import`
-- [[apps__core__config|apps/core/config.py]] — evidence: `static_import`
+- [[apps__browser__profile_policy|apps/browser/profile_policy.py]] — evidence: `static_import`
 
 ## Dependents
 
@@ -106,6 +64,10 @@ Generated structural note. Source file is authoritative: `tests/test_browser_pro
 - No test imports this module directly.
 
 Name-based candidates (weak evidence, not verified by imports):
+- [[tests__browser__test_identity|tests/browser/test_identity.py]] — evidence: `name_heuristic`
+- [[tests__browser__test_manager_launch|tests/browser/test_manager_launch.py]] — evidence: `name_heuristic`
+- [[tests__browser__test_profile_policy|tests/browser/test_profile_policy.py]] — evidence: `name_heuristic`
+- [[tests__browser__test_single_launch_point|tests/browser/test_single_launch_point.py]] — evidence: `name_heuristic`
 - [[tests__test_application_dry_run|tests/test_application_dry_run.py]] — evidence: `name_heuristic`
 - [[tests__test_application_exploration|tests/test_application_exploration.py]] — evidence: `name_heuristic`
 - [[tests__test_application_hardening|tests/test_application_hardening.py]] — evidence: `name_heuristic`
@@ -123,7 +85,6 @@ Name-based candidates (weak evidence, not verified by imports):
 - [[tests__test_board_config_overrides|tests/test_board_config_overrides.py]] — evidence: `name_heuristic`
 - [[tests__test_boards_registry|tests/test_boards_registry.py]] — evidence: `name_heuristic`
 - [[tests__test_browser_manager|tests/test_browser_manager.py]] — evidence: `name_heuristic`
-- [[tests__test_browser_profile_config|tests/test_browser_profile_config.py]] — evidence: `name_heuristic`
 - [[tests__test_career_pages|tests/test_career_pages.py]] — evidence: `name_heuristic`
 - [[tests__test_company_intel_admin_api|tests/test_company_intel_admin_api.py]] — evidence: `name_heuristic`
 - [[tests__test_company_intel_async_boundary|tests/test_company_intel_async_boundary.py]] — evidence: `name_heuristic`

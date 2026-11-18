@@ -7,12 +7,12 @@ evidence_type: static_analysis
 subsystem: core
 language: python
 extraction: exact
-sha256: 49097f60f79d398f0bcdb6eeebbcb4bd646f10c296e951ab8b22fd1c50690b52
+sha256: 81103b25d5363190c582a9d0a8415cebec0f240843bc85b84262390ecc1701e2
 ---
 
 # apps/core/management/commands/jobagent_health.py
 
-Generated structural note. Source file is authoritative: `apps/core/management/commands/jobagent_health.py` (sha256 `49097f60f79d398f…`).
+Generated structural note. Source file is authoritative: `apps/core/management/commands/jobagent_health.py` (sha256 `81103b25d5363190…`).
 
 ## Metadata
 
@@ -23,8 +23,8 @@ Generated structural note. Source file is authoritative: `apps/core/management/c
 | Language | `python` |
 | Extraction | `exact` |
 | Role | `module` |
-| Source size | 1559 bytes |
-| Source sha256 | `49097f60f79d398f0bcdb6eeebbcb4bd646f10c296e951ab8b22fd1c50690b52` |
+| Source size | 1537 bytes |
+| Source sha256 | `81103b25d5363190c582a9d0a8415cebec0f240843bc85b84262390ecc1701e2` |
 
 ## Entry points
 
@@ -42,7 +42,7 @@ Generated structural note. Source file is authoritative: `apps/core/management/c
 
 ## Imports (first-party)
 
-- [[apps__core__config|apps/core/config.py]] — evidence: `static_import`
+- [[apps__browser__profile_policy|apps/browser/profile_policy.py]] — evidence: `static_import`
 
 ## Dependents
 

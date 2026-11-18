@@ -25,9 +25,7 @@ class BoardContext:
     auto_submit: bool = False
     max_agent_steps: int = 15
     dry_run: bool = True
-    #: True when the browser is the operator's own (the ``--attach-cdp``
-    #: route). A board may then pause and let the operator resolve a
-    #: challenge by hand instead of stopping the source.
+    #: True when an operator is actively supervising the browser session.
     operator_attached: bool = False
 
 
