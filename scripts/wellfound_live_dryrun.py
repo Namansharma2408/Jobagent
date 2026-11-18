@@ -26,6 +26,7 @@ import os
 import re
 import sys
 import time
+from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -102,11 +103,9 @@ def parse_args() -> argparse.Namespace:
         default=True,
         help="Leave browser open (default).",
     )
-    p.add_argument(
-        "--profile-dir",
-        default="data/browser_profile",
-        help="Persistent Chromium profile (reused, never wiped).",
-    )
+    # MANDATORY: --profile-dir is removed. All browser operations use the
+    # mandatory Chrome profile configured via JOBAGENT_BROWSER_USER_DATA_DIR
+    # and JOBAGENT_BROWSER_PROFILE_DIRECTORY.
     p.add_argument(
         "--limit",
         type=int,
@@ -442,15 +441,18 @@ def pick_job(job_url: str | None, job_id: str | None) -> dict:
 # ---------------------------------------------------------------- Browser helpers
 
 
-def launch_context(profile_dir: str, headed: bool):
-    from apps.authagent.auth_universal import start_persistent_context
+@contextmanager
+def mandatory_browser_context(headless: bool = False):
+    """Launch the MANDATORY Chrome profile browser context.
 
-    Path(profile_dir).mkdir(parents=True, exist_ok=True)
-    # Never wipe the profile: launch_persistent_context reuses it in place.
-    pw, context = start_persistent_context(profile_dir, headless=not headed)
-    _pw = pw  # keep ref so caller can stop
-    page = context.pages[0] if context.pages else context.new_page()
-    return pw, context, page
+    All browser operations must use the operator's main Chrome profile
+    configured via JOBAGENT_BROWSER_USER_DATA_DIR and
+    JOBAGENT_BROWSER_PROFILE_DIRECTORY. No isolated profiles or fallbacks.
+    """
+    from apps.browser import manager
+
+    with manager.mandatory_browser_context(headless=headless) as context:
+        yield context
 
 
 def looks_like_challenge(page) -> str | None:
@@ -1347,9 +1349,12 @@ def main() -> int:
     )
 
     print("\n=== 3. Launch browser (dry-run, submit disabled) ===")
-    print(f"  profile={args.profile_dir} headed={headed} (session reused, never wiped)")
-    pw, context, page = launch_context(args.profile_dir, headed)
+    print(f"  headed={headed} (session reused, never wiped; MANDATORY Chrome profile)")
     guard_stats: dict = {"seen": 0, "continued": 0, "blocked": [], "observed_posts": []}
+    # Use mandatory browser context
+    context_manager = mandatory_browser_context(headless=not headed)
+    context = context_manager.__enter__()
+    page = context.pages[0] if context.pages else context.new_page()
 
     def _route_guard(route):
         try:
@@ -1406,11 +1411,7 @@ def main() -> int:
             "[live-dryrun] FAIL-CLOSED ABORT: network interception could not be installed; refusing to open any application form."
         )
         try:
-            context.close()
-        except Exception:
-            pass
-        try:
-            pw.stop()
+            context_manager.__exit__(None, None, None)
         except Exception:
             pass
         return 5
@@ -1972,11 +1973,7 @@ def main() -> int:
             )
         else:
             try:
-                context.close()
-            except Exception:
-                pass
-            try:
-                pw.stop()
+                context_manager.__exit__(None, None, None)
             except Exception:
                 pass
 

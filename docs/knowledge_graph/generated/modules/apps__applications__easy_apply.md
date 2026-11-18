@@ -101,7 +101,6 @@ Generated structural note. Source file is authoritative: `apps/applications/easy
 - [[apps__forms__executor|apps/forms/executor.py]] — evidence: `static_import`
 - [[apps__forms__scanner|apps/forms/scanner.py]] — evidence: `static_import`
 - [[dryrun_job|dryrun_job.py]] — evidence: `static_import`
-- [[scripts__profile_real_browser_8d|scripts/profile_real_browser_8d.py]] — evidence: `static_import`
 
 ## Related tests
 

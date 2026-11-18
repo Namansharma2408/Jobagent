@@ -108,7 +108,6 @@ Generated structural note. Source file is authoritative: `apps/jobboards/search.
 - [[dryrun_job|dryrun_job.py]] — evidence: `static_import`
 - [[main|main.py]] — evidence: `static_import`
 - [[scripts__collect_form_data|scripts/collect_form_data.py]] — evidence: `static_import`
-- [[scripts__profile_real_browser_8d|scripts/profile_real_browser_8d.py]] — evidence: `static_import`
 - [[tests__test_application_matrix|tests/test_application_matrix.py]] — evidence: `static_import`
 - [[tests__test_board_adapters|tests/test_board_adapters.py]] — evidence: `static_import`
 - [[tests__test_boards_registry|tests/test_boards_registry.py]] — evidence: `static_import`

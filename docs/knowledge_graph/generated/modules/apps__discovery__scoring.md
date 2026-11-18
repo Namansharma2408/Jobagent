@@ -47,6 +47,7 @@ Generated structural note. Source file is authoritative: `apps/discovery/scoring
 
 ## Dependents
 
+- [[apps__company_intel__orchestration|apps/company_intel/orchestration.py]] — evidence: `static_import`
 - [[apps__discovery__ats__worker|apps/discovery/ats/worker.py]] — evidence: `static_import`
 - [[apps__discovery__service|apps/discovery/service.py]] — evidence: `static_import`
 - [[tests__test_discovery_state|tests/test_discovery_state.py]] — evidence: `static_import`
@@ -56,6 +57,7 @@ Generated structural note. Source file is authoritative: `apps/discovery/scoring
 - [[tests__test_discovery_state|tests/test_discovery_state.py]] — evidence: `test_reference`
 
 Name-based candidates (weak evidence, not verified by imports):
+- [[tests__test_discovery_scoring|tests/test_discovery_scoring.py]] — evidence: `name_heuristic`
 - [[tests__test_leadgen_scoring|tests/test_leadgen_scoring.py]] — evidence: `name_heuristic`
 
 ## Configuration referenced

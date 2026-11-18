@@ -54,7 +54,7 @@ Generated structural note. Source file is authoritative: `apps/knowledge/resolut
 
 ## Dependents
 
-- [[scripts__test_resolution_service|scripts/test_resolution_service.py]] — evidence: `static_import`
+- No first-party module imports this file directly (it may still be reached dynamically).
 
 ## Related tests
 

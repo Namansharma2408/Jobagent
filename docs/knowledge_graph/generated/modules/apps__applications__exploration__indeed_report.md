@@ -72,6 +72,8 @@ Name-based candidates (weak evidence, not verified by imports):
 - [[tests__test_indeed_browser_discovery|tests/test_indeed_browser_discovery.py]] — evidence: `name_heuristic`
 - [[tests__test_indeed_card_accounting|tests/test_indeed_card_accounting.py]] — evidence: `name_heuristic`
 - [[tests__test_indeed_discovery_persistence|tests/test_indeed_discovery_persistence.py]] — evidence: `name_heuristic`
+- [[tests__test_indeed_eligibility|tests/test_indeed_eligibility.py]] — evidence: `name_heuristic`
+- [[tests__test_indeed_filters|tests/test_indeed_filters.py]] — evidence: `name_heuristic`
 - [[tests__test_indeed_integration|tests/test_indeed_integration.py]] — evidence: `name_heuristic`
 - [[tests__test_indeed_surface_observation|tests/test_indeed_surface_observation.py]] — evidence: `name_heuristic`
 

@@ -57,6 +57,7 @@ Generated structural note. Source file is authoritative: `apps/core/logging.py` 
 - [[apps__authagent__auth|apps/authagent/auth.py]] — evidence: `static_import`
 - [[apps__authagent__auth_universal|apps/authagent/auth_universal.py]] — evidence: `static_import`
 - [[apps__browser__detector|apps/browser/detector.py]] — evidence: `static_import`
+- [[apps__company_intel__enrichment|apps/company_intel/enrichment.py]] — evidence: `static_import`
 - [[apps__core__failure|apps/core/failure.py]] — evidence: `static_import`
 - [[apps__core__resource_monitor|apps/core/resource_monitor.py]] — evidence: `static_import`
 - [[apps__external_applications__google_forms__worker|apps/external_applications/google_forms/worker.py]] — evidence: `static_import`

@@ -72,6 +72,7 @@ Generated structural note. Source file is authoritative: `apps/discovery/ats/wor
 
 ## Dependents
 
+- [[apps__company_intel__opportunities|apps/company_intel/opportunities.py]] — evidence: `static_import`
 - [[apps__discovery__management__commands__ats_discover|apps/discovery/management/commands/ats_discover.py]] — evidence: `static_import`
 - [[apps__discovery__sources__engine|apps/discovery/sources/engine.py]] — evidence: `static_import`
 - [[tests__test_ats_worker|tests/test_ats_worker.py]] — evidence: `static_import`
@@ -90,6 +91,7 @@ Generated structural note. Source file is authoritative: `apps/discovery/ats/wor
 
 Name-based candidates (weak evidence, not verified by imports):
 - [[tests__test_application_worker|tests/test_application_worker.py]] — evidence: `name_heuristic`
+- [[tests__test_discovery_worker|tests/test_discovery_worker.py]] — evidence: `name_heuristic`
 
 ## Configuration referenced
 

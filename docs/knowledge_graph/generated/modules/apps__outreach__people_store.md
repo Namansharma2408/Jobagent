@@ -56,10 +56,13 @@ Generated structural note. Source file is authoritative: `apps/outreach/people_s
 
 ## Dependents
 
+- [[apps__company_intel__management__commands__company_intel_people|apps/company_intel/management/commands/company_intel_people.py]] — evidence: `static_import`
+- [[apps__company_intel__orchestration|apps/company_intel/orchestration.py]] — evidence: `static_import`
 - [[apps__outreach__people_workflow|apps/outreach/people_workflow.py]] — evidence: `static_import`
 - [[apps__wellfound_dom__orchestrator|apps/wellfound_dom/orchestrator.py]] — evidence: `static_import`
 - [[main|main.py]] — evidence: `static_import`
 - [[supervisor|supervisor.py]] — evidence: `static_import`
+- [[tests__test_company_intel_people|tests/test_company_intel_people.py]] — evidence: `static_import`
 - [[tests__test_people_connect_safety|tests/test_people_connect_safety.py]] — evidence: `static_import`
 - [[tests__test_people_connection_diagnostics|tests/test_people_connection_diagnostics.py]] — evidence: `static_import`
 - [[tests__test_people_queue_gate|tests/test_people_queue_gate.py]] — evidence: `static_import`
@@ -69,6 +72,7 @@ Generated structural note. Source file is authoritative: `apps/outreach/people_s
 
 ## Related tests
 
+- [[tests__test_company_intel_people|tests/test_company_intel_people.py]] — evidence: `test_reference`
 - [[tests__test_people_connect_safety|tests/test_people_connect_safety.py]] — evidence: `test_reference`
 - [[tests__test_people_connection_diagnostics|tests/test_people_connection_diagnostics.py]] — evidence: `test_reference`
 - [[tests__test_people_queue_gate|tests/test_people_queue_gate.py]] — evidence: `test_reference`

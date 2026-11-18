@@ -61,7 +61,6 @@ Generated structural note. Source file is authoritative: `apps/applications/timi
 - [[apps__knowledge__resolution__ollama_v2|apps/knowledge/resolution/ollama_v2.py]] — evidence: `static_import`
 - [[apps__observability__context|apps/observability/context.py]] — evidence: `static_import`
 - [[apps__observability__integration|apps/observability/integration.py]] — evidence: `static_import`
-- [[scripts__profile_real_browser_8d|scripts/profile_real_browser_8d.py]] — evidence: `static_import`
 - [[tests__test_form_engine_fixes|tests/test_form_engine_fixes.py]] — evidence: `static_import`
 - [[tests__test_observability|tests/test_observability.py]] — evidence: `static_import`
 

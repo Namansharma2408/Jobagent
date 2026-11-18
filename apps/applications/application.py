@@ -117,8 +117,8 @@ class DeterministicApplicationAgent:
         self.state = WorkflowState.JOB_DETAILS
         self.previous_state = WorkflowState.JOB_DETAILS
         self.easy_apply_open = False
-        
-    
+
+
     # ========================================================
     # Result helper
     # ========================================================
@@ -326,7 +326,7 @@ class DeterministicApplicationAgent:
                 ):
 
                     result = self._handle_form()
-                    
+
 
                     if result is not None:
                         return result
@@ -436,7 +436,7 @@ class DeterministicApplicationAgent:
 
     def _validate_state_preconditions(self, state: WorkflowState) -> bool:
         """Validate preconditions for entering a state.
-        
+
         Returns True if preconditions are met, False otherwise.
         """
         # Basic validation - can be extended with specific checks
@@ -682,6 +682,8 @@ class DeterministicApplicationAgent:
                     role_category=role_category,
                 )
             )
+            # CRITICAL: Set page reference for JD extraction
+            self.intel_context.page = self.page
 
             self.intelligence.on_job_opened(
                 self.intel_context
@@ -1014,7 +1016,7 @@ class DeterministicApplicationAgent:
 
     def _verify_application_form_loaded(self) -> bool:
         """Verify the Easy Apply application form has loaded properly.
-        
+
         Returns True if the form dialog is visible and has input fields,
         False otherwise. Used as a bounded readiness check after clicking
         Easy Apply to ensure the form is actually ready for interaction.
@@ -1023,7 +1025,7 @@ class DeterministicApplicationAgent:
             # Check if the Easy Apply dialog is open
             if not is_easy_apply_dialog_open(self.page):
                 return False
-            
+
             # Check if there are form fields visible (indicates form is loaded)
             return has_application_fields(self.page)
         except Exception:
@@ -1036,20 +1038,14 @@ class DeterministicApplicationAgent:
     def _handle_form(
         self,
     ) -> ApplicationResult | None:
-        print("[form] Starting form engine...")
+        print("[form] Starting intelligence-driven form pipeline...")
 
         # ====================================================
-        # Get adaptive hints from intelligence system
+        # Phase 1: SCAN the form (no filling yet)
         # ====================================================
-        scanner_hints = None
-        resolver_hints = None
-
         if self.intel_context:
             self.intelligence.on_form_processing(self.intel_context)
 
-        # ====================================================
-        # Dynamic form engine
-        # ====================================================
         print(
             "[form][debug] profile type="
             f"{type(self.form_engine.profile).__name__}"
@@ -1059,11 +1055,95 @@ class DeterministicApplicationAgent:
             f"{list(self.form_engine.profile.keys())}"
         )
 
+        # Scan the form to get fields without filling
+        try:
+            # Use the scanner directly for initial scan
+            snapshot = self.form_engine.runner.scanner.scan(self.page)
+            print(f"[form] Initial scan: {len(snapshot.fields)} fields detected")
+        except Exception as e:
+            self.logger.warning(f"Initial scan failed: {e}")
+            result = self._result(
+                "needs_review",
+                f"Form scan failed: {e}",
+            )
+            self._record_intelligence_outcome(result)
+            return result
+
+        if not snapshot.fields:
+            result = self._result(
+                "needs_review",
+                "Application dialog is open but no form fields were detected.",
+            )
+            self._record_intelligence_outcome(result, snapshot)
+            return result
+
+        # ====================================================
+        # Phase 2: INTELLIGENCE PROCESSING
+        # - Extract & classify questions
+        # - Generate candidate answers
+        # - Validate answers
+        # - Map to DOM controls
+        # ====================================================
+        if self.intel_context:
+            # Detect if we're in a frame (for Greenhouse, etc.)
+            frame = None
+            try:
+                from apps.forms.scanner import find_application_frame
+                frame = find_application_frame(self.page)
+            except Exception:
+                pass
+
+            detection_output = self.intelligence.on_form_detected(
+                self.intel_context,
+                snapshot,
+                step_count=1,
+                has_review=False,
+                has_submit=False,
+                frame=frame,
+            )
+
+            # Get the classified question set
+            if detection_output.question_set:
+                self.intel_context.question_set = detection_output.question_set
+
+            # Generate candidate answers for all classified questions
+            generated_answers = self.intelligence.generate_candidate_answers(
+                self.intel_context
+            )
+            print(f"[form] Generated {len(generated_answers)} candidate answers")
+
+            # Map answers to form controls
+            resolver_hints, mapping_warnings = self.intelligence.map_answers_to_form_controls(
+                self.intel_context,
+                snapshot,
+            )
+            for w in mapping_warnings:
+                self.logger.warning("Answer mapping: %s", w)
+
+            # Convert resolver hints to format expected by form engine
+            if resolver_hints:
+                from apps.applications.intelligence.adaptive_hints import ResolverHints
+                adaptive_resolver_hints = ResolverHints(
+                    field_hints=resolver_hints,
+                    confidence=0.85,
+                )
+            else:
+                adaptive_resolver_hints = None
+
+            # Also get scanner hints
+            scanner_hints = detection_output.scanner_hints
+        else:
+            adaptive_resolver_hints = None
+            scanner_hints = None
+
+        # ====================================================
+        # Phase 3: FILL the form with validated answers
+        # ====================================================
         try:
             engine_result = self.form_engine.process(
                 self.page,
                 scanner_hints=scanner_hints,
-                resolver_hints=resolver_hints,
+                resolver_hints=adaptive_resolver_hints,
             )
 
         except RemoteOnlyRejection as rejection:
@@ -1092,36 +1172,35 @@ class DeterministicApplicationAgent:
         )
 
         # ====================================================
-        # Process form with intelligence
+        # Phase 4: Handle unresolved fields
         # ====================================================
         if self.intel_context and result.snapshot.fields:
+            # Check for high-risk unresolved questions
+            high_risk_unresolved = []
+            for field in result.unresolved:
+                if getattr(field, "required", False):
+                    # Check if this is a high-risk category
+                    qid = None
+                    for q in self.intel_context.question_set.questions:
+                        if self.intelligence._questions_match(q.question_text, field.question):
+                            qid = q.question_id
+                            break
 
-            self.current_hints = self.intelligence.on_form_detected(
-                self.intel_context,
-                result.snapshot,
-                step_count=1,
-                has_review=False,
-                has_submit=False,
-            )
+                    if qid and qid in self.intel_context.generated_answers:
+                        ans = self.intel_context.generated_answers[qid]
+                        if ans.requires_human_review or ans.validation_status in ("BLOCKED", "NEEDS_HUMAN_REVIEW", "INSUFFICIENT_EVIDENCE"):
+                            high_risk_unresolved.append((field, ans))
 
-            if self.current_hints:
-                scanner_hints = self.current_hints.scanner_hints
-                resolver_hints = self.current_hints.resolver_hints
-
-                if scanner_hints:
-                    self.form_engine.runner.scanner.scan_with_hints(
-                        self.page,
-                        scanner_hints,
+            if high_risk_unresolved:
+                self.logger.warning(
+                    "High-risk unresolved fields: %s", len(high_risk_unresolved)
+                )
+                for field, ans in high_risk_unresolved:
+                    self.logger.warning(
+                        "  - %s: %s", field.question[:80], ans.review_reason
                     )
 
-                if resolver_hints:
-                    self.form_engine.runner.set_resolver_hints(
-                        resolver_hints,
-                    )
-
-        # ====================================================
-        # No form fields
-        # ====================================================
+        # No form fields (should have been caught earlier)
         if not result.snapshot.fields:
             result = self._result(
                 "needs_review",
@@ -1677,9 +1756,9 @@ class DeterministicApplicationAgent:
             else None,
         )
 
-        return result    
-    
-    
+        return result
+
+
     # ========================================================
     # Safe UI controls
     # ========================================================
@@ -1717,7 +1796,7 @@ class DeterministicApplicationAgent:
                 exc,
             )
             return None
-        
+
     # ========================================================
     # Next action key
     # ========================================================

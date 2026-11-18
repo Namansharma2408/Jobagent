@@ -7,14 +7,14 @@ evidence_type: static_analysis
 subsystem: django
 language: python
 extraction: exact
-sha256: 2f55b910dbb1c43cb9f793d7ed5deb1eb3fd1b854ca6c8e859a3ad6323620a79
+sha256: 64eb2e7d3457284a7c7b1b0b2a271209efb807d447a4c6f97fb31029593b459a
 ---
 
 # jobagent_django/settings.py
 
 > Django settings for the JobAgent project. Layout notes: - One SQLite database (``data/jobagent.db``) shared with the legacy SQLAlchemy layer in ``apps.knowledge.db``. JobAgent domain tables are declared ``managed = False`` in the apps and pinned to their existing names, so Django never rewrites them; only Django's own tables (admin, auth, sessions, migrations) are created by ``manage.py migrate``…
 
-Generated structural note. Source file is authoritative: `jobagent_django/settings.py` (sha256 `2f55b910dbb1c43c…`).
+Generated structural note. Source file is authoritative: `jobagent_django/settings.py` (sha256 `64eb2e7d3457284a…`).
 
 ## Metadata
 
@@ -25,8 +25,8 @@ Generated structural note. Source file is authoritative: `jobagent_django/settin
 | Language | `python` |
 | Extraction | `exact` |
 | Role | `module` |
-| Source size | 4724 bytes |
-| Source sha256 | `2f55b910dbb1c43cb9f793d7ed5deb1eb3fd1b854ca6c8e859a3ad6323620a79` |
+| Source size | 4994 bytes |
+| Source sha256 | `64eb2e7d3457284a7c7b1b0b2a271209efb807d447a4c6f97fb31029593b459a` |
 
 ## Entry points
 

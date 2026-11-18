@@ -77,7 +77,9 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--opencode-model", default=None)
     p.add_argument("--no-pause", action="store_true")
     p.add_argument("--keep-open", action="store_true", default=True)
-    p.add_argument("--profile-dir", default="data/browser_profile")
+    # MANDATORY: --profile-dir is removed. All browser operations use the
+    # mandatory Chrome profile configured via JOBAGENT_BROWSER_USER_DATA_DIR
+    # and JOBAGENT_BROWSER_PROFILE_DIRECTORY.
     p.add_argument(
         "--max-jobs",
         type=int,
@@ -411,7 +413,11 @@ def main() -> int:
     print(
         "\n=== 3. Launch browser (REAL SUBMIT ARMED, max_jobs=%d) ===" % args.max_jobs
     )
-    pw, context, page = DR.launch_context(args.profile_dir, headed)
+    print(f"  headed={headed} (session reused, never wiped; MANDATORY Chrome profile)")
+    # Use mandatory browser context
+    context_manager = DR.mandatory_browser_context(headless=not headed)
+    context = context_manager.__enter__()
+    page = context.pages[0] if context.pages else context.new_page()
     # Passive observer: records traffic, NEVER aborts (submission must go through).
     net: dict = {"seen": 0, "posts": [], "submit_click_at": ""}
 
@@ -1166,11 +1172,7 @@ def main() -> int:
             print("[live-apply] browser left open (close manually).")
         else:
             try:
-                context.close()
-            except Exception:
-                pass
-            try:
-                pw.stop()
+                context_manager.__exit__(None, None, None)
             except Exception:
                 pass
 

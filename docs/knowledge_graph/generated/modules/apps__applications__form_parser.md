@@ -78,6 +78,7 @@ Generated structural note. Source file is authoritative: `apps/applications/form
 - No test imports this module directly.
 
 Name-based candidates (weak evidence, not verified by imports):
+- [[tests__test_discovery_parser|tests/test_discovery_parser.py]] — evidence: `name_heuristic`
 - [[tests__test_form_engine_fixes|tests/test_form_engine_fixes.py]] — evidence: `name_heuristic`
 - [[tests__test_form_readiness|tests/test_form_readiness.py]] — evidence: `name_heuristic`
 - [[tests__test_people_parser|tests/test_people_parser.py]] — evidence: `name_heuristic`

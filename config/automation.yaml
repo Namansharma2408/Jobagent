@@ -62,6 +62,18 @@ providers:
     burst: 2
     maxConcurrentSubmissions: 1
     autonomousSubmissionAllowed: true
+  workatastartup:
+    requestsPerMinute: 4
+    burst: 2
+    maxConcurrentSubmissions: 1
+    autonomousSubmissionAllowed: false
+    pacingMultiplier: 2.0
+  companysites:
+    requestsPerMinute: 6
+    burst: 2
+    maxConcurrentSubmissions: 1
+    autonomousSubmissionAllowed: false
+    pacingMultiplier: 1.0
   google_forms:
     requestsPerMinute: 8
     burst: 2
@@ -72,3 +84,36 @@ providers:
     burst: 2
     maxConcurrentSubmissions: 1
     autonomousSubmissionAllowed: false
+
+companyIntel:
+  # Qualification weights (must sum to 100) for YC/company targeting.
+  weights:
+    hiringActivity: 25
+    roleRelevance: 25
+    credibility: 20
+    compensation: 10
+    location: 10
+    activity: 10
+  priorityA: 75        # score >= this ⇒ PRIORITY_A
+  priorityB: 55        # score >= this ⇒ PRIORITY_B
+  reviewThreshold: 35  # score >= this ⇒ REVIEW_REQUIRED, below ⇒ REJECTED
+  # Role families considered relevant (case-insensitive substring match on
+  # the opportunity title).
+  targetRoleKeywords:
+    - software
+    - engineer
+    - developer
+    - machine learning
+    - ml
+    - ai
+    - data
+    - backend
+    - frontend
+    - full stack
+    - platform
+    - devops
+    - sre
+    - infrastructure
+    - security
+  # ISO-2 codes eligible for on-site/hybrid work. Empty = no geography gate.
+  eligibleCountries: []

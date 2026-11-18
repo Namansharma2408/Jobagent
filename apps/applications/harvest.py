@@ -748,7 +748,7 @@ def run_harvest(
             from apps.authagent.auth import LinkedInAuth
             from apps.forms.scanner import FormScanner
 
-            auth = LinkedInAuth(user_data_dir="data/browser_profile", headless=headless)
+            auth = LinkedInAuth(headless=headless)
             pw_ctx = auth.start()
             page = pw_ctx.new_page()
             scanner = FormScanner()

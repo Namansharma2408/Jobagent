@@ -7,14 +7,14 @@ evidence_type: static_analysis
 subsystem: tests
 language: python
 extraction: exact
-sha256: 992223d36748988bf34d73b16d1d9fa6fd867c0ed294c9266ee9a372a8e7b21e
+sha256: 1621272290ea2196c1cf75a127fa7de4c24a97dab607f100e19e85a22241b2d9
 ---
 
 # tests/test_indeed_surface_observation.py
 
-> The Indeed application-surface observation (read-only) and its integration with the ontology / answer-source system. The committed fixture ``tests/fixtures/indeed_application_surface.json`` holds the sanitized result of four live, read-only inspections (2026-10-19/20). These tests pin: * the fixture is sanitized (no visitor/session tokens), * the observed apply surfaces are classified correctly,…
+> Tests for Indeed application-surface observation and classification. The committed fixture contains sanitized, read-only listing observations. These tests verify conservative Smart Apply eligibility, application-question filtering, ontology integration, and explicit coverage reporting. No browser is launched and no application is submitted by these tests.
 
-Generated structural note. Source file is authoritative: `tests/test_indeed_surface_observation.py` (sha256 `992223d36748988b…`).
+Generated structural note. Source file is authoritative: `tests/test_indeed_surface_observation.py` (sha256 `1621272290ea2196…`).
 
 ## Metadata
 
@@ -25,25 +25,39 @@ Generated structural note. Source file is authoritative: `tests/test_indeed_surf
 | Language | `python` |
 | Extraction | `exact` |
 | Role | `test` |
-| Source size | 11528 bytes |
-| Source sha256 | `992223d36748988bf34d73b16d1d9fa6fd867c0ed294c9266ee9a372a8e7b21e` |
+| Source size | 16761 bytes |
+| Source sha256 | `1621272290ea2196c1cf75a127fa7de4c24a97dab607f100e19e85a22241b2d9` |
 
 ## Entry points
 
-- `test_fixture_exists_and_has_observations` (public_function, line 90)
-- `test_fixture_carries_no_visitor_or_session_tokens` (public_function, line 96)
-- `test_fixture_records_the_read_only_method` (public_function, line 111)
-- `test_one_native_and_three_external_surfaces_were_observed` (public_function, line 122)
-- `test_native_surface_points_at_a_separate_origin` (public_function, line 129)
-- `test_external_surface_has_no_target_url_in_the_dom` (public_function, line 142)
-- `test_listing_pages_carry_no_application_questions` (public_function, line 155)
-- `test_a_site_search_input_is_not_counted_as_an_application_question` (public_function, line 165)
-- `test_observed_questions_map_to_concepts_and_answer_sources` (public_function, line 226)
-- `test_an_unmatched_question_stays_unresolved` (public_function, line 260)
-- `test_live_observations_produce_no_question_rows` (public_function, line 271)
-- `test_provider_coverage_states_the_gap_explicitly` (public_function, line 277)
-- `test_sanitize_url_redacts_volatile_parameters` (public_function, line 296)
-- `test_every_volatile_parameter_is_redacted` (public_function, line 313) — via `pytest.mark.parametrize('key', ['iauid', 'vjtk', 'mvj', 'indeedapplyablejobid', 'pingbackurl', 'sessionid'])`
+- `test_fixture_exists_and_has_observations` (public_function, line 142)
+- `test_fixture_carries_no_visitor_or_session_tokens` (public_function, line 149)
+- `test_fixture_records_the_read_only_method` (public_function, line 167)
+- `test_sanitize_url_removes_sensitive_parameters` (public_function, line 174)
+- `test_one_native_and_three_external_surfaces_were_observed` (public_function, line 192)
+- `test_native_surface_points_at_a_separate_origin` (public_function, line 203)
+- `test_external_surface_has_no_target_url_in_the_dom` (public_function, line 221)
+- `test_company_site_apply_is_external` (public_function, line 258) — via `pytest.mark.parametrize(('text', 'href'), [('Apply on company site', 'https://www.indeed.com/onboarding?continue=%2Fthirdpartysignin'), ('Apply via company', 'https://careers.example.com/jobs/123')])`
+- `test_indeed_intermediary_routes_are_not_native` (public_function, line 279) — via `pytest.mark.parametrize('href', ['https://www.indeed.com/onboarding?continue=%2Fthirdpartysignin', 'https://www.indeed.com/thirdpartysignin?jk=fixture', 'https://indeed.com/auth/login', 'https://www.indeed.com/login'])`
+- `test_generic_apply_now_without_route_evidence_is_unknown` (public_function, line 291)
+- `test_missing_apply_metadata_is_unknown` (public_function, line 299)
+- `test_explicit_smartapply_origin_is_native` (public_function, line 310)
+- `test_explicit_indeed_apply_label_is_native_without_intermediary` (public_function, line 322)
+- `test_easy_apply_label_is_native_without_intermediary` (public_function, line 330)
+- `test_direct_apply_metadata_requires_an_apply_control` (public_function, line 338)
+- `test_company_site_label_overrides_smartapply_url` (public_function, line 350)
+- `test_company_site_text_in_body_is_external` (public_function, line 363)
+- `test_non_indeed_destination_is_external` (public_function, line 372)
+- `test_listing_pages_carry_no_application_questions` (public_function, line 386)
+- `test_a_site_search_input_is_not_counted_as_an_application_question` (public_function, line 400)
+- `test_an_applicant_question_is_not_excluded_as_site_search` (public_function, line 433)
+- `test_observed_question_maps_to_question_row` (public_function, line 451)
+- `test_question_row_does_not_contain_an_applicant_answer` (public_function, line 474)
+- `test_unmatched_question_is_reported_as_unresolved` (public_function, line 488)
+- `test_coverage_reports_unobserved_native_application_questions` (public_function, line 515)
+- `test_coverage_reports_unobserved_external_application_questions` (public_function, line 528)
+- `test_coverage_explains_read_only_observation_policy` (public_function, line 538)
+- `test_coverage_counts_observations_by_surface` (public_function, line 548)
 
 ## Classes
 
@@ -51,22 +65,37 @@ Generated structural note. Source file is authoritative: `tests/test_indeed_surf
 
 ## Functions
 
-- `_observations()` (line 42) — Rebuild observations from the sanitized fixture.
-- `test_fixture_exists_and_has_observations()` (line 90)
-- `test_fixture_carries_no_visitor_or_session_tokens()` (line 96)
-- `test_fixture_records_the_read_only_method()` (line 111)
-- `test_one_native_and_three_external_surfaces_were_observed()` (line 122)
-- `test_native_surface_points_at_a_separate_origin()` (line 129)
-- `test_external_surface_has_no_target_url_in_the_dom()` (line 142) — 'Apply on company site' leaves Indeed; the target is not in the DOM.
-- `test_listing_pages_carry_no_application_questions()` (line 155) — The application question surface is not rendered on the listing.
-- `test_a_site_search_input_is_not_counted_as_an_application_question()` (line 165) — The exclusion is by the observed label *and* by the placeholder.
-- `_observation_with(questions: list[tuple[str, str]])` (line 202)
-- `test_observed_questions_map_to_concepts_and_answer_sources()` (line 226)
-- `test_an_unmatched_question_stays_unresolved()` (line 260)
-- `test_live_observations_produce_no_question_rows()` (line 271) — Honest emptiness: nothing was observed, so nothing is claimed.
-- `test_provider_coverage_states_the_gap_explicitly()` (line 277)
-- `test_sanitize_url_redacts_volatile_parameters()` (line 296)
-- `test_every_volatile_parameter_is_redacted(key)` (line 313)
+- `_observations()` (line 41) — Rebuild observations from the sanitized fixture.
+- `_surface_with_apply_control(*, text: str='', href: str='', aria_label: str='', listing_fields: dict | None=None, body_excerpt: str='')` (line 86) — Build a small observation for isolated route-classification tests.
+- `_observation_with(questions: list[tuple[str, str, bool]])` (line 113) — Build an observation containing applicant-facing question controls.
+- `test_fixture_exists_and_has_observations()` (line 142)
+- `test_fixture_carries_no_visitor_or_session_tokens()` (line 149)
+- `test_fixture_records_the_read_only_method()` (line 167)
+- `test_sanitize_url_removes_sensitive_parameters()` (line 174)
+- `test_one_native_and_three_external_surfaces_were_observed()` (line 192)
+- `test_native_surface_points_at_a_separate_origin()` (line 203)
+- `test_external_surface_has_no_target_url_in_the_dom()` (line 221) — 'Apply on company site' can leave the target absent from the DOM.
+- `test_company_site_apply_is_external(text, href)` (line 258)
+- `test_indeed_intermediary_routes_are_not_native(href)` (line 279)
+- `test_generic_apply_now_without_route_evidence_is_unknown()` (line 291)
+- `test_missing_apply_metadata_is_unknown()` (line 299)
+- `test_explicit_smartapply_origin_is_native()` (line 310)
+- `test_explicit_indeed_apply_label_is_native_without_intermediary()` (line 322)
+- `test_easy_apply_label_is_native_without_intermediary()` (line 330)
+- `test_direct_apply_metadata_requires_an_apply_control()` (line 338)
+- `test_company_site_label_overrides_smartapply_url()` (line 350)
+- `test_company_site_text_in_body_is_external()` (line 363)
+- `test_non_indeed_destination_is_external()` (line 372)
+- `test_listing_pages_carry_no_application_questions()` (line 386) — Applicant questions are not present on the listing surface.
+- `test_a_site_search_input_is_not_counted_as_an_application_question()` (line 400) — Indeed's search inputs are not applicant-facing questions.
+- `test_an_applicant_question_is_not_excluded_as_site_search()` (line 433)
+- `test_observed_question_maps_to_question_row()` (line 451)
+- `test_question_row_does_not_contain_an_applicant_answer()` (line 474)
+- `test_unmatched_question_is_reported_as_unresolved()` (line 488)
+- `test_coverage_reports_unobserved_native_application_questions()` (line 515)
+- `test_coverage_reports_unobserved_external_application_questions()` (line 528)
+- `test_coverage_explains_read_only_observation_policy()` (line 538)
+- `test_coverage_counts_observations_by_surface()` (line 548)
 
 ## Imports (first-party)
 
@@ -99,16 +128,31 @@ Name-based candidates (weak evidence, not verified by imports):
 - [[tests__test_browser_manager|tests/test_browser_manager.py]] — evidence: `name_heuristic`
 - [[tests__test_browser_profile_config|tests/test_browser_profile_config.py]] — evidence: `name_heuristic`
 - [[tests__test_career_pages|tests/test_career_pages.py]] — evidence: `name_heuristic`
+- [[tests__test_company_intel_admin_api|tests/test_company_intel_admin_api.py]] — evidence: `name_heuristic`
+- [[tests__test_company_intel_async_boundary|tests/test_company_intel_async_boundary.py]] — evidence: `name_heuristic`
+- [[tests__test_company_intel_discovery|tests/test_company_intel_discovery.py]] — evidence: `name_heuristic`
+- [[tests__test_company_intel_enrichment|tests/test_company_intel_enrichment.py]] — evidence: `name_heuristic`
+- [[tests__test_company_intel_opportunities|tests/test_company_intel_opportunities.py]] — evidence: `name_heuristic`
+- [[tests__test_company_intel_orchestration|tests/test_company_intel_orchestration.py]] — evidence: `name_heuristic`
+- [[tests__test_company_intel_people|tests/test_company_intel_people.py]] — evidence: `name_heuristic`
+- [[tests__test_company_intel_qualification|tests/test_company_intel_qualification.py]] — evidence: `name_heuristic`
+- [[tests__test_company_intel_waas|tests/test_company_intel_waas.py]] — evidence: `name_heuristic`
+- [[tests__test_company_intel_waas_browser|tests/test_company_intel_waas_browser.py]] — evidence: `name_heuristic`
 - [[tests__test_config_validation|tests/test_config_validation.py]] — evidence: `name_heuristic`
 - [[tests__test_database_graph|tests/test_database_graph.py]] — evidence: `name_heuristic`
+- [[tests__test_dialog_guard|tests/test_dialog_guard.py]] — evidence: `name_heuristic`
 - [[tests__test_discovery_concurrency|tests/test_discovery_concurrency.py]] — evidence: `name_heuristic`
 - [[tests__test_discovery_dedup|tests/test_discovery_dedup.py]] — evidence: `name_heuristic`
 - [[tests__test_discovery_engine|tests/test_discovery_engine.py]] — evidence: `name_heuristic`
 - [[tests__test_discovery_identity|tests/test_discovery_identity.py]] — evidence: `name_heuristic`
+- [[tests__test_discovery_parser|tests/test_discovery_parser.py]] — evidence: `name_heuristic`
 - [[tests__test_discovery_persistence|tests/test_discovery_persistence.py]] — evidence: `name_heuristic`
 - [[tests__test_discovery_pipeline|tests/test_discovery_pipeline.py]] — evidence: `name_heuristic`
 - [[tests__test_discovery_queue|tests/test_discovery_queue.py]] — evidence: `name_heuristic`
+- [[tests__test_discovery_roles|tests/test_discovery_roles.py]] — evidence: `name_heuristic`
+- [[tests__test_discovery_scoring|tests/test_discovery_scoring.py]] — evidence: `name_heuristic`
 - [[tests__test_discovery_state|tests/test_discovery_state.py]] — evidence: `name_heuristic`
+- [[tests__test_discovery_worker|tests/test_discovery_worker.py]] — evidence: `name_heuristic`
 - [[tests__test_django_models|tests/test_django_models.py]] — evidence: `name_heuristic`
 - [[tests__test_enrich_contract|tests/test_enrich_contract.py]] — evidence: `name_heuristic`
 - [[tests__test_external_applications|tests/test_external_applications.py]] — evidence: `name_heuristic`
@@ -120,7 +164,9 @@ Name-based candidates (weak evidence, not verified by imports):
 - [[tests__test_indeed_browser_discovery|tests/test_indeed_browser_discovery.py]] — evidence: `name_heuristic`
 - [[tests__test_indeed_card_accounting|tests/test_indeed_card_accounting.py]] — evidence: `name_heuristic`
 - [[tests__test_indeed_discovery_persistence|tests/test_indeed_discovery_persistence.py]] — evidence: `name_heuristic`
+- [[tests__test_indeed_eligibility|tests/test_indeed_eligibility.py]] — evidence: `name_heuristic`
 - [[tests__test_indeed_exploration|tests/test_indeed_exploration.py]] — evidence: `name_heuristic`
+- [[tests__test_indeed_filters|tests/test_indeed_filters.py]] — evidence: `name_heuristic`
 - [[tests__test_indeed_integration|tests/test_indeed_integration.py]] — evidence: `name_heuristic`
 - [[tests__test_indeed_surface_observation|tests/test_indeed_surface_observation.py]] — evidence: `name_heuristic`
 - [[tests__test_integration_flow|tests/test_integration_flow.py]] — evidence: `name_heuristic`
@@ -172,6 +218,7 @@ Name-based candidates (weak evidence, not verified by imports):
 - [[tests__test_profile_facts|tests/test_profile_facts.py]] — evidence: `name_heuristic`
 - [[tests__test_question_ontology_compiler|tests/test_question_ontology_compiler.py]] — evidence: `name_heuristic`
 - [[tests__test_recovery_verification|tests/test_recovery_verification.py]] — evidence: `name_heuristic`
+- [[tests__test_resume_integrity_hardening|tests/test_resume_integrity_hardening.py]] — evidence: `name_heuristic`
 - [[tests__test_role_classification|tests/test_role_classification.py]] — evidence: `name_heuristic`
 - [[tests__test_role_classification_regression|tests/test_role_classification_regression.py]] — evidence: `name_heuristic`
 - [[tests__test_scanner_bulk|tests/test_scanner_bulk.py]] — evidence: `name_heuristic`
@@ -180,6 +227,7 @@ Name-based candidates (weak evidence, not verified by imports):
 - [[tests__test_state_machine|tests/test_state_machine.py]] — evidence: `name_heuristic`
 - [[tests__test_truth_contract|tests/test_truth_contract.py]] — evidence: `name_heuristic`
 - [[tests__test_upload_validation|tests/test_upload_validation.py]] — evidence: `name_heuristic`
+- [[tests__test_waas_algolia|tests/test_waas_algolia.py]] — evidence: `name_heuristic`
 - [[tests__test_wellfound_dom_answers|tests/test_wellfound_dom_answers.py]] — evidence: `name_heuristic`
 - [[tests__test_wellfound_dom_guardrails|tests/test_wellfound_dom_guardrails.py]] — evidence: `name_heuristic`
 - [[tests__test_wellfound_dom_linkedin|tests/test_wellfound_dom_linkedin.py]] — evidence: `name_heuristic`

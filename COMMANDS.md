@@ -283,6 +283,13 @@ Without `--apply`, `prune` is a dry run.
 ### Discovery (no applications)
 
 ```bash
+python manage.py company_intel_discover --from-file capture.html --dry-run
+python manage.py company_intel_discover --company-details --ingest-jobs
+python manage.py company_intel_discover --enrich
+python manage.py company_intel_qualify --all
+python manage.py company_intel_people --all --promote-store
+python manage.py company_intel_targeting --all --dry-run
+python manage.py company_intel_targeting --status
 python manage.py discovery_run --provider wellfound
 python manage.py job_pipeline --query "backend" --remote --max-results 50
 python manage.py ats_discover test
@@ -439,3 +446,44 @@ pytest
 ```
 
 Boards implemented in `apps/jobboards/boards/`: `linkedin_board.py`, `glassdoor.py`, `indeed.py` (fail-closed by default; authorized browser discovery only — see `docs/indeed_integration.md`), `wellfound.py`, `ats_board.py`, `naukri.py`.
+
+---
+
+## 8.5 `company_intel_*` — Company intelligence (YC ecosystem)
+
+Y Combinator companies are discovered via Work at a Startup (`workatastartup`)
+and fused into the existing discovery/application/people/outreach systems.
+See `docs/company_intelligence/`.
+
+```bash
+# Offline parse of a saved directory capture (no network)
+python manage.py company_intel_discover --from-file tests/fixtures/company_intel/main-page.html --dry-run
+
+# Live discovery — needs a one-time Waas sign-in inside the DISCOVERY browser
+# profile (operator action; adapter raises SourceAccessBlocked otherwise)
+python manage.py company_intel_discover --limit 10 --company-details --ingest-jobs
+
+# Enrich synced companies (website/careers/ATS detection, paced, robots.txt honored)
+python manage.py company_intel_discover --enrich
+
+# Score + persist qualification (weights in config/automation.yaml companyIntel)
+python manage.py company_intel_qualify --all
+python manage.py company_intel_qualify --company finku
+
+# Associate people (Waas founders + promoted people-workflow candidates)
+python manage.py company_intel_people --all --dry-run
+python manage.py company_intel_people --company finku --promote-store
+
+# Run / resume the targeting lifecycle (never applies, never sends)
+python manage.py company_intel_targeting --all
+python manage.py company_intel_targeting --status
+python manage.py company_intel_targeting --company finku --dry-run
+```
+
+Safety invariants:
+
+- Waas jobs are ingested as `DiscoveredJob(provider="workatastartup")` — the
+  existing readiness gate + per-job approval still govern any submission.
+- Targeting never submits applications and never sends outreach; outreach
+  associations are `proposed` drafts for the operator's existing workflows.
+- `--dry-run` on every command is write-free (rolled back).

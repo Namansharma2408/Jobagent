@@ -62,14 +62,19 @@ Generated structural note. Source file is authoritative: `apps/discovery/managem
 - No test imports this module directly.
 
 Name-based candidates (weak evidence, not verified by imports):
+- [[tests__test_company_intel_discovery|tests/test_company_intel_discovery.py]] — evidence: `name_heuristic`
 - [[tests__test_discovery_concurrency|tests/test_discovery_concurrency.py]] — evidence: `name_heuristic`
 - [[tests__test_discovery_dedup|tests/test_discovery_dedup.py]] — evidence: `name_heuristic`
 - [[tests__test_discovery_engine|tests/test_discovery_engine.py]] — evidence: `name_heuristic`
 - [[tests__test_discovery_identity|tests/test_discovery_identity.py]] — evidence: `name_heuristic`
+- [[tests__test_discovery_parser|tests/test_discovery_parser.py]] — evidence: `name_heuristic`
 - [[tests__test_discovery_persistence|tests/test_discovery_persistence.py]] — evidence: `name_heuristic`
 - [[tests__test_discovery_pipeline|tests/test_discovery_pipeline.py]] — evidence: `name_heuristic`
 - [[tests__test_discovery_queue|tests/test_discovery_queue.py]] — evidence: `name_heuristic`
+- [[tests__test_discovery_roles|tests/test_discovery_roles.py]] — evidence: `name_heuristic`
+- [[tests__test_discovery_scoring|tests/test_discovery_scoring.py]] — evidence: `name_heuristic`
 - [[tests__test_discovery_state|tests/test_discovery_state.py]] — evidence: `name_heuristic`
+- [[tests__test_discovery_worker|tests/test_discovery_worker.py]] — evidence: `name_heuristic`
 - [[tests__test_indeed_browser_discovery|tests/test_indeed_browser_discovery.py]] — evidence: `name_heuristic`
 - [[tests__test_indeed_discovery_persistence|tests/test_indeed_discovery_persistence.py]] — evidence: `name_heuristic`
 - [[tests__test_leadgen_discovery|tests/test_leadgen_discovery.py]] — evidence: `name_heuristic`

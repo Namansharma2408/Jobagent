@@ -51,7 +51,7 @@ def _page_session(*, headless: bool, attach_cdp: str):
       is the only route that reaches Indeed today: a browser launched
       by Playwright is answered with an access challenge (measured
       2026-10-21), while the operator's own browser is not.
-    * the managed application profile (``apps.browser.manager``).
+    * the MANDATORY Chrome profile (``apps.browser.manager``).
     """
     from apps.browser import manager
 
@@ -59,10 +59,11 @@ def _page_session(*, headless: bool, attach_cdp: str):
         with manager.attach_cdp_context(attach_cdp) as view:
             page = None
             try:
-                # A dedicated tab: the operator's own tab is never
-                # navigated and never guarded, and the tab (with its
-                # script guard) is closed when the run ends.
                 page = view.new_page()
+                try:
+                    manager.install_dialog_guard(page)
+                except Exception:
+                    pass
                 yield view, page
             finally:
                 if page is not None:
@@ -72,10 +73,14 @@ def _page_session(*, headless: bool, attach_cdp: str):
                         pass
         return
 
-    with manager.application_context(headless=headless) as context:
+    with manager.mandatory_browser_context(headless=headless) as context:
         page = context.pages[0] if context.pages else context.new_page()
         try:
             page.set_default_timeout(15_000)
+        except Exception:
+            pass
+        try:
+            manager.install_dialog_guard(page)
         except Exception:
             pass
         yield context, page
@@ -226,6 +231,15 @@ class Command(BaseCommand):
             action="store_true",
             help="Skip discovery and explore only the stored listings.",
         )
+        parser.add_argument(
+            "--native-only",
+            action="store_true",
+            help=(
+                "Explore only candidates with a confirmed native Indeed Apply "
+                "route. Non-native/unknown candidates are skipped with a clear "
+                "reason; the run never falls back to an ineligible candidate."
+            ),
+        )
 
     def handle(self, *args, **options):
         run_id = f"indeed-explore-{_dt.datetime.now(_dt.timezone.utc):%Y%m%dT%H%M%SZ}"
@@ -299,10 +313,87 @@ class Command(BaseCommand):
                             if len(candidates) >= limit:
                                 break
 
+                # Local eligibility evaluation (does not block discovery).
+                try:
+                    from apps.applications.scoring.indeed_eligibility import evaluate as _elig
+                    import json as _json
+
+                    decisions = {}
+                    for c in candidates:
+                        r = _elig(c)
+                        decisions[c.job_id] = {
+                            "decision": r.decision,
+                            "score": r.score,
+                            "reasons": r.reasons,
+                        }
+                    counts = {}
+                    for v in decisions.values():
+                        counts[v["decision"]] = counts.get(v["decision"], 0) + 1
+                    self.stdout.write(
+                        "[explore-indeed] eligibility: " + ", ".join(
+                            f"{k}={v}" for k, v in sorted(counts.items())
+                        )
+                    )
+                    (out_dir / "eligibility_summary.json").write_text(
+                        _json.dumps(
+                            {"counts": counts, "decisions": decisions},
+                            indent=2,
+                        ),
+                        encoding="utf-8",
+                    )
+                except Exception as exc:
+                    self.stdout.write(
+                        f"[explore-indeed] eligibility evaluation failed: "
+                        f"{type(exc).__name__}: {exc}"
+                    )
+
                 self.stdout.write(
                     f"[explore-indeed] {len(candidates)} candidate(s) to explore"
                 )
+                native_found = 0
                 for index, candidate in enumerate(candidates, start=1):
+                    # Read-only route inspection for --native-only: navigate
+                    # to the listing and observe the apply surface without
+                    # clicking. Reuses the existing surface observer.
+                    if options.get("native_only") and getattr(
+                        candidate, "apply_surface", "unknown"
+                    ) == "unknown" and getattr(candidate, "url", ""):
+                        try:
+                            page.goto(
+                                candidate.url,
+                                wait_until="domcontentloaded",
+                                timeout=20_000,
+                            )
+                            from apps.jobboards.boards.indeed_surface import (
+                                observe_surface,
+                            )
+
+                            obs = observe_surface(
+                                page,
+                                job_id=candidate.job_id,
+                                requested_url=candidate.url,
+                            )
+                            candidate.apply_surface = getattr(
+                                obs, "apply_surface", "unknown"
+                            )
+                        except Exception as exc:
+                            candidate.apply_surface = "unknown"
+                            self.stdout.write(
+                                f"[explore-indeed] {index}/{len(candidates)} "
+                                f"{candidate.job_id} route inspection "
+                                f"failed: {type(exc).__name__}"
+                            )
+                    if options.get("native_only") and getattr(
+                        candidate, "apply_surface", "unknown"
+                    ) not in ("unknown",) and getattr(
+                        candidate, "apply_surface", "unknown"
+                    ) != "indeed_native":
+                        self.stdout.write(
+                            f"[explore-indeed] {index}/{len(candidates)} "
+                            f"{candidate.job_id} SKIPPED (native-only: "
+                            f"apply_surface={candidate.apply_surface})"
+                        )
+                        continue
                     self.stdout.write(
                         f"[explore-indeed] {index}/{len(candidates)} "
                         f"{candidate.job_id} {candidate.title[:60]!r}"
@@ -315,6 +406,11 @@ class Command(BaseCommand):
                         guard=guard,
                     )
                     results.append(result.to_dict())
+                    if (
+                        options.get("native_only")
+                        and result.apply_surface == "indeed_native"
+                    ):
+                        native_found += 1
                     self.stdout.write(
                         f"    status={result.status} "
                         f"provider={result.provider} "
@@ -323,6 +419,12 @@ class Command(BaseCommand):
                         f"filled={result.fields_filled} "
                         f"verified={result.fields_verified} "
                         f"submitted={result.submitted}"
+                    )
+                if options.get("native_only") and native_found == 0:
+                    self.stdout.write(
+                        "[explore-indeed] native-only: no confirmed native "
+                        "Indeed Apply candidate was found; no fallback to an "
+                        "ineligible candidate was performed."
                     )
             finally:
                 guard.uninstall()

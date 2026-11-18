@@ -7,14 +7,14 @@ evidence_type: static_analysis
 subsystem: scripts
 language: python
 extraction: exact
-sha256: d3c9f786ba45b760a5c7154651f7a86f70c3cb421ea6d0028e64641d65b230d7
+sha256: 2c39488dfca9105778d35237b8315b50d3a4c1dff879eb2afc7f57ca2d5e956f
 ---
 
 # scripts/health_check_career_pages.py
 
 > Verify every career page in config/career_pages.txt is working. Two modes: --fast plain HTTP GET per URL (~1-2s each). Confirms DNS, TLS and reachability but cannot verify that job listings actually render. --browser full Playwright visit using the same extractors as the application agent. Confirms postings are really extractable. Slower (~5-15s per page). Both modes update data/pages.db (health…
 
-Generated structural note. Source file is authoritative: `scripts/health_check_career_pages.py` (sha256 `d3c9f786ba45b760…`).
+Generated structural note. Source file is authoritative: `scripts/health_check_career_pages.py` (sha256 `2c39488dfca91057…`).
 
 ## Metadata
 
@@ -25,8 +25,8 @@ Generated structural note. Source file is authoritative: `scripts/health_check_c
 | Language | `python` |
 | Extraction | `exact` |
 | Role | `script` |
-| Source size | 8142 bytes |
-| Source sha256 | `d3c9f786ba45b760a5c7154651f7a86f70c3cb421ea6d0028e64641d65b230d7` |
+| Source size | 8158 bytes |
+| Source sha256 | `2c39488dfca9105778d35237b8315b50d3a4c1dff879eb2afc7f57ca2d5e956f` |
 
 ## Entry points
 

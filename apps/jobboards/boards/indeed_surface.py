@@ -175,19 +175,88 @@ class IndeedSurfaceObservation:
 
     @property
     def apply_surface(self) -> str:
-        """Which application family this listing points at."""
+        """Classify the route conservatively for Smart Apply eligibility.
+
+        External labels always win. A generic "Apply now" label is not
+        proof of native Indeed application support. Indeed intermediary
+        authentication/onboarding routes remain unknown until there is
+        positive evidence of a native application route.
+        """
         labels = " ".join(
             f"{control.text} {control.aria_label}"
             for control in self.apply_controls
         )
-        if re.search(r"apply on company site|apply via (the )?company", labels, re.I):
+
+        external_label = re.compile(
+            r"apply on company site|apply via (the )?company",
+            re.IGNORECASE,
+        )
+        explicit_native_label = re.compile(
+            r"\b(?:indeed apply|easy apply)\b",
+            re.IGNORECASE,
+        )
+        intermediary_path = re.compile(
+            r"^/(?:onboarding|thirdpartysignin|auth|login)(?:/|$)",
+            re.IGNORECASE,
+        )
+
+        # An explicit company-site label is decisive even if Indeed hosts
+        # the initial redirect URL.
+        if external_label.search(labels) or external_label.search(
+            self.body_excerpt or ""
+        ):
             return SURFACE_EXTERNAL
-        if re.search(r"indeed apply|easy apply|apply now", labels, re.I):
+
+        routes: list[tuple[str, str]] = []
+        for control in self.apply_controls:
+            if not control.href:
+                continue
+            try:
+                parsed = urlparse(control.href)
+            except Exception:
+                continue
+
+            host = (parsed.hostname or "").lower()
+            path = parsed.path or "/"
+            if host:
+                routes.append((host, path))
+
+        def is_smartapply_host(host: str) -> bool:
+            return (
+                host == "smartapply.indeed.com"
+                or host.endswith(".smartapply.indeed.com")
+            )
+
+        def is_indeed_host(host: str) -> bool:
+            return host == "indeed.com" or host.endswith(".indeed.com")
+
+        # A known Smart Apply origin is positive route evidence.
+        if any(is_smartapply_host(host) for host, _ in routes):
             return SURFACE_NATIVE
-        if re.search(r"apply on company site", self.body_excerpt or "", re.I):
+
+        # Do not mistake an Indeed-hosted login/onboarding intermediary
+        # for the actual application form.
+        if any(
+            is_indeed_host(host) and intermediary_path.search(path)
+            for host, path in routes
+        ):
+            return SURFACE_UNKNOWN
+
+        # A destination outside Indeed is an external application route.
+        if any(not is_indeed_host(host) for host, _ in routes):
             return SURFACE_EXTERNAL
-        if re.search(r"indeed apply|apply now", self.body_excerpt or "", re.I):
+
+        # Explicit native labels are stronger evidence than generic
+        # "Apply now", provided no intermediary route was detected.
+        if explicit_native_label.search(labels):
             return SURFACE_NATIVE
+
+        # Schema.org directApply is useful positive evidence, but only
+        # when an apply control was actually observed.
+        if self.listing_fields.get("directApply") is True and self.apply_controls:
+            return SURFACE_NATIVE
+
+        # Generic labels and missing/ambiguous metadata must not qualify.
         return SURFACE_UNKNOWN
 
     @property

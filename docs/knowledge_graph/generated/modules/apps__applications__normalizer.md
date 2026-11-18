@@ -7,12 +7,12 @@ evidence_type: static_analysis
 subsystem: applications
 language: python
 extraction: exact
-sha256: 3c78788ea0fb8b468bf16f215d385ccca713e31b0d6625da9c1c4e1f920e5b92
+sha256: 5384bfdb2df380b6557cc7a71d16891415bccaa87699406e236f752c6415389f
 ---
 
 # apps/applications/normalizer.py
 
-Generated structural note. Source file is authoritative: `apps/applications/normalizer.py` (sha256 `3c78788ea0fb8b46…`).
+Generated structural note. Source file is authoritative: `apps/applications/normalizer.py` (sha256 `5384bfdb2df380b6…`).
 
 ## Metadata
 
@@ -23,8 +23,8 @@ Generated structural note. Source file is authoritative: `apps/applications/norm
 | Language | `python` |
 | Extraction | `exact` |
 | Role | `module` |
-| Source size | 36 bytes |
-| Source sha256 | `3c78788ea0fb8b468bf16f215d385ccca713e31b0d6625da9c1c4e1f920e5b92` |
+| Source size | 35 bytes |
+| Source sha256 | `5384bfdb2df380b6557cc7a71d16891415bccaa87699406e236f752c6415389f` |
 
 ## Entry points
 

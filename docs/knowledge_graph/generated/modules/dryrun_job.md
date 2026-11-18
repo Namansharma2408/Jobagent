@@ -7,14 +7,14 @@ evidence_type: static_analysis
 subsystem: root
 language: python
 extraction: exact
-sha256: f1d17ec71f24388127ca5b04b3f45cb40d524e3920d7f850bd2e391550118269
+sha256: 346f3594f526d19faf1f76edadbb2b5e89056fec8cad586de2a46d3000bd5686
 ---
 
 # dryrun_job.py
 
 > Bounded live dry-run: fill+validate one Easy Apply form, never submit.
 
-Generated structural note. Source file is authoritative: `dryrun_job.py` (sha256 `f1d17ec71f243881…`).
+Generated structural note. Source file is authoritative: `dryrun_job.py` (sha256 `346f3594f526d19f…`).
 
 ## Metadata
 
@@ -25,8 +25,8 @@ Generated structural note. Source file is authoritative: `dryrun_job.py` (sha256
 | Language | `python` |
 | Extraction | `exact` |
 | Role | `module` |
-| Source size | 2446 bytes |
-| Source sha256 | `f1d17ec71f24388127ca5b04b3f45cb40d524e3920d7f850bd2e391550118269` |
+| Source size | 2469 bytes |
+| Source sha256 | `346f3594f526d19faf1f76edadbb2b5e89056fec8cad586de2a46d3000bd5686` |
 
 ## Entry points
 
@@ -44,6 +44,8 @@ Generated structural note. Source file is authoritative: `dryrun_job.py` (sha256
 
 - [[apps__applications__application|apps/applications/application.py]] — evidence: `static_import`
 - [[apps__applications__easy_apply|apps/applications/easy_apply.py]] — evidence: `static_import`
+- apps/browser/__init__.py — evidence: `static_import`
+- [[apps__browser__manager|apps/browser/manager.py]] — evidence: `static_import`
 - [[apps__jobboards__search|apps/jobboards/search.py]] — evidence: `static_import`
 
 ## Dependents

@@ -7,14 +7,14 @@ evidence_type: static_analysis
 subsystem: django
 language: python
 extraction: exact
-sha256: 8ef183a5861f0fb5b8a9cf8f08c870916a019873690d024b7bf837d49b4e5c7c
+sha256: 894fc642e9f7738c603db99a32647709d3c440e522d2ffff7ab7a133e0afc41b
 ---
 
 # jobagent_django/urls.py
 
 > Root URL configuration. ``/admin/`` is the built-in Django dashboard for all JobAgent data. The Django REST surface lives under ``/api/...`` via the modular apps.
 
-Generated structural note. Source file is authoritative: `jobagent_django/urls.py` (sha256 `8ef183a5861f0fb5…`).
+Generated structural note. Source file is authoritative: `jobagent_django/urls.py` (sha256 `894fc642e9f7738c…`).
 
 ## Metadata
 
@@ -25,8 +25,8 @@ Generated structural note. Source file is authoritative: `jobagent_django/urls.p
 | Language | `python` |
 | Extraction | `exact` |
 | Role | `module` |
-| Source size | 1267 bytes |
-| Source sha256 | `8ef183a5861f0fb5b8a9cf8f08c870916a019873690d024b7bf837d49b4e5c7c` |
+| Source size | 1346 bytes |
+| Source sha256 | `894fc642e9f7738c603db99a32647709d3c440e522d2ffff7ab7a133e0afc41b` |
 
 ## Entry points
 

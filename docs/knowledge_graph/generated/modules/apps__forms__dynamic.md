@@ -73,7 +73,6 @@ Generated structural note. Source file is authoritative: `apps/forms/dynamic.py`
 - [[apps__forms__init|apps/forms/__init__.py]] — evidence: `static_import`
 - [[apps__forms__engine|apps/forms/engine.py]] — evidence: `static_import`
 - [[apps__profile__services|apps/profile/services.py]] — evidence: `static_import`
-- [[scripts__profile_real_browser_8d|scripts/profile_real_browser_8d.py]] — evidence: `static_import`
 - [[scripts__run_form_fixtures|scripts/run_form_fixtures.py]] — evidence: `static_import`
 - [[tests__test_application_dry_run|tests/test_application_dry_run.py]] — evidence: `static_import`
 - [[tests__test_application_hardening|tests/test_application_hardening.py]] — evidence: `static_import`

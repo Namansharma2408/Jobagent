@@ -47,6 +47,13 @@ Tracking & ops: apps.pacing (token bucket, circuit breaker,
 
 Web/API: Django only (no FastAPI). Jinja2 pages + REST under
  /api/..., admin at /admin/ (+ /admin/api/).
+
+Company intelligence (YC ecosystem, Work at a Startup):
+apps.company_intel discovers companies and their open roles from
+Waas, deduplicates them into canonical opportunities, enriches the
+company's public website (careers page + ATS detection), scores
+qualification, and wires people/outreach through the existing
+leadgen and outreach systems. See docs/company_intelligence/.
 ```
 
 ### Application layer
@@ -165,6 +172,137 @@ python dom-debug.py "https://www.linkedin.com/jobs/view/123456789/"
 
 Outputs under `debug_dom/` (`snapshot.json`, `page.html`,
 `visible_text.txt`, `page.png`).
+
+## Email Discovery & Enrichment
+
+JobAgent includes a self-hosted email discovery engine that finds professional email addresses for contacts (recruiters, hiring managers) using only local resources and public sources — **no paid API dependencies**.
+
+### Quick Start
+
+```bash
+# 1. Configure (copy example and edit)
+cp config/email_discovery.example.yaml config/email_discovery.yaml
+cp config/email_discovery.example.env config/email_discovery.env
+
+# 2. Run migrations
+python manage.py migrate
+
+# 3. Discover emails for all contacts without verified emails
+python manage.py email_discover --all-unresolved --limit 50
+
+# 4. Verify discovered emails
+python manage.py email_verify --unverified --limit 100
+
+# 5. View statistics
+python manage.py email_stats --detailed
+```
+
+### Discovery Methods
+
+| Method | Description | Config Flag |
+|--------|-------------|-------------|
+| **Database Lookup** | Search existing JobAgent contacts/emails | `providers.database_lookup` |
+| **Public Website** | Crawl company team/about pages for emails | `providers.public_website` |
+| **Company Resolver** | Resolve company name → domain (Wikipedia/Wikidata) | `providers.company_resolver` |
+| **Pattern Inference** | Generate from learned company email patterns | `providers.pattern_inference` |
+
+### Verification Pipeline
+
+| Stage | Check | Enabled By Default |
+|-------|-------|-------------------|
+| 1. Syntax | RFC 5322 validation | ✅ |
+| 2. DNS/MX | Multi-resolver DoH (Cloudflare + Google) | ✅ |
+| 3. Gravatar | Profile existence check | ✅ |
+| 4. SMTP | RCPT TO probe (port 25) | ❌ (optional) |
+
+### Honest Scoring
+
+Emails are classified into tiers that drive send decisions:
+
+- **`safe`** — Multiple independent signals confirm (ground truth, SMTP, observed pattern) → **send by default**
+- **`risky`** — Plausible but unconfirmed (pattern guess, catch-all, port 25 blocked) → **manual review required**
+- **`bad`** — No MX, disposable, malformed → **drop**
+
+**Key principle**: A pattern guess never reaches `safe` without corroboration.
+
+### Commands
+
+```bash
+# Single contact
+python manage.py email_discover --contact-id <uuid>
+
+# Batch from CSV (contact_id or linkedin_url columns)
+python manage.py email_discover --input contacts.csv
+
+# Resume interrupted run
+python manage.py email_discover --run-id <run-uuid>
+
+# Dry run (show what would be processed)
+python manage.py email_discover --all-unresolved --limit 10 --dry-run
+
+# Statistics
+python manage.py email_stats --detailed
+```
+
+### REST API
+
+```bash
+# Start discovery run
+curl -X POST -H "Authorization: Token <token>" \
+  -H "Content-Type: application/json" \
+  -d '{"all_unresolved": true, "limit": 50}' \
+  http://localhost:8000/api/email-discovery/runs/
+
+# Get candidates for contact
+curl -H "Authorization: Token <token>" \
+  "http://localhost:8000/api/email-discovery/candidates/?contact_id=<uuid>"
+
+# Get statistics
+curl -H "Authorization: Token <token>" \
+  http://localhost:8000/api/email-discovery/statistics/
+```
+
+### Configuration
+
+All settings in `config/email_discovery.yaml` with `EMAIL_DISCOVERY_` env overrides:
+
+```yaml
+email_discovery:
+  enabled: true
+  batch:
+    size: 100
+    max_concurrency: 10
+  verification:
+    smtp: false        # Requires port 25 or MCP server
+    gravatar: true
+  providers:
+    database_lookup: true
+    public_website: true
+    pattern_inference: true
+    company_resolver: true
+    mcp_smtp: false    # OpenLeads/OpenEnrich MCP
+    mcp_harvest: false
+    paid_apis: false
+```
+
+### AGPL Compliance
+
+Reference implementations (OpenLeads, OpenEnrich) are AGPL-3.0. JobAgent:
+- **Reimplements pure algorithms** (patterns, permutations, scoring) in-process
+- **Runs heavy-lifting via MCP** (SMTP, deep harvest) as external servers
+- **No AGPL code copied** into JobAgent codebase
+
+### Documentation
+
+- [Architecture](docs/email_discovery/architecture.md)
+- [Installation](docs/email_discovery/installation.md)
+- [Configuration](docs/email_discovery/configuration.md)
+- [Provider Guide](docs/email_discovery/provider_guide.md)
+- [Database Schema](docs/email_discovery/database_schema.md)
+- [API Reference](docs/email_discovery/api_reference.md)
+- [Accuracy Benchmark](docs/email_discovery/accuracy_benchmark.md)
+- [Troubleshooting](docs/email_discovery/troubleshooting.md)
+- [Performance Report](docs/email_discovery/performance_report.md)
 
 ## Safety
 

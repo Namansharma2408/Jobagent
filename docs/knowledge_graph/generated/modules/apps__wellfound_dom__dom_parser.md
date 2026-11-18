@@ -76,6 +76,7 @@ Generated structural note. Source file is authoritative: `apps/wellfound_dom/dom
 - [[tests__test_wellfound_dom_parser|tests/test_wellfound_dom_parser.py]] — evidence: `test_reference`
 
 Name-based candidates (weak evidence, not verified by imports):
+- [[tests__test_discovery_parser|tests/test_discovery_parser.py]] — evidence: `name_heuristic`
 - [[tests__test_people_parser|tests/test_people_parser.py]] — evidence: `name_heuristic`
 
 ## Configuration referenced

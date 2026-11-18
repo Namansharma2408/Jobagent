@@ -45,7 +45,7 @@ Generated structural note. Source file is authoritative: `apps/knowledge/resolut
 
 ## Dependents
 
-- [[scripts__test_hybrid_search|scripts/test_hybrid_search.py]] — evidence: `static_import`
+- No first-party module imports this file directly (it may still be reached dynamically).
 
 ## Related tests
 

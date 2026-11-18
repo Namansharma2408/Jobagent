@@ -455,6 +455,21 @@ def retrieve_evidence(
         if key in profile_json and profile_json[key] not in (None, "", [], {}):
             profile_snapshot[key] = profile_json[key]
 
+    # Extract work authorization from new format (work_authorization array)
+    work_auth_list = profile_json.get("work_authorization", [])
+    if work_auth_list:
+        for wa in work_auth_list:
+            country = wa.get("country", "")
+            if country:
+                # Add work_authorized for this country
+                profile_snapshot[f"work_authorized.{country}"] = wa.get("authorized", False)
+                # Add sponsorship_required for this country
+                profile_snapshot[f"sponsorship_required.{country}"] = wa.get("requires_sponsorship", True)
+                # Also set legacy keys for India
+                if country.lower() == "india":
+                    profile_snapshot["work_authorized"] = wa.get("authorized", False)
+                    profile_snapshot["sponsorship_required"] = wa.get("requires_sponsorship", True)
+
     company = str(job.get("company") or job.get("company_name") or "").strip()
     role = str(job.get("role") or job.get("title") or job.get("position") or "").strip()
     description = str(

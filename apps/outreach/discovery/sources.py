@@ -144,7 +144,7 @@ class LinkedInSearchSource(DiscoverySource):
             return self._page
         from apps.authagent.auth import LinkedInAuth
 
-        self._auth = LinkedInAuth(headless=self.headless)
+        self._auth = LinkedInAuth(headless=self.headless, discovery=True)
         self._auth.start()
         try:
             self._page = self._auth.login()

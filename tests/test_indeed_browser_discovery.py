@@ -323,6 +323,16 @@ class TestSessionClassification:
         assert not issubclass(
             indeed_mod.IndeedSessionBlocked, indeed_mod.IndeedAccessBlocked
         )
+    def test_rate_limit_wins_when_job_content_is_present(self):
+        session = classify_indeed_session(
+            "https://www.indeed.com/jobs?q=x",
+            "Software Engineer | Acme\n"
+            "Unusual traffic from your computer network",
+            has_content=True,
+        )
+        assert session.state == indeed_mod.SESSION_RATE_LIMITED
+        assert session.is_rate_limited
+        assert session.retryable is True
 
 
 # ============================================================

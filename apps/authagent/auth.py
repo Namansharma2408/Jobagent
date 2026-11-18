@@ -14,18 +14,20 @@ logger = get_logger(__name__)
 
 LOGIN_URL = "https://www.linkedin.com/login"
 FEED_URL = "https://www.linkedin.com/feed/"
-DEFAULT_PROFILE_DIR = Path("data/browser_profile")
 CHALLENGE_MARKERS = ("checkpoint", "challenge", "captcha", "verify", "verification")
 
 
 class LinkedInAuth:
-    def __init__(self, user_data_dir: str | Path | None = None, headless: bool = False) -> None:
-        # ``None`` means "use the application browser profile configured
-        # in apps.browser.manager" (isolated JobAgent profile, or the
-        # configured Chrome user-data root when JOBAGENT_BROWSER_USER_DATA_DIR
-        # is set). An explicit different path remains a deliberate override.
+    def __init__(
+        self,
+        user_data_dir: str | Path | None = None,
+        headless: bool = False,
+        *,
+        discovery: bool = False,
+    ) -> None:
         self.user_data_dir = Path(user_data_dir) if user_data_dir is not None else None
         self.headless = headless
+        self.discovery = discovery
         self._stack: ExitStack | None = None
         self.context: BrowserContext | None = None
 
@@ -34,8 +36,11 @@ class LinkedInAuth:
 
         self._stack = ExitStack()
         try:
+            context_factory = manager.discovery_context if self.discovery else None
             self.context = self._stack.enter_context(
-                manager.application_context(
+                context_factory(headless=self.headless)
+                if context_factory
+                else manager.application_context(
                     headless=self.headless,
                     profile_dir=self.user_data_dir,
                 )

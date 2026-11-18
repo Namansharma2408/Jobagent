@@ -97,6 +97,7 @@ Generated structural note. Source file is authoritative: `apps/leadgen/sources/w
 
 ## Dependents
 
+- [[apps__email_discovery__discovery__public_web|apps/email_discovery/discovery/public_web.py]] — evidence: `static_import`
 - [[apps__leadgen__service|apps/leadgen/service.py]] — evidence: `static_import`
 - [[apps__leadgen__sources__public_indexes|apps/leadgen/sources/public_indexes.py]] — evidence: `static_import`
 - [[apps__leadgen__sources__web_discovery|apps/leadgen/sources/web_discovery.py]] — evidence: `static_import`

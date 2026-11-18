@@ -7,14 +7,14 @@ evidence_type: static_analysis
 subsystem: applications
 language: python
 extraction: exact
-sha256: ac06c8d0104bd4d8cebf1bc8a59f828e5ab626168ff671826bbc1c6b936af3b7
+sha256: 2398760c9663c3dbaa063f0827cc42db720bb1e3b277f8e8c5a62e10ac3ddda8
 ---
 
 # apps/applications/management/commands/application_submit.py
 
-> Application submit (approval-gated) for one QUEUED job. Default mode is DRY-RUN: claims, scans, fills, validates, evaluates readiness, and reports. It NEVER submits. Actual submission requires ALL of: * --submit on the command line * explicit per-job approval in the review ledger * JOBAGENT_ALLOW_SUBMIT=1 in the environment * a passing readiness gate (no unresolved required fields, uploads accept…
+> Approval-gated application submission for one QUEUED job. Default mode is DRY-RUN. Submission requires: - --submit - explicit per-job approval - JOBAGENT_ALLOW_SUBMIT=1 - a passing readiness gate - no previous or unknown submission - a recognized, visible submit control - explicit confirmation after the click Unknown submission outcomes are never automatically retried.
 
-Generated structural note. Source file is authoritative: `apps/applications/management/commands/application_submit.py` (sha256 `ac06c8d0104bd4d8…`).
+Generated structural note. Source file is authoritative: `apps/applications/management/commands/application_submit.py` (sha256 `2398760c9663c3db…`).
 
 ## Metadata
 
@@ -25,24 +25,30 @@ Generated structural note. Source file is authoritative: `apps/applications/mana
 | Language | `python` |
 | Extraction | `exact` |
 | Role | `module` |
-| Source size | 13878 bytes |
-| Source sha256 | `ac06c8d0104bd4d8cebf1bc8a59f828e5ab626168ff671826bbc1c6b936af3b7` |
+| Source size | 20631 bytes |
+| Source sha256 | `2398760c9663c3dbaa063f0827cc42db720bb1e3b277f8e8c5a62e10ac3ddda8` |
 
 ## Entry points
 
-- `SubmitReport` (public_class, line 45) — via `dataclass`
-- `Command` (public_class, line 64)
+- `SubmitReport` (public_class, line 46) — via `dataclass`
+- `Command` (public_class, line 142)
 - `application_submit` (management_command, line 1) — via `django.management`
 
 ## Classes
 
-- `SubmitReport` (line 45)
-- `Command` (line 64) — inherits BaseCommand
-  - methods: `add_arguments`, `handle`
+- `SubmitReport` (line 46)
+- `Command` (line 142) — inherits BaseCommand
+  - methods: `add_arguments`, `handle`, `_release_for_review`, `_release_to_queue`, `_print_report`
 
 ## Functions
 
-- `_main_profile_page()` (line 57) — Context manager yielding a page on the MAIN authenticated profile.
+- `_main_profile_page()` (line 58) — Use the configured application browser profile.
+- `_applicant_key(profile: dict)` (line 65) — Use one stable applicant identifier for all idempotency operations.
+- `_valid_http_url(url: str)` (line 74)
+- `_same_host(expected_url: str, actual_url: str)` (line 82) — Require the final page to remain on the application URL's host.
+- `_required_fields(snapshot)` (line 92)
+- `_find_submit_button(page)` (line 96) — Find a visible submit control; never click an arbitrary first button.
+- `_mark_unknown(job, worker_id, idem, applicant_key)` (line 127) — Persist an uncertain outcome and prevent automatic resubmission.
 
 ## Imports (first-party)
 

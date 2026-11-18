@@ -53,6 +53,8 @@ Generated structural note. Source file is authoritative: `apps/discovery/provide
 
 ## Dependents
 
+- [[apps__company_intel__opportunities|apps/company_intel/opportunities.py]] — evidence: `static_import`
+- [[apps__company_intel__orchestration|apps/company_intel/orchestration.py]] — evidence: `static_import`
 - [[apps__discovery__ats__ashby|apps/discovery/ats/ashby.py]] — evidence: `static_import`
 - [[apps__discovery__ats__base|apps/discovery/ats/base.py]] — evidence: `static_import`
 - [[apps__discovery__ats__greenhouse|apps/discovery/ats/greenhouse.py]] — evidence: `static_import`

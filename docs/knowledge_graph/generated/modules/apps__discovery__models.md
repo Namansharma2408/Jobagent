@@ -72,6 +72,8 @@ Generated structural note. Source file is authoritative: `apps/discovery/models.
 - [[apps__applications__management__commands__application_submit|apps/applications/management/commands/application_submit.py]] — evidence: `static_import`
 - [[apps__applications__management__commands__explore_applications|apps/applications/management/commands/explore_applications.py]] — evidence: `static_import`
 - [[apps__applications__worker|apps/applications/worker.py]] — evidence: `static_import`
+- [[apps__company_intel__enrichment|apps/company_intel/enrichment.py]] — evidence: `static_import`
+- [[apps__company_intel__orchestration|apps/company_intel/orchestration.py]] — evidence: `static_import`
 - [[apps__configs__admin_api|apps/configs/admin_api.py]] — evidence: `static_import`
 - [[apps__discovery__admin|apps/discovery/admin.py]] — evidence: `static_import`
 - [[apps__discovery__ats__companies|apps/discovery/ats/companies.py]] — evidence: `static_import`
@@ -89,6 +91,11 @@ Generated structural note. Source file is authoritative: `apps/discovery/models.
 - [[tests__test_approval_ledger_isolation|tests/test_approval_ledger_isolation.py]] — evidence: `static_import`
 - [[tests__test_ats_indeed|tests/test_ats_indeed.py]] — evidence: `static_import`
 - [[tests__test_ats_worker|tests/test_ats_worker.py]] — evidence: `static_import`
+- [[tests__test_company_intel_async_boundary|tests/test_company_intel_async_boundary.py]] — evidence: `static_import`
+- [[tests__test_company_intel_enrichment|tests/test_company_intel_enrichment.py]] — evidence: `static_import`
+- [[tests__test_company_intel_opportunities|tests/test_company_intel_opportunities.py]] — evidence: `static_import`
+- [[tests__test_company_intel_orchestration|tests/test_company_intel_orchestration.py]] — evidence: `static_import`
+- [[tests__test_company_intel_waas_browser|tests/test_company_intel_waas_browser.py]] — evidence: `static_import`
 - [[tests__test_discovery_concurrency|tests/test_discovery_concurrency.py]] — evidence: `static_import`
 - [[tests__test_discovery_dedup|tests/test_discovery_dedup.py]] — evidence: `static_import`
 - [[tests__test_discovery_engine|tests/test_discovery_engine.py]] — evidence: `static_import`
@@ -108,6 +115,11 @@ Generated structural note. Source file is authoritative: `apps/discovery/models.
 - [[tests__test_approval_ledger_isolation|tests/test_approval_ledger_isolation.py]] — evidence: `test_reference`
 - [[tests__test_ats_indeed|tests/test_ats_indeed.py]] — evidence: `test_reference`
 - [[tests__test_ats_worker|tests/test_ats_worker.py]] — evidence: `test_reference`
+- [[tests__test_company_intel_async_boundary|tests/test_company_intel_async_boundary.py]] — evidence: `test_reference`
+- [[tests__test_company_intel_enrichment|tests/test_company_intel_enrichment.py]] — evidence: `test_reference`
+- [[tests__test_company_intel_opportunities|tests/test_company_intel_opportunities.py]] — evidence: `test_reference`
+- [[tests__test_company_intel_orchestration|tests/test_company_intel_orchestration.py]] — evidence: `test_reference`
+- [[tests__test_company_intel_waas_browser|tests/test_company_intel_waas_browser.py]] — evidence: `test_reference`
 - [[tests__test_discovery_concurrency|tests/test_discovery_concurrency.py]] — evidence: `test_reference`
 - [[tests__test_discovery_dedup|tests/test_discovery_dedup.py]] — evidence: `test_reference`
 - [[tests__test_discovery_engine|tests/test_discovery_engine.py]] — evidence: `test_reference`

@@ -28,6 +28,8 @@ from .reveal import (
     wait_for_form_signal,
 )
 from .schema import diff_fields, field_record, question_record
+from .safety import NoSubmitGuard
+
 
 READY_FOR_SUBMISSION = "READY_FOR_SUBMISSION"
 
@@ -138,26 +140,65 @@ class ApplicationExplorer:
 
         network = _recon.NetworkTap()
         console = _recon.ConsoleTap()
+        guard = NoSubmitGuard()
+
         try:
             with page_factory() as page:
+                # Install transport-level protection before navigation.
+                if not guard.install_context(page.context):
+                    raise RuntimeError(
+                        "Could not install NoSubmitGuard transport protection: "
+                        f"{guard.transport_guard_error}"
+                    )
+
+                # Install in-page protection before site scripts execute
+                # on subsequent documents, and on the current document.
+                guard.install_page(page)
+
+                installed = page.evaluate(
+                    "Boolean(window.__jobagentExplorationGuard)"
+                )
+                if not installed:
+                    raise RuntimeError(
+                        "NoSubmitGuard script installation could not be verified"
+                    )
+
+                timeline.log(
+                    "NO_SUBMIT_GUARD_INSTALLED",
+                    "transport and page-script protection active"
+                )
+
                 network.attach(page)
                 console.attach(page)
+
                 self._navigate(page, result, timeline)
                 self._recon_initial(page, result, timeline, job_dir)
                 self._reveal(page, result, timeline, job_dir)
                 self._scan_fill_steps(page, result, timeline, job_dir)
                 self._finalize(page, result, timeline, job_dir)
-        except Exception as exc:  # never propagate: record + continue
+
+        except Exception as exc:
             result.failure = classify_exception(exc).value
-            result.failure_detail = f"{type(exc).__name__}: {exc}"[:500]
+            result.failure_detail = (
+                f"{type(exc).__name__}: {exc}"
+            )[:500]
             timeline.log(result.failure, result.failure_detail)
+
             if not result.stage:
                 result.stage = result.failure
+
         finally:
-            result.timings_ms["total_ms"] = int((time.monotonic() - started) * 1000)
-            result.submitted = False  # invariant: exploration never submits
-            self._write_artifacts(job, result, timeline, job_dir,
-                                  network=network, console=console)
+            timeline.log(
+                "NO_SUBMIT_GUARD_REPORT",
+                (
+                    f"transport_installed={guard.transport_guard_installed}; "
+                    f"blocked_requests={len(guard.blocked_requests)}; "
+                    f"blocked_clicks={len(guard.blocked_clicks)}; "
+                    f"submit_attempts={len(guard.submit_attempts)}"
+                )
+            )
+
+            guard.uninstall()
         return result
 
     # -- stages ------------------------------------------------------

@@ -7,14 +7,14 @@ evidence_type: static_analysis
 subsystem: tests
 language: python
 extraction: exact
-sha256: d134a8eaa225007a5b8be4efbd77be24378275f8638741752652b820571f8238
+sha256: 6ed72af8cc45d607d4665df77d18cfb006fd72d1cc0f85e4d7d1c2482f2395f9
 ---
 
 # tests/test_indeed_exploration.py
 
 > Unit tests for the Indeed application exploration and its safety guard. Scope of this file (offline, no browser, no network): * the **no-submission guard** — the click guard, the transport guard and the in-page script guard, * the **field classification** — every observed field lands in exactly one category, * the **read-back comparison** — what counts as "filled and verified", * the **report wri…
 
-Generated structural note. Source file is authoritative: `tests/test_indeed_exploration.py` (sha256 `d134a8eaa225007a…`).
+Generated structural note. Source file is authoritative: `tests/test_indeed_exploration.py` (sha256 `6ed72af8cc45d607…`).
 
 ## Metadata
 
@@ -25,18 +25,18 @@ Generated structural note. Source file is authoritative: `tests/test_indeed_expl
 | Language | `python` |
 | Extraction | `exact` |
 | Role | `test` |
-| Source size | 24921 bytes |
-| Source sha256 | `d134a8eaa225007a5b8be4efbd77be24378275f8638741752652b820571f8238` |
+| Source size | 25679 bytes |
+| Source sha256 | `6ed72af8cc45d607d4665df77d18cfb006fd72d1cc0f85e4d7d1c2482f2395f9` |
 
 ## Entry points
 
 - `TestNoSubmitGuard` (public_class, line 132)
 - `TestFieldClassification` (public_class, line 274)
 - `TestValueMatching` (public_class, line 345)
-- `TestReadinessScoring` (public_class, line 381)
-- `TestReports` (public_class, line 562)
-- `TestResultContract` (public_class, line 693)
-- `TestCommand` (public_class, line 730)
+- `TestReadinessScoring` (public_class, line 398)
+- `TestReports` (public_class, line 579)
+- `TestResultContract` (public_class, line 710)
+- `TestCommand` (public_class, line 747)
 
 ## Classes
 
@@ -53,20 +53,20 @@ Generated structural note. Source file is authoritative: `tests/test_indeed_expl
 - `TestFieldClassification` (line 274)
   - methods: `test_a_file_field_needs_an_upload`, `test_an_unknown_control_kind_is_unsupported`, `test_a_required_field_without_a_concept_is_unmapped`, `test_an_optional_field_without_a_concept_is_optional`, `test_a_do_not_answer_question_needs_a_human`, `test_a_sensitive_question_needs_a_human`, `test_a_job_context_question_needs_a_human`, `test_a_known_concept_without_a_value_has_no_answer_source`, `test_an_optional_known_concept_without_a_value_is_optional`, `test_a_verify_answer_is_low_confidence`, `test_a_confident_verified_answer_is_confident`, `test_an_unverified_source_is_never_confident`, `test_a_low_confidence_answer_is_low_confidence`, `test_a_conditional_field_is_reported_as_such`, `test_every_classification_has_a_remediation`
 - `TestValueMatching` (line 345)
-  - methods: `test_an_exact_text_match_verifies`, `test_a_text_mismatch_does_not_verify`, `test_a_select_matches_on_the_option_value`, `test_an_unchecked_radio_does_not_verify`, `test_a_checked_radio_verifies`
-- `TestReadinessScoring` (line 381)
+  - methods: `test_an_exact_text_match_verifies`, `test_a_text_mismatch_does_not_verify`, `test_a_select_matches_on_the_option_value`, `test_an_unchecked_radio_does_not_verify`, `test_a_checked_radio_verifies`, `test_a_checked_radio_with_a_different_selected_option_does_not_verify`, `test_a_checked_checkbox_with_no_matching_selected_option_does_not_verify`
+- `TestReadinessScoring` (line 398)
   - methods: `_explorer`, `test_a_fully_resolved_form_is_ready_for_manual_review`, `test_a_missing_answer_blocks_the_flow`, `test_a_validation_error_fails_the_dry_run`, `test_a_form_that_was_never_found_is_reported_as_such`, `test_a_partial_exploration_is_reported_as_such`
-- `TestReports` (line 562)
+- `TestReports` (line 579)
   - methods: `test_every_artefact_is_written`, `test_the_answer_value_is_never_written`, `test_the_csv_has_the_expected_columns`, `test_the_failure_analysis_states_that_nothing_was_submitted`, `test_the_question_mapping_report_counts_the_gaps`, `test_the_source_coverage_reports_what_was_not_observed`, `test_the_failure_analysis_groups_the_failures`
-- `TestResultContract` (line 693)
+- `TestResultContract` (line 710)
   - methods: `test_a_result_never_claims_a_submission`, `test_the_submission_not_attempted_status_exists`, `test_every_readiness_status_is_documented`
-- `TestCommand` (line 730)
+- `TestCommand` (line 747)
   - methods: `test_the_command_is_registered`, `test_the_command_module_never_enables_submission`, `test_the_sandbox_keeps_the_operator_knowledge_file_intact`
 
 ## Functions
 
 - `_classify(**overrides)` (line 259)
-- `_sample_result(job_id='1', **overrides)` (line 478)
+- `_sample_result(job_id='1', **overrides)` (line 495)
 
 ## Imports (first-party)
 
@@ -104,16 +104,31 @@ Name-based candidates (weak evidence, not verified by imports):
 - [[tests__test_browser_manager|tests/test_browser_manager.py]] — evidence: `name_heuristic`
 - [[tests__test_browser_profile_config|tests/test_browser_profile_config.py]] — evidence: `name_heuristic`
 - [[tests__test_career_pages|tests/test_career_pages.py]] — evidence: `name_heuristic`
+- [[tests__test_company_intel_admin_api|tests/test_company_intel_admin_api.py]] — evidence: `name_heuristic`
+- [[tests__test_company_intel_async_boundary|tests/test_company_intel_async_boundary.py]] — evidence: `name_heuristic`
+- [[tests__test_company_intel_discovery|tests/test_company_intel_discovery.py]] — evidence: `name_heuristic`
+- [[tests__test_company_intel_enrichment|tests/test_company_intel_enrichment.py]] — evidence: `name_heuristic`
+- [[tests__test_company_intel_opportunities|tests/test_company_intel_opportunities.py]] — evidence: `name_heuristic`
+- [[tests__test_company_intel_orchestration|tests/test_company_intel_orchestration.py]] — evidence: `name_heuristic`
+- [[tests__test_company_intel_people|tests/test_company_intel_people.py]] — evidence: `name_heuristic`
+- [[tests__test_company_intel_qualification|tests/test_company_intel_qualification.py]] — evidence: `name_heuristic`
+- [[tests__test_company_intel_waas|tests/test_company_intel_waas.py]] — evidence: `name_heuristic`
+- [[tests__test_company_intel_waas_browser|tests/test_company_intel_waas_browser.py]] — evidence: `name_heuristic`
 - [[tests__test_config_validation|tests/test_config_validation.py]] — evidence: `name_heuristic`
 - [[tests__test_database_graph|tests/test_database_graph.py]] — evidence: `name_heuristic`
+- [[tests__test_dialog_guard|tests/test_dialog_guard.py]] — evidence: `name_heuristic`
 - [[tests__test_discovery_concurrency|tests/test_discovery_concurrency.py]] — evidence: `name_heuristic`
 - [[tests__test_discovery_dedup|tests/test_discovery_dedup.py]] — evidence: `name_heuristic`
 - [[tests__test_discovery_engine|tests/test_discovery_engine.py]] — evidence: `name_heuristic`
 - [[tests__test_discovery_identity|tests/test_discovery_identity.py]] — evidence: `name_heuristic`
+- [[tests__test_discovery_parser|tests/test_discovery_parser.py]] — evidence: `name_heuristic`
 - [[tests__test_discovery_persistence|tests/test_discovery_persistence.py]] — evidence: `name_heuristic`
 - [[tests__test_discovery_pipeline|tests/test_discovery_pipeline.py]] — evidence: `name_heuristic`
 - [[tests__test_discovery_queue|tests/test_discovery_queue.py]] — evidence: `name_heuristic`
+- [[tests__test_discovery_roles|tests/test_discovery_roles.py]] — evidence: `name_heuristic`
+- [[tests__test_discovery_scoring|tests/test_discovery_scoring.py]] — evidence: `name_heuristic`
 - [[tests__test_discovery_state|tests/test_discovery_state.py]] — evidence: `name_heuristic`
+- [[tests__test_discovery_worker|tests/test_discovery_worker.py]] — evidence: `name_heuristic`
 - [[tests__test_django_models|tests/test_django_models.py]] — evidence: `name_heuristic`
 - [[tests__test_enrich_contract|tests/test_enrich_contract.py]] — evidence: `name_heuristic`
 - [[tests__test_external_applications|tests/test_external_applications.py]] — evidence: `name_heuristic`
@@ -125,7 +140,9 @@ Name-based candidates (weak evidence, not verified by imports):
 - [[tests__test_indeed_browser_discovery|tests/test_indeed_browser_discovery.py]] — evidence: `name_heuristic`
 - [[tests__test_indeed_card_accounting|tests/test_indeed_card_accounting.py]] — evidence: `name_heuristic`
 - [[tests__test_indeed_discovery_persistence|tests/test_indeed_discovery_persistence.py]] — evidence: `name_heuristic`
+- [[tests__test_indeed_eligibility|tests/test_indeed_eligibility.py]] — evidence: `name_heuristic`
 - [[tests__test_indeed_exploration|tests/test_indeed_exploration.py]] — evidence: `name_heuristic`
+- [[tests__test_indeed_filters|tests/test_indeed_filters.py]] — evidence: `name_heuristic`
 - [[tests__test_indeed_integration|tests/test_indeed_integration.py]] — evidence: `name_heuristic`
 - [[tests__test_indeed_surface_observation|tests/test_indeed_surface_observation.py]] — evidence: `name_heuristic`
 - [[tests__test_integration_flow|tests/test_integration_flow.py]] — evidence: `name_heuristic`
@@ -177,6 +194,7 @@ Name-based candidates (weak evidence, not verified by imports):
 - [[tests__test_profile_facts|tests/test_profile_facts.py]] — evidence: `name_heuristic`
 - [[tests__test_question_ontology_compiler|tests/test_question_ontology_compiler.py]] — evidence: `name_heuristic`
 - [[tests__test_recovery_verification|tests/test_recovery_verification.py]] — evidence: `name_heuristic`
+- [[tests__test_resume_integrity_hardening|tests/test_resume_integrity_hardening.py]] — evidence: `name_heuristic`
 - [[tests__test_role_classification|tests/test_role_classification.py]] — evidence: `name_heuristic`
 - [[tests__test_role_classification_regression|tests/test_role_classification_regression.py]] — evidence: `name_heuristic`
 - [[tests__test_scanner_bulk|tests/test_scanner_bulk.py]] — evidence: `name_heuristic`
@@ -185,6 +203,7 @@ Name-based candidates (weak evidence, not verified by imports):
 - [[tests__test_state_machine|tests/test_state_machine.py]] — evidence: `name_heuristic`
 - [[tests__test_truth_contract|tests/test_truth_contract.py]] — evidence: `name_heuristic`
 - [[tests__test_upload_validation|tests/test_upload_validation.py]] — evidence: `name_heuristic`
+- [[tests__test_waas_algolia|tests/test_waas_algolia.py]] — evidence: `name_heuristic`
 - [[tests__test_wellfound_dom_answers|tests/test_wellfound_dom_answers.py]] — evidence: `name_heuristic`
 - [[tests__test_wellfound_dom_guardrails|tests/test_wellfound_dom_guardrails.py]] — evidence: `name_heuristic`
 - [[tests__test_wellfound_dom_linkedin|tests/test_wellfound_dom_linkedin.py]] — evidence: `name_heuristic`

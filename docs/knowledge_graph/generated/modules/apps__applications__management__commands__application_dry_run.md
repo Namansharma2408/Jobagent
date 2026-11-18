@@ -7,14 +7,14 @@ evidence_type: static_analysis
 subsystem: applications
 language: python
 extraction: exact
-sha256: ba47d356f557c856f042dc9440c2a288bd8473496df4690fcd7d99fb108e59f8
+sha256: 7f18f2f0ff41a76613728cdd84bf84a2f86b7f3edd40f4848a5429c4b2fdca17
 ---
 
 # apps/applications/management/commands/application_dry_run.py
 
 > Application dry-run for one QUEUED job (Phase 14/15). Claims the job atomically, loads its application page in the EXISTING MAIN authenticated application profile (``data/browser_profile`` — no other profile is ever created or used), runs the existing FormScanner + knowledge/answer pipeline via :class:`FormEngine` (fill + validate), prints the structured report, then releases the claim back to QU…
 
-Generated structural note. Source file is authoritative: `apps/applications/management/commands/application_dry_run.py` (sha256 `ba47d356f557c856…`).
+Generated structural note. Source file is authoritative: `apps/applications/management/commands/application_dry_run.py` (sha256 `7f18f2f0ff41a766…`).
 
 ## Metadata
 
@@ -25,8 +25,8 @@ Generated structural note. Source file is authoritative: `apps/applications/mana
 | Language | `python` |
 | Extraction | `exact` |
 | Role | `module` |
-| Source size | 9142 bytes |
-| Source sha256 | `ba47d356f557c856f042dc9440c2a288bd8473496df4690fcd7d99fb108e59f8` |
+| Source size | 9106 bytes |
+| Source sha256 | `7f18f2f0ff41a76613728cdd84bf84a2f86b7f3edd40f4848a5429c4b2fdca17` |
 
 ## Entry points
 
@@ -47,7 +47,7 @@ Generated structural note. Source file is authoritative: `apps/applications/mana
 ## Functions
 
 - `run_application_dry_run(job: DiscoveredJob, *, profile: dict, page_factory, engine_factory=None, knowledge_path: str='config/knowledge.json', max_passes: int=5, state_before: str | None=None)` (line 102) — Execute the dry-run against ``job`` (already claimed by the caller). ``page_factory`` is a context manager yielding a Playwright ``page`` from the MAIN application profile. No secrets, cookies, token…
-- `_main_profile_page()` (line 190) — Context manager yielding a page on the MAIN authenticated profile. Launching is delegated to ``apps.browser.manager`` so the configured browser profile (isolated JobAgent profile or Chrome user-data…
+- `_main_profile_page()` (line 190) — Context manager yielding a page on the MANDATORY Chrome profile. Launching is delegated to ``apps.browser.manager`` so the configured mandatory browser profile is applied consistently. The manager al…
 
 ## Imports (first-party)
 

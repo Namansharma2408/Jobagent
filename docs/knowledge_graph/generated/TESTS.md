@@ -10,7 +10,7 @@ scope: source-tests
 
 Test files and the first-party modules they import. The import link is the strongest available static signal; it does not prove the test exercises every symbol in the module.
 
-Indexed test files: **108**
+Indexed test files: **127**
 
 ## [[tests__test_application_dry_run|tests/test_application_dry_run.py]]
 
@@ -276,6 +276,144 @@ Imports under test:
 
 Test functions: 7
 
+## [[tests__test_company_intel_admin_api|tests/test_company_intel_admin_api.py]]
+
+> Admin API + dashboard smoke tests for company intelligence.
+
+Imports under test:
+- [[apps__company_intel__discovery|apps/company_intel/discovery.py]] — evidence: `test_reference`
+- [[apps__company_intel__models|apps/company_intel/models.py]] — evidence: `test_reference`
+- [[apps__company_intel__opportunities|apps/company_intel/opportunities.py]] — evidence: `test_reference`
+- [[apps__company_intel__qualification|apps/company_intel/qualification.py]] — evidence: `test_reference`
+- [[apps__company_intel__sources__workatastartup|apps/company_intel/sources/workatastartup.py]] — evidence: `test_reference`
+
+Test functions: 8
+
+## [[tests__test_company_intel_async_boundary|tests/test_company_intel_async_boundary.py]]
+
+> Regression tests for the async/sync execution boundary in company_intel. Background: Playwright's *sync* façade marks its own thread with a running event loop…
+
+Imports under test:
+- apps/company_intel/__init__.py — evidence: `test_reference`
+- [[apps__company_intel__discovery|apps/company_intel/discovery.py]] — evidence: `test_reference`
+- [[apps__company_intel__models|apps/company_intel/models.py]] — evidence: `test_reference`
+- [[apps__company_intel__opportunities|apps/company_intel/opportunities.py]] — evidence: `test_reference`
+- [[apps__company_intel__sources__base|apps/company_intel/sources/base.py]] — evidence: `test_reference`
+- [[apps__company_intel__sources__workatastartup|apps/company_intel/sources/workatastartup.py]] — evidence: `test_reference`
+- [[apps__discovery__models|apps/discovery/models.py]] — evidence: `test_reference`
+- [[apps__leadgen__models|apps/leadgen/models.py]] — evidence: `test_reference`
+
+Test functions: 19
+
+## [[tests__test_company_intel_discovery|tests/test_company_intel_discovery.py]]
+
+> Persistence + orchestration tests for Waas company discovery. Uses the real test database (pytest-django) and sanitized fixtures. No network, no browser.
+
+Imports under test:
+- [[apps__company_intel__discovery|apps/company_intel/discovery.py]] — evidence: `test_reference`
+- [[apps__company_intel__models|apps/company_intel/models.py]] — evidence: `test_reference`
+- [[apps__company_intel__sources__workatastartup|apps/company_intel/sources/workatastartup.py]] — evidence: `test_reference`
+- [[apps__leadgen__models|apps/leadgen/models.py]] — evidence: `test_reference`
+
+Test functions: 10
+
+## [[tests__test_company_intel_enrichment|tests/test_company_intel_enrichment.py]]
+
+> Enrichment tests: website/careers/ATS detection (mocked HTTP, no network).
+
+Imports under test:
+- [[apps__company_intel__enrichment|apps/company_intel/enrichment.py]] — evidence: `test_reference`
+- [[apps__company_intel__models|apps/company_intel/models.py]] — evidence: `test_reference`
+- [[apps__discovery__models|apps/discovery/models.py]] — evidence: `test_reference`
+- [[apps__leadgen__models|apps/leadgen/models.py]] — evidence: `test_reference`
+
+Test functions: 12
+
+## [[tests__test_company_intel_opportunities|tests/test_company_intel_opportunities.py]]
+
+> Canonical opportunity ingest tests (Waas → DiscoveredJob + opportunity).
+
+Imports under test:
+- [[apps__company_intel__discovery|apps/company_intel/discovery.py]] — evidence: `test_reference`
+- [[apps__company_intel__models|apps/company_intel/models.py]] — evidence: `test_reference`
+- [[apps__company_intel__opportunities|apps/company_intel/opportunities.py]] — evidence: `test_reference`
+- [[apps__company_intel__sources__workatastartup|apps/company_intel/sources/workatastartup.py]] — evidence: `test_reference`
+- [[apps__discovery__models|apps/discovery/models.py]] — evidence: `test_reference`
+- [[apps__leadgen__models|apps/leadgen/models.py]] — evidence: `test_reference`
+
+Test functions: 11
+
+## [[tests__test_company_intel_orchestration|tests/test_company_intel_orchestration.py]]
+
+> Targeting orchestrator tests (offline; enrichment mocked).
+
+Imports under test:
+- [[apps__company_intel__discovery|apps/company_intel/discovery.py]] — evidence: `test_reference`
+- [[apps__company_intel__models|apps/company_intel/models.py]] — evidence: `test_reference`
+- [[apps__company_intel__opportunities|apps/company_intel/opportunities.py]] — evidence: `test_reference`
+- [[apps__company_intel__orchestration|apps/company_intel/orchestration.py]] — evidence: `test_reference`
+- [[apps__company_intel__sources__workatastartup|apps/company_intel/sources/workatastartup.py]] — evidence: `test_reference`
+- [[apps__discovery__models|apps/discovery/models.py]] — evidence: `test_reference`
+
+Test functions: 10
+
+## [[tests__test_company_intel_people|tests/test_company_intel_people.py]]
+
+> People intelligence tests (offline; synthetic candidates + Waas fixtures).
+
+Imports under test:
+- [[apps__company_intel__discovery|apps/company_intel/discovery.py]] — evidence: `test_reference`
+- [[apps__company_intel__models|apps/company_intel/models.py]] — evidence: `test_reference`
+- [[apps__company_intel__people|apps/company_intel/people.py]] — evidence: `test_reference`
+- [[apps__company_intel__sources__workatastartup|apps/company_intel/sources/workatastartup.py]] — evidence: `test_reference`
+- [[apps__leadgen__models|apps/leadgen/models.py]] — evidence: `test_reference`
+- [[apps__outreach__people_store|apps/outreach/people_store.py]] — evidence: `test_reference`
+
+Test functions: 7
+
+## [[tests__test_company_intel_qualification|tests/test_company_intel_qualification.py]]
+
+> Qualification scoring tests (no network; controlled opportunities).
+
+Imports under test:
+- apps/company_intel/__init__.py — evidence: `test_reference`
+- [[apps__company_intel__models|apps/company_intel/models.py]] — evidence: `test_reference`
+- [[apps__company_intel__opportunities|apps/company_intel/opportunities.py]] — evidence: `test_reference`
+- [[apps__company_intel__qualification|apps/company_intel/qualification.py]] — evidence: `test_reference`
+- [[apps__leadgen__models|apps/leadgen/models.py]] — evidence: `test_reference`
+
+Test functions: 17
+
+## [[tests__test_company_intel_waas|tests/test_company_intel_waas.py]]
+
+> Parser/adapter tests for the Work at a Startup (YC) source. Fixtures are sanitized derivatives of real captures (see tests/fixtures/company_intel/). No network…
+
+Imports under test:
+- [[apps__company_intel__sources__base|apps/company_intel/sources/base.py]] — evidence: `test_reference`
+- [[apps__company_intel__sources__waas_browser|apps/company_intel/sources/waas_browser.py]] — evidence: `test_reference`
+- [[apps__company_intel__sources__workatastartup|apps/company_intel/sources/workatastartup.py]] — evidence: `test_reference`
+
+Test functions: 16
+
+## [[tests__test_company_intel_waas_browser|tests/test_company_intel_waas_browser.py]]
+
+> Tests for WaaS interactive browser authentication flow. These tests cover the authentication states, interactive login flow, session health outcomes, and integ…
+
+Imports under test:
+- [[apps__company_intel__discovery|apps/company_intel/discovery.py]] — evidence: `test_reference`
+- apps/company_intel/management/commands/__init__.py — evidence: `test_reference`
+- [[apps__company_intel__management__commands__company_intel_discover|apps/company_intel/management/commands/company_intel_discover.py]] — evidence: `test_reference`
+- [[apps__company_intel__models|apps/company_intel/models.py]] — evidence: `test_reference`
+- [[apps__company_intel__sources__init|apps/company_intel/sources/__init__.py]] — evidence: `test_reference`
+- [[apps__company_intel__sources__base|apps/company_intel/sources/base.py]] — evidence: `test_reference`
+- [[apps__company_intel__sources__waas_algolia|apps/company_intel/sources/waas_algolia.py]] — evidence: `test_reference`
+- [[apps__company_intel__sources__waas_browser|apps/company_intel/sources/waas_browser.py]] — evidence: `test_reference`
+- [[apps__company_intel__sources__workatastartup|apps/company_intel/sources/workatastartup.py]] — evidence: `test_reference`
+- [[apps__discovery__models|apps/discovery/models.py]] — evidence: `test_reference`
+- [[apps__leadgen__models|apps/leadgen/models.py]] — evidence: `test_reference`
+
+Test functions: 14
+
 ## [[tests__test_config_validation|tests/test_config_validation.py]]
 
 > Focused tests for strict environment parsing in apps.core.config.
@@ -295,6 +433,14 @@ Imports under test:
 - [[apps__knowledge__db__init|apps/knowledge/db/__init__.py]] — evidence: `test_reference`
 
 Test functions: 12
+
+## [[tests__test_dialog_guard|tests/test_dialog_guard.py]]
+
+Imports under test:
+- apps/browser/__init__.py — evidence: `test_reference`
+- [[apps__browser__manager|apps/browser/manager.py]] — evidence: `test_reference`
+
+Test functions: 2
 
 ## [[tests__test_discovery_concurrency|tests/test_discovery_concurrency.py]]
 
@@ -355,6 +501,15 @@ Imports under test:
 
 Test functions: 5
 
+## [[tests__test_discovery_parser|tests/test_discovery_parser.py]]
+
+> Result-card parsing: names, headlines, URLs, locations and duplicates.
+
+Imports under test:
+- [[apps__outreach__discovery__parser|apps/outreach/discovery/parser.py]] — evidence: `test_reference`
+
+Test functions: 17
+
 ## [[tests__test_discovery_persistence|tests/test_discovery_persistence.py]]
 
 > Persistence correctness: dry-run purity, transactions, metric invariants.
@@ -399,6 +554,25 @@ Imports under test:
 
 Test functions: 9
 
+## [[tests__test_discovery_roles|tests/test_discovery_roles.py]]
+
+> Role classification: Priority A/B/C, the exclusions and the guards.
+
+Imports under test:
+- [[apps__outreach__discovery__roles|apps/outreach/discovery/roles.py]] — evidence: `test_reference`
+
+Test functions: 15
+
+## [[tests__test_discovery_scoring|tests/test_discovery_scoring.py]]
+
+> The deterministic score and its explanation.
+
+Imports under test:
+- [[apps__outreach__discovery__roles|apps/outreach/discovery/roles.py]] — evidence: `test_reference`
+- [[apps__outreach__discovery__scoring|apps/outreach/discovery/scoring.py]] — evidence: `test_reference`
+
+Test functions: 15
+
 ## [[tests__test_discovery_state|tests/test_discovery_state.py]]
 
 > State-transition safety: monotonic discovery, no demotion, no clobbering.
@@ -417,6 +591,20 @@ Imports under test:
 - [[apps__pacing__state_machine|apps/pacing/state_machine.py]] — evidence: `test_reference`
 
 Test functions: 8
+
+## [[tests__test_discovery_worker|tests/test_discovery_worker.py]]
+
+> The resumable discovery worker: persistence, retries and stops.
+
+Imports under test:
+- [[apps__leadgen__models|apps/leadgen/models.py]] — evidence: `test_reference`
+- [[apps__outreach__discovery__config|apps/outreach/discovery/config.py]] — evidence: `test_reference`
+- [[apps__outreach__discovery__errors|apps/outreach/discovery/errors.py]] — evidence: `test_reference`
+- [[apps__outreach__discovery__parser|apps/outreach/discovery/parser.py]] — evidence: `test_reference`
+- [[apps__outreach__discovery__sources|apps/outreach/discovery/sources.py]] — evidence: `test_reference`
+- [[apps__outreach__discovery__worker|apps/outreach/discovery/worker.py]] — evidence: `test_reference`
+
+Test functions: 23
 
 ## [[tests__test_django_models|tests/test_django_models.py]]
 
@@ -556,6 +744,13 @@ Imports under test:
 
 Test functions: 4
 
+## [[tests__test_indeed_eligibility|tests/test_indeed_eligibility.py]]
+
+Imports under test:
+- [[apps__applications__scoring__indeed_eligibility|apps/applications/scoring/indeed_eligibility.py]] — evidence: `test_reference`
+
+Test functions: 4
+
 ## [[tests__test_indeed_exploration|tests/test_indeed_exploration.py]]
 
 > Unit tests for the Indeed application exploration and its safety guard. Scope of this file (offline, no browser, no network): * the **no-submission guard** — t…
@@ -570,6 +765,13 @@ Imports under test:
 
 Test functions: 13
 
+## [[tests__test_indeed_filters|tests/test_indeed_filters.py]]
+
+Imports under test:
+- [[apps__jobboards__boards__indeed_filters|apps/jobboards/boards/indeed_filters.py]] — evidence: `test_reference`
+
+Test functions: 4
+
 ## [[tests__test_indeed_integration|tests/test_indeed_integration.py]]
 
 > Indeed board tests: authorization contract + offline parsing. Live browser flows are guarded. Discovery is available only when the operator explicitly enables…
@@ -579,16 +781,16 @@ Imports under test:
 - [[apps__jobboards__boards__indeed|apps/jobboards/boards/indeed.py]] — evidence: `test_reference`
 - [[apps__jobboards__search|apps/jobboards/search.py]] — evidence: `test_reference`
 
-Test functions: 12
+Test functions: 16
 
 ## [[tests__test_indeed_surface_observation|tests/test_indeed_surface_observation.py]]
 
-> The Indeed application-surface observation (read-only) and its integration with the ontology / answer-source system. The committed fixture ``tests/fixtures/ind…
+> Tests for Indeed application-surface observation and classification. The committed fixture contains sanitized, read-only listing observations. These tests veri…
 
 Imports under test:
 - [[apps__jobboards__boards__indeed_surface|apps/jobboards/boards/indeed_surface.py]] — evidence: `test_reference`
 
-Test functions: 16
+Test functions: 31
 
 ## [[tests__test_integration_flow|tests/test_integration_flow.py]]
 
@@ -1142,7 +1344,7 @@ Imports under test:
 - [[apps__knowledge__compilation__rules|apps/knowledge/compilation/rules.py]] — evidence: `test_reference`
 - [[apps__knowledge__compilation__validate|apps/knowledge/compilation/validate.py]] — evidence: `test_reference`
 
-Test functions: 12
+Test functions: 13
 
 ## [[tests__test_recovery_verification|tests/test_recovery_verification.py]]
 
@@ -1155,6 +1357,17 @@ Imports under test:
 - [[apps__knowledge__store|apps/knowledge/store.py]] — evidence: `test_reference`
 
 Test functions: 1
+
+## [[tests__test_resume_integrity_hardening|tests/test_resume_integrity_hardening.py]]
+
+> Focused regression tests for resume integrity hardening.
+
+Imports under test:
+- [[apps__application_intelligence__resume__intelligence|apps/application_intelligence/resume/intelligence.py]] — evidence: `test_reference`
+- [[apps__application_intelligence__resume__renderers|apps/application_intelligence/resume/renderers.py]] — evidence: `test_reference`
+- [[apps__candidate_intelligence__evidence__schemas|apps/candidate_intelligence/evidence/schemas.py]] — evidence: `test_reference`
+
+Test functions: 9
 
 ## [[tests__test_role_classification|tests/test_role_classification.py]]
 
@@ -1258,6 +1471,15 @@ Imports under test:
 - [[apps__knowledge__store|apps/knowledge/store.py]] — evidence: `test_reference`
 
 Test functions: 24
+
+## [[tests__test_waas_algolia|tests/test_waas_algolia.py]]
+
+> Regression tests for Work at a Startup Algolia request capture.
+
+Imports under test:
+- [[apps__company_intel__sources__waas_algolia|apps/company_intel/sources/waas_algolia.py]] — evidence: `test_reference`
+
+Test functions: 9
 
 ## [[tests__test_wellfound_dom_answers|tests/test_wellfound_dom_answers.py]]
 

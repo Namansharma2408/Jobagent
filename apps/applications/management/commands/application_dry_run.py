@@ -188,15 +188,15 @@ def run_application_dry_run(
 
 
 def _main_profile_page():
-    """Context manager yielding a page on the MAIN authenticated profile.
+    """Context manager yielding a page on the MANDATORY Chrome profile.
 
     Launching is delegated to ``apps.browser.manager`` so the configured
-    browser profile (isolated JobAgent profile or Chrome user-data root)
-    is applied consistently. The manager always owns the lifecycle.
+    mandatory browser profile is applied consistently. The manager always
+    owns the lifecycle.
     """
     from apps.browser import manager
 
-    return manager.application_page(headless=True)
+    return manager.mandatory_browser_context(headless=True)
 
 
 class Command(BaseCommand):

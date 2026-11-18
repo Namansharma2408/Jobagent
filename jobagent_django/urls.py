@@ -11,6 +11,7 @@ from django.urls import include, path
 urlpatterns = [
     # Admin API for dashboard overview (must come before admin/)
     path("admin/api/", include("apps.configs.admin_api")),
+    path("admin/api/company-intel/", include("apps.company_intel.admin_api")),
     path("admin/", admin.site.urls),
     # Django REST API (legacy URL shapes preserved)
     path("api/run/", include("apps.runs.urls")),

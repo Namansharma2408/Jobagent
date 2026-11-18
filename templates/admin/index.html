@@ -731,6 +731,74 @@ Dashboard{% endblock %} {% block extrastyle %} {{ block.super }}
       </div>
     </section>
 
+    <!-- COMPANY INTELLIGENCE -->
+
+    <section class="panel" style="margin-bottom: 18px">
+      <div class="panel-header">
+        <div>
+          <h2 class="panel-title">Company Intelligence (YC)</h2>
+          <div class="panel-description">
+            Discovered YC companies, verified hiring signals, qualification
+            scores and targeting runs.
+          </div>
+        </div>
+        <a href="/admin/company_intel/companysourcerecord/" class="ja-btn ja-btn-secondary">
+          Source records
+        </a>
+      </div>
+      <div class="panel-body">
+        <div class="stats-grid" style="margin-bottom:14px">
+          <div class="stat-card">
+            <div class="stat-label">Tracked</div>
+            <div class="stat-value" id="ci-tracked">—</div>
+            <div class="stat-note">Companies in YC ecosystem</div>
+          </div>
+          <div class="stat-card stat-success">
+            <div class="stat-label">Verified hiring</div>
+            <div class="stat-value" id="ci-verified">—</div>
+            <div class="stat-note">≥1 ACTIVE opportunity</div>
+          </div>
+          <div class="stat-card stat-success">
+            <div class="stat-label">Priority A/B</div>
+            <div class="stat-value" id="ci-qualified">—</div>
+            <div class="stat-note">Qualified companies</div>
+          </div>
+          <div class="stat-card stat-pending">
+            <div class="stat-label">Need enrichment</div>
+            <div class="stat-value" id="ci-needs-enrichment">—</div>
+            <div class="stat-note">Awaiting website/careers/ATS</div>
+          </div>
+        </div>
+
+        <div class="main-grid" style="margin-bottom:14px">
+          <div>
+            <h3 class="panel-title" style="font-size:13px;margin-bottom:8px">Priority queue</h3>
+            <div id="ci-queue" class="people-history"><span class="people-history-row">Loading…</span></div>
+          </div>
+          <div>
+            <h3 class="panel-title" style="font-size:13px;margin-bottom:8px">Recently discovered</h3>
+            <div id="ci-recent" class="people-history"><span class="people-history-row">Loading…</span></div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="panel-title" style="font-size:13px;margin-bottom:8px">Explorer</h3>
+          <form id="ci-explorer-form" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+            <input id="ci-filter-batch" placeholder="Batch (W22)" style="background:#0b1018;border:1px solid var(--ja-border);color:var(--ja-text);border-radius:8px;padding:8px 10px;font-size:12px">
+            <input id="ci-filter-industry" placeholder="Industry contains…" style="background:#0b1018;border:1px solid var(--ja-border);color:var(--ja-text);border-radius:8px;padding:8px 10px;font-size:12px">
+            <select id="ci-filter-hiring" style="background:#0b1018;border:1px solid var(--ja-border);color:var(--ja-text);border-radius:8px;padding:8px 10px;font-size:12px">
+              <option value="">All</option>
+              <option value="true">Hiring</option>
+              <option value="false">Not hiring</option>
+            </select>
+            <input id="ci-filter-q" placeholder="Search name/domain…" style="background:#0b1018;border:1px solid var(--ja-border);color:var(--ja-text);border-radius:8px;padding:8px 10px;font-size:12px">
+            <button type="submit" class="ja-btn ja-btn-secondary" style="min-height:36px">Filter</button>
+          </form>
+          <div id="ci-explorer" class="people-history"><span class="people-history-row">Loading…</span></div>
+        </div>
+      </div>
+    </section>
+
     <!-- QUICK ACTIONS -->
 
     <section class="panel" style="margin-bottom: 18px">
@@ -1231,6 +1299,114 @@ Dashboard{% endblock %} {% block extrastyle %} {{ block.super }}
         .catch(function (error) { const message = document.getElementById("people-message"); message.textContent = error.message; message.classList.add("error") })
     })
 
+    function loadCompanyIntel() {
+      fetch("/admin/api/company-intel/overview/", {
+        credentials: "same-origin",
+        headers: { "X-Requested-With": "XMLHttpRequest" },
+      })
+        .then(function (response) {
+          if (!response.ok) {
+            throw new Error("Company intelligence overview failed")
+          }
+          return response.json()
+        })
+        .then(function (data) {
+          setText("ci-tracked", data.tracked_companies)
+          setText("ci-verified", data.verified_hiring)
+          const q = data.qualifications || {}
+          setText("ci-qualified", (q.priority_a || 0) + (q.priority_b || 0))
+          setText("ci-needs-enrichment", data.needs_enrichment)
+
+          const queue = document.getElementById("ci-queue")
+          queue.replaceChildren()
+          if (!data.priority_queue.length) {
+            queue.innerHTML = '<span class="people-history-row">No priority companies yet</span>'
+          } else {
+            data.priority_queue.forEach(function (row) {
+              const el = document.createElement("div")
+              el.className = "people-history-row"
+              el.innerHTML =
+                "<span>" + escapeHtml(row.company__name) + "</span><span>" +
+                escapeHtml(row.status) + " · " + Math.round(row.score) + "</span>"
+              queue.appendChild(el)
+            })
+          }
+
+          const recent = document.getElementById("ci-recent")
+          recent.replaceChildren()
+          if (!data.recent.length) {
+            recent.innerHTML = '<span class="people-history-row">No discoveries yet</span>'
+          } else {
+            data.recent.forEach(function (row) {
+              const el = document.createElement("div")
+              el.className = "people-history-row"
+              el.innerHTML =
+                '<a href="' + escapeHtml(row.profile_url) + '" target="_blank" rel="noreferrer">' +
+                escapeHtml(row.company__name) + "</a><span>" +
+                escapeHtml((row.yc_batch || "—") + " · " + (row.is_hiring ? "hiring" : "unknown") +
+                  " · " + (row.visible_jobs || 0) + " jobs") +
+                "</span>"
+              recent.appendChild(el)
+            })
+          }
+        })
+        .catch(function (error) {
+          console.error("Company intelligence overview:", error)
+          const queue = document.getElementById("ci-queue")
+          if (queue) queue.innerHTML = '<span class="people-history-row">Unable to load company intelligence</span>'
+        })
+    }
+
+    function loadExplorer() {
+      const params = new URLSearchParams()
+      const batch = document.getElementById("ci-filter-batch").value.trim()
+      const industry = document.getElementById("ci-filter-industry").value.trim()
+      const hiring = document.getElementById("ci-filter-hiring").value
+      const q = document.getElementById("ci-filter-q").value.trim()
+      if (batch) params.set("batch", batch)
+      if (industry) params.set("industry", industry)
+      if (hiring) params.set("hiring", hiring)
+      if (q) params.set("q", q)
+      fetch("/admin/api/company-intel/explorer/?" + params.toString(), {
+        credentials: "same-origin",
+        headers: { "X-Requested-With": "XMLHttpRequest" },
+      })
+        .then(function (response) { return response.json() })
+        .then(function (data) {
+          const container = document.getElementById("ci-explorer")
+          container.replaceChildren()
+          if (!data.companies.length) {
+            container.innerHTML = '<span class="people-history-row">No matches</span>'
+            return
+          }
+          data.companies.forEach(function (row) {
+            const el = document.createElement("div")
+            el.className = "people-history-row"
+            const left = row.profile_url
+              ? '<a href="' + escapeHtml(row.profile_url) + '" target="_blank" rel="noreferrer">' + escapeHtml(row.name) + "</a>"
+              : escapeHtml(row.name)
+            el.innerHTML =
+              "<span>" + left + "</span><span>" +
+              escapeHtml((row.batch || "—") + " · " + (row.status || "unscored") +
+                (row.score !== null ? " · " + Math.round(row.score) : "")) +
+              "</span>"
+            container.appendChild(el)
+          })
+        })
+        .catch(function () {
+          const container = document.getElementById("ci-explorer")
+          if (container) container.innerHTML = '<span class="people-history-row">Explorer unavailable</span>'
+        })
+    }
+
+    const explorerForm = document.getElementById("ci-explorer-form")
+    if (explorerForm) {
+      explorerForm.addEventListener("submit", function (event) {
+        event.preventDefault()
+        loadExplorer()
+      })
+    }
+
     function loadDiscovery() {
       fetch("/admin/api/discovery-overview/", {
         credentials: "same-origin",
@@ -1283,6 +1459,8 @@ Dashboard{% endblock %} {% block extrastyle %} {{ block.super }}
     loadConfig()
     loadPeople()
     loadDiscovery()
+    loadCompanyIntel()
+    loadExplorer()
 
     /*
      * Keep dashboard live while the agent runs.
@@ -1291,6 +1469,7 @@ Dashboard{% endblock %} {% block extrastyle %} {{ block.super }}
     setInterval(loadRuns, 10000)
     setInterval(loadPeople, 5000)
     setInterval(loadDiscovery, 10000)
+    setInterval(loadCompanyIntel, 15000)
   })
 </script>
 {% endblock %}

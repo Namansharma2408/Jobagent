@@ -263,7 +263,7 @@ class Fact:
 class FactStore:
     """
     Canonical fact store for applicant facts.
-    
+
     Stores explicit facts with provenance, types, and versioning.
     Does NOT store derived answers - those are computed by the rule engine.
     """
@@ -597,6 +597,63 @@ def create_fact_from_profile(profile: dict[str, Any]) -> dict[str, Fact]:
                 provenance=provenance,
                 version=1,
             )
+
+    # Handle work_authorization array (new format)
+    work_auth_list = profile.get("work_authorization", [])
+    if work_auth_list:
+        for wa in work_auth_list:
+            country = wa.get("country", "")
+            if not country:
+                continue
+
+            # authorization.work_authorized for each country
+            fact_key = f"authorization.work_authorized.{country.lower().replace(' ', '_')}"
+            authorized = wa.get("authorized", False)
+            provenance = FactProvenance(
+                source=FactSource.VERIFIED_PROFILE,
+                confidence=1.0,
+                created_at=now,
+                updated_at=now,
+                verified_at=now,
+                editable=False,
+            )
+            facts[fact_key] = Fact(
+                key=fact_key,
+                value=authorized,
+                value_type=FactType.BOOLEAN,
+                provenance=provenance,
+                version=1,
+            )
+
+            # authorization.sponsorship_required for each country
+            fact_key = f"authorization.sponsorship_required.{country.lower().replace(' ', '_')}"
+            requires_sponsorship = wa.get("requires_sponsorship", True)
+            facts[fact_key] = Fact(
+                key=fact_key,
+                value=requires_sponsorship,
+                value_type=FactType.BOOLEAN,
+                provenance=provenance,
+                version=1,
+            )
+
+            # Also set legacy keys for India (backward compatibility)
+            if country.lower() == "india":
+                # authorization.work_authorized (legacy)
+                facts["authorization.work_authorized"] = Fact(
+                    key="authorization.work_authorized",
+                    value=authorized,
+                    value_type=FactType.BOOLEAN,
+                    provenance=provenance,
+                    version=1,
+                )
+                # authorization.sponsorship_required (legacy)
+                facts["authorization.sponsorship_required"] = Fact(
+                    key="authorization.sponsorship_required",
+                    value=requires_sponsorship,
+                    value_type=FactType.BOOLEAN,
+                    provenance=provenance,
+                    version=1,
+                )
 
     return facts
 

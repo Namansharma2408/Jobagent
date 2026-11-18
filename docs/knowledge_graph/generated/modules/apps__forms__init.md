@@ -53,7 +53,6 @@ Generated structural note. Source file is authoritative: `apps/forms/__init__.py
 ## Dependents
 
 - [[apps__profile__services|apps/profile/services.py]] — evidence: `static_import`
-- [[scripts__profile_real_browser_8d|scripts/profile_real_browser_8d.py]] — evidence: `static_import`
 
 ## Related tests
 

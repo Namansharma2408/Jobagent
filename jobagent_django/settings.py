@@ -66,6 +66,13 @@ INSTALLED_APPS = [
     "apps.profile",
     # Hiring-manager / technical-recruiter discovery subsystem
     "apps.leadgen",
+    # Company intelligence / targeting (YC ecosystem first)
+    "apps.company_intel",
+    # Candidate intelligence & resume generation
+    "apps.candidate_intelligence",
+    "apps.application_intelligence",
+    # Email discovery & enrichment
+    "apps.email_discovery",
 ]
 
 MIDDLEWARE = [

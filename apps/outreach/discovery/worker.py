@@ -28,7 +28,6 @@ from dataclasses import dataclass, field
 
 from apps.outreach.discovery.config import DiscoveryConfig, QuerySpec
 from apps.outreach.discovery.errors import (
-    BOUNDED_CATEGORIES,
     BackoffPolicy,
     ClassifiedError,
     classify_error,

@@ -7,14 +7,14 @@ evidence_type: static_analysis
 subsystem: applications
 language: python
 extraction: exact
-sha256: 7e10d65a0f7190e8a172cb15b87d6cfbc483054283c7497ebb2731380f126856
+sha256: 653be5304de955ab1b9a6084e75d85fdfa7bec06241f5b1174b4afa8f7fe2dca
 ---
 
 # apps/applications/harvest.py
 
 > Read-only harvesting of unresolved questions from needs_review applications. Pipeline: find all applications with status 'needs_review' -> optionally open each application page in a persistent browser -> extract unresolved / manual-review form fields -> merge with persisted telemetry (knowledge.unknown_questions, data/pending_questions.jsonl, application notes) -> normalize, deduplicate (question…
 
-Generated structural note. Source file is authoritative: `apps/applications/harvest.py` (sha256 `7e10d65a0f7190e8…`).
+Generated structural note. Source file is authoritative: `apps/applications/harvest.py` (sha256 `653be5304de955ab…`).
 
 ## Metadata
 
@@ -25,8 +25,8 @@ Generated structural note. Source file is authoritative: `apps/applications/harv
 | Language | `python` |
 | Extraction | `exact` |
 | Role | `module` |
-| Source size | 36352 bytes |
-| Source sha256 | `7e10d65a0f7190e8a172cb15b87d6cfbc483054283c7497ebb2731380f126856` |
+| Source size | 36314 bytes |
+| Source sha256 | `653be5304de955ab1b9a6084e75d85fdfa7bec06241f5b1174b4afa8f7fe2dca` |
 
 ## Entry points
 

@@ -246,7 +246,7 @@ def main() -> int:
         results = check_fast(store, urls)
         exit_code = summarize(results)
     else:
-        auth = LinkedInAuth(headless=not args.headed)
+        auth = LinkedInAuth(headless=not args.headed, discovery=True)
         auth.start()
         try:
             profile_path = PROJECT_ROOT / "config" / "profile.json"

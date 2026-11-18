@@ -7,14 +7,14 @@ evidence_type: static_analysis
 subsystem: pacing
 language: python
 extraction: exact
-sha256: de9cf366689a90882dbafe0e97ab402fd9349b154c3ab632712590d225900553
+sha256: b53c53adae3c5179941ab99dcf406560991dda7f3d4900a84a099c1cb8e1a687
 ---
 
 # apps/pacing/config.py
 
 > Centralized automation configuration. Loads ``config/automation.yaml`` (overridable via the ``AUTOMATION_CONFIG_PATH`` environment variable) and overlays environment variable overrides. No business logic may hardcode the values defined here; import :func:`get_automation_config` instead.
 
-Generated structural note. Source file is authoritative: `apps/pacing/config.py` (sha256 `de9cf366689a9088…`).
+Generated structural note. Source file is authoritative: `apps/pacing/config.py` (sha256 `b53c53adae3c5179…`).
 
 ## Metadata
 
@@ -25,8 +25,8 @@ Generated structural note. Source file is authoritative: `apps/pacing/config.py`
 | Language | `python` |
 | Extraction | `exact` |
 | Role | `module` |
-| Source size | 7761 bytes |
-| Source sha256 | `de9cf366689a90882dbafe0e97ab402fd9349b154c3ab632712590d225900553` |
+| Source size | 8227 bytes |
+| Source sha256 | `b53c53adae3c5179941ab99dcf406560991dda7f3d4900a84a099c1cb8e1a687` |
 
 ## Entry points
 
@@ -36,9 +36,9 @@ Generated structural note. Source file is authoritative: `apps/pacing/config.py`
 - `CircuitBreakerConfig` (public_class, line 55) — via `dataclass(frozen=True)`
 - `ProviderPolicy` (public_class, line 62) — via `dataclass(frozen=True)`
 - `AutomationConfig` (public_class, line 78) — via `dataclass(frozen=True)`
-- `load_automation_config` (public_function, line 140)
-- `get_automation_config` (public_function, line 219)
-- `override_automation_config` (public_function, line 226)
+- `load_automation_config` (public_function, line 144)
+- `get_automation_config` (public_function, line 228)
+- `override_automation_config` (public_function, line 235)
 
 ## Classes
 
@@ -53,12 +53,12 @@ Generated structural note. Source file is authoritative: `apps/pacing/config.py`
 
 ## Functions
 
-- `_delay_range(raw: Any)` (line 98)
-- `_retry(raw: Any)` (line 109)
-- `_circuit(raw: Any)` (line 124)
-- `load_automation_config(path: str | os.PathLike[str] | None=None)` (line 140)
-- `get_automation_config(refresh: bool=False)` (line 219)
-- `override_automation_config(config: AutomationConfig)` (line 226) — Test hook: replace the cached configuration.
+- `_delay_range(raw: Any)` (line 102)
+- `_retry(raw: Any)` (line 113)
+- `_circuit(raw: Any)` (line 128)
+- `load_automation_config(path: str | os.PathLike[str] | None=None)` (line 144)
+- `get_automation_config(refresh: bool=False)` (line 228)
+- `override_automation_config(config: AutomationConfig)` (line 235) — Test hook: replace the cached configuration.
 
 ## Imports (first-party)
 
@@ -66,6 +66,7 @@ Generated structural note. Source file is authoritative: `apps/pacing/config.py`
 
 ## Dependents
 
+- [[apps__company_intel__qualification|apps/company_intel/qualification.py]] — evidence: `static_import`
 - [[apps__discovery__ats__base|apps/discovery/ats/base.py]] — evidence: `static_import`
 - [[apps__pacing__backoff|apps/pacing/backoff.py]] — evidence: `static_import`
 - [[apps__pacing__circuit_breaker|apps/pacing/circuit_breaker.py]] — evidence: `static_import`

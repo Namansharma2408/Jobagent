@@ -371,7 +371,24 @@ class TestValueMatching:
         assert indeed_exploration._values_match(
             "checked", "Yes", "radio", options
         )
+    def test_a_checked_radio_with_a_different_selected_option_does_not_verify(self):
+        options = [
+            {"label": "No", "value": "0", "selected": True},
+            {"label": "Yes", "value": "1", "selected": False},
+        ]
 
+        assert not indeed_exploration._values_match(
+            "checked", "Yes", "radio", options
+        )
+    def test_a_checked_checkbox_with_no_matching_selected_option_does_not_verify(self):
+        options = [
+            {"label": "Python", "value": "python", "selected": True},
+            {"label": "Java", "value": "java", "selected": False},
+        ]
+
+        assert not indeed_exploration._values_match(
+            "checked", "Java", "checkbox", options
+        )
 
 # ============================================================
 # The readiness score
@@ -719,8 +736,8 @@ class TestResultContract:
             "READY_FOR_MANUAL_REVIEW",
             "READY_FOR_SEPARATE_AUTHORIZED_EXECUTION",
             "SUBMISSION_NOT_ATTEMPTED",
+            "SKIPPED_NON_NATIVE_APPLY",
         }
-
 
 # ============================================================
 # The command

@@ -79,6 +79,7 @@ Generated structural note. Source file is authoritative: `apps/outreach/people_w
 - [[tests__test_people_workflow|tests/test_people_workflow.py]] — evidence: `test_reference`
 
 Name-based candidates (weak evidence, not verified by imports):
+- [[tests__test_company_intel_people|tests/test_company_intel_people.py]] — evidence: `name_heuristic`
 - [[tests__test_people_cli|tests/test_people_cli.py]] — evidence: `name_heuristic`
 - [[tests__test_people_connect_invite_url|tests/test_people_connect_invite_url.py]] — evidence: `name_heuristic`
 - [[tests__test_people_connect_more_menu|tests/test_people_connect_more_menu.py]] — evidence: `name_heuristic`

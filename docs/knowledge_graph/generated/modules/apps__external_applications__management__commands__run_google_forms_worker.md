@@ -57,6 +57,7 @@ Generated structural note. Source file is authoritative: `apps/external_applicat
 Name-based candidates (weak evidence, not verified by imports):
 - [[tests__test_application_worker|tests/test_application_worker.py]] — evidence: `name_heuristic`
 - [[tests__test_ats_worker|tests/test_ats_worker.py]] — evidence: `name_heuristic`
+- [[tests__test_discovery_worker|tests/test_discovery_worker.py]] — evidence: `name_heuristic`
 
 ## Configuration referenced
 

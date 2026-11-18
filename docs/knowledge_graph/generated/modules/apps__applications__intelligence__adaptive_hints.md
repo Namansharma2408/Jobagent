@@ -61,6 +61,7 @@ Generated structural note. Source file is authoritative: `apps/applications/inte
 
 ## Dependents
 
+- [[apps__applications__application|apps/applications/application.py]] — evidence: `static_import`
 - [[apps__applications__intelligence__init|apps/applications/intelligence/__init__.py]] — evidence: `static_import`
 - [[apps__applications__intelligence__integration|apps/applications/intelligence/integration.py]] — evidence: `static_import`
 - [[apps__forms__engine|apps/forms/engine.py]] — evidence: `static_import`

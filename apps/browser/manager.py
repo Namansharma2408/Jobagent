@@ -29,6 +29,17 @@ from apps.core.config import settings
 logger = logging.getLogger(__name__)
 
 
+@contextmanager
+def mandatory_browser_context(*, headless: bool | None = None):
+    """Compatibility entry point for application workflows.
+
+    New code should choose ``discovery_context`` or ``application_context``
+    explicitly so browser sessions remain isolated.
+    """
+    with application_context(headless=headless) as context:
+        yield context
+
+
 @dataclass(frozen=True)
 class ProxyConfig:
     enabled: bool = False
@@ -499,6 +510,24 @@ def attach_cdp_context(cdp_url: str = CDP_DEFAULT_URL):
             pw.stop()
         except Exception:
             pass
+
+
+def install_dialog_guard(page) -> None:
+    """Dismiss blocking JavaScript dialogs without submitting forms."""
+    if getattr(page, "_jobagent_dialog_guard", False):
+        return
+
+    def _handle_dialog(dialog) -> None:
+        try:
+            dialog.dismiss()
+        except Exception as exc:
+            logger.debug("Could not dismiss JavaScript dialog: %s", type(exc).__name__)
+
+    try:
+        page.on("dialog", _handle_dialog)
+        setattr(page, "_jobagent_dialog_guard", True)
+    except Exception as exc:
+        logger.debug("Could not install JavaScript dialog guard: %s", type(exc).__name__)
 
 
 @contextmanager

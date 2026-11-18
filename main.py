@@ -1644,6 +1644,14 @@ def run_discovery_only(
     normal ``only_unseen`` run skips them because they are seen.
     """
 
+    if attach_cdp:
+        print(
+            "[discover-only] --attach-cdp is disabled because it could point "
+            "discovery at the application browser profile. Use the isolated "
+            "discovery profile instead."
+        )
+        return 2
+
     import uuid
     import time as _time
 
@@ -1669,7 +1677,7 @@ def run_discovery_only(
     )
 
     # The adapter needs a persistent browser context before login().
-    auth = LinkedInAuth(headless=headless)
+    auth = LinkedInAuth(headless=headless, discovery=True)
     #: The operator's own browser, when the run attaches to it instead
     #: of launching a second one.
     attached = None
@@ -2838,7 +2846,7 @@ def print_wellfound_dom_summary(
 def run_auth(args) -> int:
     """
     Standalone auth mode: log in / sign up on any URL using .env
-    credentials and the shared persistent browser profile.
+    credentials and the MANDATORY Chrome profile.
     """
 
     url = args.auth_login or args.auth_signup
@@ -2852,7 +2860,7 @@ def run_auth(args) -> int:
 
     from apps.browser import manager
 
-    with manager.application_context(headless=args.headless) as context:
+    with manager.mandatory_browser_context(headless=args.headless) as context:
 
         engine = UniversalAuth(context, headless=args.headless)
 

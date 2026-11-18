@@ -7,12 +7,12 @@ evidence_type: static_analysis
 subsystem: tests
 language: python
 extraction: exact
-sha256: 00feb687b5fe27db11a43d607f5afbf92aeef678df11eaa032d0a9e2d6c72336
+sha256: 41fd87b89373701307559ba84a4a93d45d24f72331f6d9e14f7e148d0d0e8ef5
 ---
 
 # tests/test_question_ontology_compiler.py
 
-Generated structural note. Source file is authoritative: `tests/test_question_ontology_compiler.py` (sha256 `00feb687b5fe27db…`).
+Generated structural note. Source file is authoritative: `tests/test_question_ontology_compiler.py` (sha256 `41fd87b893737013…`).
 
 ## Metadata
 
@@ -23,22 +23,23 @@ Generated structural note. Source file is authoritative: `tests/test_question_on
 | Language | `python` |
 | Extraction | `exact` |
 | Role | `test` |
-| Source size | 3540 bytes |
-| Source sha256 | `00feb687b5fe27db11a43d607f5afbf92aeef678df11eaa032d0a9e2d6c72336` |
+| Source size | 3708 bytes |
+| Source sha256 | `41fd87b89373701307559ba84a4a93d45d24f72331f6d9e14f7e148d0d0e8ef5` |
 
 ## Entry points
 
-- `artifacts` (public_function, line 20) — via `pytest.fixture(scope='module')`
-- `test_compilation_produces_no_validation_errors` (public_function, line 48)
-- `test_no_unresolved` (public_function, line 52)
-- `test_regression_corpus_positives` (public_function, line 56)
-- `test_regression_corpus_negatives` (public_function, line 63)
-- `test_alias_conflicts_zero` (public_function, line 70)
-- `test_every_concept_has_answer_source` (public_function, line 77)
-- `test_deterministic_compilation` (public_function, line 82)
-- `test_skill_experience_parameterized` (public_function, line 92)
-- `test_no_raw_mutation` (public_function, line 101)
-- `hashlib_text` (public_function, line 109)
+- `compiled_dir` (public_function, line 19) — via `pytest.fixture(scope='module')`
+- `artifacts` (public_function, line 24) — via `pytest.fixture(scope='module')`
+- `test_compilation_produces_no_validation_errors` (public_function, line 52)
+- `test_no_unresolved` (public_function, line 56)
+- `test_regression_corpus_positives` (public_function, line 60)
+- `test_regression_corpus_negatives` (public_function, line 67)
+- `test_alias_conflicts_zero` (public_function, line 74)
+- `test_every_concept_has_answer_source` (public_function, line 81)
+- `test_deterministic_compilation` (public_function, line 86)
+- `test_skill_experience_parameterized` (public_function, line 96)
+- `test_no_raw_mutation` (public_function, line 105)
+- `hashlib_text` (public_function, line 113)
 
 ## Classes
 
@@ -46,18 +47,19 @@ Generated structural note. Source file is authoritative: `tests/test_question_on
 
 ## Functions
 
-- `artifacts()` (line 20)
-- `_match(norm: str)` (line 25)
-- `test_compilation_produces_no_validation_errors(artifacts)` (line 48)
-- `test_no_unresolved(artifacts)` (line 52)
-- `test_regression_corpus_positives(artifacts)` (line 56)
-- `test_regression_corpus_negatives()` (line 63)
-- `test_alias_conflicts_zero(artifacts)` (line 70)
-- `test_every_concept_has_answer_source(artifacts)` (line 77)
-- `test_deterministic_compilation()` (line 82)
-- `test_skill_experience_parameterized(artifacts)` (line 92)
-- `test_no_raw_mutation()` (line 101)
-- `hashlib_text(p: Path)` (line 109)
+- `compiled_dir(tmp_path_factory)` (line 19)
+- `artifacts(compiled_dir)` (line 24)
+- `_match(norm: str)` (line 29)
+- `test_compilation_produces_no_validation_errors(artifacts)` (line 52)
+- `test_no_unresolved(artifacts)` (line 56)
+- `test_regression_corpus_positives(artifacts)` (line 60)
+- `test_regression_corpus_negatives(compiled_dir)` (line 67)
+- `test_alias_conflicts_zero(artifacts)` (line 74)
+- `test_every_concept_has_answer_source(artifacts)` (line 81)
+- `test_deterministic_compilation()` (line 86)
+- `test_skill_experience_parameterized(artifacts)` (line 96)
+- `test_no_raw_mutation(tmp_path)` (line 105)
+- `hashlib_text(p: Path)` (line 113)
 
 ## Imports (first-party)
 
@@ -94,16 +96,31 @@ Name-based candidates (weak evidence, not verified by imports):
 - [[tests__test_browser_manager|tests/test_browser_manager.py]] — evidence: `name_heuristic`
 - [[tests__test_browser_profile_config|tests/test_browser_profile_config.py]] — evidence: `name_heuristic`
 - [[tests__test_career_pages|tests/test_career_pages.py]] — evidence: `name_heuristic`
+- [[tests__test_company_intel_admin_api|tests/test_company_intel_admin_api.py]] — evidence: `name_heuristic`
+- [[tests__test_company_intel_async_boundary|tests/test_company_intel_async_boundary.py]] — evidence: `name_heuristic`
+- [[tests__test_company_intel_discovery|tests/test_company_intel_discovery.py]] — evidence: `name_heuristic`
+- [[tests__test_company_intel_enrichment|tests/test_company_intel_enrichment.py]] — evidence: `name_heuristic`
+- [[tests__test_company_intel_opportunities|tests/test_company_intel_opportunities.py]] — evidence: `name_heuristic`
+- [[tests__test_company_intel_orchestration|tests/test_company_intel_orchestration.py]] — evidence: `name_heuristic`
+- [[tests__test_company_intel_people|tests/test_company_intel_people.py]] — evidence: `name_heuristic`
+- [[tests__test_company_intel_qualification|tests/test_company_intel_qualification.py]] — evidence: `name_heuristic`
+- [[tests__test_company_intel_waas|tests/test_company_intel_waas.py]] — evidence: `name_heuristic`
+- [[tests__test_company_intel_waas_browser|tests/test_company_intel_waas_browser.py]] — evidence: `name_heuristic`
 - [[tests__test_config_validation|tests/test_config_validation.py]] — evidence: `name_heuristic`
 - [[tests__test_database_graph|tests/test_database_graph.py]] — evidence: `name_heuristic`
+- [[tests__test_dialog_guard|tests/test_dialog_guard.py]] — evidence: `name_heuristic`
 - [[tests__test_discovery_concurrency|tests/test_discovery_concurrency.py]] — evidence: `name_heuristic`
 - [[tests__test_discovery_dedup|tests/test_discovery_dedup.py]] — evidence: `name_heuristic`
 - [[tests__test_discovery_engine|tests/test_discovery_engine.py]] — evidence: `name_heuristic`
 - [[tests__test_discovery_identity|tests/test_discovery_identity.py]] — evidence: `name_heuristic`
+- [[tests__test_discovery_parser|tests/test_discovery_parser.py]] — evidence: `name_heuristic`
 - [[tests__test_discovery_persistence|tests/test_discovery_persistence.py]] — evidence: `name_heuristic`
 - [[tests__test_discovery_pipeline|tests/test_discovery_pipeline.py]] — evidence: `name_heuristic`
 - [[tests__test_discovery_queue|tests/test_discovery_queue.py]] — evidence: `name_heuristic`
+- [[tests__test_discovery_roles|tests/test_discovery_roles.py]] — evidence: `name_heuristic`
+- [[tests__test_discovery_scoring|tests/test_discovery_scoring.py]] — evidence: `name_heuristic`
 - [[tests__test_discovery_state|tests/test_discovery_state.py]] — evidence: `name_heuristic`
+- [[tests__test_discovery_worker|tests/test_discovery_worker.py]] — evidence: `name_heuristic`
 - [[tests__test_django_models|tests/test_django_models.py]] — evidence: `name_heuristic`
 - [[tests__test_enrich_contract|tests/test_enrich_contract.py]] — evidence: `name_heuristic`
 - [[tests__test_external_applications|tests/test_external_applications.py]] — evidence: `name_heuristic`
@@ -115,7 +132,9 @@ Name-based candidates (weak evidence, not verified by imports):
 - [[tests__test_indeed_browser_discovery|tests/test_indeed_browser_discovery.py]] — evidence: `name_heuristic`
 - [[tests__test_indeed_card_accounting|tests/test_indeed_card_accounting.py]] — evidence: `name_heuristic`
 - [[tests__test_indeed_discovery_persistence|tests/test_indeed_discovery_persistence.py]] — evidence: `name_heuristic`
+- [[tests__test_indeed_eligibility|tests/test_indeed_eligibility.py]] — evidence: `name_heuristic`
 - [[tests__test_indeed_exploration|tests/test_indeed_exploration.py]] — evidence: `name_heuristic`
+- [[tests__test_indeed_filters|tests/test_indeed_filters.py]] — evidence: `name_heuristic`
 - [[tests__test_indeed_integration|tests/test_indeed_integration.py]] — evidence: `name_heuristic`
 - [[tests__test_indeed_surface_observation|tests/test_indeed_surface_observation.py]] — evidence: `name_heuristic`
 - [[tests__test_integration_flow|tests/test_integration_flow.py]] — evidence: `name_heuristic`
@@ -167,6 +186,7 @@ Name-based candidates (weak evidence, not verified by imports):
 - [[tests__test_profile_facts|tests/test_profile_facts.py]] — evidence: `name_heuristic`
 - [[tests__test_question_ontology_compiler|tests/test_question_ontology_compiler.py]] — evidence: `name_heuristic`
 - [[tests__test_recovery_verification|tests/test_recovery_verification.py]] — evidence: `name_heuristic`
+- [[tests__test_resume_integrity_hardening|tests/test_resume_integrity_hardening.py]] — evidence: `name_heuristic`
 - [[tests__test_role_classification|tests/test_role_classification.py]] — evidence: `name_heuristic`
 - [[tests__test_role_classification_regression|tests/test_role_classification_regression.py]] — evidence: `name_heuristic`
 - [[tests__test_scanner_bulk|tests/test_scanner_bulk.py]] — evidence: `name_heuristic`
@@ -175,6 +195,7 @@ Name-based candidates (weak evidence, not verified by imports):
 - [[tests__test_state_machine|tests/test_state_machine.py]] — evidence: `name_heuristic`
 - [[tests__test_truth_contract|tests/test_truth_contract.py]] — evidence: `name_heuristic`
 - [[tests__test_upload_validation|tests/test_upload_validation.py]] — evidence: `name_heuristic`
+- [[tests__test_waas_algolia|tests/test_waas_algolia.py]] — evidence: `name_heuristic`
 - [[tests__test_wellfound_dom_answers|tests/test_wellfound_dom_answers.py]] — evidence: `name_heuristic`
 - [[tests__test_wellfound_dom_guardrails|tests/test_wellfound_dom_guardrails.py]] — evidence: `name_heuristic`
 - [[tests__test_wellfound_dom_linkedin|tests/test_wellfound_dom_linkedin.py]] — evidence: `name_heuristic`

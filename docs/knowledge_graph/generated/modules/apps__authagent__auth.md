@@ -7,12 +7,12 @@ evidence_type: static_analysis
 subsystem: authagent
 language: python
 extraction: exact
-sha256: e079a014f472a9e75b65951d2fabfd1a79bbbd3bc28b7b2bb3a5b090912e3807
+sha256: df77ccb2b73ba5dc411887c8684c6d34eb28645e71652dc5950cd4f0ed24b951
 ---
 
 # apps/authagent/auth.py
 
-Generated structural note. Source file is authoritative: `apps/authagent/auth.py` (sha256 `e079a014f472a9e7…`).
+Generated structural note. Source file is authoritative: `apps/authagent/auth.py` (sha256 `df77ccb2b73ba5dc…`).
 
 ## Metadata
 
@@ -23,16 +23,16 @@ Generated structural note. Source file is authoritative: `apps/authagent/auth.py
 | Language | `python` |
 | Extraction | `exact` |
 | Role | `module` |
-| Source size | 4566 bytes |
-| Source sha256 | `e079a014f472a9e75b65951d2fabfd1a79bbbd3bc28b7b2bb3a5b090912e3807` |
+| Source size | 4506 bytes |
+| Source sha256 | `df77ccb2b73ba5dc411887c8684c6d34eb28645e71652dc5950cd4f0ed24b951` |
 
 ## Entry points
 
-- `LinkedInAuth` (public_class, line 21)
+- `LinkedInAuth` (public_class, line 20)
 
 ## Classes
 
-- `LinkedInAuth` (line 21)
+- `LinkedInAuth` (line 20)
   - methods: `__init__`, `start`, `stop`, `_is_challenge`, `_is_logged_in`, `_manual_challenge`, `login`
 
 ## Functions
@@ -49,9 +49,11 @@ Generated structural note. Source file is authoritative: `apps/authagent/auth.py
 
 - [[apps__applications__harvest|apps/applications/harvest.py]] — evidence: `static_import`
 - [[apps__jobboards__daily_runner|apps/jobboards/daily_runner.py]] — evidence: `static_import`
+- [[apps__outreach__discovery__sources|apps/outreach/discovery/sources.py]] — evidence: `static_import`
 - [[dom_debug__0213623c|dom-debug.py]] — evidence: `static_import`
 - [[main|main.py]] — evidence: `static_import`
 - [[scripts__collect_form_data|scripts/collect_form_data.py]] — evidence: `static_import`
+- [[scripts__discover_linkedin_people|scripts/discover_linkedin_people.py]] — evidence: `static_import`
 - [[scripts__health_check_career_pages|scripts/health_check_career_pages.py]] — evidence: `static_import`
 - [[tests__test_browser_profile_config|tests/test_browser_profile_config.py]] — evidence: `static_import`
 

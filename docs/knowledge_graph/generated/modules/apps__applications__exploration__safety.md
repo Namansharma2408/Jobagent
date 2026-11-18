@@ -7,14 +7,14 @@ evidence_type: static_analysis
 subsystem: applications
 language: python
 extraction: exact
-sha256: b4c0af6d3dd91fb8006da4ce9e212141f1cd58d71b24b60625b729c6011b59b7
+sha256: b4f7bd57e420072e5ed455a2877b32e044a37443d95c1a482540814e4c713bf7
 ---
 
 # apps/applications/exploration/safety.py
 
 > Exploration safety guard — make a browser structurally unable to submit. The exploration is a **dry run**. This module is the enforcement point for that promise. It has three independent layers, so a failure in any one of them still leaves the other two in place: 1. **Click guard** — a control whose label matches a final-submit pattern is never returned as a click target and is never clicked. 2.…
 
-Generated structural note. Source file is authoritative: `apps/applications/exploration/safety.py` (sha256 `b4c0af6d3dd91fb8…`).
+Generated structural note. Source file is authoritative: `apps/applications/exploration/safety.py` (sha256 `b4f7bd57e420072e…`).
 
 ## Metadata
 
@@ -25,8 +25,8 @@ Generated structural note. Source file is authoritative: `apps/applications/expl
 | Language | `python` |
 | Extraction | `exact` |
 | Role | `module` |
-| Source size | 16066 bytes |
-| Source sha256 | `b4c0af6d3dd91fb8006da4ce9e212141f1cd58d71b24b60625b729c6011b59b7` |
+| Source size | 16292 bytes |
+| Source sha256 | `b4f7bd57e420072e5ed455a2877b32e044a37443d95c1a482540814e4c713bf7` |
 
 ## Entry points
 
@@ -49,6 +49,7 @@ Generated structural note. Source file is authoritative: `apps/applications/expl
 ## Dependents
 
 - [[apps__applications__exploration__indeed|apps/applications/exploration/indeed.py]] — evidence: `static_import`
+- [[apps__applications__exploration__runner|apps/applications/exploration/runner.py]] — evidence: `static_import`
 - [[apps__applications__management__commands__explore_indeed_applications|apps/applications/management/commands/explore_indeed_applications.py]] — evidence: `static_import`
 - [[tests__test_application_exploration|tests/test_application_exploration.py]] — evidence: `static_import`
 - [[tests__test_indeed_exploration|tests/test_indeed_exploration.py]] — evidence: `static_import`

@@ -54,14 +54,15 @@ FILTER_EXPERIMENTS = [
 
 
 def _main_profile_page_factory(*, headless: bool = True):
-    """Return a page context manager backed by the shared browser manager."""
+    """Return a page context manager backed by the mandatory browser manager."""
     from contextlib import contextmanager
 
     from apps.browser import manager
 
     @contextmanager
     def _session():
-        with manager.application_page(headless=headless) as page:
+        with manager.mandatory_browser_context(headless=headless) as context:
+            page = context.pages[0] if context.pages else context.new_page()
             try:
                 page.set_default_timeout(15000)
             except Exception:

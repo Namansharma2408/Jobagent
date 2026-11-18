@@ -99,6 +99,7 @@ Generated structural note. Source file is authoritative: `apps/leadgen/service.p
 - [[apps__leadgen__management__commands__import_contacts|apps/leadgen/management/commands/import_contacts.py]] — evidence: `static_import`
 - [[apps__leadgen__management__commands__score_contacts|apps/leadgen/management/commands/score_contacts.py]] — evidence: `static_import`
 - [[apps__leadgen__management__commands__validate_contacts|apps/leadgen/management/commands/validate_contacts.py]] — evidence: `static_import`
+- [[apps__outreach__discovery__store|apps/outreach/discovery/store.py]] — evidence: `static_import`
 - [[tests__test_leadgen_acquisition|tests/test_leadgen_acquisition.py]] — evidence: `static_import`
 - [[tests__test_leadgen_pipeline|tests/test_leadgen_pipeline.py]] — evidence: `static_import`
 - [[tests__test_leadgen_web_discovery|tests/test_leadgen_web_discovery.py]] — evidence: `static_import`

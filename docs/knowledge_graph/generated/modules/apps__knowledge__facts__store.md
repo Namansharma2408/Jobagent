@@ -7,12 +7,12 @@ evidence_type: static_analysis
 subsystem: knowledge
 language: python
 extraction: exact
-sha256: ec87f699e0dc5352554ed7c9ff3586ae7bfa52bc6b7b56c5059cd82f96ecce38
+sha256: 25fdfe5c1d0d0626c91ea1dbc72875fb6e6108a6cf2d51cb62c5150113f77c14
 ---
 
 # apps/knowledge/facts/store.py
 
-Generated structural note. Source file is authoritative: `apps/knowledge/facts/store.py` (sha256 `ec87f699e0dc5352…`).
+Generated structural note. Source file is authoritative: `apps/knowledge/facts/store.py` (sha256 `25fdfe5c1d0d0626…`).
 
 ## Metadata
 
@@ -23,8 +23,8 @@ Generated structural note. Source file is authoritative: `apps/knowledge/facts/s
 | Language | `python` |
 | Extraction | `exact` |
 | Role | `module` |
-| Source size | 23378 bytes |
-| Source sha256 | `ec87f699e0dc5352554ed7c9ff3586ae7bfa52bc6b7b56c5059cd82f96ecce38` |
+| Source size | 25662 bytes |
+| Source sha256 | `25fdfe5c1d0d0626c91ea1dbc72875fb6e6108a6cf2d51cb62c5150113f77c14` |
 
 ## Entry points
 
@@ -36,7 +36,7 @@ Generated structural note. Source file is authoritative: `apps/knowledge/facts/s
 - `FactStore` (public_class, line 263)
 - `create_fact_store` (public_function, line 506)
 - `create_fact_from_profile` (public_function, line 510)
-- `load_profile_into_fact_store` (public_function, line 604)
+- `load_profile_into_fact_store` (public_function, line 661)
 
 ## Classes
 
@@ -54,7 +54,7 @@ Generated structural note. Source file is authoritative: `apps/knowledge/facts/s
 
 - `create_fact_store(path: str | Path='config/facts.json')` (line 506)
 - `create_fact_from_profile(profile: dict[str, Any])` (line 510) — Create canonical facts from the existing profile.json.
-- `load_profile_into_fact_store(profile_path: str | Path, facts_path: str | Path='config/facts.json')` (line 604) — Load profile.json into the canonical fact store.
+- `load_profile_into_fact_store(profile_path: str | Path, facts_path: str | Path='config/facts.json')` (line 661) — Load profile.json into the canonical fact store.
 
 ## Imports (first-party)
 

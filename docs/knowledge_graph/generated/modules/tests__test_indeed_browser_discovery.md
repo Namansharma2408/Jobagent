@@ -7,14 +7,14 @@ evidence_type: static_analysis
 subsystem: tests
 language: python
 extraction: exact
-sha256: 1369e39673961ae1bf04b82f9c7c394e5444134b45bcd10d90526b0ef75834b5
+sha256: 0291a773c33bf0c44d6bda37d5f8516cb59215713362b6898a1ed6a110812da2
 ---
 
 # tests/test_indeed_browser_discovery.py
 
 > Authorized-browser Indeed discovery: guards, parsing, enrichment, DB. Scope of this file (offline, no network, no browser): * the two independent authorization switches (discovery vs. submission), * the pure session classifier (checkpoint / access denied / rate limit / login wall / usable), * job-detail extraction and identity verification, * the enrichment merge (observed fields only), * the dis…
 
-Generated structural note. Source file is authoritative: `tests/test_indeed_browser_discovery.py` (sha256 `1369e39673961ae1…`).
+Generated structural note. Source file is authoritative: `tests/test_indeed_browser_discovery.py` (sha256 `0291a773c33bf0c4…`).
 
 ## Metadata
 
@@ -25,8 +25,8 @@ Generated structural note. Source file is authoritative: `tests/test_indeed_brow
 | Language | `python` |
 | Extraction | `exact` |
 | Role | `test` |
-| Source size | 32644 bytes |
-| Source sha256 | `1369e39673961ae1bf04b82f9c7c394e5444134b45bcd10d90526b0ef75834b5` |
+| Source size | 33081 bytes |
+| Source sha256 | `0291a773c33bf0c44d6bda37d5f8516cb59215713362b6898a1ed6a110812da2` |
 
 ## Entry points
 
@@ -34,33 +34,33 @@ Generated structural note. Source file is authoritative: `tests/test_indeed_brow
 - `detail_page` (public_function, line 51)
 - `TestAuthorizationBoundary` (public_class, line 90)
 - `TestSessionClassification` (public_class, line 234)
-- `TestDetailExtraction` (public_class, line 333)
-- `TestEnrichmentMerge` (public_class, line 404)
-- `TestListingParsing` (public_class, line 459)
-- `TestEligibility` (public_class, line 498)
-- `TestStopSourceSemantics` (public_class, line 530)
-- `TestSourceCooldown` (public_class, line 602)
-- `TestBrowserProfileStatus` (public_class, line 786)
+- `TestDetailExtraction` (public_class, line 343)
+- `TestEnrichmentMerge` (public_class, line 414)
+- `TestListingParsing` (public_class, line 469)
+- `TestEligibility` (public_class, line 508)
+- `TestStopSourceSemantics` (public_class, line 540)
+- `TestSourceCooldown` (public_class, line 612)
+- `TestBrowserProfileStatus` (public_class, line 796)
 
 ## Classes
 
 - `TestAuthorizationBoundary` (line 90)
   - methods: `test_discovery_is_blocked_by_default`, `test_discovery_guard_is_fail_closed_before_browser_touch`, `test_discovery_enabled_by_explicit_switch`, `test_apply_stays_blocked_when_only_discovery_is_enabled`, `test_apply_needs_both_switches`, `test_apply_switch_alone_is_not_enough`, `test_signed_out_session_is_reported_and_never_typed_into`, `test_signed_out_session_does_not_block_discovery`, `test_board_apply_to_job_is_guarded`, `test_apply_flow_run_is_guarded`, `test_ats_provider_stays_fail_closed`, `test_module_never_automates_credential_entry`
 - `TestSessionClassification` (line 234)
-  - methods: `test_clean_page_is_usable`, `test_the_footer_legal_notice_is_not_a_checkpoint`, `test_a_real_captcha_challenge_is_still_a_checkpoint`, `test_a_cloudflare_interstitial_is_still_a_checkpoint`, `test_checkpoint_is_detected`, `test_rate_limit_wins_over_checkpoint_and_is_retryable`, `test_access_denied_is_distinct_from_checkpoint`, `test_login_wall_is_detected`, `test_plain_sign_in_link_is_not_a_login_wall`, `test_code_guard_and_site_block_are_different_types`
-- `TestDetailExtraction` (line 333)
+  - methods: `test_clean_page_is_usable`, `test_the_footer_legal_notice_is_not_a_checkpoint`, `test_a_real_captcha_challenge_is_still_a_checkpoint`, `test_a_cloudflare_interstitial_is_still_a_checkpoint`, `test_checkpoint_is_detected`, `test_rate_limit_wins_over_checkpoint_and_is_retryable`, `test_access_denied_is_distinct_from_checkpoint`, `test_login_wall_is_detected`, `test_plain_sign_in_link_is_not_a_login_wall`, `test_code_guard_and_site_block_are_different_types`, `test_rate_limit_wins_when_job_content_is_present`
+- `TestDetailExtraction` (line 343)
   - methods: `test_observed_fields_are_extracted`, `test_missing_fields_stay_empty`, `test_identity_mismatch_is_reported_and_nothing_is_extracted`, `test_title_mismatch_without_id_is_reported`, `test_checkpoint_on_detail_page_is_classified`, `test_empty_page_is_not_reported_as_usable`
-- `TestEnrichmentMerge` (line 404)
+- `TestEnrichmentMerge` (line 414)
   - methods: `_job`, `test_observed_detail_is_merged`, `test_list_data_is_never_overwritten_by_detail`, `test_missing_detail_keeps_the_card_un_enriched`, `test_identity_mismatch_leaves_the_card_un_enriched`, `test_navigation_failure_leaves_the_card_un_enriched`
-- `TestListingParsing` (line 459)
+- `TestListingParsing` (line 469)
   - methods: `test_fixture_cards_map_to_job_cards`, `test_identity_is_stable_across_reparsing`, `test_canonical_url_strips_tracking_parameters`, `test_visitor_token_in_search_url_is_not_a_job_id`
-- `TestEligibility` (line 498)
+- `TestEligibility` (line 508)
   - methods: `test_unknown_location_is_not_treated_as_remote`, `test_explicit_remote_location_is_accepted`, `test_onsite_location_is_rejected`
-- `TestStopSourceSemantics` (line 530) — A restriction must stop the source, not be retried blindly.
+- `TestStopSourceSemantics` (line 540) — A restriction must stop the source, not be retried blindly.
   - methods: `_board`, `test_checkpoint_stops_the_source`, `test_rate_limit_stops_the_source`, `test_closed_browser_stops_the_source`, `test_empty_result_set_does_not_stop_the_source`
-- `TestSourceCooldown` (line 602) — A refusal must pause the source, not be retried immediately. Indeed answers a burst of requests with a challenge or a block page. That refusal is not an HTTP 429, so the shared rate limiter never bac…
+- `TestSourceCooldown` (line 612) — A refusal must pause the source, not be retried immediately. Indeed answers a burst of requests with a challenge or a block page. That refusal is not an HTTP 429, so the shared rate limiter never bac…
   - methods: `_board`, `_checkpoint_page`, `test_checkpoint_pauses_the_source`, `test_the_cooldown_persists_for_the_next_run`, `test_no_limiter_does_not_break_the_run`, `test_the_operator_may_clear_the_challenge_by_hand`, `test_the_operator_is_not_asked_without_the_attached_route`, `test_per_board_pacing_override_wins`, `test_shared_pacing_is_used_without_an_override`
-- `TestBrowserProfileStatus` (line 786)
+- `TestBrowserProfileStatus` (line 796)
   - methods: `_settings`, `test_missing_profile_is_reported_as_blocker`, `test_valid_profile_is_launchable`, `test_in_use_profile_is_reported`, `test_status_never_exposes_secrets`
 
 ## Functions
@@ -108,16 +108,31 @@ Name-based candidates (weak evidence, not verified by imports):
 - [[tests__test_browser_manager|tests/test_browser_manager.py]] — evidence: `name_heuristic`
 - [[tests__test_browser_profile_config|tests/test_browser_profile_config.py]] — evidence: `name_heuristic`
 - [[tests__test_career_pages|tests/test_career_pages.py]] — evidence: `name_heuristic`
+- [[tests__test_company_intel_admin_api|tests/test_company_intel_admin_api.py]] — evidence: `name_heuristic`
+- [[tests__test_company_intel_async_boundary|tests/test_company_intel_async_boundary.py]] — evidence: `name_heuristic`
+- [[tests__test_company_intel_discovery|tests/test_company_intel_discovery.py]] — evidence: `name_heuristic`
+- [[tests__test_company_intel_enrichment|tests/test_company_intel_enrichment.py]] — evidence: `name_heuristic`
+- [[tests__test_company_intel_opportunities|tests/test_company_intel_opportunities.py]] — evidence: `name_heuristic`
+- [[tests__test_company_intel_orchestration|tests/test_company_intel_orchestration.py]] — evidence: `name_heuristic`
+- [[tests__test_company_intel_people|tests/test_company_intel_people.py]] — evidence: `name_heuristic`
+- [[tests__test_company_intel_qualification|tests/test_company_intel_qualification.py]] — evidence: `name_heuristic`
+- [[tests__test_company_intel_waas|tests/test_company_intel_waas.py]] — evidence: `name_heuristic`
+- [[tests__test_company_intel_waas_browser|tests/test_company_intel_waas_browser.py]] — evidence: `name_heuristic`
 - [[tests__test_config_validation|tests/test_config_validation.py]] — evidence: `name_heuristic`
 - [[tests__test_database_graph|tests/test_database_graph.py]] — evidence: `name_heuristic`
+- [[tests__test_dialog_guard|tests/test_dialog_guard.py]] — evidence: `name_heuristic`
 - [[tests__test_discovery_concurrency|tests/test_discovery_concurrency.py]] — evidence: `name_heuristic`
 - [[tests__test_discovery_dedup|tests/test_discovery_dedup.py]] — evidence: `name_heuristic`
 - [[tests__test_discovery_engine|tests/test_discovery_engine.py]] — evidence: `name_heuristic`
 - [[tests__test_discovery_identity|tests/test_discovery_identity.py]] — evidence: `name_heuristic`
+- [[tests__test_discovery_parser|tests/test_discovery_parser.py]] — evidence: `name_heuristic`
 - [[tests__test_discovery_persistence|tests/test_discovery_persistence.py]] — evidence: `name_heuristic`
 - [[tests__test_discovery_pipeline|tests/test_discovery_pipeline.py]] — evidence: `name_heuristic`
 - [[tests__test_discovery_queue|tests/test_discovery_queue.py]] — evidence: `name_heuristic`
+- [[tests__test_discovery_roles|tests/test_discovery_roles.py]] — evidence: `name_heuristic`
+- [[tests__test_discovery_scoring|tests/test_discovery_scoring.py]] — evidence: `name_heuristic`
 - [[tests__test_discovery_state|tests/test_discovery_state.py]] — evidence: `name_heuristic`
+- [[tests__test_discovery_worker|tests/test_discovery_worker.py]] — evidence: `name_heuristic`
 - [[tests__test_django_models|tests/test_django_models.py]] — evidence: `name_heuristic`
 - [[tests__test_enrich_contract|tests/test_enrich_contract.py]] — evidence: `name_heuristic`
 - [[tests__test_external_applications|tests/test_external_applications.py]] — evidence: `name_heuristic`
@@ -129,7 +144,9 @@ Name-based candidates (weak evidence, not verified by imports):
 - [[tests__test_indeed_browser_discovery|tests/test_indeed_browser_discovery.py]] — evidence: `name_heuristic`
 - [[tests__test_indeed_card_accounting|tests/test_indeed_card_accounting.py]] — evidence: `name_heuristic`
 - [[tests__test_indeed_discovery_persistence|tests/test_indeed_discovery_persistence.py]] — evidence: `name_heuristic`
+- [[tests__test_indeed_eligibility|tests/test_indeed_eligibility.py]] — evidence: `name_heuristic`
 - [[tests__test_indeed_exploration|tests/test_indeed_exploration.py]] — evidence: `name_heuristic`
+- [[tests__test_indeed_filters|tests/test_indeed_filters.py]] — evidence: `name_heuristic`
 - [[tests__test_indeed_integration|tests/test_indeed_integration.py]] — evidence: `name_heuristic`
 - [[tests__test_indeed_surface_observation|tests/test_indeed_surface_observation.py]] — evidence: `name_heuristic`
 - [[tests__test_integration_flow|tests/test_integration_flow.py]] — evidence: `name_heuristic`
@@ -181,6 +198,7 @@ Name-based candidates (weak evidence, not verified by imports):
 - [[tests__test_profile_facts|tests/test_profile_facts.py]] — evidence: `name_heuristic`
 - [[tests__test_question_ontology_compiler|tests/test_question_ontology_compiler.py]] — evidence: `name_heuristic`
 - [[tests__test_recovery_verification|tests/test_recovery_verification.py]] — evidence: `name_heuristic`
+- [[tests__test_resume_integrity_hardening|tests/test_resume_integrity_hardening.py]] — evidence: `name_heuristic`
 - [[tests__test_role_classification|tests/test_role_classification.py]] — evidence: `name_heuristic`
 - [[tests__test_role_classification_regression|tests/test_role_classification_regression.py]] — evidence: `name_heuristic`
 - [[tests__test_scanner_bulk|tests/test_scanner_bulk.py]] — evidence: `name_heuristic`
@@ -189,6 +207,7 @@ Name-based candidates (weak evidence, not verified by imports):
 - [[tests__test_state_machine|tests/test_state_machine.py]] — evidence: `name_heuristic`
 - [[tests__test_truth_contract|tests/test_truth_contract.py]] — evidence: `name_heuristic`
 - [[tests__test_upload_validation|tests/test_upload_validation.py]] — evidence: `name_heuristic`
+- [[tests__test_waas_algolia|tests/test_waas_algolia.py]] — evidence: `name_heuristic`
 - [[tests__test_wellfound_dom_answers|tests/test_wellfound_dom_answers.py]] — evidence: `name_heuristic`
 - [[tests__test_wellfound_dom_guardrails|tests/test_wellfound_dom_guardrails.py]] — evidence: `name_heuristic`
 - [[tests__test_wellfound_dom_linkedin|tests/test_wellfound_dom_linkedin.py]] — evidence: `name_heuristic`

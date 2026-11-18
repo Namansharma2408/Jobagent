@@ -59,7 +59,6 @@ Generated structural note. Source file is authoritative: `apps/applications/patt
 ## Dependents
 
 - [[apps__applications__intelligence__adaptive_hints|apps/applications/intelligence/adaptive_hints.py]] — evidence: `static_import`
-- [[apps__applications__intelligence__integration|apps/applications/intelligence/integration.py]] — evidence: `static_import`
 - [[apps__applications__patterns__init|apps/applications/patterns/__init__.py]] — evidence: `static_import`
 - [[apps__applications__patterns__learning_adapter|apps/applications/patterns/learning_adapter.py]] — evidence: `static_import`
 - [[apps__applications__patterns__matcher|apps/applications/patterns/matcher.py]] — evidence: `static_import`

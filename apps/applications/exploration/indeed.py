@@ -57,6 +57,8 @@ from apps.jobboards.boards.indeed import (
     is_external_application_url,
 )
 from apps.jobboards.boards.indeed_surface import (
+    SURFACE_EXTERNAL,
+    SURFACE_NATIVE,
     observe_surface,
     sanitize_observation,
 )
@@ -105,6 +107,7 @@ BLOCKING_CLASSIFICATIONS = frozenset({
 DISCOVERY_FAILED = "DISCOVERY_FAILED"
 APPLICATION_INACCESSIBLE = "APPLICATION_INACCESSIBLE"
 FORM_NOT_FOUND = "FORM_NOT_FOUND"
+SKIPPED_NON_NATIVE_APPLY = "SKIPPED_NON_NATIVE_APPLY"
 FORM_PARTIALLY_EXPLORED = "FORM_PARTIALLY_EXPLORED"
 BLOCKED_BY_ACCESS_CHALLENGE = "BLOCKED_BY_ACCESS_CHALLENGE"
 BLOCKED_BY_UNSUPPORTED_FIELD = "BLOCKED_BY_UNSUPPORTED_FIELD"
@@ -120,6 +123,7 @@ READINESS_STATUSES = (
     DISCOVERY_FAILED,
     APPLICATION_INACCESSIBLE,
     FORM_NOT_FOUND,
+    SKIPPED_NON_NATIVE_APPLY,
     FORM_PARTIALLY_EXPLORED,
     BLOCKED_BY_ACCESS_CHALLENGE,
     BLOCKED_BY_UNSUPPORTED_FIELD,
@@ -700,6 +704,33 @@ class IndeedExplorer:
         )
         write_json(job_dir / "surface.json", sanitize_observation(observation))
 
+        # -- 3b. Smart Apply eligibility gate ----------------------------
+        # Do not activate Apply for external or ambiguous application
+        # routes. The listing has been observed and saved, but no apply
+        # control has been clicked.
+        if observation.apply_surface != SURFACE_NATIVE:
+            if observation.apply_surface == SURFACE_EXTERNAL:
+                reason = (
+                    "excluded from Smart Apply: listing points to an "
+                    "external company-site/ATS application"
+                )
+            else:
+                reason = (
+                    "held out of Smart Apply: native Indeed application "
+                    "route could not be positively identified"
+                )
+
+            result.status = SKIPPED_NON_NATIVE_APPLY
+            result.failure_class = ExplorationFailure.OK.value
+            result.failure_detail = (
+                f"{reason} (apply_surface={observation.apply_surface})"
+            )
+            timeline.log(
+                "SMART_APPLY_FILTERED",
+                result.failure_detail[:200],
+            )
+            return
+
         # -- 4. Locate the apply control --------------------------------
         control, control_label = self._find_apply_control(page, observation)
         if control is None:
@@ -933,6 +964,7 @@ class IndeedExplorer:
 
     # -- the step loop -------------------------------------------------------
 
+
     def _explore_steps(
         self,
         *,
@@ -1011,24 +1043,32 @@ class IndeedExplorer:
             )
             for finding in findings:
                 seen_field_ids.add(finding.field_id)
-            step_record.required_count = sum(1 for f in findings if f.required)
+
+            step_record.required_count = sum(
+                1 for finding in findings if finding.required
+            )
             step_record.unresolved_questions = [
-                f.original_label
-                for f in findings
-                if f.required and f.classification in BLOCKING_CLASSIFICATIONS
+                finding.original_label
+                for finding in findings
+                if finding.required
+                and finding.classification in BLOCKING_CLASSIFICATIONS
             ][:30]
 
             # ---- fill (production engine, no submission) ---------------
             fill_started = time.monotonic()
             filled_count = 0
+            engine_filled_ids: set[str] = set()
             fill_error = ""
+
             try:
                 engine = self._form_engine()
                 outcome = engine.process(active)
                 filled_count = int(outcome.result.filled or 0)
+                engine_filled_ids = set(outcome.result.filled_ids or set())
             except Exception as exc:
                 fill_error = f"{type(exc).__name__}: {exc}"[:200]
                 timeline.log("FILL_FAILED", fill_error)
+
             result.timings_ms[f"fill_ms_step{step_index}"] = int(
                 (time.monotonic() - fill_started) * 1000
             )
@@ -1045,27 +1085,41 @@ class IndeedExplorer:
                 finding.verified = bool(state.get("verified"))
                 finding.validation_error = str(state.get("error") or "")
 
+            # ---- aggregate field-level results --------------------------
             result.fields_detected += len(findings)
             result.required_detected += step_record.required_count
             result.fields_mapped += sum(
                 1
-                for f in findings
-                if f.classification
+                for finding in findings
+                if finding.classification
                 in {AUTO_ANSWER_CONFIDENT, AUTO_ANSWER_LOW_CONFIDENCE}
             )
-            result.fields_filled += sum(1 for f in findings if f.filled)
-            result.fields_verified += sum(1 for f in findings if f.verified)
+
+            step_filled = sum(1 for finding in findings if finding.filled)
+            step_verified = sum(1 for finding in findings if finding.verified)
+
+            result.fields_filled += step_filled
+            result.fields_verified += step_verified
             result.unresolved_required += len(step_record.unresolved_questions)
             result.uploads_required += sum(
-                1 for f in findings if f.classification == FILE_UPLOAD_REQUIRED
+                1
+                for finding in findings
+                if finding.classification == FILE_UPLOAD_REQUIRED
             )
-            result.findings.extend(f.to_dict() for f in findings)
+            result.findings.extend(finding.to_dict() for finding in findings)
+
+            # Engine IDs are diagnostic only until identity equivalence between
+            # the explorer scan and engine scan has been established.
             timeline.log(
                 "STEP_SCANNED",
                 f"step={step_index} fields={len(findings)} "
                 f"required={step_record.required_count} "
-                f"filled={filled_count} verified={result.fields_verified}",
+                f"engine_filled={filled_count} "
+                f"engine_filled_ids={len(engine_filled_ids)} "
+                f"readback_filled={step_filled} "
+                f"readback_verified={step_verified}",
             )
+
             if fill_error:
                 step_record.note = f"fill error: {fill_error}"
 
@@ -1086,6 +1140,7 @@ class IndeedExplorer:
             step_record.action_attempted = str(control.get("text", ""))[:120]
             before_url = _safe_url(active)
             before_fields = len(fields)
+
             click = guard.safe_click(control["locator"])
             if click.get("refused"):
                 step_record.note = (
@@ -1095,15 +1150,18 @@ class IndeedExplorer:
                 result.steps.append(step_record.to_dict())
                 timeline.log("NEXT_REFUSED", step_record.note[:200])
                 break
+
             try:
                 active.wait_for_timeout(1500)
             except Exception:
                 pass
+
             after_url = _safe_url(active)
             step_record.next_step_loaded = after_url != before_url
+
             if not step_record.next_step_loaded:
-                # Same URL: the step may have advanced in place. Verify by
-                # re-scanning instead of assuming a failure.
+                # Same URL: the step may have advanced in place. Re-scan rather
+                # than assuming that a URL change is required.
                 try:
                     recheck = scanner.scan(active)
                     step_record.next_step_loaded = (
@@ -1111,12 +1169,14 @@ class IndeedExplorer:
                     )
                 except Exception:
                     step_record.next_step_loaded = False
+
             result.steps.append(step_record.to_dict())
             timeline.log(
                 "NEXT_CLICKED",
                 f"step={step_index} text={step_record.action_attempted!r} "
                 f"loaded={step_record.next_step_loaded}",
             )
+
             if not step_record.next_step_loaded:
                 step_record.note = (
                     step_record.note
@@ -1125,6 +1185,7 @@ class IndeedExplorer:
                 break
 
         result.steps_explored = step_index
+
         if result.status == SUBMISSION_NOT_ATTEMPTED:
             if result.fields_detected:
                 result.status = FORM_PARTIALLY_EXPLORED
@@ -1886,16 +1947,18 @@ def _values_match(
     if kind in {"radio", "checkbox"}:
         if live_norm != "checked":
             return False
-        # A radio/checkbox matches when the expected answer equals the
-        # checked option's label or value.
+
         for option in options or []:
             if not option.get("selected"):
                 continue
+
             label = str(option.get("label") or "").strip().lower()
             value = str(option.get("value") or "").strip().lower()
-            if expected_norm in {label, value} or label in expected_norm:
+
+            if expected_norm in {label, value}:
                 return True
-        return True
+
+        return False
     if live_norm == expected_norm:
         return True
     # A <select> reads back the option *value*, which may differ from the

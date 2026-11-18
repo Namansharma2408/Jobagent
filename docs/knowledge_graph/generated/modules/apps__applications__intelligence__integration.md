@@ -7,12 +7,14 @@ evidence_type: static_analysis
 subsystem: applications
 language: python
 extraction: exact
-sha256: ff25a8950ba2d569049e08de0748795d1081a3d2b9003ee80630e4cfeb9e7dea
+sha256: 5a9cc5a89afaa317be41b830eda852bcf3c8f8de7b0c58e744caab86458def92
 ---
 
 # apps/applications/intelligence/integration.py
 
-Generated structural note. Source file is authoritative: `apps/applications/intelligence/integration.py` (sha256 `ff25a8950ba2d569…`).
+> Application Intelligence Integration - ties JD and Question intelligence into the application workflow. This module provides the main integration point for the Application Intelligence Engine, connecting it with the existing DeterministicApplicationAgent workflow.
+
+Generated structural note. Source file is authoritative: `apps/applications/intelligence/integration.py` (sha256 `5a9cc5a89afaa317…`).
 
 ## Metadata
 
@@ -23,42 +25,66 @@ Generated structural note. Source file is authoritative: `apps/applications/inte
 | Language | `python` |
 | Extraction | `exact` |
 | Role | `module` |
-| Source size | 14826 bytes |
-| Source sha256 | `ff25a8950ba2d569049e08de0748795d1081a3d2b9003ee80630e4cfeb9e7dea` |
+| Source size | 44778 bytes |
+| Source sha256 | `5a9cc5a89afaa317be41b830eda852bcf3c8f8de7b0c58e744caab86458def92` |
 
 ## Entry points
 
-- `ApplicationIntelligenceContext` (public_class, line 40) — via `dataclass`
-- `ApplicationIntelligence` (public_class, line 112)
-- `get_application_intelligence` (public_function, line 432)
+- `FormDetectionInput` (public_class, line 96) — via `dataclass`
+- `FormDetectionOutput` (public_class, line 110) — via `dataclass`
+- `CandidateAnswerInput` (public_class, line 121) — via `dataclass`
+- `ValidatedAnswer` (public_class, line 129) — via `dataclass`
+- `extract_job_description_from_page` (public_function, line 144)
+- `classify_questions_with_job_context` (public_function, line 458)
+- `ApplicationIntelligenceContext` (public_class, line 482) — via `dataclass`
+- `ApplicationIntelligenceEngine` (public_class, line 524)
+- `get_application_intelligence` (public_function, line 1084)
+- `reset_application_intelligence` (public_function, line 1104)
+- `extract_job_intelligence` (public_function, line 1118)
+- `extract_question_intelligence` (public_function, line 1150)
 
 ## Classes
 
-- `ApplicationIntelligenceContext` (line 40)
-  - methods: `transition_workflow`, `record_step`, `record_transition`, `complete`
-- `ApplicationIntelligence` (line 112)
-  - methods: `__init__`, `start_application`, `on_job_opened`, `on_easy_apply_detected`, `on_application_opening`, `on_form_detected`, `on_form_processing`, `on_next_transition`, `on_review`, `on_submit_ready`, `on_submission_attempted`, `on_confirmed`, `on_needs_review`, `on_blocked`, `on_failed`, `record_outcome`, `get_hints`, `get_workflow_history`, `_emit_event`, `get_stats`, `shutdown`
+- `FormDetectionInput` (line 96) — Typed input for form detection - replaces ad-hoc arguments.
+- `FormDetectionOutput` (line 110) — Typed output for form detection - replaces dict return.
+- `CandidateAnswerInput` (line 121) — Input for candidate answer generation.
+- `ValidatedAnswer` (line 129) — Validated answer ready for form filling.
+- `ApplicationIntelligenceContext` (line 482) — Runtime context for an application with intelligence data.
+- `ApplicationIntelligenceEngine` (line 524) — Main engine for Application Intelligence - orchestrates JD and Question intelligence.
+  - methods: `__init__`, `start_application`, `on_job_opened`, `on_easy_apply_detected`, `on_form_detected`, `_merge_question_sets`, `generate_candidate_answers`, `map_answers_to_form_controls`, `_questions_match`, `on_form_processing`, `on_blocked`, `on_needs_review`, `on_review`, `on_next_transition`, `record_outcome`, `on_form_processing`, `on_blocked`, `record_outcome`, `_extract_job_description`, `_generate_form_hints`, `_get_transformer`
 
 ## Functions
 
-- `get_application_intelligence(storage_path: str='data/form_patterns.json', config: LearningConfig | None=None, enabled: bool=True)` (line 432)
+- `_get_job_intelligence()` (line 19)
+- `_get_question_intelligence()` (line 45)
+- `_get_job_classification()` (line 75)
+- `_get_candidate_intelligence()` (line 79)
+- `extract_job_description_from_page(page: Page)` (line 144) — Extract job description and metadata from a job page. Returns dict with: title, company, location, description, raw_text, url, extracted_at Supports multiple ATS layouts (LinkedIn, Greenhouse, Lever,…
+- `_extract_linkedin_jd(page: Page)` (line 207) — Extract JD from LinkedIn job page.
+- `_extract_greenhouse_jd(page: Page)` (line 301) — Extract JD from Greenhouse-hosted job page (often in iframe).
+- `_extract_lever_jd(page: Page)` (line 366) — Extract JD from Lever-hosted job page.
+- `_extract_generic_jd(page: Page)` (line 416) — Generic JD extraction fallback.
+- `classify_questions_with_job_context(question_set: Any, job_context: Any, ollama_model: str='qwen3.5:9b', ollama_base_url: str='http://127.0.0.1:11434', enable_llm: bool=True)` (line 458) — Classify questions using JobContext for context-aware classification.
+- `get_application_intelligence(ollama_model: str='qwen3.5:9b', ollama_base_url: str='http://127.0.0.1:11434', ollama_timeout: float=120.0, enable_llm: bool=True, confidence_threshold: float=0.6)` (line 1084) — Get or create the global Application Intelligence Engine.
+- `reset_application_intelligence()` (line 1104) — Reset the global engine (for testing).
+- `extract_job_intelligence(jd_text: str, job_id: str, job_url: str='', title: str='', company_name: str='', enable_llm: bool=True)` (line 1118) — Convenience function to extract and classify job intelligence.
+- `extract_question_intelligence(page: Page, job_id: str, job_url: str='', enable_llm: bool=True)` (line 1150) — Convenience function to extract and classify question intelligence.
 
 ## Imports (first-party)
 
-- [[apps__applications__application|apps/applications/application.py]] — evidence: `static_import`
+- [[apps__application_intelligence__context__init|apps/application_intelligence/context/__init__.py]] — evidence: `static_import`
+- [[apps__application_intelligence__context__schemas|apps/application_intelligence/context/schemas.py]] — evidence: `static_import`
+- [[apps__application_intelligence__questions__init|apps/application_intelligence/questions/__init__.py]] — evidence: `static_import`
+- [[apps__application_intelligence__questions__schemas|apps/application_intelligence/questions/schemas.py]] — evidence: `static_import`
 - [[apps__applications__intelligence__adaptive_hints|apps/applications/intelligence/adaptive_hints.py]] — evidence: `static_import`
-- [[apps__applications__intelligence__form_fingerprint|apps/applications/intelligence/form_fingerprint.py]] — evidence: `static_import`
-- [[apps__applications__intelligence__workflow_state|apps/applications/intelligence/workflow_state.py]] — evidence: `static_import`
-- [[apps__applications__patterns__form_pattern|apps/applications/patterns/form_pattern.py]] — evidence: `static_import`
-- [[apps__applications__patterns__learning_adapter|apps/applications/patterns/learning_adapter.py]] — evidence: `static_import`
-- [[apps__applications__patterns__matcher|apps/applications/patterns/matcher.py]] — evidence: `static_import`
-- [[apps__applications__patterns__workflow_pattern|apps/applications/patterns/workflow_pattern.py]] — evidence: `static_import`
-- [[apps__forms__scanner|apps/forms/scanner.py]] — evidence: `static_import`
-- [[apps__observability__integration|apps/observability/integration.py]] — evidence: `static_import`
+- [[apps__candidate_intelligence__answering__schemas|apps/candidate_intelligence/answering/schemas.py]] — evidence: `static_import`
+- [[apps__candidate_intelligence__orchestrator|apps/candidate_intelligence/orchestrator.py]] — evidence: `static_import`
+- [[apps__forms__normalizer|apps/forms/normalizer.py]] — evidence: `static_import`
 
 ## Dependents
 
 - [[apps__applications__application|apps/applications/application.py]] — evidence: `static_import`
+- [[apps__applications__intelligence__init|apps/applications/intelligence/__init__.py]] — evidence: `static_import`
 - [[tests__test_form_engine_fixes|tests/test_form_engine_fixes.py]] — evidence: `static_import`
 
 ## Related tests
@@ -73,8 +99,7 @@ Name-based candidates (weak evidence, not verified by imports):
 
 ## Configuration referenced
 
-Config/data paths:
-- `data/form_patterns.json`
+- None detected statically.
 
 ## Architecture notes
 

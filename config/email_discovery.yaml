@@ -1,0 +1,48 @@
+# Email Discovery Configuration
+#
+# Copy to config/email_discovery.yaml to customize.
+# Environment variables can override any setting using EMAIL_DISCOVERY_ prefix.
+
+version: 1
+
+email_discovery:
+  enabled: true
+
+  batch:
+    size: 100
+    max_concurrency: 10
+    retry_limit: 3
+
+  crawling:
+    max_pages_per_domain: 20
+    request_timeout: 15
+    respect_robots_txt: true
+
+  verification:
+    syntax: true
+    dns: true
+    smtp: false
+    gravatar: true
+    cache_ttl_days: 30
+
+  scoring:
+    high_confidence: 0.85
+    medium_confidence: 0.60
+
+  storage:
+    persist_evidence: true
+    deduplicate: true
+
+  providers:
+    database_lookup: true
+    public_website: false
+    pattern_inference: true
+    company_resolver: true
+    mcp_smtp: false
+    mcp_harvest: false
+    paid_apis: false
+
+  limits:
+    max_contacts_per_run: 500
+    max_requests_per_domain: 20
+    max_seconds_per_run: 3600

@@ -59,6 +59,9 @@ Generated structural note. Source file is authoritative: `apps/leadgen/scoring.p
 
 - [[tests__test_leadgen_scoring|tests/test_leadgen_scoring.py]] — evidence: `test_reference`
 
+Name-based candidates (weak evidence, not verified by imports):
+- [[tests__test_discovery_scoring|tests/test_discovery_scoring.py]] — evidence: `name_heuristic`
+
 ## Configuration referenced
 
 - None detected statically.

@@ -1265,17 +1265,65 @@ def universal_login_fallback(context, page: Page, site: str,
 def start_persistent_context(user_data_dir: str | Path = "data/browser_profile",
                              headless: bool = False):
     """
-    Standalone persistent Chromium context for CLI auth usage.
+    DEPRECATED: This function is deprecated and now uses the MANDATORY
+    Chrome profile. All browser operations must use the operator's main
+    Chrome profile configured via JOBAGENT_BROWSER_USER_DATA_DIR and
+    JOBAGENT_BROWSER_PROFILE_DIRECTORY.
+
+    The user_data_dir and headless parameters are ignored - the mandatory
+    profile configuration is always used.
+
     Returns (playwright, context); caller must stop/close both.
     """
+    import warnings
+    warnings.warn(
+        "start_persistent_context() is deprecated. "
+        "All browser operations must use the mandatory Chrome profile via "
+        "apps.browser.manager.mandatory_browser_context(). "
+        "This function will be removed.",
+        DeprecationWarning,
+        stacklevel=2,
+    )
+    from apps.browser import manager
     from playwright.sync_api import sync_playwright
 
-    profile_dir = Path(user_data_dir).expanduser()
-    profile_dir.mkdir(parents=True, exist_ok=True)
+    # Get mandatory profile configuration
+    path, profile_directory, executable_path, channel = manager._get_mandatory_profile_config()
+
+    # Validate not default Chrome directory
+    if manager._is_default_chrome_user_data_dir(path):
+        raise RuntimeError(
+            "MANDATORY BROWSER PROFILE RESTRICTION VIOLATION: "
+            "Chrome 136+ ignores remote debugging for its default "
+            f"user-data directory ({path}); Playwright cannot attach. "
+            "Configure a dedicated automation profile instead."
+        )
+
+    # Check if profile is in use
+    if manager._chrome_profile_in_use(path):
+        raise RuntimeError(
+            "MANDATORY BROWSER PROFILE RESTRICTION VIOLATION: "
+            "The selected Chrome profile appears to be in use "
+            f"({path / 'SingletonLock'}). Close Chrome before launching "
+            "JobAgent with this profile. Never switch profiles."
+        )
+
+    args_list: list[str] = [f"--profile-directory={profile_directory}"]
+    if executable_path:
+        args_list.append(f"--executable-path={executable_path}")
+
     pw = sync_playwright().start()
-    context = pw.chromium.launch_persistent_context(
-        user_data_dir=str(profile_dir),
-        headless=headless,
-        viewport={"width": 1440, "height": 1000},
-    )
+    launch_kwargs = {
+        "user_data_dir": str(path),
+        "headless": headless,
+        "viewport": {"width": 1440, "height": 1000},
+        "proxy": manager._mandatory_proxy().as_playwright(),
+        "args": args_list,
+    }
+    if executable_path:
+        launch_kwargs["executable_path"] = executable_path
+    if channel:
+        launch_kwargs["channel"] = channel
+
+    context = pw.chromium.launch_persistent_context(**launch_kwargs)
     return pw, context

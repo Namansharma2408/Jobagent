@@ -387,6 +387,7 @@ def strip_legal_notice(text: str) -> str:
     return lowered
 
 
+
 def classify_indeed_session(
     url: str = "",
     text: str = "",
@@ -397,45 +398,52 @@ def classify_indeed_session(
 
     Pure function (no browser) so it is unit-testable.
 
-    ``has_content`` is set by the caller when the page actually rendered
-    the content the caller needs (result cards, or a job title /
-    description). A page that rendered its content is reported as
-    ``usable`` even if the surrounding text contains a challenge word
-    (Indeed ships challenge scripts on ordinary pages): a restriction is
-    only reported when the expected content is missing. Nothing is
-    inferred — a page that matches no marker and rendered no content is
-    reported as ``usable`` only in the sense that no restriction was
-    observed, and the caller still verifies the content separately.
-    """
-    if has_content:
-        return IndeedSession(SESSION_USABLE, "")
+    Rate-limit markers take precedence even when expected page content
+    has rendered. Challenge, access-denied, and login-wall markers are
+    checked only when the expected content is missing, because ordinary
+    Indeed pages may contain challenge-related scripts or sign-in links.
 
+    ``has_content`` indicates that the content needed by the caller
+    actually rendered (for example, job cards or a job description).
+    A usable classification does not replace the caller's own content
+    validation.
+    """
     blob = f"{url or ''}\n{strip_legal_notice(text or '')}".lower()
 
+    # Rate limiting takes precedence even when some content rendered.
     if any(marker in blob for marker in RATE_LIMIT_MARKERS):
         return IndeedSession(
             SESSION_RATE_LIMITED,
             "Indeed reported rate limiting for this request",
             retryable=True,
         )
+
+    # Content is usable unless a rate limit was explicitly detected.
+    # Avoid false positives from challenge-related words on normal pages.
+    if has_content:
+        return IndeedSession(SESSION_USABLE, "")
+
     if any(marker in blob for marker in CHALLENGE_MARKERS):
         return IndeedSession(
             SESSION_CHECKPOINT,
             "Indeed presented a verification checkpoint",
             retryable=False,
         )
+
     if any(marker in blob for marker in ACCESS_DENIED_MARKERS):
         return IndeedSession(
             SESSION_ACCESS_DENIED,
             "Indeed denied access to the requested page",
             retryable=False,
         )
+
     if any(marker in blob for marker in LOGIN_WALL_MARKERS):
         return IndeedSession(
             SESSION_LOGIN_REQUIRED,
             "Indeed requires a signed-in session for this page",
             retryable=False,
         )
+
     return IndeedSession(SESSION_USABLE, "")
 
 
@@ -1271,22 +1279,36 @@ class IndeedApplyFlow:
         except Exception:
             return ""
 
+
     def _detect_state(self, page: Any) -> str:
         try:
             url = (page.url or "").lower()
         except Exception:
             url = ""
-        if any(marker in url for marker in LOGIN_URL_MARKERS):
-            return "login_required"
+
         text = self._page_text(page).lower()
-        if is_challenge_text(text, url):
+
+        # Detect session restrictions consistently with the shared classifier.
+        session = classify_indeed_session(url, text)
+        if session.is_rate_limited:
+            return SESSION_RATE_LIMITED
+        if session.is_access_denied:
+            return SESSION_ACCESS_DENIED
+        if session.is_checkpoint:
             return "challenge"
+        if session.requires_manual_login or any(
+            marker in url for marker in LOGIN_URL_MARKERS
+        ):
+            return "login_required"
+
+        # Preserve the existing application-state checks.
         if is_success_text(text):
             return "success"
         if is_already_applied_text(text):
             return "already_applied"
         if is_expired_text(text):
             return "expired"
+
         return "form"
 
     # --------------------------------------------------------
@@ -1570,7 +1592,184 @@ class IndeedApplyFlow:
             except Exception:
                 return False
 
+        def control_question(frame: Any, field: Any) -> str:
+            """Return the group question where available, not an option label."""
+            try:
+                question = field.evaluate(
+                    r"""el => {
+                        const fieldset = el.closest('fieldset');
+                        const legend = fieldset?.querySelector('legend');
+                        if (legend?.innerText?.trim()) return legend.innerText.trim();
+
+                        const group = el.closest('[role="radiogroup"], [role="group"]');
+                        if (group) {
+                            const ariaLabel = group.getAttribute('aria-label');
+                            if (ariaLabel?.trim()) return ariaLabel.trim();
+                            const labelledBy = group.getAttribute('aria-labelledby');
+                            if (labelledBy) {
+                                const text = labelledBy.split(/\s+/)
+                                    .map(id => document.getElementById(id))
+                                    .filter(Boolean)
+                                    .map(node => node.innerText?.trim() || '')
+                                    .filter(Boolean).join(' ');
+                                if (text) return text;
+                            }
+                        }
+
+                        const labelledBy = el.getAttribute('aria-labelledby');
+                        if (labelledBy) {
+                            const text = labelledBy.split(/\s+/)
+                                .map(id => document.getElementById(id))
+                                .filter(Boolean)
+                                .map(node => node.innerText?.trim() || '')
+                                .filter(Boolean).join(' ');
+                            if (text) return text;
+                        }
+                        return '';
+                    }"""
+                )
+                if question and str(question).strip():
+                    return str(question).strip().lower()
+            except Exception:
+                pass
+
+            # Fallback includes label[for=id] and accessible field attributes.
+            return self._field_context_text(frame, field) or "unidentified required choice"
+
+        def is_checked(field: Any) -> bool:
+            try:
+                return bool(field.is_checked())
+            except Exception:
+                return False
+
+
+        def report_required_choices(frame: Any) -> None:
+            """Resolve required choices only from known answers; verify changes."""
+            nonlocal filled
+
+            affirmative = {"yes", "true", "1", "agree", "i agree"}
+            negative = {"no", "false", "0", "disagree"}
+
+            def normalize(value: Any) -> str:
+                return re.sub(r"\s+", " ", str(value or "").strip().lower())
+
+            def option_labels(field: Any) -> set[str]:
+                labels = set()
+                for attr in ("value", "aria-label"):
+                    try:
+                        value = normalize(field.get_attribute(attr, timeout=500))
+                        if value:
+                            labels.add(value)
+                    except Exception:
+                        pass
+
+                try:
+                    field_id = field.get_attribute("id", timeout=500)
+                    if field_id:
+                        locator = frame.locator(f"label[for='{field_id}']")
+                        if locator.count():
+                            labels.add(normalize(locator.first.inner_text(timeout=500)))
+                except Exception:
+                    pass
+
+                return labels
+
+            try:
+                controls = frame.locator("input[type='radio'], input[type='checkbox']")
+                count = controls.count()
+            except Exception:
+                return
+
+            seen_radio_groups: set[str] = set()
+
+            for index in range(count):
+                field = controls.nth(index)
+                try:
+                    if not field.is_visible():
+                        continue
+
+                    input_type = normalize(field.get_attribute("type", timeout=500))
+                    if input_type not in {"radio", "checkbox"} or not is_required(field):
+                        continue
+
+                    question = control_question(frame, field)
+                    name = field.get_attribute("name", timeout=500) or ""
+
+                    if input_type == "checkbox":
+                        if is_checked(field):
+                            continue  # Preserve an existing user selection.
+
+                        answer = normalize(self._value_for_field(question))
+                        if answer not in affirmative:
+                            add_unresolved(question)
+                            continue
+
+                        try:
+                            field.check(timeout=3000)
+                            if is_checked(field):
+                                filled += 1
+                                print(f"{TAG} verified required checkbox <- {question[:60]!r}")
+                            else:
+                                add_unresolved(question)
+                        except Exception:
+                            add_unresolved(question)
+                        continue
+
+                    group_key = f"name:{name}" if name else f"question:{question}"
+                    if group_key in seen_radio_groups:
+                        continue
+                    seen_radio_groups.add(group_key)
+
+                    group = []
+                    for other_index in range(count):
+                        other = controls.nth(other_index)
+                        try:
+                            if normalize(other.get_attribute("type", timeout=500)) != "radio":
+                                continue
+                            other_name = other.get_attribute("name", timeout=500) or ""
+                            if (name and other_name == name) or (
+                                not name and control_question(frame, other) == question
+                            ):
+                                group.append(other)
+                        except Exception:
+                            continue
+
+                    if any(is_checked(option) for option in group):
+                        continue  # Never overwrite an existing selection.
+
+                    answer = normalize(self._value_for_field(question))
+                    if not answer:
+                        add_unresolved(question)
+                        continue
+
+                    matches = [
+                        option for option in group
+                        if answer in option_labels(option)
+                    ]
+
+                    # Only select a uniquely matching option.
+                    if len(matches) != 1:
+                        add_unresolved(question)
+                        continue
+
+                    try:
+                        matches[0].check(timeout=3000)
+                        if is_checked(matches[0]):
+                            filled += 1
+                            print(f"{TAG} verified required radio <- {question[:60]!r}")
+                        else:
+                            add_unresolved(question)
+                    except Exception:
+                        add_unresolved(question)
+
+                except Exception as exc:
+                    print(
+                        f"{TAG} choice inspection failed at #{index}: "
+                        f"{type(exc).__name__}"
+                    )
+
         for frame in self._iter_frames(page):
+            report_required_choices(frame)
             try:
                 fields = frame.locator(selector)
                 count = fields.count()
@@ -2032,6 +2231,7 @@ class IndeedApplyFlow:
                 pass
 
         return self._result("failed", "max steps reached")
+
 
 
 # Backward-compatible alias (older imports / tests).
@@ -2601,6 +2801,19 @@ class IndeedBoard(JobBoard):
         max_pages_per_keyword: int = 3,
         **kwargs: Any,
     ) -> Iterator[JobCard]:
+        # Optional typed filter model integration (backward compatible).
+        filters = kwargs.get("filters")
+        if filters is not None:
+            try:
+                if getattr(filters, "keywords", None):
+                    keywords = [filters.keywords]
+                if getattr(filters, "location", None):
+                    location = filters.location
+                if getattr(filters, "max_pages", None):
+                    max_pages_per_keyword = filters.max_pages
+                kwargs["remote_only"] = getattr(filters, "remote_only", kwargs.get("remote_only"))
+            except Exception:
+                pass
         assert_live_indeed_access_authorized()
         page = self._ensure_page()
         seen: set[str] = set()

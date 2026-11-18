@@ -593,3 +593,35 @@ and it has two parts:
 
 The 2 000-10 000 target is **not** reached with the sources available
 in this installation, and the report says so.
+
+---
+
+## Company intelligence (YC/Work at a Startup) — known limitations
+
+* **Waas capture is signed-in evidence.** All four captures in
+  `ycombinator/` are from a signed-in session; anonymous access to the
+  directory/company/job pages is unverified. Live discovery requires a
+  one-time Waas sign-in inside the discovery browser profile; the
+  adapter raises `SourceAccessBlocked` (detection only) otherwise.
+* **Directory pagination is unverified.** The saved directory page has no
+  pagination links (React state + server-rendered cards).
+  `WorkAtAStartupAdapter.list_directory` returns `incomplete=True` and
+  never invents pages; coverage may be truncated by the source view.
+* **Waas jobs carry no external ATS route.** `applyUrl` points at
+  `account.ycombinator.com/authenticate`; whether Waas-hosted
+  applications exist or redirect to an external ATS is unverified. Waas
+  jobs are discovery/matching only until the route is verified; any
+  application goes through the existing readiness gate + per-job approval.
+* **`is_hiring` is a badge, not proof.** ACTIVE_HIRING-style verdicts
+  require a `visible` unexpired job (`CompanyJobOpportunity`), never the
+  badge alone.
+* **People discovery at YC companies is read-mostly.** Waas gives founder
+  LinkedIn URLs directly (highest-quality signal); broader people
+  discovery reuses the existing LinkedIn people workflow unchanged and
+  must obey the same pacing/protection rules.
+* **Qualification is heuristic** (batch age, reported team size,
+  title-keyword role match). It routes companies to PRIORITY_A/B or
+  review — it does not verify candidate-employer fit; that stays with the
+  existing matching engine at queue time.
+* **Geography gate is synonym-based** (`eligibleCountries`, ISO-2 with a
+  small synonym table); it is not a geocoder.

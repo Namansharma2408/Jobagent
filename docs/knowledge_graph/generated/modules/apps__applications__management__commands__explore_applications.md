@@ -7,14 +7,14 @@ evidence_type: static_analysis
 subsystem: applications
 language: python
 extraction: exact
-sha256: 1b188c12a78cc1a84b208e279f3e5fab7a6af541d25221143d65743857dea491
+sha256: 20823b1daf29bcd796679668b7941e238fcec63370e4f273c00e7ff66d448ffd
 ---
 
 # apps/applications/management/commands/explore_applications.py
 
 > Explore live ATS application flows (instrumented dry-run, never submits). Claims QUEUED jobs one at a time, explores the application page with :class:`ApplicationExplorer`, releases the claim back to QUEUED, and continues past per-flow failures:: python manage.py explore_applications --provider greenhouse --limit 10 python manage.py explore_applications --limit 10 # all providers Discovery filter…
 
-Generated structural note. Source file is authoritative: `apps/applications/management/commands/explore_applications.py` (sha256 `1b188c12a78cc1a8…`).
+Generated structural note. Source file is authoritative: `apps/applications/management/commands/explore_applications.py` (sha256 `20823b1daf29bcd7…`).
 
 ## Metadata
 
@@ -25,22 +25,22 @@ Generated structural note. Source file is authoritative: `apps/applications/mana
 | Language | `python` |
 | Extraction | `exact` |
 | Role | `module` |
-| Source size | 11346 bytes |
-| Source sha256 | `1b188c12a78cc1a84b208e279f3e5fab7a6af541d25221143d65743857dea491` |
+| Source size | 11438 bytes |
+| Source sha256 | `20823b1daf29bcd796679668b7941e238fcec63370e4f273c00e7ff66d448ffd` |
 
 ## Entry points
 
-- `Command` (public_class, line 74)
+- `Command` (public_class, line 75)
 - `explore_applications` (management_command, line 1) — via `django.management`
 
 ## Classes
 
-- `Command` (line 74) — inherits BaseCommand
+- `Command` (line 75) — inherits BaseCommand
   - methods: `add_arguments`, `handle`, `_run_filter_experiments`, `_explore_provider`
 
 ## Functions
 
-- `_main_profile_page_factory(*, headless: bool=True)` (line 56) — Return a page context manager backed by the shared browser manager.
+- `_main_profile_page_factory(*, headless: bool=True)` (line 56) — Return a page context manager backed by the mandatory browser manager.
 
 ## Imports (first-party)
 

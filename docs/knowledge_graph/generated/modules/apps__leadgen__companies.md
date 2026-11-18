@@ -70,6 +70,8 @@ Generated structural note. Source file is authoritative: `apps/leadgen/companies
 
 ## Dependents
 
+- [[apps__company_intel__discovery|apps/company_intel/discovery.py]] — evidence: `static_import`
+- [[apps__company_intel__people|apps/company_intel/people.py]] — evidence: `static_import`
 - [[apps__leadgen__config|apps/leadgen/config.py]] — evidence: `static_import`
 - [[apps__leadgen__dedup|apps/leadgen/dedup.py]] — evidence: `static_import`
 - [[apps__leadgen__management__commands__import_contacts|apps/leadgen/management/commands/import_contacts.py]] — evidence: `static_import`

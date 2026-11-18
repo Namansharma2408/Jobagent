@@ -48,7 +48,7 @@ Generated structural note. Source file is authoritative: `apps/knowledge/resolut
 
 ## Dependents
 
-- No first-party module imports this file directly (it may still be reached dynamically).
+- [[apps__application_intelligence__context__jd_extractor|apps/application_intelligence/context/jd_extractor.py]] — evidence: `static_import`
 
 ## Related tests
 

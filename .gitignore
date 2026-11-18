@@ -13,6 +13,8 @@ venv/
 .venv/
 env/
 .env
+.env.*
+!.env.example
 
 # IDE
 .idea/
@@ -57,6 +59,18 @@ tests/form_results/screenshots/
 profiles/
 *.cookies
 *.session
+
+# Applicant-specific local data. Keep only example/template files in Git.
+config/profile.json
+config/facts.json
+config/knowledge.json
+config/answer_cache.json
+config/profile*.json
+!config/profile.example.json
+config/facts*.json
+config/knowledge*.json
+config/backups/
+config/knowledge_backups/
 
 data/browser_profile/
 

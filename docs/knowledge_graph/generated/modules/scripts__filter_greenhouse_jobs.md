@@ -83,6 +83,7 @@ Generated structural note. Source file is authoritative: `scripts/filter_greenho
 
 Name-based candidates (weak evidence, not verified by imports):
 - [[tests__test_ats_greenhouse|tests/test_ats_greenhouse.py]] — evidence: `name_heuristic`
+- [[tests__test_indeed_filters|tests/test_indeed_filters.py]] — evidence: `name_heuristic`
 
 ## Configuration referenced
 

@@ -79,6 +79,7 @@ Generated structural note. Source file is authoritative: `apps/outreach/people_p
 
 ## Dependents
 
+- [[apps__company_intel__people|apps/company_intel/people.py]] — evidence: `static_import`
 - [[apps__configs__admin|apps/configs/admin.py]] — evidence: `static_import`
 - [[apps__outreach__connect|apps/outreach/connect.py]] — evidence: `static_import`
 - [[apps__outreach__people_config|apps/outreach/people_config.py]] — evidence: `static_import`
@@ -92,6 +93,8 @@ Generated structural note. Source file is authoritative: `apps/outreach/people_p
 - [[tests__test_people_parser|tests/test_people_parser.py]] — evidence: `test_reference`
 
 Name-based candidates (weak evidence, not verified by imports):
+- [[tests__test_company_intel_people|tests/test_company_intel_people.py]] — evidence: `name_heuristic`
+- [[tests__test_discovery_parser|tests/test_discovery_parser.py]] — evidence: `name_heuristic`
 - [[tests__test_people_cli|tests/test_people_cli.py]] — evidence: `name_heuristic`
 - [[tests__test_people_connect_invite_url|tests/test_people_connect_invite_url.py]] — evidence: `name_heuristic`
 - [[tests__test_people_connect_more_menu|tests/test_people_connect_more_menu.py]] — evidence: `name_heuristic`

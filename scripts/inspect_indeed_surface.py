@@ -49,9 +49,9 @@ from apps.jobboards.boards.indeed_surface import (  # noqa: E402
 
 
 def inspect(job_id: str, url: str, *, headless: bool = False) -> dict:
-    from apps.browser.manager import application_context
+    from apps.browser import manager
 
-    with application_context(headless=headless) as context:
+    with manager.discovery_context(headless=headless) as context:
         page = context.pages[0] if context.pages else context.new_page()
         page.goto(url, wait_until="commit", timeout=45_000)
         try:

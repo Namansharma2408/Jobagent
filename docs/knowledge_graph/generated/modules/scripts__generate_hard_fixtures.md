@@ -116,6 +116,7 @@ Generated structural note. Source file is authoritative: `scripts/generate_hard_
 Name-based candidates (weak evidence, not verified by imports):
 - [[tests__test_application_hardening|tests/test_application_hardening.py]] — evidence: `name_heuristic`
 - [[tests__test_linkedin_dom_fixtures|tests/test_linkedin_dom_fixtures.py]] — evidence: `name_heuristic`
+- [[tests__test_resume_integrity_hardening|tests/test_resume_integrity_hardening.py]] — evidence: `name_heuristic`
 - [[tests__test_wellfound_hardening|tests/test_wellfound_hardening.py]] — evidence: `name_heuristic`
 
 ## Configuration referenced

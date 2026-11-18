@@ -56,7 +56,6 @@ Generated structural note. Source file is authoritative: `apps/knowledge/store.p
 - [[apps__knowledge__store_compat|apps/knowledge/store_compat.py]] — evidence: `static_import`
 - [[apps__questions__hitl|apps/questions/hitl.py]] — evidence: `static_import`
 - [[apps__wellfound_dom__answer_generator|apps/wellfound_dom/answer_generator.py]] — evidence: `static_import`
-- [[scripts__profile_real_browser_8d|scripts/profile_real_browser_8d.py]] — evidence: `static_import`
 - [[tests__test_application_hardening|tests/test_application_hardening.py]] — evidence: `static_import`
 - [[tests__test_application_matrix|tests/test_application_matrix.py]] — evidence: `static_import`
 - [[tests__test_failure_injection|tests/test_failure_injection.py]] — evidence: `static_import`

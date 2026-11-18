@@ -92,6 +92,9 @@ Generated structural note. Source file is authoritative: `apps/configs/admin.py`
 
 - No test imports this module directly.
 
+Name-based candidates (weak evidence, not verified by imports):
+- [[tests__test_company_intel_admin_api|tests/test_company_intel_admin_api.py]] — evidence: `name_heuristic`
+
 ## Configuration referenced
 
 - None detected statically.

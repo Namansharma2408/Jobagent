@@ -84,6 +84,10 @@ class AutomationConfig:
         default_factory=CircuitBreakerConfig
     )
     providers: dict[str, ProviderPolicy] = field(default_factory=dict)
+    #: Free-form pass-through for domain sections owned by other subsystems
+    #: (e.g. ``companyIntel``). Consumers parse their own slice, so adding a
+    #: section here never changes existing behavior.
+    extra: dict[str, Any] = field(default_factory=dict)
 
     def provider(self, name: str) -> ProviderPolicy:
         key = (name or "").strip().lower()
@@ -210,6 +214,11 @@ def load_automation_config(
         retry=_retry(raw.get("retry")),
         circuit_breaker=_circuit(raw.get("circuitBreaker")),
         providers=providers,
+        extra={
+            key: value
+            for key, value in raw.items()
+            if key not in {"automation", "application_queue", "pacing", "retry", "circuitBreaker", "providers"}
+        },
     )
 
 

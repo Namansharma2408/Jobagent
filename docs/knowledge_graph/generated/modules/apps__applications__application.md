@@ -7,12 +7,12 @@ evidence_type: static_analysis
 subsystem: applications
 language: python
 extraction: exact
-sha256: ce5aa963fda8d46c0b98c1e08c5b7e301b764f002aea88432858a5d4c1330ef7
+sha256: e0c0f0fe05ad9f921e6597ab1ccfc7f7f3ad4a5817d7702cc620c294638c6449
 ---
 
 # apps/applications/application.py
 
-Generated structural note. Source file is authoritative: `apps/applications/application.py` (sha256 `ce5aa963fda8d46c…`).
+Generated structural note. Source file is authoritative: `apps/applications/application.py` (sha256 `e0c0f0fe05ad9f92…`).
 
 ## Metadata
 
@@ -23,8 +23,8 @@ Generated structural note. Source file is authoritative: `apps/applications/appl
 | Language | `python` |
 | Extraction | `exact` |
 | Role | `module` |
-| Source size | 73015 bytes |
-| Source sha256 | `ce5aa963fda8d46c0b98c1e08c5b7e301b764f002aea88432858a5d4c1330ef7` |
+| Source size | 76554 bytes |
+| Source sha256 | `e0c0f0fe05ad9f921e6597ab1ccfc7f7f3ad4a5817d7702cc620c294638c6449` |
 
 ## Entry points
 
@@ -39,12 +39,13 @@ Generated structural note. Source file is authoritative: `apps/applications/appl
 
 ## Functions
 
-- `_send_telegram_hitl_question(pending_question_id: int, application_id: int)` (line 2278) — Send a HITL question to the authorized Telegram user. This function is normally called after the pending question has been persisted, often through ``transaction.on_commit``. Args: pending_question_i…
+- `_send_telegram_hitl_question(pending_question_id: int, application_id: int)` (line 2357) — Send a HITL question to the authorized Telegram user. This function is normally called after the pending question has been persisted, often through ``transaction.on_commit``. Args: pending_question_i…
 
 ## Imports (first-party)
 
 - [[apps__applications__application_method|apps/applications/application_method.py]] — evidence: `static_import`
 - [[apps__applications__easy_apply|apps/applications/easy_apply.py]] — evidence: `static_import`
+- [[apps__applications__intelligence__adaptive_hints|apps/applications/intelligence/adaptive_hints.py]] — evidence: `static_import`
 - [[apps__applications__intelligence__integration|apps/applications/intelligence/integration.py]] — evidence: `static_import`
 - [[apps__applications__services|apps/applications/services.py]] — evidence: `static_import`
 - [[apps__browser__detector|apps/browser/detector.py]] — evidence: `static_import`
@@ -59,7 +60,6 @@ Generated structural note. Source file is authoritative: `apps/applications/appl
 
 ## Dependents
 
-- [[apps__applications__intelligence__integration|apps/applications/intelligence/integration.py]] — evidence: `static_import`
 - [[apps__jobboards__boards__ats_board|apps/jobboards/boards/ats_board.py]] — evidence: `static_import`
 - [[apps__jobboards__boards__linkedin_board|apps/jobboards/boards/linkedin_board.py]] — evidence: `static_import`
 - [[dryrun_job|dryrun_job.py]] — evidence: `static_import`

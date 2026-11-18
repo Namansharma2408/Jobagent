@@ -70,11 +70,13 @@ Generated structural note. Source file is authoritative: `apps/forms/resolver.py
 
 ## Dependents
 
+- [[apps__application_intelligence__questions__classifier|apps/application_intelligence/questions/classifier.py]] — evidence: `static_import`
+- [[apps__application_intelligence__questions__extractor|apps/application_intelligence/questions/extractor.py]] — evidence: `static_import`
+- [[apps__application_intelligence__questions__normalizer|apps/application_intelligence/questions/normalizer.py]] — evidence: `static_import`
 - [[apps__applications__exploration__indeed|apps/applications/exploration/indeed.py]] — evidence: `static_import`
 - [[apps__external_applications__google_forms__resolver|apps/external_applications/google_forms/resolver.py]] — evidence: `static_import`
 - [[apps__forms__init|apps/forms/__init__.py]] — evidence: `static_import`
 - [[apps__forms__dynamic|apps/forms/dynamic.py]] — evidence: `static_import`
-- [[scripts__profile_real_browser_8d|scripts/profile_real_browser_8d.py]] — evidence: `static_import`
 - [[tests__test_application_hardening|tests/test_application_hardening.py]] — evidence: `static_import`
 - [[tests__test_application_matrix|tests/test_application_matrix.py]] — evidence: `static_import`
 - [[tests__test_profile_facts|tests/test_profile_facts.py]] — evidence: `static_import`

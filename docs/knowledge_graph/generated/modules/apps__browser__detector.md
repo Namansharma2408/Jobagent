@@ -65,7 +65,6 @@ Generated structural note. Source file is authoritative: `apps/browser/detector.
 ## Dependents
 
 - [[apps__applications__application|apps/applications/application.py]] — evidence: `static_import`
-- [[scripts__profile_real_browser_8d|scripts/profile_real_browser_8d.py]] — evidence: `static_import`
 - [[tests__test_application_matrix|tests/test_application_matrix.py]] — evidence: `static_import`
 - [[tests__test_failure_injection|tests/test_failure_injection.py]] — evidence: `static_import`
 

@@ -362,6 +362,107 @@ class TestApplyFlowHelpers:
         assert filled == 0
         assert unresolved == ["preferred t-shirt size"]
 
+def _choice_field(
+    input_type: str,
+    *,
+    question: str,
+    name: str = "",
+    checked: bool = False,
+    required: bool = True,
+) -> FakeElement:
+    """Create a choice control compatible with the existing fake DOM."""
+    attrs = {
+        "type": input_type,
+        "aria-label": question,
+    }
+    if name:
+        attrs["name"] = name
+    if required:
+        attrs["required"] = "true"
+
+    field = FakeElement(tag="input", attrs=attrs)
+    field.checked = checked
+
+    # FakeElement.evaluate normally returns its tag. For this test,
+    # emulate a missing fieldset/ARIA-group question so the production
+    # code exercises its accessible-label fallback.
+    field.evaluate = lambda expression, arg=None: (
+        "" if "el => {" in str(expression) else field.tag
+    )
+    return field
+
+
+def test_required_radio_group_reported_once_when_unanswered():
+    question = "Are you authorized to work in this country?"
+    choices = [
+        _choice_field("radio", question=question, name="work_authorization"),
+        _choice_field("radio", question=question, name="work_authorization"),
+        _choice_field("radio", question=question, name="work_authorization"),
+    ]
+    page = FakePage(
+        elements={
+            "input[type='radio'], input[type='checkbox']": choices,
+            FILL_SELECTOR: [],
+        }
+    )
+
+    flow = IndeedApplyFlow(page, make_ctx())
+    filled, unresolved = flow._fill_visible_fields(page)
+
+    assert filled == 0
+    assert len(unresolved) == 1
+    assert "authorized to work" in unresolved[0]
+
+
+def test_existing_required_radio_selection_is_preserved():
+    question = "Are you authorized to work in this country?"
+    choices = [
+        _choice_field("radio", question=question, name="work_authorization"),
+        _choice_field(
+            "radio",
+            question=question,
+            name="work_authorization",
+            checked=True,
+        ),
+        _choice_field("radio", question=question, name="work_authorization"),
+    ]
+    page = FakePage(
+        elements={
+            "input[type='radio'], input[type='checkbox']": choices,
+            FILL_SELECTOR: [],
+        }
+    )
+
+    flow = IndeedApplyFlow(page, make_ctx())
+    filled, unresolved = flow._fill_visible_fields(page)
+
+    assert filled == 0
+    assert unresolved == []
+    assert [choice.is_checked() for choice in choices] == [
+        False, True, False
+    ]
+
+
+def test_unanswered_required_checkbox_is_reported():
+    checkbox = _choice_field(
+        "checkbox",
+        question="I agree to the application terms",
+    )
+    page = FakePage(
+        elements={
+            "input[type='radio'], input[type='checkbox']": [checkbox],
+            FILL_SELECTOR: [],
+        }
+    )
+
+    flow = IndeedApplyFlow(page, make_ctx())
+    filled, unresolved = flow._fill_visible_fields(page)
+
+    assert filled == 0
+    assert len(unresolved) == 1
+    assert "application terms" in unresolved[0]
+    assert checkbox.is_checked() is False
+
 
 class TestRegression:
     def test_registry_and_search_url_intact(self):

@@ -273,54 +273,40 @@ def _handle_error(item: ExternalApplication, exc: Exception) -> None:
 
 
 def run_worker(stop_event, index: int) -> None:
-    """One worker thread: own Playwright sync instance + persistent context."""
-    from playwright.sync_api import sync_playwright
+    """One worker thread: uses the MANDATORY Chrome profile."""
+    from apps.browser import manager
 
     close_old_connections()
-    pw = sync_playwright().start()
-    ctx = pw.chromium.launch_persistent_context(
-        user_data_dir=str(
-            Path(settings.google_forms_profile_dir) / f"worker_{index}"
-        ),
-        headless=settings.google_forms_headless,
-        viewport={"width": 1440, "height": 1000},
-    )
-    try:
-        while not stop_event.is_set():
+    # Use mandatory browser context - all workers share the same profile
+    # Note: This is sequential access to the mandatory profile
+    while not stop_event.is_set():
+        try:
+            claimed = _claim_one()
+        except Exception as exc:
+            logger.error(
+                f"[GoogleForms] claim error: "
+                f"{type(exc).__name__}: {exc}"
+            )
+            claimed = []
+
+        if not claimed:
+            close_old_connections()
+            stop_event.wait(settings.google_forms_poll_seconds)
+            continue
+
+        for item in claimed:
+            # Each item gets its own browser context from the mandatory profile
             try:
-                claimed = _claim_one()
-            except Exception as exc:
-                logger.error(
-                    f"[GoogleForms] claim error: "
-                    f"{type(exc).__name__}: {exc}"
-                )
-                claimed = []
-
-            if not claimed:
-                close_old_connections()
-                stop_event.wait(settings.google_forms_poll_seconds)
-                continue
-
-            for item in claimed:
-                try:
+                with manager.mandatory_browser_context(headless=settings.google_forms_headless) as ctx:
                     page = ctx.pages[0] if ctx.pages else ctx.new_page()
                     process_item(page, item)
-                except Exception as exc:
-                    try:
-                        _handle_error(item, exc)
-                    except Exception:
-                        pass
-                finally:
-                    close_old_connections()
-    finally:
-        try:
-            ctx.close()
-        except Exception:
-            pass
-        try:
-            pw.stop()
-        except Exception:
-            pass
+            except Exception as exc:
+                try:
+                    _handle_error(item, exc)
+                except Exception:
+                    pass
+            finally:
+                close_old_connections()
 
 
 def _claim_one() -> list[ExternalApplication]:
@@ -352,28 +338,20 @@ def run_once(workers: int | None = None) -> int:
 
 
 def _run_once_with_browser() -> int:
-    from playwright.sync_api import sync_playwright
+    from apps.browser import manager
 
     count = 0
-    with sync_playwright() as pw:
-        browser = pw.chromium.launch(
-            headless=settings.google_forms_headless
-        )
-        try:
-            context = browser.new_context()
-            for _ in range(1000):
-                claimed = _orm(lambda: claim_pending(GOOGLE_FORMS, limit=1))
-                if not claimed:
-                    break
-                for item in claimed:
-                    try:
-                        page = context.new_page()
-                        process_item(page, item)
-                        page.close()
-                        count += 1
-                    except Exception as exc:
-                        _handle_error(item, exc)
-                        count += 1
-            return count
-        finally:
-            browser.close()
+    for _ in range(1000):
+        claimed = _orm(lambda: claim_pending(GOOGLE_FORMS, limit=1))
+        if not claimed:
+            break
+        for item in claimed:
+            try:
+                with manager.mandatory_browser_context(headless=settings.google_forms_headless) as ctx:
+                    page = ctx.pages[0] if ctx.pages else ctx.new_page()
+                    process_item(page, item)
+                count += 1
+            except Exception as exc:
+                _handle_error(item, exc)
+                count += 1
+    return count

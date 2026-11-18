@@ -67,7 +67,6 @@ Generated structural note. Source file is authoritative: `apps/observability/int
 
 ## Dependents
 
-- [[apps__applications__intelligence__integration|apps/applications/intelligence/integration.py]] — evidence: `static_import`
 - [[apps__applications__patterns__learning_adapter|apps/applications/patterns/learning_adapter.py]] — evidence: `static_import`
 - [[apps__applications__timing|apps/applications/timing.py]] — evidence: `static_import`
 - [[apps__observability__init|apps/observability/__init__.py]] — evidence: `static_import`

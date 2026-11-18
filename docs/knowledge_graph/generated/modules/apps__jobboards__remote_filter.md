@@ -90,6 +90,9 @@ Generated structural note. Source file is authoritative: `apps/jobboards/remote_
 - [[tests__test_jobagent_throughput|tests/test_jobagent_throughput.py]] — evidence: `test_reference`
 - [[tests__test_wellfound_dom_guardrails|tests/test_wellfound_dom_guardrails.py]] — evidence: `test_reference`
 
+Name-based candidates (weak evidence, not verified by imports):
+- [[tests__test_indeed_filters|tests/test_indeed_filters.py]] — evidence: `name_heuristic`
+
 ## Configuration referenced
 
 Config/data paths:

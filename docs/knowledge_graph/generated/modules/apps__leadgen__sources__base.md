@@ -96,6 +96,7 @@ Generated structural note. Source file is authoritative: `apps/leadgen/sources/b
 - [[apps__leadgen__sources__web_discovery|apps/leadgen/sources/web_discovery.py]] — evidence: `static_import`
 - [[apps__leadgen__sources__web_toolkit|apps/leadgen/sources/web_toolkit.py]] — evidence: `static_import`
 - [[apps__leadgen__sources__wikipedia_directory|apps/leadgen/sources/wikipedia_directory.py]] — evidence: `static_import`
+- [[apps__outreach__discovery__store|apps/outreach/discovery/store.py]] — evidence: `static_import`
 - [[tests__leadgen_factories|tests/leadgen_factories.py]] — evidence: `static_import`
 - [[tests__test_leadgen_acquisition|tests/test_leadgen_acquisition.py]] — evidence: `static_import`
 - [[tests__test_leadgen_discovery|tests/test_leadgen_discovery.py]] — evidence: `static_import`

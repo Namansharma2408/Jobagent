@@ -60,7 +60,6 @@ Generated structural note. Source file is authoritative: `apps/core/config.py` (
 - [[apps__discovery__service|apps/discovery/service.py]] — evidence: `static_import`
 - [[apps__discovery__sources__engine|apps/discovery/sources/engine.py]] — evidence: `static_import`
 - [[apps__external_applications__google_forms__worker|apps/external_applications/google_forms/worker.py]] — evidence: `static_import`
-- [[apps__jobboards__boards__indeed|apps/jobboards/boards/indeed.py]] — evidence: `static_import`
 - [[scripts__migrate_knowledge_to_graph|scripts/migrate_knowledge_to_graph.py]] — evidence: `static_import`
 - [[tests__test_browser_manager|tests/test_browser_manager.py]] — evidence: `static_import`
 - [[tests__test_browser_profile_config|tests/test_browser_profile_config.py]] — evidence: `static_import`

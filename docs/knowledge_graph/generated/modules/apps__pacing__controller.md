@@ -58,7 +58,10 @@ Generated structural note. Source file is authoritative: `apps/pacing/controller
 
 ## Dependents
 
+- [[apps__company_intel__enrichment|apps/company_intel/enrichment.py]] — evidence: `static_import`
+- [[apps__company_intel__sources__waas_site|apps/company_intel/sources/waas_site.py]] — evidence: `static_import`
 - [[apps__discovery__ats__base|apps/discovery/ats/base.py]] — evidence: `static_import`
+- [[apps__email_discovery__processing__batch|apps/email_discovery/processing/batch.py]] — evidence: `static_import`
 - [[apps__external_applications__google_forms__worker|apps/external_applications/google_forms/worker.py]] — evidence: `static_import`
 - [[apps__llm__mistral|apps/llm/mistral.py]] — evidence: `static_import`
 - [[apps__llm__openrouter|apps/llm/openrouter.py]] — evidence: `static_import`

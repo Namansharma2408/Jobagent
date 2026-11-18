@@ -12,13 +12,17 @@ from apps.knowledge.compilation.rules import CONCEPTS
 from apps.knowledge.compilation.validate import validate_compiled
 
 ROOT = Path(__file__).resolve().parents[1]
-HARVEST = ROOT / "data" / "harvested_questions"
-OUT = ROOT / "data" / "knowledge" / "compiled"
+HARVEST = ROOT / "tests" / "fixtures" / "question_ontology"
 
 
 @pytest.fixture(scope="module")
-def artifacts():
-    result = build(HARVEST, OUT)
+def compiled_dir(tmp_path_factory):
+    return tmp_path_factory.mktemp("compiled-question-ontology")
+
+
+@pytest.fixture(scope="module")
+def artifacts(compiled_dir):
+    result = build(HARVEST, compiled_dir)
     return result["artifacts"]
 
 
@@ -60,8 +64,8 @@ def test_regression_corpus_positives(artifacts):
             assert _match(d["normalized_question"]) == d["canonical_id"]
 
 
-def test_regression_corpus_negatives():
-    corpus = json.loads((OUT / "regression_corpus.json").read_text())
+def test_regression_corpus_negatives(compiled_dir):
+    corpus = json.loads((compiled_dir / "regression_corpus.json").read_text())
     for neg in corpus["negatives"]:
         got = _match(normalize_text(neg["question"]))
         assert got not in neg["must_not_resolve_to"], f"{neg['question']} -> {got}"
@@ -98,10 +102,10 @@ def test_skill_experience_parameterized(artifacts):
     assert all("skill" in d["parameters"] for d in skills)
 
 
-def test_no_raw_mutation():
+def test_no_raw_mutation(tmp_path):
     json.loads((HARVEST / "questions.json").read_text())["questions"]
     before = hashlib_text(HARVEST / "questions.jsonl")
-    build(HARVEST, OUT)
+    build(HARVEST, tmp_path / "compiled")
     after = hashlib_text(HARVEST / "questions.jsonl")
     assert before == after
 

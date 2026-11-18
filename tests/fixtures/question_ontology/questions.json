@@ -1,0 +1,84 @@
+{
+  "questions": [
+    {
+      "raw_question": "How many years of Python experience do you have?",
+      "canonical_question": "How many years of Python experience do you have?",
+      "total_occurrences": 1,
+      "applications": [
+        "fixture"
+      ]
+    },
+    {
+      "raw_question": "How many years of Java experience do you have?",
+      "canonical_question": "How many years of Java experience do you have?",
+      "total_occurrences": 1,
+      "applications": [
+        "fixture"
+      ]
+    },
+    {
+      "raw_question": "How many years of SQL experience do you have?",
+      "canonical_question": "How many years of SQL experience do you have?",
+      "total_occurrences": 1,
+      "applications": [
+        "fixture"
+      ]
+    },
+    {
+      "raw_question": "How many years of AWS experience do you have?",
+      "canonical_question": "How many years of AWS experience do you have?",
+      "total_occurrences": 1,
+      "applications": [
+        "fixture"
+      ]
+    },
+    {
+      "raw_question": "How many years of Docker experience do you have?",
+      "canonical_question": "How many years of Docker experience do you have?",
+      "total_occurrences": 1,
+      "applications": [
+        "fixture"
+      ]
+    },
+    {
+      "raw_question": "How many years of Kubernetes experience do you have?",
+      "canonical_question": "How many years of Kubernetes experience do you have?",
+      "total_occurrences": 1,
+      "applications": [
+        "fixture"
+      ]
+    },
+    {
+      "raw_question": "How many years of React experience do you have?",
+      "canonical_question": "How many years of React experience do you have?",
+      "total_occurrences": 1,
+      "applications": [
+        "fixture"
+      ]
+    },
+    {
+      "raw_question": "How many years of TypeScript experience do you have?",
+      "canonical_question": "How many years of TypeScript experience do you have?",
+      "total_occurrences": 1,
+      "applications": [
+        "fixture"
+      ]
+    },
+    {
+      "raw_question": "How many years of PostgreSQL experience do you have?",
+      "canonical_question": "How many years of PostgreSQL experience do you have?",
+      "total_occurrences": 1,
+      "applications": [
+        "fixture"
+      ]
+    },
+    {
+      "raw_question": "How many years of machine learning experience do you have?",
+      "canonical_question": "How many years of machine learning experience do you have?",
+      "total_occurrences": 1,
+      "applications": [
+        "fixture"
+      ]
+    }
+  ]
+}

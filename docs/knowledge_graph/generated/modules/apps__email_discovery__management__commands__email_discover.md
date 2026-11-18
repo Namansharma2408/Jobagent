@@ -1,0 +1,94 @@
+---
+kind: source-module
+source_path: apps/email_discovery/management/commands/email_discover.py
+generated: true
+status: indexed
+evidence_type: static_analysis
+subsystem: email_discovery
+language: python
+extraction: exact
+sha256: afe39aef593f3234e52efb85315dc5dfdf47fb34b92d612418800283eba193c5
+---
+
+# apps/email_discovery/management/commands/email_discover.py
+
+> Management command for email discovery.
+
+Generated structural note. Source file is authoritative: `apps/email_discovery/management/commands/email_discover.py` (sha256 `afe39aef593f3234…`).
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Repository path | `apps/email_discovery/management/commands/email_discover.py` |
+| Subsystem | `email_discovery` |
+| Language | `python` |
+| Extraction | `exact` |
+| Role | `module` |
+| Source size | 8272 bytes |
+| Source sha256 | `afe39aef593f3234e52efb85315dc5dfdf47fb34b92d612418800283eba193c5` |
+
+## Entry points
+
+- `Command` (public_class, line 22)
+- `email_discover` (management_command, line 1) — via `django.management`
+
+## Classes
+
+- `Command` (line 22) — inherits BaseCommand
+  - methods: `add_arguments`, `handle`, `_get_contact_by_id`, `_get_contacts_from_file`, `_get_unresolved_contacts`, `show_stats`
+
+## Functions
+
+- None.
+
+## Imports (first-party)
+
+- [[apps__email_discovery__config|apps/email_discovery/config.py]] — evidence: `static_import`
+- [[apps__email_discovery__models|apps/email_discovery/models.py]] — evidence: `static_import`
+- [[apps__email_discovery__processing__init|apps/email_discovery/processing/__init__.py]] — evidence: `static_import`
+- [[apps__email_discovery__providers__init|apps/email_discovery/providers/__init__.py]] — evidence: `static_import`
+- [[apps__leadgen__models|apps/leadgen/models.py]] — evidence: `static_import`
+
+## Dependents
+
+- No first-party module imports this file directly (it may still be reached dynamically).
+
+## Related tests
+
+- No test imports this module directly.
+
+Name-based candidates (weak evidence, not verified by imports):
+- [[tests__test_company_intel_discovery|tests/test_company_intel_discovery.py]] — evidence: `name_heuristic`
+- [[tests__test_discovery_concurrency|tests/test_discovery_concurrency.py]] — evidence: `name_heuristic`
+- [[tests__test_discovery_dedup|tests/test_discovery_dedup.py]] — evidence: `name_heuristic`
+- [[tests__test_discovery_engine|tests/test_discovery_engine.py]] — evidence: `name_heuristic`
+- [[tests__test_discovery_identity|tests/test_discovery_identity.py]] — evidence: `name_heuristic`
+- [[tests__test_discovery_parser|tests/test_discovery_parser.py]] — evidence: `name_heuristic`
+- [[tests__test_discovery_persistence|tests/test_discovery_persistence.py]] — evidence: `name_heuristic`
+- [[tests__test_discovery_pipeline|tests/test_discovery_pipeline.py]] — evidence: `name_heuristic`
+- [[tests__test_discovery_queue|tests/test_discovery_queue.py]] — evidence: `name_heuristic`
+- [[tests__test_discovery_roles|tests/test_discovery_roles.py]] — evidence: `name_heuristic`
+- [[tests__test_discovery_scoring|tests/test_discovery_scoring.py]] — evidence: `name_heuristic`
+- [[tests__test_discovery_state|tests/test_discovery_state.py]] — evidence: `name_heuristic`
+- [[tests__test_discovery_worker|tests/test_discovery_worker.py]] — evidence: `name_heuristic`
+- [[tests__test_indeed_browser_discovery|tests/test_indeed_browser_discovery.py]] — evidence: `name_heuristic`
+- [[tests__test_indeed_discovery_persistence|tests/test_indeed_discovery_persistence.py]] — evidence: `name_heuristic`
+- [[tests__test_leadgen_discovery|tests/test_leadgen_discovery.py]] — evidence: `name_heuristic`
+- [[tests__test_leadgen_web_discovery|tests/test_leadgen_web_discovery.py]] — evidence: `name_heuristic`
+- [[tests__test_linkedin_discovery|tests/test_linkedin_discovery.py]] — evidence: `name_heuristic`
+- [[tests__test_linkedin_discovery_integration|tests/test_linkedin_discovery_integration.py]] — evidence: `name_heuristic`
+
+## Configuration referenced
+
+- None detected statically.
+
+## Architecture notes
+
+- [[docs/knowledge_graph/SYSTEM_MAP]]
+- [[docs/knowledge_graph/ARCHITECTURE]]
+
+## Extraction limitations
+
+Static analysis only. Import edges prove a module reference, not that a symbol is executed at runtime. Decorated, injected and dynamically dispatched call sites are not resolved.
+

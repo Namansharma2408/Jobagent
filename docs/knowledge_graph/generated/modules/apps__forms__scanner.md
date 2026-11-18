@@ -103,17 +103,16 @@ Generated structural note. Source file is authoritative: `apps/forms/scanner.py`
 
 ## Dependents
 
+- [[apps__application_intelligence__questions__extractor|apps/application_intelligence/questions/extractor.py]] — evidence: `static_import`
 - [[apps__applications__application|apps/applications/application.py]] — evidence: `static_import`
 - [[apps__applications__exploration__iframe_scan|apps/applications/exploration/iframe_scan.py]] — evidence: `static_import`
 - [[apps__applications__exploration__indeed|apps/applications/exploration/indeed.py]] — evidence: `static_import`
 - [[apps__applications__exploration__runner|apps/applications/exploration/runner.py]] — evidence: `static_import`
 - [[apps__applications__harvest|apps/applications/harvest.py]] — evidence: `static_import`
-- [[apps__applications__intelligence__integration|apps/applications/intelligence/integration.py]] — evidence: `static_import`
 - [[apps__applications__patterns__learning_adapter|apps/applications/patterns/learning_adapter.py]] — evidence: `static_import`
 - [[apps__browser__dom|apps/browser/dom.py]] — evidence: `static_import`
 - [[apps__forms__init|apps/forms/__init__.py]] — evidence: `static_import`
 - [[apps__forms__dynamic|apps/forms/dynamic.py]] — evidence: `static_import`
-- [[scripts__profile_real_browser_8d|scripts/profile_real_browser_8d.py]] — evidence: `static_import`
 - [[tests__test_application_hardening|tests/test_application_hardening.py]] — evidence: `static_import`
 - [[tests__test_application_matrix|tests/test_application_matrix.py]] — evidence: `static_import`
 - [[tests__test_failure_injection|tests/test_failure_injection.py]] — evidence: `static_import`

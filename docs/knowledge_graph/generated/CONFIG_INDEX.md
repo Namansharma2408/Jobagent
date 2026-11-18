@@ -22,11 +22,12 @@ Configuration and data files that are part of the first-party repository. Secret
 - `DJANGO_DEBUG` — read by [[jobagent_django__settings|jobagent_django/settings.py]]
 - `DJANGO_SECRET_KEY` — read by [[jobagent_django__settings|jobagent_django/settings.py]]
 - `EMAIL` — read by [[apps__authagent__auth_universal|apps/authagent/auth_universal.py]]
-- `INTERVIEW_BANK_DB` — read by [[apps__interview_bank____main|apps/interview_bank/__main__.py]]
+- `EMAIL_DISCOVERY_CONFIG_PATH` — read by [[apps__email_discovery__config|apps/email_discovery/config.py]]
 - `JOBAGENT_ALLOW_SUBMIT` — read by [[apps__applications__management__commands__application_submit|apps/applications/management/commands/application_submit.py]]
 - `JOBAGENT_INDEED_AUTHORIZED_APPLY` — read by [[apps__jobboards__boards__indeed|apps/jobboards/boards/indeed.py]]
 - `JOBAGENT_INDEED_AUTHORIZED_BROWSER` — read by [[apps__jobboards__boards__indeed|apps/jobboards/boards/indeed.py]]
 - `JOBAGENT_PROFILE_LEGACY_FALLBACK` — read by [[apps__forms__resolver|apps/forms/resolver.py]]
+- `JOBAGENT_WAAS_AUTHORIZED_BROWSER` — read by [[apps__company_intel__management__commands__company_intel_discover|apps/company_intel/management/commands/company_intel_discover.py]], [[apps__company_intel__sources__waas_browser|apps/company_intel/sources/waas_browser.py]]
 - `LEADGEN_CONFIG` — read by [[apps__leadgen__config|apps/leadgen/config.py]]
 - `LINKEDIN_EMAIL` — read by [[apps__authagent__auth|apps/authagent/auth.py]]
 - `LINKEDIN_PASSWORD` — read by [[apps__authagent__auth|apps/authagent/auth.py]]
@@ -35,7 +36,6 @@ Configuration and data files that are part of the first-party repository. Secret
 - `MISTRAL_MODEL` — read by [[apps__llm__mistral|apps/llm/mistral.py]], [[scripts__wellfound_live_dryrun|scripts/wellfound_live_dryrun.py]]
 - `MISTRAL_TITLE` — read by [[apps__llm__mistral|apps/llm/mistral.py]]
 - `OLLAMA_ENABLED` — read by [[apps__knowledge__resolution__ollama|apps/knowledge/resolution/ollama.py]], [[apps__knowledge__resolution__ollama_v2|apps/knowledge/resolution/ollama_v2.py]], [[tests__test_application_hardening|tests/test_application_hardening.py]], [[tests__test_upload_validation|tests/test_upload_validation.py]]
-- `OLLAMA_MODEL` — read by [[scripts__profile_real_browser_8d|scripts/profile_real_browser_8d.py]]
 - `OLLAMA_TIMEOUT` — read by [[apps__knowledge__resolution__ollama|apps/knowledge/resolution/ollama.py]]
 - `OLLAMA_URL` — read by [[apps__llm__llm_router|apps/llm/llm_router.py]]
 - `OPENCODE_BIN` — read by [[apps__llm__opencode_provider|apps/llm/opencode_provider.py]]
@@ -65,7 +65,7 @@ Configuration and data files that are part of the first-party repository. Secret
 ## Configuration files
 
 - `config/ats_config.json` — json, sha256 `2e9db8d16a0d373a…`
-- `config/automation.yaml` — yaml, sha256 `1ec0b5af78d837ee…`
+- `config/automation.yaml` — yaml, sha256 `cfa96cf47be89339…`
 - `config/people_campaign.yaml` — yaml, sha256 `666a9b614454aace…`
 - `config/profile.example.json` — json, sha256 `e0d7d6e3483fa6d5…`
 - `config/search_config.example.json` — json, sha256 `96c290dfcc538cf9…`

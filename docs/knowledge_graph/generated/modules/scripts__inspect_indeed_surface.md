@@ -7,14 +7,14 @@ evidence_type: static_analysis
 subsystem: scripts
 language: python
 extraction: exact
-sha256: de1ee356f1caa8e9ecb1c9210a96dce441706d6c66839bc8c94be4432a47969e
+sha256: 80816b07755e1697c5e2232a2a4ffe6b10d6e6b0e03f03cdd40fc5b3c6949367
 ---
 
 # scripts/inspect_indeed_surface.py
 
 > Read-only inspection of the Indeed *application surface* of one listing. What this script does --------------------- It opens exactly one already-discovered Indeed listing in the operator's dedicated, visible Chrome profile and records what the page exposes **without interacting with it**: * the observed route transitions (requested URL -> landed URL), * the JSON-LD ``JobPosting`` structure the p…
 
-Generated structural note. Source file is authoritative: `scripts/inspect_indeed_surface.py` (sha256 `de1ee356f1caa8e9…`).
+Generated structural note. Source file is authoritative: `scripts/inspect_indeed_surface.py` (sha256 `80816b07755e1697…`).
 
 ## Metadata
 
@@ -25,8 +25,8 @@ Generated structural note. Source file is authoritative: `scripts/inspect_indeed
 | Language | `python` |
 | Extraction | `exact` |
 | Role | `script` |
-| Source size | 3161 bytes |
-| Source sha256 | `de1ee356f1caa8e9ecb1c9210a96dce441706d6c66839bc8c94be4432a47969e` |
+| Source size | 3147 bytes |
+| Source sha256 | `80816b07755e1697c5e2232a2a4ffe6b10d6e6b0e03f03cdd40fc5b3c6949367` |
 
 ## Entry points
 
@@ -45,6 +45,7 @@ Generated structural note. Source file is authoritative: `scripts/inspect_indeed
 
 ## Imports (first-party)
 
+- apps/browser/__init__.py — evidence: `static_import`
 - [[apps__browser__manager|apps/browser/manager.py]] — evidence: `static_import`
 - [[apps__jobboards__boards__indeed_surface|apps/jobboards/boards/indeed_surface.py]] — evidence: `static_import`
 
@@ -61,7 +62,9 @@ Name-based candidates (weak evidence, not verified by imports):
 - [[tests__test_indeed_browser_discovery|tests/test_indeed_browser_discovery.py]] — evidence: `name_heuristic`
 - [[tests__test_indeed_card_accounting|tests/test_indeed_card_accounting.py]] — evidence: `name_heuristic`
 - [[tests__test_indeed_discovery_persistence|tests/test_indeed_discovery_persistence.py]] — evidence: `name_heuristic`
+- [[tests__test_indeed_eligibility|tests/test_indeed_eligibility.py]] — evidence: `name_heuristic`
 - [[tests__test_indeed_exploration|tests/test_indeed_exploration.py]] — evidence: `name_heuristic`
+- [[tests__test_indeed_filters|tests/test_indeed_filters.py]] — evidence: `name_heuristic`
 - [[tests__test_indeed_integration|tests/test_indeed_integration.py]] — evidence: `name_heuristic`
 - [[tests__test_indeed_surface_observation|tests/test_indeed_surface_observation.py]] — evidence: `name_heuristic`
 

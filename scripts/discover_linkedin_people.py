@@ -394,7 +394,7 @@ def discover_people(
     keep_browser_open: bool = True,
 ) -> int:
     """Collect visible People Search results without contacting anyone."""
-    auth = LinkedInAuth(headless=False)
+    auth = LinkedInAuth(headless=False, discovery=True)
     records: list[dict[str, str]] = []
     seen_urls: set[str] = set()
 

@@ -30,8 +30,15 @@ from .adaptive_hints import (
     build_workflow_hints,
 )
 
-# ApplicationIntelligence is imported lazily to avoid circular imports
-# from .integration import ApplicationIntelligenceContext, ApplicationIntelligence, get_application_intelligence
+from .integration import (
+    ApplicationIntelligenceContext,
+    ApplicationIntelligenceEngine,
+    ApplicationIntelligence,  # Backward compatibility alias
+    get_application_intelligence,
+    reset_application_intelligence,
+    extract_job_intelligence,
+    extract_question_intelligence,
+)
 
 __all__ = [
     "ApplicationWorkflowState",
@@ -55,7 +62,11 @@ __all__ = [
     "build_scanner_hints",
     "build_resolver_hints",
     "build_workflow_hints",
-    # "ApplicationIntelligenceContext",
-    # "ApplicationIntelligence",
-    # "get_application_intelligence",
+    "ApplicationIntelligenceContext",
+    "ApplicationIntelligenceEngine",
+    "ApplicationIntelligence",  # Backward compatibility
+    "get_application_intelligence",
+    "reset_application_intelligence",
+    "extract_job_intelligence",
+    "extract_question_intelligence",
 ]
