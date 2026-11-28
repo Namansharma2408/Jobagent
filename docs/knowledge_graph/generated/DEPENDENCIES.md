@@ -10,7 +10,7 @@ scope: dependency-edges
 
 Directed first-party import edges (`importer` -> `imported`). Evidence category: `static_import`. An import proves a reference, not an executed call.
 
-Total edges: **1975**
+Total edges: **1978**
 
 - [[apps__analytics__urls|apps/analytics/urls.py]] → [[apps__analytics__views|apps/analytics/views.py]]
 - [[apps__analytics__views|apps/analytics/views.py]] → [[apps__core__api|apps/core/api.py]]
@@ -699,6 +699,8 @@ Total edges: **1975**
 - [[apps__forms__executor|apps/forms/executor.py]] → [[apps__observability__pii|apps/observability/pii.py]]
 - [[apps__forms__form_adapter|apps/forms/form_adapter.py]] → [[apps__forms__engine|apps/forms/engine.py]]
 - [[apps__forms__intents|apps/forms/intents.py]] → [[apps__applications__job_policy|apps/applications/job_policy.py]]
+- [[apps__forms__llm_key_picker|apps/forms/llm_key_picker.py]] → [[apps__forms__intents|apps/forms/intents.py]]
+- [[apps__forms__llm_key_picker|apps/forms/llm_key_picker.py]] → [[apps__llm__mistral|apps/llm/mistral.py]]
 - [[apps__forms__phone|apps/forms/phone.py]] → [[apps__forms__models|apps/forms/models.py]]
 - [[apps__forms__phone|apps/forms/phone.py]] → [[apps__forms__normalizer|apps/forms/normalizer.py]]
 - [[apps__forms__resolver|apps/forms/resolver.py]] → [[apps__application_intelligence__resume__jd_skills|apps/application_intelligence/resume/jd_skills.py]]
@@ -1292,6 +1294,7 @@ Total edges: **1975**
 - [[main|main.py]] → [[apps__configs__services|apps/configs/services.py]]
 - [[main|main.py]] → [[apps__core__queue_health|apps/core/queue_health.py]]
 - [[main|main.py]] → [[apps__core__resource_monitor|apps/core/resource_monitor.py]]
+- [[main|main.py]] → [[apps__forms__llm_key_picker|apps/forms/llm_key_picker.py]]
 - [[main|main.py]] → [[apps__jobboards__boards__ats_board|apps/jobboards/boards/ats_board.py]]
 - [[main|main.py]] → [[apps__jobboards__boards__base|apps/jobboards/boards/base.py]]
 - [[main|main.py]] → [[apps__jobboards__boards__glassdoor|apps/jobboards/boards/glassdoor.py]]

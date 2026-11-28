@@ -53,6 +53,7 @@ Generated structural note. Source file is authoritative: `apps/llm/mistral.py` (
 
 ## Dependents
 
+- [[apps__forms__llm_key_picker|apps/forms/llm_key_picker.py]] — evidence: `static_import`
 - [[apps__wellfound_dom__llm_policy|apps/wellfound_dom/llm_policy.py]] — evidence: `static_import`
 - [[main|main.py]] — evidence: `static_import`
 - [[scripts__wellfound_dom_run|scripts/wellfound_dom_run.py]] — evidence: `static_import`

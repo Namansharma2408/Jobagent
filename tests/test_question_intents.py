@@ -269,6 +269,40 @@ def test_key_picker_survives_transport_failure():
     assert picker.pick("email?") is None
 
 
+def test_key_picker_answers_willingness_yes_only_for_choice_non_fact_questions():
+    reply = {"key": None, "willing": True, "confidence": 0.9}
+    picker = _picker(reply, {"contact.email": "a@b.co"})
+    assert picker.pick("Are you fine doing on-call weeks?", kind="radio", options=["Yes", "No"]).answer == "Yes"
+    assert picker.pick("Are you fine doing on-call weeks?", kind="text") is None
+    assert picker.pick("Are you okay with an unpaid internship?", kind="radio", options=["Yes", "No"]) is None
+
+
+def test_key_picker_offers_only_namespaced_keys():
+    facts = {"contact.email": "a@b.co", "do_you_have_5_years_experience_with_aws": "No"}
+    assert _picker({"key": None}, facts).keys() == ["contact.email"]
+
+
+@pytest.mark.parametrize("question", ["Depuis combien d'années utilisez-vous Linux ?", "What is your age?"])
+def test_key_picker_needs_a_number_for_years_and_age(question):
+    facts = {"skill.linux_notes": "Used Linux daily for development and servers since college."}
+    assert _picker({"key": "skill.linux_notes", "confidence": 1}, facts).pick(question, kind="text") is None
+
+
+def test_primary_failure_falls_back_and_flags_the_run():
+    from apps.forms import llm_key_picker as lkp
+
+    lkp.reset_primary_failure()
+    picker = _picker({"key": "contact.email", "confidence": 0.95}, {"contact.email": "a@b.co"})
+
+    def mistral_down(body):
+        raise RuntimeError("402")
+
+    picker._primary = mistral_down
+    assert picker.pick("Mailadresse?").answer == "a@b.co"   # finished on the fallback
+    assert lkp.primary_failed()
+    lkp.reset_primary_failure()
+
+
 # ---------------------------------------------------------------- HITL shape
 
 def test_hitl_answer_shape_carries_choice_options():

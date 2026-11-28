@@ -16,8 +16,8 @@
     },
     "config/automation.yaml": {
       "language": "yaml",
-      "sha256": "bdaa425b07b8187c15141e69f0a917ab0d8c312014aa5d30bb96b2b5da0bebf9",
-      "size": 5193
+      "sha256": "3c39ef096ce12cc11171f03a43b01e9e1bd2bd9930e9dd780e71ae2e54ce498f",
+      "size": 5433
     },
     "config/people_campaign.yaml": {
       "language": "yaml",
@@ -27746,13 +27746,18 @@
           "target": "apps/knowledge/resolution/answer_cache.py"
         },
         {
+          "dotted": "intents",
+          "line": 565,
+          "target": "apps/forms/intents.py"
+        },
+        {
           "dotted": "llm_key_picker",
           "line": 543,
           "target": "apps/forms/llm_key_picker.py"
         },
         {
           "dotted": "apps.applications.easy_apply",
-          "line": 1034,
+          "line": 1041,
           "target": "apps/applications/easy_apply.py"
         },
         {
@@ -27762,42 +27767,42 @@
         },
         {
           "dotted": "apps.forms.scanner",
-          "line": 947,
+          "line": 954,
           "target": "apps/forms/scanner.py"
         },
         {
           "dotted": "apps.forms.scanner",
-          "line": 1108,
+          "line": 1115,
           "target": "apps/forms/scanner.py"
         },
         {
           "dotted": "apps.observability.field_trace",
-          "line": 1186,
+          "line": 1193,
           "target": "apps/observability/field_trace.py"
         },
         {
           "dotted": "apps.observability.pii",
-          "line": 1192,
+          "line": 1199,
           "target": "apps/observability/pii.py"
         },
         {
           "dotted": "apps.observability.field_trace",
-          "line": 1341,
+          "line": 1348,
           "target": "apps/observability/field_trace.py"
         },
         {
           "dotted": "apps.observability.field_trace",
-          "line": 1375,
+          "line": 1382,
           "target": "apps/observability/field_trace.py"
         },
         {
           "dotted": "apps.observability.field_trace",
-          "line": 1414,
+          "line": 1421,
           "target": "apps/observability/field_trace.py"
         },
         {
           "dotted": "apps.observability.field_trace",
-          "line": 1458,
+          "line": 1465,
           "target": "apps/observability/field_trace.py"
         }
       ],
@@ -27829,8 +27834,8 @@
       "limitations": "Static analysis only. Import edges prove a module reference, not that a symbol is executed at runtime. Decorated, injected and dynamically dispatched call sites are not resolved.",
       "models": [],
       "path": "apps/forms/dynamic.py",
-      "sha256": "a6431442083be441975111786c99d2ce769b2c69a44ac1b94a96acddea191158",
-      "size": 67160,
+      "sha256": "e617ada16d6c33c9b7e9073783ed01b34f1f0713c00e65e21e1ffbd7d8887151",
+      "size": 67661,
       "subsystem": "forms",
       "symbols": [
         {
@@ -27925,7 +27930,7 @@
         {
           "doc": "Structural form signature. Covers identity/kind/required/visibility/enabled/checked state and option shape \u2014 but NOT field values, so ordinary typing does not read as a structural DOM mutation (no fi\u2026",
           "kind": "function",
-          "line": 1696,
+          "line": 1703,
           "name": "_signature",
           "signature": "_signature(fields)"
         }
@@ -28414,20 +28419,32 @@
       "docstring": "Optional local-LLM fact-key picker (opt-in).",
       "entry_points": [
         {
+          "kind": "public_function",
+          "line": 67,
+          "name": "primary_failed",
+          "via": ""
+        },
+        {
+          "kind": "public_function",
+          "line": 72,
+          "name": "reset_primary_failure",
+          "via": ""
+        },
+        {
           "kind": "public_class",
-          "line": 62,
+          "line": 80,
           "name": "KeyPick",
           "via": "dataclass(frozen=True)"
         },
         {
           "kind": "public_function",
-          "line": 69,
+          "line": 87,
           "name": "load_settings",
           "via": ""
         },
         {
           "kind": "public_class",
-          "line": 126,
+          "line": 155,
           "name": "LLMKeyPicker",
           "via": ""
         }
@@ -28437,55 +28454,90 @@
         "JOBAGENT_LLM_KEY_PICKER"
       ],
       "extraction": "exact",
-      "import_details": [],
-      "imports": [],
+      "import_details": [
+        {
+          "dotted": "apps.forms.intents",
+          "line": 125,
+          "target": "apps/forms/intents.py"
+        },
+        {
+          "dotted": "apps.forms.intents",
+          "line": 291,
+          "target": "apps/forms/intents.py"
+        },
+        {
+          "dotted": "apps.llm.mistral",
+          "line": 191,
+          "target": "apps/llm/mistral.py"
+        }
+      ],
+      "imports": [
+        "apps/forms/intents.py",
+        "apps/llm/mistral.py"
+      ],
       "kind": "module",
       "language": "python",
       "limitations": "Static analysis only. Import edges prove a module reference, not that a symbol is executed at runtime. Decorated, injected and dynamically dispatched call sites are not resolved.",
       "models": [],
       "path": "apps/forms/llm_key_picker.py",
-      "sha256": "72d1953b418c479df63c7fe5a5e8bc758aa53b26ea23bef0eb1d942e565d7360",
-      "size": 8368,
+      "sha256": "7a497ed3998e96376630b456879d338f13c303df19202ef335db4e183924550f",
+      "size": 12530,
       "subsystem": "forms",
       "symbols": [
+        {
+          "doc": "Why the primary provider failed in this process, or None.",
+          "kind": "function",
+          "line": 67,
+          "name": "primary_failed",
+          "signature": "primary_failed()"
+        },
+        {
+          "kind": "function",
+          "line": 72,
+          "name": "reset_primary_failure",
+          "signature": "reset_primary_failure()"
+        },
         {
           "decorators": [
             "dataclass(frozen=True)"
           ],
           "kind": "class",
-          "line": 62,
+          "line": 80,
           "name": "KeyPick"
         },
         {
           "kind": "function",
-          "line": 69,
+          "line": 87,
           "name": "load_settings",
           "signature": "load_settings(path: Path | None=None)"
         },
         {
           "kind": "function",
-          "line": 87,
+          "line": 105,
           "name": "_is_number",
           "signature": "_is_number(text: str)"
         },
         {
           "doc": "Return the form-ready string for ``value`` or None if it does not fit.",
           "kind": "function",
-          "line": 95,
+          "line": 113,
           "name": "_compatible",
           "signature": "_compatible(question: str, kind: str, options: list[str], value: Any)"
         },
         {
           "doc": "Ask a local model which fact key answers a question.",
           "kind": "class",
-          "line": 126,
+          "line": 155,
           "methods": [
             "__init__",
             "enabled",
             "_http",
+            "_primary_transport",
+            "_ask",
             "keys",
             "pick",
-            "_pick"
+            "_pick",
+            "_willing"
           ],
           "name": "LLMKeyPicker"
         }
@@ -57357,73 +57409,73 @@
         },
         {
           "kind": "public_function",
-          "line": 1304,
+          "line": 1317,
           "name": "run_career_pages",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 1507,
+          "line": 1520,
           "name": "run_browser_profile_status",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 1543,
+          "line": 1556,
           "name": "run_browser_login",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 1569,
+          "line": 1582,
           "name": "reconcile_discovery_counts",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 1624,
+          "line": 1637,
           "name": "run_discovery_only",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 2044,
+          "line": 2057,
           "name": "run_outreach",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 2086,
+          "line": 2099,
           "name": "run_people_outreach",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 2274,
+          "line": 2287,
           "name": "run_people_outreach_command",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 2697,
+          "line": 2710,
           "name": "run_wellfound_dom_command",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 2785,
+          "line": 2798,
           "name": "print_wellfound_dom_summary",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 2810,
+          "line": 2823,
           "name": "run_auth",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 2853,
+          "line": 2866,
           "name": "main",
           "via": ""
         },
@@ -57534,87 +57586,87 @@
         },
         {
           "dotted": "apps.browser",
-          "line": 1512,
+          "line": 1525,
           "target": "apps/browser/__init__.py"
         },
         {
           "dotted": "apps.browser",
-          "line": 1512,
+          "line": 1525,
           "target": "apps/browser/manager.py"
         },
         {
           "dotted": "apps.browser",
-          "line": 1551,
+          "line": 1564,
           "target": "apps/browser/__init__.py"
         },
         {
           "dotted": "apps.browser",
-          "line": 1551,
+          "line": 1564,
           "target": "apps/browser/manager.py"
         },
         {
           "dotted": "apps.browser.login",
-          "line": 1552,
+          "line": 1565,
           "target": "apps/browser/login.py"
         },
         {
           "dotted": "apps.authagent.auth",
-          "line": 1649,
+          "line": 1662,
           "target": "apps/authagent/auth.py"
         },
         {
           "dotted": "apps.outreach.people_config",
-          "line": 2088,
+          "line": 2101,
           "target": "apps/outreach/people_config.py"
         },
         {
           "dotted": "apps.outreach.people_workflow",
-          "line": 2092,
+          "line": 2105,
           "target": "apps/outreach/people_workflow.py"
         },
         {
           "dotted": "apps.outreach.people_store",
-          "line": 2093,
+          "line": 2106,
           "target": "apps/outreach/people_store.py"
         },
         {
           "dotted": "apps.outreach.people_config",
-          "line": 2280,
+          "line": 2293,
           "target": "apps/outreach/people_config.py"
         },
         {
           "dotted": "apps.pacing.linkedin",
-          "line": 2283,
+          "line": 2296,
           "target": "apps/pacing/linkedin.py"
         },
         {
           "dotted": "apps.outreach.people_store",
-          "line": 2440,
+          "line": 2453,
           "target": "apps/outreach/people_store.py"
         },
         {
           "dotted": "apps.outreach.people_workflow",
-          "line": 2545,
+          "line": 2558,
           "target": "apps/outreach/people_workflow.py"
         },
         {
           "dotted": "apps.wellfound_dom.orchestrator",
-          "line": 2701,
+          "line": 2714,
           "target": "apps/wellfound_dom/orchestrator.py"
         },
         {
           "dotted": "apps.wellfound_dom.pipeline",
-          "line": 2702,
+          "line": 2715,
           "target": "apps/wellfound_dom/pipeline.py"
         },
         {
           "dotted": "apps.browser",
-          "line": 2825,
+          "line": 2838,
           "target": "apps/browser/__init__.py"
         },
         {
           "dotted": "apps.browser",
-          "line": 2825,
+          "line": 2838,
           "target": "apps/browser/manager.py"
         },
         {
@@ -57624,62 +57676,62 @@
         },
         {
           "dotted": "apps.outreach.people_store",
-          "line": 2579,
+          "line": 2592,
           "target": "apps/outreach/people_store.py"
         },
         {
           "dotted": "apps.configs.services",
-          "line": 2883,
+          "line": 2896,
           "target": "apps/configs/services.py"
         },
         {
           "dotted": "apps.outreach.people_store",
-          "line": 2959,
+          "line": 2972,
           "target": "apps/outreach/people_store.py"
         },
         {
           "dotted": "apps.outreach.people_store",
-          "line": 2966,
+          "line": 2979,
           "target": "apps/outreach/people_store.py"
         },
         {
           "dotted": "apps.outreach.people_store",
-          "line": 2973,
+          "line": 2986,
           "target": "apps/outreach/people_store.py"
         },
         {
           "dotted": "apps.outreach.people_store",
-          "line": 2980,
+          "line": 2993,
           "target": "apps/outreach/people_store.py"
         },
         {
           "dotted": "apps.outreach.people_store",
-          "line": 2991,
+          "line": 3004,
           "target": "apps/outreach/people_store.py"
         },
         {
           "dotted": "apps.outreach.people_store",
-          "line": 2998,
+          "line": 3011,
           "target": "apps/outreach/people_store.py"
         },
         {
           "dotted": "apps.outreach.people_store",
-          "line": 3009,
+          "line": 3022,
           "target": "apps/outreach/people_store.py"
         },
         {
           "dotted": "apps.outreach.people_store",
-          "line": 3020,
+          "line": 3033,
           "target": "apps/outreach/people_store.py"
         },
         {
           "dotted": "apps.jobboards.daily_runner",
-          "line": 3074,
+          "line": 3087,
           "target": "apps/jobboards/daily_runner.py"
         },
         {
           "dotted": "apps.observability.code_stats",
-          "line": 3686,
+          "line": 3699,
           "target": "apps/observability/code_stats.py"
         },
         {
@@ -57689,12 +57741,17 @@
         },
         {
           "dotted": "apps.llm.mistral",
-          "line": 2736,
+          "line": 2749,
           "target": "apps/llm/mistral.py"
         },
         {
+          "dotted": "apps.forms.llm_key_picker",
+          "line": 1087,
+          "target": "apps/forms/llm_key_picker.py"
+        },
+        {
           "dotted": "apps.observability.code_stats",
-          "line": 1288,
+          "line": 1301,
           "target": "apps/observability/code_stats.py"
         }
       ],
@@ -57708,6 +57765,7 @@
         "apps/configs/services.py",
         "apps/core/queue_health.py",
         "apps/core/resource_monitor.py",
+        "apps/forms/llm_key_picker.py",
         "apps/jobboards/boards/ats_board.py",
         "apps/jobboards/boards/base.py",
         "apps/jobboards/boards/glassdoor.py",
@@ -57736,8 +57794,8 @@
       "limitations": "Static analysis only. Import edges prove a module reference, not that a symbol is executed at runtime. Decorated, injected and dynamically dispatched call sites are not resolved.",
       "models": [],
       "path": "main.py",
-      "sha256": "e20597eabc73fdbffed7385a9e2cefd0905e53978025d43d9137ee0aa53cb2d0",
-      "size": 120896,
+      "sha256": "f5f7c9d3838ccf43a2c6aea59b3bac773b24524cc39f1d6ca712f31ab45d777b",
+      "size": 121414,
       "subsystem": "root",
       "symbols": [
         {
@@ -57796,145 +57854,145 @@
         },
         {
           "kind": "function",
-          "line": 1304,
+          "line": 1317,
           "name": "run_career_pages",
           "signature": "run_career_pages(ctx: BoardContext, search_config: dict, logger: AppliedJobsLogger, max_applications: int, career_urls: list[str] | None=None, only_url: str | None=None)"
         },
         {
           "doc": "Print the configured browser profile and whether it is launchable. Read-only: only the account marker metadata is read, never cookies or tokens.",
           "kind": "function",
-          "line": 1507,
+          "line": 1520,
           "name": "run_browser_profile_status",
           "signature": "run_browser_profile_status()"
         },
         {
           "doc": "Open the configured shared browser profile for manual sign-in. This command never reads, types or stores a credential: the operator signs in inside the visible browser window. The profile is closed o\u2026",
           "kind": "function",
-          "line": 1543,
+          "line": 1556,
           "name": "run_browser_login",
           "signature": "run_browser_login()"
         },
         {
           "doc": "Check that a discovery run's card accounting adds up. Two identities must hold: ``cards_parsed`` ``= cards_duplicate_in_search + cards_rejected_remote + cards_below_min_salary + cards_accepted`` ``ca\u2026",
           "kind": "function",
-          "line": 1569,
+          "line": 1582,
           "name": "reconcile_discovery_counts",
           "signature": "reconcile_discovery_counts(board_counters: dict, *, discovered: int, recorded: int, duplicates: int, rejected_non_remote: int, dropped_by_cap: int)"
         },
         {
           "doc": "Discover and persist jobs from one board WITHOUT applying. Discovery-only is structurally incapable of submitting an application: ``apply_to_job`` is never called and no queue claim is taken. Each jo\u2026",
           "kind": "function",
-          "line": 1624,
+          "line": 1637,
           "name": "run_discovery_only",
           "signature": "run_discovery_only(board_name: str, search_config: dict, *, profile: dict, headless: bool=False, enrich_details: bool=False, max_discoveries: int | None=None)"
         },
         {
           "kind": "function",
-          "line": 2044,
+          "line": 2057,
           "name": "run_outreach",
           "signature": "run_outreach(page, profile: dict, search_config: dict)"
         },
         {
           "doc": "Run the isolated company People workflow.",
           "kind": "function",
-          "line": 2086,
+          "line": 2099,
           "name": "run_people_outreach",
           "signature": "run_people_outreach(page, *, config=None, store=None)"
         },
         {
           "doc": "Run People Outreach using the existing persistent LinkedIn session.",
           "kind": "function",
-          "line": 2274,
+          "line": 2287,
           "name": "run_people_outreach_command",
           "signature": "run_people_outreach_command(*, headless: bool=False, dry_run: bool=False)"
         },
         {
           "doc": "Show queue status and outstanding counts.",
           "kind": "function",
-          "line": 2442,
+          "line": 2455,
           "name": "_people_queue_status",
           "signature": "_people_queue_status(store: PeopleCandidateStore)"
         },
         {
           "doc": "List candidates filtered by queue state.",
           "kind": "function",
-          "line": 2459,
+          "line": 2472,
           "name": "_people_queue_list",
           "signature": "_people_queue_list(store: PeopleCandidateStore, state_filter: str | None)"
         },
         {
           "doc": "Check whether a new exploration run is permitted.",
           "kind": "function",
-          "line": 2506,
+          "line": 2519,
           "name": "_people_gate_check",
           "signature": "_people_gate_check(store: PeopleCandidateStore)"
         },
         {
           "doc": "Resume offline processing of already-persisted candidates. Drains ``classified``/``queued``/``failed`` rows in configurable batches toward ``in_review`` for human review, using only validated state-m\u2026",
           "kind": "function",
-          "line": 2529,
+          "line": 2542,
           "name": "_people_queue_resume",
           "signature": "_people_queue_resume(store: PeopleCandidateStore, *, batch_size: int=25, limit: int | None=None)"
         },
         {
           "doc": "List outstanding candidates for manual review (read-only).",
           "kind": "function",
-          "line": 2573,
+          "line": 2586,
           "name": "_people_review",
           "signature": "_people_review(store: PeopleCandidateStore, state_filter: str | None)"
         },
         {
           "doc": "Apply one explicit manual resolve/skip decision.",
           "kind": "function",
-          "line": 2610,
+          "line": 2623,
           "name": "_people_manual_decision",
           "signature": "_people_manual_decision(store: PeopleCandidateStore, *, profile_url: str, action: str, reason: str | None)"
         },
         {
           "doc": "Deterministic session classification; detection only, no bypass.",
           "kind": "function",
-          "line": 2639,
+          "line": 2652,
           "name": "_classify_linkedin_session_state",
           "signature": "_classify_linkedin_session_state(*, url_lower: str, signal_event: str='')"
         },
         {
           "doc": "Deterministic diagnostics for the startup session check. Never logs secrets.",
           "kind": "function",
-          "line": 2662,
+          "line": 2675,
           "name": "_log_linkedin_session_check",
           "signature": "_log_linkedin_session_check(*, page, signal_event: str='', signal_matched: str='', reason: str='', auth_state: str='')"
         },
         {
           "doc": "Offline Wellfound DOM bulk run. Safe defaults: dry-run, no submit.",
           "kind": "function",
-          "line": 2697,
+          "line": 2710,
           "name": "run_wellfound_dom_command",
           "signature": "run_wellfound_dom_command(args)"
         },
         {
           "doc": "Concise, single-screen run summary (stdout only).",
           "kind": "function",
-          "line": 2785,
+          "line": 2798,
           "name": "print_wellfound_dom_summary",
           "signature": "print_wellfound_dom_summary(mode: str, summary: dict, files_created: list[str] | None=None)"
         },
         {
           "doc": "Standalone auth mode: log in / sign up on any URL using .env credentials and the MANDATORY Chrome profile.",
           "kind": "function",
-          "line": 2810,
+          "line": 2823,
           "name": "run_auth",
           "signature": "run_auth(args)"
         },
         {
           "kind": "function",
-          "line": 2853,
+          "line": 2866,
           "name": "main",
           "signature": "main()"
         },
         {
           "doc": "Print comprehensive batch execution report.",
           "kind": "function",
-          "line": 3486,
+          "line": 3499,
           "name": "_print_batch_report",
           "signature": "_print_batch_report(target_confirmed: int, max_attempts: int | str, dry_run: bool, auto_submit: bool, logger: AppliedJobsLogger, search_config: dict, queue_tracker, resource_monitor, current_run_attempted: int=0, current_run_confirmed: int=0, current_run_discovered: int=0, current_run_statuses: dict | None=None)"
         }
@@ -64202,13 +64260,13 @@
         },
         {
           "kind": "public_function",
-          "line": 111,
+          "line": 113,
           "name": "django_models",
           "via": "pytest.fixture()"
         },
         {
           "kind": "public_function",
-          "line": 246,
+          "line": 248,
           "name": "pytest_collection_modifyitems",
           "via": ""
         }
@@ -64233,22 +64291,22 @@
         },
         {
           "dotted": "apps.applications",
-          "line": 85,
+          "line": 87,
           "target": "apps/applications/__init__.py"
         },
         {
           "dotted": "apps.applications",
-          "line": 85,
+          "line": 87,
           "target": "apps/applications/readiness.py"
         },
         {
           "dotted": "apps.jobboards.boards.wellfound",
-          "line": 139,
+          "line": 141,
           "target": "apps/jobboards/boards/wellfound.py"
         },
         {
           "dotted": "apps.jobboards.career_pages",
-          "line": 147,
+          "line": 149,
           "target": "apps/jobboards/career_pages.py"
         }
       ],
@@ -64266,8 +64324,8 @@
       "limitations": "Static analysis only. Import edges prove a module reference, not that a symbol is executed at runtime. Decorated, injected and dynamically dispatched call sites are not resolved.",
       "models": [],
       "path": "tests/conftest.py",
-      "sha256": "8b0b83a5dc495ab15d029dae3d75e7dd507387785fb5c65c3223f47d1953ea3a",
-      "size": 8156,
+      "sha256": "9555e1454ddbb52c928ffb001dc315fce7158402b699326c10166051132394c6",
+      "size": 8293,
       "subsystem": "tests",
       "symbols": [
         {
@@ -64309,14 +64367,14 @@
           ],
           "doc": "Keep every test away from the operator's real approval ledger. ``data/review_approvals.jsonl`` is a safety artifact: an approval in it authorises a real submission. A test that writes there can there\u2026",
           "kind": "function",
-          "line": 73,
+          "line": 75,
           "name": "_isolated_approval_ledger",
           "signature": "_isolated_approval_ledger(tmp_path_factory, monkeypatch, request)"
         },
         {
           "doc": "Content digest of a ledger file (empty string when absent).",
           "kind": "function",
-          "line": 102,
+          "line": 104,
           "name": "_ledger_digest",
           "signature": "_ledger_digest(path: Path)"
         },
@@ -64326,7 +64384,7 @@
           ],
           "doc": "Expose the unmanaged model list to individual tests. Returns a callable that returns the model list when invoked. This avoids importing Django models at fixture setup time.",
           "kind": "function",
-          "line": 111,
+          "line": 113,
           "name": "django_models",
           "signature": "django_models()"
         },
@@ -64336,13 +64394,13 @@
           ],
           "doc": "Disable the production remote-only filter for fake test jobs. Fake jobs across the suite often have no remote signals. The production remote-only gate would reject those jobs, making unrelated tests\u2026",
           "kind": "function",
-          "line": 125,
+          "line": 127,
           "name": "_disable_remote_only_gate",
           "signature": "_disable_remote_only_gate(monkeypatch)"
         },
         {
           "kind": "function",
-          "line": 246,
+          "line": 248,
           "name": "pytest_collection_modifyitems",
           "signature": "pytest_collection_modifyitems(config, items)"
         }
@@ -90531,49 +90589,73 @@
         },
         {
           "kind": "public_function",
-          "line": 274,
+          "line": 272,
+          "name": "test_key_picker_answers_willingness_yes_only_for_choice_non_fact_questions",
+          "via": ""
+        },
+        {
+          "kind": "public_function",
+          "line": 280,
+          "name": "test_key_picker_offers_only_namespaced_keys",
+          "via": ""
+        },
+        {
+          "kind": "public_function",
+          "line": 286,
+          "name": "test_key_picker_needs_a_number_for_years_and_age",
+          "via": "pytest.mark.parametrize('question', [\"Depuis combien d'ann\u00e9es utilisez-vous Linux ?\", 'What is your age?'])"
+        },
+        {
+          "kind": "public_function",
+          "line": 291,
+          "name": "test_primary_failure_falls_back_and_flags_the_run",
+          "via": ""
+        },
+        {
+          "kind": "public_function",
+          "line": 308,
           "name": "test_hitl_answer_shape_carries_choice_options",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 287,
+          "line": 321,
           "name": "test_scanner_meta_detects_linkedin_numeric_text_inputs",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 321,
+          "line": 355,
           "name": "test_compensation_rules",
           "via": "pytest.mark.parametrize('question,kind,expected', [('What is your current CTC?', 'text', '0'), (\"What's your current / last drawn salary package in LPA?\", 'text', '1.8'), ('Last drawn salary per month?', 'text', '15000'), ('What is your expected CTC?', 'text', 'Negotiable'), ('Expected CTC (in LPA)', 'text', '12'), ('Expected CTC', 'number', '12')])"
         },
         {
           "kind": "public_function",
-          "line": 332,
+          "line": 366,
           "name": "test_professional_vs_developer_years",
           "via": "pytest.mark.parametrize('question,expected', [('How many years of work experience do you have?', '1'), ('How many years of professional experience do you have?', '1'), ('How many years of experience do you have?', '3'), ('How many years of software development experience do you have?', '3'), ('How many years of work experience do you have with Azure?', '1')])"
         },
         {
           "kind": "public_function",
-          "line": 336,
+          "line": 370,
           "name": "test_referral_source_is_the_board",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 342,
+          "line": 376,
           "name": "test_sponsorship_and_authorisation_follow_the_job_country",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 359,
+          "line": 393,
           "name": "test_willingness_defaults_to_yes",
           "via": "pytest.mark.parametrize('question', [\"Are you comfortable commuting to this job's location?\", 'Are you willing to sign a 2-year service agreement?', 'Are you comfortable with rotational shifts?', 'Are you willing to relocate to Bangalore?', 'Are you able to join immediately?'])"
         },
         {
           "kind": "public_function",
-          "line": 369,
+          "line": 403,
           "name": "test_facts_and_bad_terms_are_not_willingness",
           "via": "pytest.mark.parametrize('question', ['Are you okay with an unpaid internship?', 'Are you comfortable with a CTC of 4 LPA?', \"Do you have a Bachelor's degree?\", 'Are you currently based in Bangalore?'])"
         }
@@ -90607,23 +90689,33 @@
           "target": "apps/forms/normalizer.py"
         },
         {
+          "dotted": "apps.forms",
+          "line": 292,
+          "target": "apps/forms/__init__.py"
+        },
+        {
+          "dotted": "apps.forms",
+          "line": 292,
+          "target": "apps/forms/llm_key_picker.py"
+        },
+        {
           "dotted": "apps.applications.application",
-          "line": 275,
+          "line": 309,
           "target": "apps/applications/application.py"
         },
         {
           "dotted": "apps.forms.models",
-          "line": 276,
+          "line": 310,
           "target": "apps/forms/models.py"
         },
         {
           "dotted": "apps.forms.models",
-          "line": 288,
+          "line": 322,
           "target": "apps/forms/models.py"
         },
         {
           "dotted": "apps.forms.scanner",
-          "line": 289,
+          "line": 323,
           "target": "apps/forms/scanner.py"
         }
       ],
@@ -90642,8 +90734,8 @@
       "limitations": "Static analysis only. Import edges prove a module reference, not that a symbol is executed at runtime. Decorated, injected and dynamically dispatched call sites are not resolved.",
       "models": [],
       "path": "tests/test_question_intents.py",
-      "sha256": "a21a59af0db06396b275b5560a095966d9b07cfffff2f599bf52af48c9ecebb6",
-      "size": 16445,
+      "sha256": "4de230e96a65fa00c1dff8a332816591143592e44056d71181fafe53c0455664",
+      "size": 18033,
       "subsystem": "tests",
       "symbols": [
         {
@@ -90793,19 +90885,46 @@
         },
         {
           "kind": "function",
-          "line": 274,
+          "line": 272,
+          "name": "test_key_picker_answers_willingness_yes_only_for_choice_non_fact_questions",
+          "signature": "test_key_picker_answers_willingness_yes_only_for_choice_non_fact_questions()"
+        },
+        {
+          "kind": "function",
+          "line": 280,
+          "name": "test_key_picker_offers_only_namespaced_keys",
+          "signature": "test_key_picker_offers_only_namespaced_keys()"
+        },
+        {
+          "decorators": [
+            "pytest.mark.parametrize('question', [\"Depuis combien d'ann\u00e9es utilisez-vous Linux ?\", 'What is your age?'])"
+          ],
+          "kind": "function",
+          "line": 286,
+          "name": "test_key_picker_needs_a_number_for_years_and_age",
+          "signature": "test_key_picker_needs_a_number_for_years_and_age(question)"
+        },
+        {
+          "kind": "function",
+          "line": 291,
+          "name": "test_primary_failure_falls_back_and_flags_the_run",
+          "signature": "test_primary_failure_falls_back_and_flags_the_run()"
+        },
+        {
+          "kind": "function",
+          "line": 308,
           "name": "test_hitl_answer_shape_carries_choice_options",
           "signature": "test_hitl_answer_shape_carries_choice_options()"
         },
         {
           "kind": "function",
-          "line": 287,
+          "line": 321,
           "name": "test_scanner_meta_detects_linkedin_numeric_text_inputs",
           "signature": "test_scanner_meta_detects_linkedin_numeric_text_inputs()"
         },
         {
           "kind": "function",
-          "line": 307,
+          "line": 341,
           "name": "_op_answer",
           "signature": "_op_answer(question, kind='text', options=(), country='India', board='LinkedIn')"
         },
@@ -90814,7 +90933,7 @@
             "pytest.mark.parametrize('question,kind,expected', [('What is your current CTC?', 'text', '0'), (\"What's your current / last drawn salary package in LPA?\", 'text', '1.8'), ('Last drawn salary per month?', 'text', '15000'), ('What is your expected CTC?', 'text', 'Negotiable'), ('Expected CTC (in LPA)', 'text', '12'), ('Expected CTC', 'number', '12')])"
           ],
           "kind": "function",
-          "line": 321,
+          "line": 355,
           "name": "test_compensation_rules",
           "signature": "test_compensation_rules(question, kind, expected)"
         },
@@ -90823,19 +90942,19 @@
             "pytest.mark.parametrize('question,expected', [('How many years of work experience do you have?', '1'), ('How many years of professional experience do you have?', '1'), ('How many years of experience do you have?', '3'), ('How many years of software development experience do you have?', '3'), ('How many years of work experience do you have with Azure?', '1')])"
           ],
           "kind": "function",
-          "line": 332,
+          "line": 366,
           "name": "test_professional_vs_developer_years",
           "signature": "test_professional_vs_developer_years(question, expected)"
         },
         {
           "kind": "function",
-          "line": 336,
+          "line": 370,
           "name": "test_referral_source_is_the_board",
           "signature": "test_referral_source_is_the_board()"
         },
         {
           "kind": "function",
-          "line": 342,
+          "line": 376,
           "name": "test_sponsorship_and_authorisation_follow_the_job_country",
           "signature": "test_sponsorship_and_authorisation_follow_the_job_country()"
         },
@@ -90844,7 +90963,7 @@
             "pytest.mark.parametrize('question', [\"Are you comfortable commuting to this job's location?\", 'Are you willing to sign a 2-year service agreement?', 'Are you comfortable with rotational shifts?', 'Are you willing to relocate to Bangalore?', 'Are you able to join immediately?'])"
           ],
           "kind": "function",
-          "line": 359,
+          "line": 393,
           "name": "test_willingness_defaults_to_yes",
           "signature": "test_willingness_defaults_to_yes(question)"
         },
@@ -90853,7 +90972,7 @@
             "pytest.mark.parametrize('question', ['Are you okay with an unpaid internship?', 'Are you comfortable with a CTC of 4 LPA?', \"Do you have a Bachelor's degree?\", 'Are you currently based in Bangalore?'])"
           ],
           "kind": "function",
-          "line": 369,
+          "line": 403,
           "name": "test_facts_and_bad_terms_are_not_willingness",
           "signature": "test_facts_and_bad_terms_are_not_willingness(question)"
         }

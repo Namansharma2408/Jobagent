@@ -77,8 +77,23 @@ tries, in order:
 4. verified-answer cache (exact question; now fed by HITL answers);
 5. **intent layer** `apps/forms/intents.py` — multilingual
    intent+slot → canonical fact, formatted by code;
-6. **LLM key picker** `apps/forms/llm_key_picker.py` — opt-in, local
-   Ollama, returns only an existing fact key;
+6. **LLM key picker** `apps/forms/llm_key_picker.py`. On by default
+   since 2026-11-29, with Mistral first and local Ollama as the fallback.
+   - It returns only an existing namespaced fact key, or a willingness
+     label (→ Yes, choice fields only, same guard as
+     `intents._NOT_WILLINGNESS`).
+   - It runs only for questions the intent rules do not recognise and
+     that no qualifier vetoes. Years and age questions need a number;
+     date questions need a date.
+   - Sent to Mistral: the question, its options and the fact key names.
+     Values are never sent.
+   - When Mistral fails, `primary_failed()` is set. The current
+     application finishes on Ollama, and `main.run_board` then stops the
+     run.
+   - Measured on 145 held questions (Ollama fallback, because Mistral
+     returned HTTP 402): 13 answered and 12 correct by key; the remaining
+     wrong case (age → date of birth) is now blocked. Tests disable it via
+     `JOBAGENT_LLM_KEY_PICKER=0` in `tests/conftest.py`;
 7. legacy LLM fallback (disabled) → unresolved → HITL.
 
 HITL answers are fed back by `apps/forms/answer_learning.py` from all

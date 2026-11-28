@@ -67,6 +67,8 @@ def _disable_indeed_authorization_in_tests(monkeypatch):
     """
     monkeypatch.setenv("JOBAGENT_INDEED_AUTHORIZED_BROWSER", "0")
     monkeypatch.setenv("JOBAGENT_INDEED_AUTHORIZED_APPLY", "0")
+    # The AI key picker is on (Mistral) in config; tests never call a live model.
+    monkeypatch.setenv("JOBAGENT_LLM_KEY_PICKER", "0")
 
 
 @pytest.fixture(autouse=True)

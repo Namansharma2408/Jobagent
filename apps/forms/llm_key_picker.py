@@ -26,11 +26,15 @@ Measured on this machine (RTX 4070 Laptop, 8 GB), 2026-11-28:
   ``age_confirmation``, Japanese level -> ``personal.language``,
   "last working day" -> ``notice_period_days``).
 
-So it stays **off by default** and must not be enabled for unattended
-submission. It is kept as an opt-in experiment behind the same
-validation; HITL plus answer learning is the supported path.
-
-Stdlib only (urllib); no third-party API.
+Update 2026-11-29 (operator decision): the picker runs on **Mistral**
+(``MISTRAL_API_KEY``) by default. Only the question, its options and the
+fact *key names* are sent, never fact values. When Mistral fails, the
+rest of the current application uses local Ollama, and
+``primary_failed()`` turns true so the run stops after that application,
+until the operator fixes the key. Besides pointing at a fact key, the
+model may label a choice question as a *willingness* question ("are you
+comfortable / willing ..."). That is answered Yes unless the wording
+states a fact or terms (same guard as ``intents._NOT_WILLINGNESS``).
 """
 
 from __future__ import annotations
@@ -48,11 +52,25 @@ logger = logging.getLogger(__name__)
 
 _DEFAULTS = {
     "enabled": False,
+    "provider": "mistral",
     "model": "qwen3.5:9b",
     "url": "http://localhost:11434",
     "min_confidence": 0.8,
     "timeout_s": 20,
 }
+
+# Set when the primary provider (Mistral) failed during this process.
+# The run loop reads it to stop after the current application.
+_PRIMARY_FAILED: dict[str, str] = {}
+
+
+def primary_failed() -> str | None:
+    """Why the primary provider failed in this process, or None."""
+    return _PRIMARY_FAILED.get("reason")
+
+
+def reset_primary_failure() -> None:
+    _PRIMARY_FAILED.clear()
 
 # Keys that must never be offered to a model or written into a form.
 _SECRET_KEY = re.compile(r"(password|passphrase|secret|token|otp|verify_acc|api_key)", re.I)
@@ -103,7 +121,18 @@ def _compatible(question: str, kind: str, options: list[str], value: Any) -> str
     if not text:
         return None
     q = question.lower()
-    numeric_question = bool(re.search(r"(how many|number of|years|yrs|days|ctc|salary|rate|percentage|\d+ ?(to|-) ?\d+)", q))
+    try:
+        from apps.forms.intents import _YEARS, fold
+
+        multilingual_years = bool(_YEARS.search(fold(question)))
+    except Exception:
+        multilingual_years = False
+    numeric_question = multilingual_years or bool(
+        re.search(r"(how many|number of|years|yrs|days|ctc|salary|rate|percentage|\d+ ?(to|-) ?\d+)", q))
+    if (multilingual_years or re.search(r"(\bage\b|how old)", q)) and not _is_number(text):
+        return None
+    if re.search(r"(\bdate\b|\bday\b|dd ?/?mm|yyyy|\bwhen\b)", q) and not re.search(r"\d{1,4}[-/.]\d{1,2}|\d{6,8}|immediate", text.lower()):
+        return None
     if kind == "number" and not _is_number(text):
         return None
     if numeric_question and kind in {"number", "text", ""} and not _is_number(text) and len(text) > 25:
@@ -138,6 +167,7 @@ class LLMKeyPicker:
         self._list_keys = list_keys
         self._lookup = lookup
         self._transport = transport or self._http
+        self._primary = None if transport is not None else self._primary_transport()
         self._keys: list[str] | None = None
         self._memo: dict[tuple, KeyPick | None] = {}
 
@@ -153,10 +183,41 @@ class LLMKeyPicker:
         with urllib.request.urlopen(request, timeout=float(self.settings["timeout_s"])) as response:
             return json.load(response)
 
+    def _primary_transport(self) -> Callable[[dict[str, Any]], dict[str, Any]] | None:
+        """Mistral, wrapped to look like an Ollama /api/chat reply."""
+        if str(self.settings.get("provider", "mistral")).lower() != "mistral":
+            return None
+        try:
+            from apps.llm.mistral import MistralProvider
+
+            provider = MistralProvider.from_env()
+        except Exception as exc:  # missing key: fall back now, and stop the run after this application
+            _PRIMARY_FAILED.setdefault("reason", f"mistral unavailable ({type(exc).__name__})")
+            return None
+
+        def call(body: dict[str, Any]) -> dict[str, Any]:
+            return {"message": {"content": provider._chat(body["messages"])}}
+
+        return call
+
+    def _ask(self, body: dict[str, Any]) -> dict[str, Any]:
+        if self._primary is not None and not primary_failed():
+            try:
+                return self._primary(body)
+            except Exception as exc:
+                _PRIMARY_FAILED.setdefault("reason", f"mistral failed ({getattr(exc, 'kind', type(exc).__name__)})")
+                logger.warning("LLM_KEY_PICKER_PRIMARY_FAILED %s; using Ollama for this application", primary_failed())
+        return self._transport(body)
+
     def keys(self) -> list[str]:
         if self._keys is None:
             try:
-                self._keys = sorted(k for k in self._list_keys() if k and not _SECRET_KEY.search(k))
+                # Only canonical, namespaced keys ("location.current_city").
+                # Legacy keys named after one question ("do_you_have_5_years_...")
+                # were the model's most common wrong picks (eval 2026-11-29).
+                self._keys = sorted(
+                    k for k in self._list_keys() if k and "." in k and not _SECRET_KEY.search(k)
+                )
             except Exception:
                 self._keys = []
         return self._keys
@@ -179,9 +240,12 @@ class LLMKeyPicker:
         system = (
             "You map job-application form questions to the applicant's stored fact keys. "
             "Questions may be in any language. Reply ONLY with JSON: "
-            '{"key": <exact key from the list or null>, "confidence": <0..1>}. '
+            '{"key": <exact key from the list or null>, "willing": <true|false>, "confidence": <0..1>}. '
             "Use null when no key truly answers the question; never pick a loosely related key. "
-            "A key about one skill never answers a question about a different skill.\nFACT KEYS:\n"
+            "A key about one skill never answers a question about a different skill. "
+            'Set "willing" true only when the question asks whether the applicant is willing, comfortable, '
+            "open or ready to do something (commute, relocate, shifts, travel, work from office, sign an "
+            "agreement, take a test) rather than asking a fact about them; then key is null.\nFACT KEYS:\n"
             + "\n".join(keys)
         )
         user = question if not options else f"{question}\nOPTIONS: {' | '.join(options[:30])}"
@@ -194,8 +258,10 @@ class LLMKeyPicker:
             "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
         }
         try:
-            reply = self._transport(body)
-            content = json.loads(((reply or {}).get("message") or {}).get("content") or "{}")
+            reply = self._ask(body)
+            raw = ((reply or {}).get("message") or {}).get("content") or "{}"
+            raw = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw.strip())
+            content = json.loads(raw)
         except Exception as exc:
             logger.info("LLM_KEY_PICKER_UNAVAILABLE %s", type(exc).__name__)
             return None
@@ -204,6 +270,8 @@ class LLMKeyPicker:
             confidence = float(content.get("confidence", 0))
         except (TypeError, ValueError, AttributeError):
             confidence = 0.0
+        if isinstance(content, dict) and content.get("willing") is True and not key:
+            return self._willing(question, kind, options, confidence)
         if not key or key not in keys:
             return None
         if confidence < float(self.settings["min_confidence"]):
@@ -218,3 +286,16 @@ class LLMKeyPicker:
             logger.info("LLM_KEY_PICKER_INCOMPATIBLE key=%s kind=%s", key, kind)
             return None
         return KeyPick(key=key, answer=answer, confidence=confidence, reason=f"llm_key_picker:{key}")
+
+    def _willing(self, question: str, kind: str, options: list[str], confidence: float) -> KeyPick | None:
+        from apps.forms.intents import _NOT_WILLINGNESS, _yes_no, fold
+
+        if kind not in {"radio", "select", "combobox", "checkbox"} or _NOT_WILLINGNESS.search(fold(question)):
+            return None
+        if confidence < float(self.settings["min_confidence"]):
+            return None
+        answer = _yes_no(True, kind, options)
+        if answer is None:
+            return None
+        return KeyPick(key="operator rule", answer=answer, confidence=confidence,
+                       reason="llm_key_picker:willingness (operator default: yes)")

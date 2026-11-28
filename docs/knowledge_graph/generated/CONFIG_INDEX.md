@@ -66,7 +66,7 @@ Configuration and data files that are part of the first-party repository. Secret
 ## Configuration files
 
 - `config/ats_config.json` — json, sha256 `2e9db8d16a0d373a…`
-- `config/automation.yaml` — yaml, sha256 `bdaa425b07b8187c…`
+- `config/automation.yaml` — yaml, sha256 `3c39ef096ce12cc1…`
 - `config/people_campaign.yaml` — yaml, sha256 `666a9b614454aace…`
 - `config/profile.example.json` — json, sha256 `e3c2dbcc1b93b7ca…`
 - `config/search_config.example.json` — json, sha256 `96c290dfcc538cf9…`

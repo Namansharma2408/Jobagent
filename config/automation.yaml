@@ -120,11 +120,15 @@ companyIntel:
 
 # Form-answer pipeline. The local-LLM key picker only *points at* an
 # existing fact key (value read from the fact store and type-checked);
-# it never writes a value. Off by default; JOBAGENT_LLM_KEY_PICKER=1/0
+# it never writes a value. On (Mistral) since 2026-11-29; JOBAGENT_LLM_KEY_PICKER=1/0
 # overrides. See apps/forms/llm_key_picker.py.
 answers:
   llm_key_picker:
-    enabled: false
+    # Mistral first (MISTRAL_API_KEY / MISTRAL_MODEL); on failure the
+    # current application finishes on local Ollama (`model`) and the run
+    # stops. Only question text and fact key names are sent.
+    enabled: true
+    provider: mistral
     model: qwen3.5:9b
     url: http://localhost:11434
     min_confidence: 0.8

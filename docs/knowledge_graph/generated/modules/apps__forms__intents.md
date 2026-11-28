@@ -77,6 +77,7 @@ Generated structural note. Source file is authoritative: `apps/forms/intents.py`
 
 - [[apps__forms__answer_learning|apps/forms/answer_learning.py]] — evidence: `static_import`
 - [[apps__forms__dynamic|apps/forms/dynamic.py]] — evidence: `static_import`
+- [[apps__forms__llm_key_picker|apps/forms/llm_key_picker.py]] — evidence: `static_import`
 - [[tests__test_question_intents|tests/test_question_intents.py]] — evidence: `static_import`
 
 ## Related tests

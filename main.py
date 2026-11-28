@@ -1083,6 +1083,19 @@ def run_board(
                     if daily_cap is not None:
                         daily_cap.record_submission()
 
+                try:
+                    from apps.forms.llm_key_picker import primary_failed
+
+                    llm_failure = primary_failed()
+                except Exception:
+                    llm_failure = None
+                if llm_failure:
+                    print(
+                        f"[main] {board_name}: AI layer {llm_failure}; this application was finished "
+                        "with Ollama. Stopping the run until the Mistral key is fixed."
+                    )
+                    break
+
                 if "EASY_APPLY_DAILY_LIMIT" in str(getattr(result, "note", "") or ""):
                     if daily_cap is not None:
                         daily_cap.record_limit_hit()

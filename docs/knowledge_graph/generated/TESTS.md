@@ -1397,7 +1397,7 @@ Imports under test:
 - [[apps__forms__normalizer|apps/forms/normalizer.py]] — evidence: `test_reference`
 - [[apps__forms__scanner|apps/forms/scanner.py]] — evidence: `test_reference`
 
-Test functions: 30
+Test functions: 34
 
 ## [[tests__test_question_ontology_compiler|tests/test_question_ontology_compiler.py]]
 

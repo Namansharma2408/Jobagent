@@ -562,8 +562,15 @@ class DynamicFormRunner:
             return None
         try:
             from apps.knowledge.resolution.answer_cache import is_sensitive
+            from .intents import classify as _classify, human_only_reason as _human_only
 
             if is_sensitive(field.question or ""):
+                return None
+            kind_value = getattr(field.kind, "value", "")
+            # A question the rules recognise but could not answer stays
+            # unanswered: the model must not override them (live eval
+            # 2026-11-29: "years with Linux" -> a prose fact).
+            if _classify(field.question or "", kind_value) is not None or _human_only(field.question or "", kind_value):
                 return None
             pick = picker.pick(
                 field.question or "",

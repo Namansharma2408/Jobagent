@@ -690,3 +690,14 @@ still passes because it does not exercise the rewriter's appending.
   existing matching engine at queue time.
 * **Geography gate is synonym-based** (`eligibleCountries`, ISO-2 with a
   small synonym table); it is not a geocoder.
+
+## K27 — Mistral key returns HTTP 402 (2026-11-29)
+
+**Status:** open · **Evidence:** `verified_by_runtime` (picker evaluation,
+2026-11-29). The configured `MISTRAL_API_KEY` / `MISTRAL_MODEL`
+(`ministral-8b-latest`) answered every chat call with HTTP 402 (payment
+required). The key picker therefore fell back to Ollama. Under the
+operator rule, a real run stops after the first application that needs
+the AI layer, until the key or plan is fixed. Fix: add credit or a plan
+to the Mistral account, or set a working key. Then re-run the picker
+evaluation in the scratchpad.
