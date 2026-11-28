@@ -1,0 +1,32 @@
+{"question": "How many years have you worked with AWS?", "intent": "skill_years", "slot": "aws", "qualifier": ""}
+{"question": "Years of hands-on experience with FastAPI", "intent": "skill_years", "slot": "fastapi", "qualifier": ""}
+{"question": "How many years of experience do you have in Machine Learning?", "intent": "skill_years", "slot": "machine learning", "qualifier": ""}
+{"question": "How many years of MongoDB experience do you currently have?", "intent": "skill_years", "slot": "mongodb", "qualifier": ""}
+{"question": "Wie viele Jahre Berufserfahrung haben Sie?", "intent": "total_years", "slot": "", "qualifier": ""}
+{"question": "Combien d'années d'expérience professionnelle avez-vous ?", "intent": "total_years", "slot": "", "qualifier": ""}
+{"question": "¿Cuántos años de experiencia profesional tienes?", "intent": "total_years", "slot": "", "qualifier": ""}
+{"question": "Total experience (in years)", "intent": "total_years", "slot": "", "qualifier": ""}
+{"question": "How many years of experience do you have, not including internships?", "intent": "total_years", "slot": "", "qualifier": "excluding_internships"}
+{"question": "How many years of experience in a similar role?", "intent": "none", "slot": "", "qualifier": ""}
+{"question": "Current CTC", "intent": "current_ctc", "slot": "", "qualifier": ""}
+{"question": "Current annual CTC in INR (full number)", "intent": "current_ctc", "slot": "", "qualifier": ""}
+{"question": "Expected CTC (LPA)", "intent": "expected_ctc", "slot": "", "qualifier": ""}
+{"question": "Expected annual salary in GBP", "intent": "none", "slot": "", "qualifier": ""}
+{"question": "What is your current base salary?", "intent": "none", "slot": "", "qualifier": ""}
+{"question": "Prétentions salariales", "intent": "none", "slot": "", "qualifier": ""}
+{"question": "What is your notice period?", "intent": "start_date", "slot": "", "qualifier": ""}
+{"question": "Notice period (days)", "intent": "notice_days", "slot": "", "qualifier": ""}
+{"question": "When would you be able to start?", "intent": "start_date", "slot": "", "qualifier": ""}
+{"question": "E-mail address", "intent": "email", "slot": "", "qualifier": ""}
+{"question": "Indirizzo email", "intent": "email", "slot": "", "qualifier": ""}
+{"question": "Please confirm your email", "intent": "email", "slot": "", "qualifier": ""}
+{"question": "How would you rate your English?", "intent": "language_level", "slot": "english", "qualifier": ""}
+{"question": "Do you speak German?", "intent": "language_level", "slot": "german", "qualifier": ""}
+{"question": "Niveau d'anglais", "intent": "language_level", "slot": "english", "qualifier": ""}
+{"question": "Rate your React skills from 1 to 10", "intent": "skill_rating", "slot": "react", "qualifier": ""}
+{"question": "What is your citizenship?", "intent": "nationality", "slot": "", "qualifier": ""}
+{"question": "Are you authorized to work in the US?", "intent": "none", "slot": "", "qualifier": ""}
+{"question": "Tell us about a project you are proud of", "intent": "none", "slot": "", "qualifier": ""}
+{"question": "How many people have you managed?", "intent": "none", "slot": "", "qualifier": ""}
+{"question": "Are you willing to relocate?", "intent": "none", "slot": "", "qualifier": ""}
+{"question": "How did you hear about this job?", "intent": "none", "slot": "", "qualifier": ""}

@@ -7,14 +7,14 @@ evidence_type: static_analysis
 subsystem: candidate_intelligence
 language: python
 extraction: exact
-sha256: c1abd83b04c2e50fb1663d7c842ac8fceb7fe8b65571420e37b34f8456b0786d
+sha256: c6d158e8dec475f329d66a09b049a7b974c1c8f57bc0f5b0e858dec1046ed39f
 ---
 
 # apps/candidate_intelligence/management/commands/generate_tailored_resume.py
 
 > Management command to generate tailored resume for a job.
 
-Generated structural note. Source file is authoritative: `apps/candidate_intelligence/management/commands/generate_tailored_resume.py` (sha256 `c1abd83b04c2e50f…`).
+Generated structural note. Source file is authoritative: `apps/candidate_intelligence/management/commands/generate_tailored_resume.py` (sha256 `c6d158e8dec475f3…`).
 
 ## Metadata
 
@@ -25,8 +25,8 @@ Generated structural note. Source file is authoritative: `apps/candidate_intelli
 | Language | `python` |
 | Extraction | `exact` |
 | Role | `module` |
-| Source size | 5349 bytes |
-| Source sha256 | `c1abd83b04c2e50fb1663d7c842ac8fceb7fe8b65571420e37b34f8456b0786d` |
+| Source size | 5688 bytes |
+| Source sha256 | `c6d158e8dec475f329d66a09b049a7b974c1c8f57bc0f5b0e858dec1046ed39f` |
 
 ## Entry points
 
@@ -60,6 +60,7 @@ Generated structural note. Source file is authoritative: `apps/candidate_intelli
 
 Name-based candidates (weak evidence, not verified by imports):
 - [[tests__test_resume_integrity_hardening|tests/test_resume_integrity_hardening.py]] — evidence: `name_heuristic`
+- [[tests__test_resume_tailoring|tests/test_resume_tailoring.py]] — evidence: `name_heuristic`
 
 ## Configuration referenced
 

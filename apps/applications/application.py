@@ -228,6 +228,12 @@ class DeterministicApplicationAgent:
             )
 
         # ----------------------------------------------------
+        # Per-job resume (tailored when the fit is good enough;
+        # otherwise the freshly compiled master). Never blocks.
+        # ----------------------------------------------------
+        self._prepare_resume(job)
+
+        # ----------------------------------------------------
         # State machine
         # ----------------------------------------------------
 
@@ -385,6 +391,63 @@ class DeterministicApplicationAgent:
         )
         self._record_intelligence_outcome(result)
         return result
+
+    _JD_SELECTORS = (
+        "#job-details",
+        ".jobs-description__content",
+        ".jobs-box__html-content",
+        "[class*='jobs-description']",
+        "[data-testid='job-description']",
+        "article",
+    )
+
+    def _job_description_text(self, job) -> str:
+        text = str(getattr(job, "job_description", "") or "").strip()
+        if len(text) >= 200:
+            return text
+        for selector in self._JD_SELECTORS:
+            try:
+                locator = self.page.locator(selector).first
+                if locator.count():
+                    candidate = (locator.inner_text(timeout=1_500) or "").strip()
+                    if len(candidate) >= 200:
+                        return candidate
+            except Exception:
+                continue
+        return text
+
+    def _prepare_resume(self, job) -> None:
+        """Choose the resume PDF for this job and hand it to the form engine."""
+        self.resume_choice = None
+        try:
+            from apps.application_intelligence.resume.latex_tailor import (
+                candidate_years_from_facts,
+                tailor_resume_for_job,
+            )
+
+            result = tailor_resume_for_job(
+                title=str(getattr(job, "title", "") or ""),
+                company=str(getattr(job, "company", "") or ""),
+                jd_text=self._job_description_text(job),
+                job_id=str(getattr(job, "job_id", "") or getattr(job, "id", "") or ""),
+                candidate_years=candidate_years_from_facts(self.profile),
+            )
+        except Exception as exc:
+            print(f"[resume] tailoring skipped ({type(exc).__name__}); using profile resume.")
+            return
+        self.resume_choice = result
+        fit = (result.fit or {}).get("score")
+        print(
+            "[resume] "
+            + ("TAILORED" if result.tailored else "master")
+            + (f" fit={fit:.2f}" if isinstance(fit, (int, float)) else "")
+            + f" ({result.reason})"
+        )
+        if result.pdf_path:
+            try:
+                self.form_engine.runner.resolver.resume_override = result.pdf_path
+            except Exception:
+                pass
 
     def _record_intelligence_outcome(
         self,
@@ -1216,87 +1279,60 @@ class DeterministicApplicationAgent:
         if required_unresolved:
 
             # ------------------------------------------------
-            # Human-in-the-loop
+            # Human-in-the-loop: ask EVERY unresolved required
+            # field of this step in one batch (previously only the
+            # first one, which cost one full run per missing answer).
             # ------------------------------------------------
-            first_unresolved = required_unresolved[0]
+            asked: list[str] = []
+            seen_questions: set[str] = set()
 
-            import string
-            import random
+            for unresolved in required_unresolved:
+                question_text = (unresolved.question or "").strip()
+                dedupe_key = " ".join(question_text.lower().split())
+                if not question_text or dedupe_key in seen_questions:
+                    continue
+                seen_questions.add(dedupe_key)
 
-            question_token = (
-                f"Q-{''.join(random.choices(string.ascii_uppercase + string.digits, k=6))}"
-            )
+                answer_type, options_list = _hitl_answer_shape(unresolved)
 
-            answer_type = (
-                first_unresolved.kind.value
-                if first_unresolved.kind
-                else "text"
-            )
-
-            if answer_type not in (
-                "text",
-                "integer",
-                "number",
-                "boolean",
-                "single_choice",
-                "multi_choice",
-                "date",
-                "duration",
-            ):
-                answer_type = "text"
-
-            options_list: list[str] | None = None
-
-            if first_unresolved.options:
-                options_list = [
-                    opt.value
-                    for opt in first_unresolved.options
-                ]
-
-            print(
-                "[HITL DEBUG] self.application_id=",
-                self.application_id,
-                "type=",
-                type(self.application_id).__name__,
-            )
-
-            pending_question = request_user_answer(
-                application_id=self.application_id,
-                question_token=question_token,
-                question_text=first_unresolved.question,
-                answer_type=answer_type,
-                options=options_list,
-                application_question_field_id=None,
-            )
-
-            if self.send_hitl_notifications:
-                _send_telegram_hitl_question(
-                    pending_question_id=pending_question.id,
+                pending_question = request_user_answer(
                     application_id=self.application_id,
+                    question_token=_new_question_token(),
+                    question_text=question_text,
+                    answer_type=answer_type,
+                    options=options_list,
+                    application_question_field_id=None,
                 )
-            else:
-                self.logger.info(
-                    "[application] dry run: suppressed Telegram HITL "
-                    "notification for question_id=%s application_id=%s",
-                    pending_question.id,
-                    self.application_id,
-                )
+                asked.append(pending_question.question_token)
+
+                if self.send_hitl_notifications:
+                    _send_telegram_hitl_question(
+                        pending_question_id=pending_question.id,
+                        application_id=self.application_id,
+                    )
+                else:
+                    self.logger.info(
+                        "[application] dry run: suppressed Telegram HITL "
+                        "notification for question_id=%s application_id=%s",
+                        pending_question.id,
+                        self.application_id,
+                    )
 
             if self.intel_context:
                 self.intelligence.on_needs_review(
                     self.intel_context,
                     (
-                        "Unresolved required field presented via HITL: "
-                        f"{first_unresolved.question}"
+                        "Unresolved required fields presented via HITL: "
+                        + "; ".join(f.question for f in required_unresolved)[:500]
                     ),
                 )
 
-            # Pause until Telegram answer arrives.
+            # Pause until Telegram answers arrive.
             return self._result(
                 "needs_review",
                 (
-                    "Required form field awaiting human input. "
-                    "Please check Telegram for the question and reply "
+                    f"{len(asked)} required form field(s) awaiting human input. "
+                    "Please check Telegram for the questions and reply "
                     "with the Question ID token "
                     "(e.g. Q-8F32A1 Yes)."
                 ),
@@ -2343,6 +2379,46 @@ class DeterministicApplicationAgent:
             )
 
         return value
+
+def _new_question_token() -> str:
+    import random
+    import string
+
+    return f"Q-{''.join(random.choices(string.ascii_uppercase + string.digits, k=6))}"
+
+
+_HITL_ANSWER_TYPES = {
+    "text", "integer", "number", "boolean", "single_choice", "multi_choice", "date", "duration",
+}
+
+
+def _hitl_answer_shape(field) -> tuple[str, list[str] | None]:
+    """Map a form control to the HITL answer type and option labels.
+
+    Choice controls now carry their options, so the human sees the real
+    choices and the answer can be replayed into the same control.
+    """
+    kind = getattr(getattr(field, "kind", None), "value", "") or "text"
+    options = [
+        str(getattr(opt, "label", "") or getattr(opt, "value", "")).strip()
+        for opt in (getattr(field, "options", None) or [])
+    ]
+    options = [
+        o for o in options
+        if o and not o.lower().startswith(("select", "choose", "--", "please select"))
+    ] or None
+    if kind in {"select", "radio", "combobox"}:
+        answer_type = "single_choice" if options else "text"
+    elif kind == "checkbox":
+        answer_type = "multi_choice" if options and len(options) > 1 else "boolean"
+    elif kind == "number":
+        answer_type = "number"
+    elif kind == "date":
+        answer_type = "date"
+    else:
+        answer_type = kind if kind in _HITL_ANSWER_TYPES else "text"
+    return answer_type, options
+
 
 def _send_telegram_hitl_question(
     pending_question_id: int,

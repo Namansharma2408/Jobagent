@@ -255,6 +255,11 @@ def _handle_user_answer_db(
             ],
         )
 
+    # Outside the transaction: learning never blocks or rolls back the answer.
+    from apps.forms.answer_learning import learn_from_pending_question
+
+    learn_from_pending_question(pending_question)
+
     return application
 
 

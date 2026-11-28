@@ -7,14 +7,14 @@ evidence_type: static_analysis
 subsystem: application_intelligence
 language: python
 extraction: exact
-sha256: 6197087b023bebc9999397d245b8de22cc7db9d353f104de2294ce6ee1247a79
+sha256: a7f9c0c29dc774d66fcc8f09530d1f423d521117c6b1a045b1ec920cd1d044d9
 ---
 
 # apps/application_intelligence/context/jd_intelligence.py
 
 > JD Intelligence Engine — Detailed Job Description Analysis for Resume Generation. This module extends the existing JD extraction with deep analysis capabilities: - Requirement classification (mandatory/preferred/bonus/responsibility/behavioral/domain) - Priority assignment based on explicit wording, repetition, position - Keyword extraction for ATS optimization - Structured output validated with…
 
-Generated structural note. Source file is authoritative: `apps/application_intelligence/context/jd_intelligence.py` (sha256 `6197087b023bebc9…`).
+Generated structural note. Source file is authoritative: `apps/application_intelligence/context/jd_intelligence.py` (sha256 `a7f9c0c29dc774d6…`).
 
 ## Metadata
 
@@ -25,8 +25,8 @@ Generated structural note. Source file is authoritative: `apps/application_intel
 | Language | `python` |
 | Extraction | `exact` |
 | Role | `module` |
-| Source size | 22281 bytes |
-| Source sha256 | `6197087b023bebc9999397d245b8de22cc7db9d353f104de2294ce6ee1247a79` |
+| Source size | 22432 bytes |
+| Source sha256 | `a7f9c0c29dc774d66fcc8f09530d1f423d521117c6b1a045b1ec920cd1d044d9` |
 
 ## Entry points
 
@@ -40,7 +40,7 @@ Generated structural note. Source file is authoritative: `apps/application_intel
 
 ## Functions
 
-- `analyze_job_description(raw_text: str, job_id: str='', title: str='', company_name: str='', source_url: str='', enable_llm: bool=True)` (line 479) — Convenience function to analyze a job description.
+- `analyze_job_description(raw_text: str, job_id: str='', title: str='', company_name: str='', source_url: str='', enable_llm: bool=False)` (line 479) — Convenience function to analyze a job description. LLM extraction is opt-in (repository policy): with Ollama reachable but slow it blocked for the full 120 s timeout before falling back.
 
 ## Imports (first-party)
 

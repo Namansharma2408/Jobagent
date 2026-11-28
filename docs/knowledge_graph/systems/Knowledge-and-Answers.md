@@ -63,6 +63,33 @@ Resolution
 | `apps/llm/` | `mistral.py`, `openrouter.py`, `opencode_provider.py` — the LLM providers; `llm_router.py` is **not** wired in (see [[docs/knowledge_graph/KNOWN_ISSUES]] #K2) |
 | `apps/interview_bank/` | Offline interview question seeding |
 
+## The form-answer layers (2026-11-28, ADR-0008)
+
+`DynamicFormRunner._resolve_with_pipeline` (`apps/forms/dynamic.py`)
+tries, in order:
+
+1. middle-name guard → country resolver;
+2. **intent precedence/veto** — compensation intents answer first
+   (unit-aware); qualified questions (EUR/USD/hourly, fixed salary,
+   stipend, excluding internships) are refused here and go to HITL;
+3. `FormResolver.resolve` — legacy English alias tables + knowledge
+   retrieval;
+4. verified-answer cache (exact question; now fed by HITL answers);
+5. **intent layer** `apps/forms/intents.py` — multilingual
+   intent+slot → canonical fact, formatted by code;
+6. **LLM key picker** `apps/forms/llm_key_picker.py` — opt-in, local
+   Ollama, returns only an existing fact key;
+7. legacy LLM fallback (disabled) → unresolved → HITL.
+
+HITL answers are fed back by `apps/forms/answer_learning.py` from all
+three answer paths (`webhook.py`, `telegram_poll.py`,
+`services.handle_user_answer`). All unresolved required fields of a step
+are asked in one batch (`application.py:_hitl_answer_shape`).
+
+Learned canonical keys: `experience.years.<skill>`,
+`language.<lang>.level`, `language.<lang>.scale_<n>`,
+`skill_rating.<skill>.scale_<n>`.
+
 ## The candidate truth graph
 
 Three tables, all owned by `apps/graph/models.py` and mirrored in the

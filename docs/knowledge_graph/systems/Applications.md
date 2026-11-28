@@ -172,3 +172,15 @@ The LinkedIn workflow never waits on this worker.
 - [[docs/knowledge_graph/SAFETY_AND_POLICIES]] #S1–#S8.
 - [[docs/knowledge_graph/systems/Knowledge-and-Answers]] — where the answers come from.
 - [[docs/knowledge_graph/FAILURE_MODES]] — the form and submission failure tables.
+
+## Per-job resume (ADR-0009)
+
+`DeterministicApplicationAgent._prepare_resume(job)` runs once after the
+job page opens: JD text from `JobCard.job_description` or the page →
+`latex_tailor.tailor_resume_for_job` (fit gate, reorder-only tailoring of
+`data/resume.tex`, verification, pdflatex) → `FormResolver.resume_override`.
+Any failure falls back to the compiled master, then to profile
+`resume_path`. Decisions are logged to `data/tailored_resumes/index.jsonl`;
+`python manage.py tailor_resume --discovered-job <id> --show-diff`
+reproduces one decision.
+

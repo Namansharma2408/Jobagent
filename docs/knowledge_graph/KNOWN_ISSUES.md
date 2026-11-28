@@ -565,6 +565,90 @@ in this installation, and the report says so.
 
 ---
 
+## K22 — Question coverage and the remaining answer gaps
+
+**Confidence:** high — `verified_by_test` (offline replay, not a live run)
+
+Replay of all 282 recorded HITL rows through `DynamicFormRunner`
+(text controls, real facts, values never printed) on 2026-11-28:
+pending questions answered went from **14/193** before ADR-0008 to the
+figure in the change report; 89/89 previously answered still resolve.
+Remaining gaps are **missing facts**, not matching:
+
+- `compensation.current_ctc` and `compensation.expected_ctc` are stored
+  as `0.0` while `experience.currently_employed` is true — almost
+  certainly placeholders. The intent layer refuses them; before
+  ADR-0008 the alias layer typed "0.0" into real CTC fields.
+- No German/French/Dutch/Japanese/Tamil level facts
+  (`language.<lang>.level`); `german_deu` etc. hold unexplained
+  three-letter values and are not used.
+- No `experience.years.<skill>` for Java, PHP, Ruby, .NET, domains
+  (banking, semiconductor…) — answered once via HITL, then learned.
+- No self-ratings (`skill_rating.<skill>.scale_10`).
+- `skill.*=false` facts with context `cv_skills_absence` are inferred
+  from the CV, not confirmed, so they are deliberately **not** used to
+  answer "0 years".
+
+## K23 — Answered HITL questions are never resumed
+
+**Confidence:** high — `verified_from_source`
+
+`handle_user_answer`, `webhook.py` and `telegram_poll.py` set
+`ready_to_resume`, but nothing selects applications in that state
+(0 rows in the DB on 2026-11-28). The answer is now learned
+(ADR-0008), so the next run of the same job answers it, but there is no
+automatic resume worker. LinkedIn also maps both `needs_review` and
+`ready_to_submit` to `waiting_for_user` without storing the reason
+(`linkedin_board.py` `update_status`), so 612 of 804 waiting rows have
+no recorded cause.
+
+## K24 — Inline validation errors are not read after Next
+
+**Confidence:** medium — `inferred_from_static_analysis`
+
+`DeterministicApplicationAgent._wait_transition` waits for a page change
+but never reads `[aria-invalid="true"]` / LinkedIn inline errors, so a
+rejected value ends as a transition timeout (67 jobs) or "Next/Review
+not detected" (206). Numeric LinkedIn inputs are now detected as
+`NUMBER` (ADR-0008), which removes one known cause; the error reader is
+not implemented.
+
+## K25 — The legacy resume-tailoring pipeline fabricates claims
+
+**Confidence:** high — `verified_by_test` (end-to-end run, 2026-11-28)
+
+`ResumeTailor.tailor_with_intelligence` (`tailor.py` + `intelligence.py`
+`BulletRewriter`) appended JD technologies to unrelated bullets
+("Cross-platform mobile app (iOS/Android) using react, postgres"); its
+`FactualValidator` passed them. It also listed industry tags (`fintech`,
+`saas`) as skills and could not render the applicant's template (missing
+Jinja placeholders). It is **not** on the application path; the
+`generate_tailored_resume` / `regenerate_tailored_resume` commands now
+print a warning. Supported path: ADR-0009 (`latex_tailor.py`,
+`manage.py tailor_resume`). `tests/test_resume_integrity_hardening.py`
+still passes because it does not exercise the rewriter's appending.
+
+## K26 — The uploaded resume was stale; tailoring has known limits
+
+**Confidence:** high — `verified_from_source`
+
+- `config/resume.pdf` (14 Aug) contained 9 of the 19 active bullets of
+  `data/resume.tex` (5 Nov). With `resume_tailoring.use_compiled_master`
+  the agent now uploads a PDF compiled from the current master; set it
+  to `false` to keep the old file.
+- `marvosym` is not installed in this TeX Live and is loaded but unused
+  by the master; builds write a stub `.sty` into the temp build dir.
+- Reorder-only tailoring cannot add a skill the master omits (e.g.
+  Node.js, GraphQL and Git are in `skills.experience_years` but not on
+  the resume); gaps are reported, not filled.
+- The fit score is a heuristic shortlist proxy, not a prediction; it is
+  used only to decide whether to tailor, not whether to apply.
+- LinkedIn may preselect a previously uploaded resume; whether the
+  scanner always sees the upload control is unverified live.
+- Wellfound (`apps/jobboards/boards/wellfound.py`) still uploads the
+  profile `resume_path`; it was not changed while that file had
+  uncommitted operator edits.
+
 ## Company intelligence (YC/Work at a Startup) — known limitations
 
 * **Waas capture is signed-in evidence.** All four captures in

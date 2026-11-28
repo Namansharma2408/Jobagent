@@ -61,6 +61,7 @@ Generated structural note. Source file is authoritative: `apps/knowledge/questio
 - [[tests__test_truth_contract|tests/test_truth_contract.py]] — evidence: `test_reference`
 
 Name-based candidates (weak evidence, not verified by imports):
+- [[tests__test_question_intents|tests/test_question_intents.py]] — evidence: `name_heuristic`
 - [[tests__test_question_ontology_compiler|tests/test_question_ontology_compiler.py]] — evidence: `name_heuristic`
 
 ## Configuration referenced

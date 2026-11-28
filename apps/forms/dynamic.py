@@ -442,6 +442,149 @@ class DynamicFormRunner:
     # Phase 9: Enhanced Resolution Pipeline
     # ================================================================
 
+    # -- fact-backed intent layer ---------------------------------------
+    def _fact_lookup(self, key: str) -> Any:
+        """Canonical DB fact first, then the (DB-overlaid) profile dict."""
+        if not key:
+            return None
+        try:
+            from apps.profile.services import get_value as _get_value
+
+            value = _get_value("default", key)
+            if value is not None:
+                return value
+        except Exception:
+            pass
+        node: Any = self.profile
+        for part in key.split("."):
+            if not isinstance(node, dict) or part not in node:
+                return None
+            node = node[part]
+        return node
+
+    def _field_option_labels(self, field: FormField) -> list[str]:
+        labels: list[str] = []
+        for option in field.options or []:
+            label = str(getattr(option, "label", "") or getattr(option, "value", "") or "").strip()
+            if label and not re.match(r"^(select|choose|--|please select)", label, re.I):
+                labels.append(label)
+        return labels
+
+    def _resolve_by_intent(self, field: FormField) -> Resolution | None:
+        try:
+            from .intents import resolve as _resolve_intent
+
+            hit = _resolve_intent(
+                field.question or "",
+                kind=getattr(field.kind, "value", ""),
+                options=self._field_option_labels(field),
+                lookup=self._fact_lookup,
+            )
+        except Exception as exc:
+            logger.debug("intent layer failed: %s", type(exc).__name__)
+            return None
+        if hit is None:
+            return None
+        valid, reason = self.validator.validate(field, hit.answer)
+        if not valid:
+            logger.info(
+                "RESOLVER_INTENT_REJECTED CODE=RESOLVER_INTENT_REJECTED question=%r intent=%s reason=%s",
+                field.question, hit.intent.name, reason,
+            )
+            return None
+        logger.info(
+            "RESOLVER_SELECTED CODE=RESOLVER_INTENT_MATCH question=%r intent=%s slot=%r fact=%s",
+            field.question, hit.intent.name, hit.intent.slot, hit.fact_key,
+        )
+        return Resolution(
+            answer=hit.answer,
+            source=ResolutionSource.PROFILE,
+            confidence=0.97,
+            reason=f"intent:{hit.intent.name}:{hit.fact_key} ({hit.reason})",
+        )
+
+    def _intent_precedence(self, field: FormField) -> Resolution | None:
+        """Answer format-sensitive intents first; veto unanswerable qualifiers."""
+        if field.kind == FieldKind.FILE or _is_identity_question(field):
+            return None
+        try:
+            from .intents import FORMAT_SENSITIVE_INTENTS, classify, human_only_reason
+
+            kind = getattr(field.kind, "value", "")
+            veto = human_only_reason(field.question or "", kind)
+            intent = classify(field.question or "", kind)
+        except Exception:
+            return None
+        if veto is None and (intent is None or intent.name not in FORMAT_SENSITIVE_INTENTS):
+            return None
+        if veto is None:
+            hit = self._resolve_by_intent(field)
+            if hit is not None:
+                return hit
+            veto = f"{intent.name}: no usable stored value"
+        logger.info(
+            "RESOLVER_INTENT_VETO CODE=RESOLVER_INTENT_VETO question=%r reason=%s action=hitl",
+            field.question, veto,
+        )
+        return Resolution(
+            answer=None,
+            source=ResolutionSource.NONE,
+            confidence=0.0,
+            reason=f"intent veto: {veto}",
+        )
+
+    def _key_picker(self):
+        picker = getattr(self, "_llm_key_picker", None)
+        if picker is None:
+            try:
+                from .llm_key_picker import LLMKeyPicker
+
+                def _list_keys() -> list[str]:
+                    from apps.profile.models import ApplicantFact
+
+                    return list(
+                        ApplicantFact.objects.filter(applicant_id="default", status="active")
+                        .values_list("canonical_key", flat=True)
+                    )
+
+                picker = LLMKeyPicker(list_keys=_list_keys, lookup=self._fact_lookup)
+            except Exception:
+                picker = False
+            self._llm_key_picker = picker
+        return picker or None
+
+    def _resolve_by_key_picker(self, field: FormField) -> Resolution | None:
+        picker = self._key_picker()
+        if picker is None or not picker.enabled:
+            return None
+        try:
+            from apps.knowledge.resolution.answer_cache import is_sensitive
+
+            if is_sensitive(field.question or ""):
+                return None
+            pick = picker.pick(
+                field.question or "",
+                kind=getattr(field.kind, "value", ""),
+                options=self._field_option_labels(field),
+            )
+        except Exception:
+            return None
+        if pick is None:
+            return None
+        valid, _reason = self.validator.validate(field, pick.answer)
+        if not valid:
+            return None
+        logger.info(
+            "RESOLVER_SELECTED CODE=RESOLVER_KEY_PICKER question=%r fact=%s confidence=%.2f",
+            field.question, pick.key, pick.confidence,
+        )
+        return Resolution(
+            answer=pick.answer,
+            source=ResolutionSource.PROFILE,
+            confidence=min(0.9, pick.confidence),
+            reason=pick.reason,
+        )
+
     def _resolve_with_pipeline(
         self,
         field: FormField,
@@ -539,6 +682,15 @@ class DynamicFormRunner:
         # Live profile/DB truth ALWAYS outranks the cross-run cache: a
         # poisoned cache entry (e.g. Test/Applicant written by a
         # test-harness fake profile) must never shadow Naman/Sharma.
+        # LEVEL 1.8: intent precedence. Compensation answers need unit
+        # handling the alias layer lacks, and qualified questions (EUR/USD/
+        # hourly pay, "excluding internships", "fixed salary only") must not
+        # be filled with an unqualified fact. A refusal here is final: the
+        # field goes to HITL instead of the legacy alias layer guessing.
+        first = self._intent_precedence(field)
+        if first is not None:
+            return first
+
         deterministic = self.resolver.resolve(field, ctx)
 
         if deterministic.answer is not None:
@@ -570,6 +722,30 @@ class DynamicFormRunner:
                     ctx.count("resolver.verified_cache_stale", 1)
                 except Exception:
                     pass
+
+        # LEVEL 2.5: multilingual intent → canonical fact (apps.forms.intents).
+        # Fact-backed only: a missing fact returns None and the field goes on
+        # to HITL. Identity questions are owned by the deterministic layer.
+        if not _is_identity_question(field):
+            intent_resolution = self._resolve_by_intent(field)
+            if intent_resolution is not None:
+                try:
+                    ctx.count("resolver.intent_hit", 1)
+                except Exception:
+                    pass
+                return intent_resolution
+
+        # LEVEL 2.6: optional local-LLM key picker (opt-in, config-gated).
+        # The model only names an existing fact key; the value is read from
+        # the fact store and type-checked, never generated.
+        if not _is_identity_question(field):
+            picked = self._resolve_by_key_picker(field)
+            if picked is not None:
+                try:
+                    ctx.count("resolver.key_picker_hit", 1)
+                except Exception:
+                    pass
+                return picked
 
         # LEVEL 0b: Check LLM cache first (for required fields that previously used LLM)
         # Identity answers never come from the LLM cache.

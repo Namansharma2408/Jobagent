@@ -83,6 +83,7 @@ Generated structural note. Source file is authoritative: `apps/wellfound_dom/ans
 
 ## Dependents
 
+- [[apps__jobboards__boards__wellfound|apps/jobboards/boards/wellfound.py]] — evidence: `static_import`
 - [[apps__wellfound_dom__pipeline|apps/wellfound_dom/pipeline.py]] — evidence: `static_import`
 - [[scripts__wellfound_live_apply|scripts/wellfound_live_apply.py]] — evidence: `static_import`
 - [[scripts__wellfound_live_dryrun|scripts/wellfound_live_dryrun.py]] — evidence: `static_import`

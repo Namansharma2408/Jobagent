@@ -7,12 +7,12 @@ evidence_type: static_analysis
 subsystem: forms
 language: python
 extraction: exact
-sha256: 2bda392d97f0168d1dc7134485c3f049bf704e4a7abc288e3b93f7550252a7cb
+sha256: 461273b6db695fcfb600ddfbb27d367cc8eaeca0c3cdfaf292a807496b2aa7a4
 ---
 
 # apps/forms/resolver.py
 
-Generated structural note. Source file is authoritative: `apps/forms/resolver.py` (sha256 `2bda392d97f0168d…`).
+Generated structural note. Source file is authoritative: `apps/forms/resolver.py` (sha256 `461273b6db695fcf…`).
 
 ## Metadata
 
@@ -23,38 +23,38 @@ Generated structural note. Source file is authoritative: `apps/forms/resolver.py
 | Language | `python` |
 | Extraction | `exact` |
 | Role | `module` |
-| Source size | 67697 bytes |
-| Source sha256 | `2bda392d97f0168d1dc7134485c3f049bf704e4a7abc288e3b93f7550252a7cb` |
+| Source size | 67552 bytes |
+| Source sha256 | `461273b6db695fcfb600ddfbb27d367cc8eaeca0c3cdfaf292a807496b2aa7a4` |
 
 ## Entry points
 
-- `normalize` (public_function, line 997)
-- `deterministic_answer` (public_function, line 1210)
-- `is_generative_question` (public_function, line 2042)
-- `FormResolver` (public_class, line 2061)
+- `normalize` (public_function, line 974)
+- `deterministic_answer` (public_function, line 1187)
+- `is_generative_question` (public_function, line 2019)
+- `FormResolver` (public_class, line 2038)
 
 ## Classes
 
 - `_null_stage` (line 54)
   - methods: `__enter__`, `__exit__`
-- `FormResolver` (line 2061)
+- `FormResolver` (line 2038)
   - methods: `__init__`, `deterministic`, `resolve`
 
 ## Functions
 
 - `_alias_pattern(alias: str)` (line 39)
-- `normalize(value: object)` (line 997)
-- `_matches(text: str, alias: str)` (line 1003)
-- `_db_fact_value(key: str)` (line 1035) — Canonical DB-first lookup. Returns None when unavailable/unresolved. Never raises: resolver must fail open to the next source during migrations, tests without DB, or legacy call sites.
-- `_profile_value(key: str, profile: dict[str, Any])` (line 1059)
-- `_yes_no(value: str | None)` (line 1115) — Map configured booleans to yes/no answers. Profile booleans surface as "True"/"False" strings. LinkedIn yes/no controls (radios/selects/checkboxes/text) expect literal yes/no — answering "False" woul…
-- `_canonical(value: str)` (line 1144)
-- `_default_answer(field: FormField, profile: dict[str, Any])` (line 1152)
-- `deterministic_answer(field: FormField, profile: dict[str, Any], timing_ctx: TimingContext | None=None)` (line 1210) — Resolve only from trusted deterministic profile data. Never invent an answer.
-- `_normalize_phone_country_code(value: str | None)` (line 1233) — Normalize phone country code: strip '+' and return digits only. Ensures exact matching: +91 -> 91, +591 -> 591. Never matches +591 when looking for +91.
-- `_normalize_phone_number(value: str | None, country_code: str | None=None)` (line 1251)
-- `_deterministic_inner(field: FormField, profile: dict[str, Any])` (line 1287)
-- `is_generative_question(field: FormField)` (line 2042)
+- `normalize(value: object)` (line 974)
+- `_matches(text: str, alias: str)` (line 980)
+- `_db_fact_value(key: str)` (line 1012) — Canonical DB-first lookup. Returns None when unavailable/unresolved. Never raises: resolver must fail open to the next source during migrations, tests without DB, or legacy call sites.
+- `_profile_value(key: str, profile: dict[str, Any])` (line 1036)
+- `_yes_no(value: str | None)` (line 1092) — Map configured booleans to yes/no answers. Profile booleans surface as "True"/"False" strings. LinkedIn yes/no controls (radios/selects/checkboxes/text) expect literal yes/no — answering "False" woul…
+- `_canonical(value: str)` (line 1121)
+- `_default_answer(field: FormField, profile: dict[str, Any])` (line 1129)
+- `deterministic_answer(field: FormField, profile: dict[str, Any], timing_ctx: TimingContext | None=None)` (line 1187) — Resolve only from trusted deterministic profile data. Never invent an answer.
+- `_normalize_phone_country_code(value: str | None)` (line 1210) — Normalize phone country code: strip '+' and return digits only. Ensures exact matching: +91 -> 91, +591 -> 591. Never matches +591 when looking for +91.
+- `_normalize_phone_number(value: str | None, country_code: str | None=None)` (line 1228)
+- `_deterministic_inner(field: FormField, profile: dict[str, Any])` (line 1264)
+- `is_generative_question(field: FormField)` (line 2019)
 
 ## Imports (first-party)
 
@@ -80,6 +80,7 @@ Generated structural note. Source file is authoritative: `apps/forms/resolver.py
 - [[tests__test_application_hardening|tests/test_application_hardening.py]] — evidence: `static_import`
 - [[tests__test_application_matrix|tests/test_application_matrix.py]] — evidence: `static_import`
 - [[tests__test_profile_facts|tests/test_profile_facts.py]] — evidence: `static_import`
+- [[tests__test_resume_tailoring|tests/test_resume_tailoring.py]] — evidence: `static_import`
 - [[tests__test_soak|tests/test_soak.py]] — evidence: `static_import`
 - [[tests__test_upload_validation|tests/test_upload_validation.py]] — evidence: `static_import`
 
@@ -88,6 +89,7 @@ Generated structural note. Source file is authoritative: `apps/forms/resolver.py
 - [[tests__test_application_hardening|tests/test_application_hardening.py]] — evidence: `test_reference`
 - [[tests__test_application_matrix|tests/test_application_matrix.py]] — evidence: `test_reference`
 - [[tests__test_profile_facts|tests/test_profile_facts.py]] — evidence: `test_reference`
+- [[tests__test_resume_tailoring|tests/test_resume_tailoring.py]] — evidence: `test_reference`
 - [[tests__test_soak|tests/test_soak.py]] — evidence: `test_reference`
 - [[tests__test_upload_validation|tests/test_upload_validation.py]] — evidence: `test_reference`
 

@@ -40,6 +40,8 @@ is invented history.
 | [[docs/knowledge_graph/decisions/ADR-0005]] | Indeed stays fail-closed by default | accepted |
 | [[docs/knowledge_graph/decisions/ADR-0006]] | The knowledge graph is a repository-root Obsidian vault, regenerated explicitly | accepted |
 | [[docs/knowledge_graph/decisions/ADR-0007]] | A refused source is paused, not retried; the operator's browser may be driven | accepted |
+| [[docs/knowledge_graph/decisions/ADR-0008]] | Form answers come from facts via intents; an LLM may only point at a fact | accepted |
+| [[docs/knowledge_graph/decisions/ADR-0009]] | Per-job resume tailoring only reorders the applicant's own LaTeX | accepted |
 
 ## How to write a new ADR
 

@@ -7,12 +7,12 @@ evidence_type: static_analysis
 subsystem: forms
 language: python
 extraction: exact
-sha256: e18cdcea56316e731697270c781782347eabe00830c9290bf935e8e14a871e13
+sha256: 0966ab244bd589d9b036686f9901676edbcbc91e6539f6e3eb3c840f9f39d460
 ---
 
 # apps/forms/scanner.py
 
-Generated structural note. Source file is authoritative: `apps/forms/scanner.py` (sha256 `e18cdcea56316e73…`).
+Generated structural note. Source file is authoritative: `apps/forms/scanner.py` (sha256 `0966ab244bd589d9…`).
 
 ## Metadata
 
@@ -23,25 +23,25 @@ Generated structural note. Source file is authoritative: `apps/forms/scanner.py`
 | Language | `python` |
 | Extraction | `exact` |
 | Role | `module` |
-| Source size | 75152 bytes |
-| Source sha256 | `e18cdcea56316e731697270c781782347eabe00830c9290bf935e8e14a871e13` |
+| Source size | 75606 bytes |
+| Source sha256 | `0966ab244bd589d9b036686f9901676edbcbc91e6539f6e3eb3c840f9f39d460` |
 
 ## Entry points
 
 - `classify_frame_url` (public_function, line 34)
-- `count_frame_controls` (public_function, line 1015)
-- `frame_provenance` (public_function, line 1024)
-- `find_application_frame` (public_function, line 1043)
-- `scan_frame` (public_function, line 1075)
-- `scan_page` (public_function, line 1916)
-- `snapshot` (public_function, line 2128)
-- `summarize` (public_function, line 2157)
-- `describe` (public_function, line 2182)
-- `FormScanner` (public_class, line 2216)
+- `count_frame_controls` (public_function, line 1020)
+- `frame_provenance` (public_function, line 1029)
+- `find_application_frame` (public_function, line 1048)
+- `scan_frame` (public_function, line 1080)
+- `scan_page` (public_function, line 1923)
+- `snapshot` (public_function, line 2135)
+- `summarize` (public_function, line 2164)
+- `describe` (public_function, line 2189)
+- `FormScanner` (public_class, line 2223)
 
 ## Classes
 
-- `FormScanner` (line 2216)
+- `FormScanner` (line 2223)
   - methods: `__init__`, `scan`, `scan_with_hints`, `get_scan_count`, `get_snapshot_count`, `reset_counts`
 
 ## Functions
@@ -58,39 +58,39 @@ Generated structural note. Source file is authoritative: `apps/forms/scanner.py`
 - `_question_context(page: Page, locator: Locator)` (line 606)
 - `_required(page: Page, locator: Locator, question: str, context: str)` (line 638)
 - `_kind(locator: Locator)` (line 735)
-- `_css_escape(value: str)` (line 777)
-- `_locator_spec(locator: Locator, kind: FieldKind)` (line 781)
-- `_options_for_select(locator: Locator)` (line 836)
-- `_has_page_evaluate(page: Page)` (line 879)
-- `_document_scope_extract(page: Page)` (line 883) — Run the bulk extractor over the whole document explicitly. Passing ``document.documentElement`` as the scope root disables the in-JS "last visible dialog" auto-scope. This is the shared document-scop…
-- `_parse_bulk_raw(raw: object)` (line 894) — Split a bulk-extract payload into (items, scoped flag).
-- `_bulk_extract(page: Page, timing_ctx: TimingContext | None=None)` (line 905) — Single browser round-trip returning raw metadata for all controls. Returns None when the page does not support evaluate (e.g. test fakes) so callers fall back to the legacy per-field path. Scope poli…
-- `count_frame_controls(frame: Frame)` (line 1015) — Bounded control count for one frame (-1 when inaccessible).
-- `frame_provenance(frame: Frame)` (line 1024) — Origin/host/name provenance for diagnostics (no content).
-- `find_application_frame(page: Page)` (line 1043) — Return the richest non-challenge frame, or None. Challenge/CAPTCHA frames (hcaptcha/recaptcha/...) are excluded by URL classification and can never be selected. Main-page forms are NOT handled here —…
-- `scan_frame(frame: Frame, timing_ctx: TimingContext | None=None)` (line 1075) — Scan an iframe-hosted application form (Phase 1). Uses the shared bulk extractor + normalizer so frame fields get the same label/required/kind/question treatment as main-page fields. Frame provenance…
-- `_lightweight_signature(page: Page)` (line 1115)
-- `_kind_from_meta(meta: dict)` (line 1133)
-- `_question_from_meta(meta: dict)` (line 1167)
-- `_context_from_meta(meta: dict)` (line 1187)
-- `_required_from_meta(meta: dict, question: str, context: str)` (line 1199)
-- `_locator_spec_from_meta(meta: dict, kind: FieldKind)` (line 1229)
-- `_options_from_meta(meta: dict)` (line 1258)
-- `_field_from_meta(meta: dict, group_id: str='')` (line 1276)
-- `_fields_from_bulk_metadata(items: list[dict], timing_ctx: TimingContext | None=None)` (line 1349)
-- `_volatile_id_pattern()` (line 1467)
-- `_stable_name(name: str, element_id: str)` (line 1481) — Strip volatile framework IDs so field identity survives rerenders. Keeps the full stable name otherwise — including numeric suffixes (`phone2`), which distinguish genuinely repeated fields. Only fram…
-- `_field_id(kind: FieldKind, question: str, name: str, element_id: str, group_id: str='')` (line 1498)
-- `_live_field(page: Page, locator: Locator, *, question: str | None=None, group_id: str='', options: list[FormOption] | None=None, checked: bool | None=None)` (line 1537)
-- `_scan_radio_groups(page: Page)` (line 1693)
-- `_build_dom_order_map(page: Page)` (line 1847) — Build a map from locator CSS selector to DOM index in a single query. This avoids performing querySelectorAll once per field.
-- `_get_dom_index(field: FormField, order_map: dict[str, int])` (line 1902) — Get DOM index from precomputed map.
-- `scan_page(page: Page, timing_ctx: TimingContext | None=None)` (line 1916) — Scan a page for form fields. Bulk-first: ONE page.evaluate returns metadata for all controls; Python builds Field objects without further browser trips. Falls back to the legacy per-field path when e…
-- `_legacy_scan_page(page: Page, timing_ctx: TimingContext | None=None)` (line 1966)
-- `_signature(fields: Iterable[FormField])` (line 2088) — Structural form signature. Covers identity/kind/required/visibility/enabled/checked state and option shape — but NOT field values, so ordinary typing does not read as a structural DOM mutation (no fi…
-- `snapshot(page: Page, timing_ctx: TimingContext | None=None)` (line 2128)
-- `summarize(snapshot: FormSnapshot)` (line 2157) — Structured per-kind/required breakdown for diagnostics. Contains counts and question shapes only — never field values.
-- `describe(snapshot: FormSnapshot)` (line 2182) — One-line human-readable form structure summary.
+- `_css_escape(value: str)` (line 782)
+- `_locator_spec(locator: Locator, kind: FieldKind)` (line 786)
+- `_options_for_select(locator: Locator)` (line 841)
+- `_has_page_evaluate(page: Page)` (line 884)
+- `_document_scope_extract(page: Page)` (line 888) — Run the bulk extractor over the whole document explicitly. Passing ``document.documentElement`` as the scope root disables the in-JS "last visible dialog" auto-scope. This is the shared document-scop…
+- `_parse_bulk_raw(raw: object)` (line 899) — Split a bulk-extract payload into (items, scoped flag).
+- `_bulk_extract(page: Page, timing_ctx: TimingContext | None=None)` (line 910) — Single browser round-trip returning raw metadata for all controls. Returns None when the page does not support evaluate (e.g. test fakes) so callers fall back to the legacy per-field path. Scope poli…
+- `count_frame_controls(frame: Frame)` (line 1020) — Bounded control count for one frame (-1 when inaccessible).
+- `frame_provenance(frame: Frame)` (line 1029) — Origin/host/name provenance for diagnostics (no content).
+- `find_application_frame(page: Page)` (line 1048) — Return the richest non-challenge frame, or None. Challenge/CAPTCHA frames (hcaptcha/recaptcha/...) are excluded by URL classification and can never be selected. Main-page forms are NOT handled here —…
+- `scan_frame(frame: Frame, timing_ctx: TimingContext | None=None)` (line 1080) — Scan an iframe-hosted application form (Phase 1). Uses the shared bulk extractor + normalizer so frame fields get the same label/required/kind/question treatment as main-page fields. Frame provenance…
+- `_lightweight_signature(page: Page)` (line 1120)
+- `_kind_from_meta(meta: dict)` (line 1138)
+- `_question_from_meta(meta: dict)` (line 1174)
+- `_context_from_meta(meta: dict)` (line 1194)
+- `_required_from_meta(meta: dict, question: str, context: str)` (line 1206)
+- `_locator_spec_from_meta(meta: dict, kind: FieldKind)` (line 1236)
+- `_options_from_meta(meta: dict)` (line 1265)
+- `_field_from_meta(meta: dict, group_id: str='')` (line 1283)
+- `_fields_from_bulk_metadata(items: list[dict], timing_ctx: TimingContext | None=None)` (line 1356)
+- `_volatile_id_pattern()` (line 1474)
+- `_stable_name(name: str, element_id: str)` (line 1488) — Strip volatile framework IDs so field identity survives rerenders. Keeps the full stable name otherwise — including numeric suffixes (`phone2`), which distinguish genuinely repeated fields. Only fram…
+- `_field_id(kind: FieldKind, question: str, name: str, element_id: str, group_id: str='')` (line 1505)
+- `_live_field(page: Page, locator: Locator, *, question: str | None=None, group_id: str='', options: list[FormOption] | None=None, checked: bool | None=None)` (line 1544)
+- `_scan_radio_groups(page: Page)` (line 1700)
+- `_build_dom_order_map(page: Page)` (line 1854) — Build a map from locator CSS selector to DOM index in a single query. This avoids performing querySelectorAll once per field.
+- `_get_dom_index(field: FormField, order_map: dict[str, int])` (line 1909) — Get DOM index from precomputed map.
+- `scan_page(page: Page, timing_ctx: TimingContext | None=None)` (line 1923) — Scan a page for form fields. Bulk-first: ONE page.evaluate returns metadata for all controls; Python builds Field objects without further browser trips. Falls back to the legacy per-field path when e…
+- `_legacy_scan_page(page: Page, timing_ctx: TimingContext | None=None)` (line 1973)
+- `_signature(fields: Iterable[FormField])` (line 2095) — Structural form signature. Covers identity/kind/required/visibility/enabled/checked state and option shape — but NOT field values, so ordinary typing does not read as a structural DOM mutation (no fi…
+- `snapshot(page: Page, timing_ctx: TimingContext | None=None)` (line 2135)
+- `summarize(snapshot: FormSnapshot)` (line 2164) — Structured per-kind/required breakdown for diagnostics. Contains counts and question shapes only — never field values.
+- `describe(snapshot: FormSnapshot)` (line 2189) — One-line human-readable form structure summary.
 
 ## Imports (first-party)
 
@@ -116,6 +116,7 @@ Generated structural note. Source file is authoritative: `apps/forms/scanner.py`
 - [[tests__test_application_hardening|tests/test_application_hardening.py]] — evidence: `static_import`
 - [[tests__test_application_matrix|tests/test_application_matrix.py]] — evidence: `static_import`
 - [[tests__test_failure_injection|tests/test_failure_injection.py]] — evidence: `static_import`
+- [[tests__test_question_intents|tests/test_question_intents.py]] — evidence: `static_import`
 - [[tests__test_scanner_bulk|tests/test_scanner_bulk.py]] — evidence: `static_import`
 - [[tests__test_soak|tests/test_soak.py]] — evidence: `static_import`
 - [[tests__test_upload_validation|tests/test_upload_validation.py]] — evidence: `static_import`
@@ -125,6 +126,7 @@ Generated structural note. Source file is authoritative: `apps/forms/scanner.py`
 - [[tests__test_application_hardening|tests/test_application_hardening.py]] — evidence: `test_reference`
 - [[tests__test_application_matrix|tests/test_application_matrix.py]] — evidence: `test_reference`
 - [[tests__test_failure_injection|tests/test_failure_injection.py]] — evidence: `test_reference`
+- [[tests__test_question_intents|tests/test_question_intents.py]] — evidence: `test_reference`
 - [[tests__test_scanner_bulk|tests/test_scanner_bulk.py]] — evidence: `test_reference`
 - [[tests__test_soak|tests/test_soak.py]] — evidence: `test_reference`
 - [[tests__test_upload_validation|tests/test_upload_validation.py]] — evidence: `test_reference`

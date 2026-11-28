@@ -100,6 +100,7 @@ Generated structural note. Source file is authoritative: `scripts/build_question
 - No test imports this module directly.
 
 Name-based candidates (weak evidence, not verified by imports):
+- [[tests__test_question_intents|tests/test_question_intents.py]] — evidence: `name_heuristic`
 - [[tests__test_question_ontology_compiler|tests/test_question_ontology_compiler.py]] — evidence: `name_heuristic`
 
 ## Configuration referenced

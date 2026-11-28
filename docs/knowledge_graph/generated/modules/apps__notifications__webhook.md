@@ -7,14 +7,14 @@ evidence_type: static_analysis
 subsystem: notifications
 language: python
 extraction: exact
-sha256: b0ed3f3786239df0a1864e1e93acbfa56bd7054c2a5cd8f66a2429fb3660d94a
+sha256: cd85558d20c1e8b90caff5171dff4a2f2d1f28adea44100d5e62ca0bf7512871
 ---
 
 # apps/notifications/webhook.py
 
 > Telegram Bot webhook endpoint for JobAgent inbound message processing. Receives Telegram webhook POST requests, validates the secret token, extracts user answers, and stores them in the pending question model. Security model: Telegram secret-token validation (X-Telegram-Bot-Api-Secret-Token header) Sender identity validation (TELEGRAM_ALLOWED_USER_ID or database binding) Question token validation…
 
-Generated structural note. Source file is authoritative: `apps/notifications/webhook.py` (sha256 `b0ed3f3786239df0…`).
+Generated structural note. Source file is authoritative: `apps/notifications/webhook.py` (sha256 `cd85558d20c1e8b9…`).
 
 ## Metadata
 
@@ -25,8 +25,8 @@ Generated structural note. Source file is authoritative: `apps/notifications/web
 | Language | `python` |
 | Extraction | `exact` |
 | Role | `module` |
-| Source size | 17455 bytes |
-| Source sha256 | `b0ed3f3786239df0a1864e1e93acbfa56bd7054c2a5cd8f66a2429fb3660d94a` |
+| Source size | 17739 bytes |
+| Source sha256 | `cd85558d20c1e8b90caff5171dff4a2f2d1f28adea44100d5e62ca0bf7512871` |
 
 ## Entry points
 
@@ -48,6 +48,7 @@ Generated structural note. Source file is authoritative: `apps/notifications/web
 ## Imports (first-party)
 
 - [[apps__applications__services|apps/applications/services.py]] — evidence: `static_import`
+- [[apps__forms__answer_learning|apps/forms/answer_learning.py]] — evidence: `static_import`
 - [[apps__notifications__models|apps/notifications/models.py]] — evidence: `static_import`
 
 ## Dependents

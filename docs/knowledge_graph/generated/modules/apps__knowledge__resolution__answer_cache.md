@@ -46,6 +46,7 @@ Generated structural note. Source file is authoritative: `apps/knowledge/resolut
 
 ## Dependents
 
+- [[apps__forms__answer_learning|apps/forms/answer_learning.py]] — evidence: `static_import`
 - [[apps__forms__dynamic|apps/forms/dynamic.py]] — evidence: `static_import`
 - [[apps__knowledge__resolution__resolution_service|apps/knowledge/resolution/resolution_service.py]] — evidence: `static_import`
 - [[apps__profile__services|apps/profile/services.py]] — evidence: `static_import`

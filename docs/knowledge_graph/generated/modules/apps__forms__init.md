@@ -53,10 +53,11 @@ Generated structural note. Source file is authoritative: `apps/forms/__init__.py
 ## Dependents
 
 - [[apps__profile__services|apps/profile/services.py]] — evidence: `static_import`
+- [[tests__test_question_intents|tests/test_question_intents.py]] — evidence: `static_import`
 
 ## Related tests
 
-- No test imports this module directly.
+- [[tests__test_question_intents|tests/test_question_intents.py]] — evidence: `test_reference`
 
 ## Configuration referenced
 

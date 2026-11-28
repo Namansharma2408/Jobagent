@@ -1,0 +1,155 @@
+{"question": "3. which cloud platforms have you used for data engineering? (mandatory)", "intent": "none", "slot": "", "qualifier": ""}
+{"question": "accept terms?", "intent": "none", "slot": "", "qualifier": ""}
+{"question": "addresses?", "intent": "none", "slot": "", "qualifier": ""}
+{"question": "beschreibe in zwei bis drei sätzen eine llm-anwendung, an der du gebaut hast: was macht sie, was war dein anteil, produktiv?", "intent": "none", "slot": "", "qualifier": ""}
+{"question": "bitte geben sie ihre staatsbürgerschaft an", "intent": "nationality", "slot": "", "qualifier": ""}
+{"question": "can you start immediately and work 40 hours per week without conflicts from classes and exams?", "intent": "none", "slot": "", "qualifier": ""}
+{"question": "choose languages?", "intent": "none", "slot": "", "qualifier": ""}
+{"question": "choose option?", "intent": "none", "slot": "", "qualifier": ""}
+{"question": "comment avez-vous entendu parler de nakisa ?", "intent": "none", "slot": "", "qualifier": ""}
+{"question": "current location", "intent": "none", "slot": "", "qualifier": ""}
+{"question": "depuis combien d’années utilisez-vous ai ?", "intent": "skill_years", "slot": "ai", "qualifier": ""}
+{"question": "depuis combien d’années utilisez-vous c++ ?", "intent": "skill_years", "slot": "c++", "qualifier": ""}
+{"question": "depuis combien d’années utilisez-vous java ?", "intent": "skill_years", "slot": "java", "qualifier": ""}
+{"question": "depuis combien d’années utilisez-vous linux ?", "intent": "skill_years", "slot": "linux", "qualifier": ""}
+{"question": "depuis combien d’années utilisez-vous react native ?", "intent": "skill_years", "slot": "react native", "qualifier": ""}
+{"question": "desired compensation", "intent": "expected_ctc", "slot": "", "qualifier": ""}
+{"question": "desired total compensation?", "intent": "expected_ctc", "slot": "", "qualifier": ""}
+{"question": "do you have experience working in fintech/banking? 1) none 2) yes, worked in fintech/banking 3) yes, worked on fis, fiserv, or jackhenry cores 4) both 2 & 3", "intent": "none", "slot": "", "qualifier": ""}
+{"question": "do you have hands-on experience with amazon bedrock?", "intent": "none", "slot": "", "qualifier": ""}
+{"question": "e-mailadres", "intent": "email", "slot": "", "qualifier": ""}
+{"question": "email", "intent": "email", "slot": "", "qualifier": ""}
+{"question": "email address", "intent": "email", "slot": "", "qualifier": ""}
+{"question": "experience with aws", "intent": "none", "slot": "", "qualifier": ""}
+{"question": "first name", "intent": "none", "slot": "", "qualifier": ""}
+{"question": "have you deployed any ai-powered full-stack applications to a cloud environment such as azure, aws, or gcp?", "intent": "none", "slot": "", "qualifier": ""}
+{"question": "how did you hear about us?", "intent": "none", "slot": "", "qualifier": ""}
+{"question": "how many ai automation or llm projects have you shipped to real users?", "intent": "none", "slot": "", "qualifier": ""}
+{"question": "how many years of banking experience do you currently have?", "intent": "skill_years", "slot": "banking", "qualifier": ""}
+{"question": "how many years of defense and space manufacturing experience do you currently have?", "intent": "skill_years", "slot": "defense and space manufacturing", "qualifier": ""}
+{"question": "how many years of dft experience do you have?", "intent": "skill_years", "slot": "dft", "qualifier": ""}
+{"question": "how many years of direct experience do you have for this position?", "intent": "none", "slot": "", "qualifier": ""}
+{"question": "how many years of engineering experience do you currently have?", "intent": "total_years", "slot": "", "qualifier": ""}
+{"question": "how many years of eperience have you got in data engineering?", "intent": "skill_years", "slot": "data engineering", "qualifier": ""}
+{"question": "how many years of exp you are having as a technical ai evaluation specialist?", "intent": "skill_years", "slot": "technical ai evaluation", "qualifier": ""}
+{"question": "how many years of financial services experience do you currently have?", "intent": "skill_years", "slot": "financial services", "qualifier": ""}
+{"question": "how many years of frontend experience you have?", "intent": "skill_years", "slot": "frontend", "qualifier": ""}
+{"question": "how many years of google cloud consulting experience you have ?", "intent": "skill_years", "slot": "google cloud consulting", "qualifier": ""}
+{"question": "how many years of hands on ai architecture experience do you have (do not include internship)?", "intent": "skill_years", "slot": "ai architecture", "qualifier": "excluding_internships"}
+{"question": "how many years of hands-on experience do you have building and deploying production-grade llm applications using claude and/or amazon bedrock?", "intent": "none", "slot": "", "qualifier": ""}
+{"question": "how many years of hands-on experience do you have developing sapui5/openui5 and fiori applications?", "intent": "none", "slot": "", "qualifier": ""}
+{"question": "how many years of hands-on experience do you have in backend development?", "intent": "skill_years", "slot": "backend development", "qualifier": ""}
+{"question": "how many years of hands-on experience do you have with axiom development and implementation?", "intent": "skill_years", "slot": "axiom development and implementation", "qualifier": ""}
+{"question": "how many years of hands-on experience do you have with nvidia jetson / jetpack platforms?", "intent": "skill_years", "slot": "nvidia jetson / jetpack platforms", "qualifier": ""}
+{"question": "how many years of hands-on experience with jmeter/ loadrunner/ neoload?", "intent": "skill_years", "slot": "jmeter/ loadrunner/ neoload", "qualifier": ""}
+{"question": "how many years of information technology experience do you currently have?", "intent": "total_years", "slot": "", "qualifier": ""}
+{"question": "how many years of paid technical experience do you have?", "intent": "total_years", "slot": "", "qualifier": ""}
+{"question": "how many years of professional backend development or systems integration experience do you have?", "intent": "skill_years", "slot": "backend development or systems integration", "qualifier": ""}
+{"question": "how many years of project experience with ibm doors?", "intent": "skill_years", "slot": "ibm doors", "qualifier": ""}
+{"question": "how many years of quality assurance experience do you currently have?", "intent": "skill_years", "slot": "quality assurance", "qualifier": ""}
+{"question": "how many years of semiconductor manufacturing experience do you currently have?", "intent": "skill_years", "slot": "semiconductor manufacturing", "qualifier": ""}
+{"question": "how many years of training experience do you have ?", "intent": "skill_years", "slot": "training", "qualifier": ""}
+{"question": "how many years of work experience do you have in design and maintain scalable etl/elt pipelines and data workflows", "intent": "skill_years", "slot": "design and maintain scalable etl/elt pipelines and data workflows", "qualifier": ""}
+{"question": "how many years of work experience do you have with databases?", "intent": "skill_years", "slot": "databases", "qualifier": ""}
+{"question": "how many years of work experience do you have with javascript?", "intent": "skill_years", "slot": "javascript", "qualifier": ""}
+{"question": "how many years of work experience do you have with postgresql?", "intent": "skill_years", "slot": "postgresql", "qualifier": ""}
+{"question": "how many years of work experience do you have with python (programming language)?", "intent": "skill_years", "slot": "python", "qualifier": ""}
+{"question": "how many years of work experience do you have with spring framework?", "intent": "skill_years", "slot": "spring framework", "qualifier": ""}
+{"question": "how many yrs of exp do you have working as golang developer?", "intent": "skill_years", "slot": "golang", "qualifier": ""}
+{"question": "how may experience do you have in ml pipelines and ml code?", "intent": "none", "slot": "", "qualifier": ""}
+{"question": "how soon you can join (in days)?", "intent": "notice_days", "slot": "", "qualifier": ""}
+{"question": "how soon you can join us?", "intent": "start_date", "slot": "", "qualifier": ""}
+{"question": "how soon you will be able to join us?", "intent": "start_date", "slot": "", "qualifier": ""}
+{"question": "how would you rate yourself on a scale of 1 to 10 in data structures and algorithms?", "intent": "skill_rating", "slot": "data structures and algorithms", "qualifier": ""}
+{"question": "if we offer you a full-time, permanent role at the end of the residency, when could you start?", "intent": "start_date", "slot": "", "qualifier": ""}
+{"question": "ile lat posługujesz się zawodowo narzędziem microsoft power apps?", "intent": "skill_years", "slot": "microsoft power apps", "qualifier": ""}
+{"question": "in how many days can you join us?", "intent": "notice_days", "slot": "", "qualifier": ""}
+{"question": "in which city do you currently live?", "intent": "none", "slot": "", "qualifier": ""}
+{"question": "jahre erfahrung mit: softwarearchitektur (oder cloud-architektur)", "intent": "skill_years", "slot": "softwarearchitektur", "qualifier": ""}
+{"question": "notice period required", "intent": "start_date", "slot": "", "qualifier": ""}
+{"question": "on a scale of 1–10, how would you rate your expertise in nodejs?", "intent": "skill_rating", "slot": "nodejs", "qualifier": ""}
+{"question": "overall years of experience", "intent": "total_years", "slot": "", "qualifier": ""}
+{"question": "passout year", "intent": "none", "slot": "", "qualifier": ""}
+{"question": "please mention last working day (ddmmyyyy)", "intent": "none", "slot": "", "qualifier": ""}
+{"question": "please provide a valid and up-to-date linkedin profile url that clearly reflects your professional experience, technical skills, and employment history relevant to the job.", "intent": "none", "slot": "", "qualifier": ""}
+{"question": "please rate yourself out of 5 in data structures and algorithm.", "intent": "skill_rating", "slot": "data structures and algorithm", "qualifier": ""}
+{"question": "please select your total additional months of experience:", "intent": "none", "slot": "", "qualifier": ""}
+{"question": "qual è il tuo grado di conoscenza della lingua inglese?", "intent": "language_level", "slot": "english", "qualifier": ""}
+{"question": "qual è il tuo grado di conoscenza della lingua italiano?", "intent": "language_level", "slot": "italian", "qualifier": ""}
+{"question": "quanti anni di esperienza di lavoro hai con python?", "intent": "skill_years", "slot": "python", "qualifier": ""}
+{"question": "quel est votre niveau en anglais ?", "intent": "language_level", "slot": "english", "qualifier": ""}
+{"question": "rate your frontend skills on a scale of 10", "intent": "skill_rating", "slot": "frontend", "qualifier": ""}
+{"question": "roughly what percentage of the code you wrote in the last month was drafted or substantially assisted by ai? (0 to 100)", "intent": "none", "slot": "", "qualifier": ""}
+{"question": "school", "intent": "none", "slot": "", "qualifier": ""}
+{"question": "state or province", "intent": "none", "slot": "", "qualifier": ""}
+{"question": "summary", "intent": "none", "slot": "", "qualifier": ""}
+{"question": "sur une échelle de 1 à 10, quel est votre niveau de français ? / on a scale of 1 to 10, how comfortable are you in french?", "intent": "language_rating", "slot": "french", "qualifier": ""}
+{"question": "total years of hands-on experience in development/coding.", "intent": "total_years", "slot": "", "qualifier": ""}
+{"question": "wann stündest du dem unternehmen zur verfügung?", "intent": "start_date", "slot": "", "qualifier": ""}
+{"question": "wann wäre ihr frühestmögliches startdatum?", "intent": "start_date", "slot": "", "qualifier": ""}
+{"question": "what are your salary expectations (including superannuation) for this role?", "intent": "none", "slot": "", "qualifier": ""}
+{"question": "what excites you the most about working for assemblyai?", "intent": "none", "slot": "", "qualifier": ""}
+{"question": "what is the square root of 289?", "intent": "none", "slot": "", "qualifier": ""}
+{"question": "what is your age ?", "intent": "none", "slot": "", "qualifier": ""}
+{"question": "what is your ctc requirement?", "intent": "expected_ctc", "slot": "", "qualifier": ""}
+{"question": "what is your ctc?", "intent": "current_ctc", "slot": "", "qualifier": ""}
+{"question": "what is your current annual ctc in lpa?", "intent": "current_ctc", "slot": "", "qualifier": ""}
+{"question": "what is your current annual ctc, in ₹ lakh?", "intent": "current_ctc", "slot": "", "qualifier": ""}
+{"question": "what is your current annual ctc? (in lakhs per annum)", "intent": "current_ctc", "slot": "", "qualifier": ""}
+{"question": "what is your current annual ctc? (please provide answers in full numeric values e.g. 100,000 or 200,000)", "intent": "current_ctc", "slot": "", "qualifier": ""}
+{"question": "what is your current fixed compensation (or last fixed, if not working)? (please enter only \"fixed salary\", do not include variable pay or bonus component)?", "intent": "none", "slot": "", "qualifier": ""}
+{"question": "what is your current location?", "intent": "none", "slot": "", "qualifier": ""}
+{"question": "what is your current/last ctc?", "intent": "current_ctc", "slot": "", "qualifier": ""}
+{"question": "what is your expectations regarding ctc?", "intent": "expected_ctc", "slot": "", "qualifier": ""}
+{"question": "what is your expected gross hourly salary in eur?", "intent": "none", "slot": "", "qualifier": ""}
+{"question": "what is your expected hourly freelance rate in your local currency and how soon can you start?", "intent": "none", "slot": "", "qualifier": ""}
+{"question": "what is your expected hourly rate? more affordable candidates will be prioritized.", "intent": "none", "slot": "", "qualifier": ""}
+{"question": "what is your expected rate per hour (usd gross)?", "intent": "none", "slot": "", "qualifier": ""}
+{"question": "what is your expected yearly compensation in eur?", "intent": "none", "slot": "", "qualifier": ""}
+{"question": "what is your experience in design the end-to-end architecture of the ai-native platform", "intent": "none", "slot": "", "qualifier": ""}
+{"question": "what is your level of proficiency in dutch?", "intent": "language_level", "slot": "dutch", "qualifier": ""}
+{"question": "what is your level of proficiency in english?", "intent": "language_level", "slot": "english", "qualifier": ""}
+{"question": "what is your level of proficiency in german?", "intent": "language_level", "slot": "german", "qualifier": ""}
+{"question": "what is your level of proficiency in japanese?", "intent": "language_level", "slot": "japanese", "qualifier": ""}
+{"question": "what is your level of proficiency in tamil?", "intent": "language_level", "slot": "tamil", "qualifier": ""}
+{"question": "what is your name?", "intent": "none", "slot": "", "qualifier": ""}
+{"question": "what is your total number of years of professional software development experience, excluding internships and freelance work?", "intent": "total_years", "slot": "", "qualifier": "excluding_internships"}
+{"question": "what motivates you?", "intent": "none", "slot": "", "qualifier": ""}
+{"question": "what nationalities do you have? (all)", "intent": "nationality", "slot": "", "qualifier": ""}
+{"question": "what was your previous stipend?", "intent": "none", "slot": "", "qualifier": ""}
+{"question": "what's your current / last drawn salary package in lpa?", "intent": "current_ctc", "slot": "", "qualifier": ""}
+{"question": "whats your cctc?", "intent": "current_ctc", "slot": "", "qualifier": ""}
+{"question": "when are you available to start working with us?", "intent": "start_date", "slot": "", "qualifier": ""}
+{"question": "where are you currently located? (city, state)", "intent": "none", "slot": "", "qualifier": ""}
+{"question": "which of the following have you worked with? rest apis linux sql docker kubernetes kafka cloud microservices networking security apis/integrations", "intent": "none", "slot": "", "qualifier": ""}
+{"question": "which term are you applying for?", "intent": "none", "slot": "", "qualifier": ""}
+{"question": "wie gut beherrschen sie deutsch?", "intent": "language_level", "slot": "german", "qualifier": ""}
+{"question": "wie gut beherrschen sie englisch?", "intent": "language_level", "slot": "english", "qualifier": ""}
+{"question": "wie hoch ist ihr erwartetes bruttojahresgehalt in eur?", "intent": "none", "slot": "", "qualifier": ""}
+{"question": "wie viele jahre erfahrung haben sie mit: apache phoenix?", "intent": "skill_years", "slot": "apache phoenix", "qualifier": ""}
+{"question": "wie viele jahre erfahrung haben sie mit: c++?", "intent": "skill_years", "slot": "c++", "qualifier": ""}
+{"question": "wie viele jahre erfahrung haben sie mit: embedded linux?", "intent": "skill_years", "slot": "embedded linux", "qualifier": ""}
+{"question": "wie viele jahre erfahrung haben sie mit: java?", "intent": "skill_years", "slot": "java", "qualifier": ""}
+{"question": "wie viele jahre erfahrung haben sie mit: javascript?", "intent": "skill_years", "slot": "javascript", "qualifier": ""}
+{"question": "wie viele jahre erfahrung haben sie mit: linux?", "intent": "skill_years", "slot": "linux", "qualifier": ""}
+{"question": "wie viele jahre erfahrung haben sie mit: php?", "intent": "skill_years", "slot": "php", "qualifier": ""}
+{"question": "wie viele jahre erfahrung haben sie mit: plc-programmierung?", "intent": "skill_years", "slot": "plc-programmierung", "qualifier": ""}
+{"question": "wie viele jahre erfahrung haben sie mit: programmieren?", "intent": "total_years", "slot": "", "qualifier": ""}
+{"question": "wie viele jahre erfahrung haben sie mit: python (programmiersprache)?", "intent": "skill_years", "slot": "python", "qualifier": ""}
+{"question": "wie viele jahre erfahrung haben sie mit: qualitätssicherung?", "intent": "skill_years", "slot": "qualitatssicherung", "qualifier": ""}
+{"question": "wie viele jahre erfahrung haben sie mit: revenue operations?", "intent": "skill_years", "slot": "revenue operations", "qualifier": ""}
+{"question": "wie viele jahre erfahrung haben sie mit: ruby?", "intent": "skill_years", "slot": "ruby", "qualifier": ""}
+{"question": "wie viele jahre erfahrung haben sie mit: softwareentwicklung?", "intent": "total_years", "slot": "", "qualifier": ""}
+{"question": "wie viele jahre erfahrung haben sie mit: windows presentation foundation (wpf)?", "intent": "skill_years", "slot": "windows presentation foundation", "qualifier": ""}
+{"question": "wie viele jahre erfahrung in dieser branche bringen sie mit: maschinenbau?", "intent": "skill_years", "slot": "maschinenbau", "qualifier": ""}
+{"question": "years of b2b sales or bd experience?", "intent": "skill_years", "slot": "b2b sales or bd", "qualifier": ""}
+{"question": "years of experience?", "intent": "total_years", "slot": "", "qualifier": ""}
+{"question": "years of professional genai/llm experience", "intent": "skill_years", "slot": "genai/llm", "qualifier": ""}
+{"question": "your current annual ctc (total compensation)", "intent": "current_ctc", "slot": "", "qualifier": ""}
+{"question": "¿cuál es tu nivel de inglés?", "intent": "language_level", "slot": "english", "qualifier": ""}
+{"question": "¿cuál es tu pretensión salarial?", "intent": "none", "slot": "", "qualifier": ""}
+{"question": "¿cuántos años de experiencia tienes con .net framework?", "intent": "skill_years", "slot": ".net framework", "qualifier": ""}
+{"question": "¿cuántos años de experiencia tienes con automatización qa?", "intent": "skill_years", "slot": "automatizacion qa", "qualifier": ""}
+{"question": "メールアドレス", "intent": "email", "slot": "", "qualifier": ""}
+{"question": "日本語のレベルはどの程度ですか?", "intent": "language_level", "slot": "japanese", "qualifier": ""}
+{"question": "邮箱地址", "intent": "email", "slot": "", "qualifier": ""}

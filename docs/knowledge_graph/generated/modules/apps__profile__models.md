@@ -64,6 +64,7 @@ Generated structural note. Source file is authoritative: `apps/profile/models.py
 ## Dependents
 
 - [[apps__configs__views|apps/configs/views.py]] — evidence: `static_import`
+- [[apps__forms__dynamic|apps/forms/dynamic.py]] — evidence: `static_import`
 - [[apps__forms__resolver|apps/forms/resolver.py]] — evidence: `static_import`
 - [[apps__profile__adapter|apps/profile/adapter.py]] — evidence: `static_import`
 - [[apps__profile__management__commands__profile_facts|apps/profile/management/commands/profile_facts.py]] — evidence: `static_import`

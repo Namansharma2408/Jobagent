@@ -24,9 +24,12 @@ Configuration and data files that are part of the first-party repository. Secret
 - `EMAIL` — read by [[apps__authagent__auth_universal|apps/authagent/auth_universal.py]]
 - `EMAIL_DISCOVERY_CONFIG_PATH` — read by [[apps__email_discovery__config|apps/email_discovery/config.py]]
 - `JOBAGENT_ALLOW_SUBMIT` — read by [[apps__applications__management__commands__application_submit|apps/applications/management/commands/application_submit.py]]
+- `JOBAGENT_AUTOMATION_CONFIG` — read by [[apps__application_intelligence__resume__latex_tailor|apps/application_intelligence/resume/latex_tailor.py]], [[apps__forms__llm_key_picker|apps/forms/llm_key_picker.py]]
 - `JOBAGENT_INDEED_AUTHORIZED_APPLY` — read by [[apps__jobboards__boards__indeed|apps/jobboards/boards/indeed.py]]
 - `JOBAGENT_INDEED_AUTHORIZED_BROWSER` — read by [[apps__jobboards__boards__indeed|apps/jobboards/boards/indeed.py]]
+- `JOBAGENT_LLM_KEY_PICKER` — read by [[apps__forms__llm_key_picker|apps/forms/llm_key_picker.py]]
 - `JOBAGENT_PROFILE_LEGACY_FALLBACK` — read by [[apps__forms__resolver|apps/forms/resolver.py]]
+- `JOBAGENT_RESUME_TAILORING` — read by [[apps__application_intelligence__resume__latex_tailor|apps/application_intelligence/resume/latex_tailor.py]]
 - `JOBAGENT_WAAS_AUTHORIZED_BROWSER` — read by [[apps__company_intel__management__commands__company_intel_discover|apps/company_intel/management/commands/company_intel_discover.py]], [[apps__company_intel__sources__waas_browser|apps/company_intel/sources/waas_browser.py]]
 - `LEADGEN_CONFIG` — read by [[apps__leadgen__config|apps/leadgen/config.py]]
 - `LINKEDIN_EMAIL` — read by [[apps__authagent__auth|apps/authagent/auth.py]]
@@ -63,7 +66,7 @@ Configuration and data files that are part of the first-party repository. Secret
 ## Configuration files
 
 - `config/ats_config.json` — json, sha256 `2e9db8d16a0d373a…`
-- `config/automation.yaml` — yaml, sha256 `cfa96cf47be89339…`
+- `config/automation.yaml` — yaml, sha256 `d041939d8a94d983…`
 - `config/people_campaign.yaml` — yaml, sha256 `666a9b614454aace…`
 - `config/profile.example.json` — json, sha256 `e3c2dbcc1b93b7ca…`
 - `config/search_config.example.json` — json, sha256 `96c290dfcc538cf9…`

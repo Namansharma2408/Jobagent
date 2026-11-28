@@ -482,8 +482,12 @@ def analyze_job_description(
     title: str = "",
     company_name: str = "",
     source_url: str = "",
-    enable_llm: bool = True,
+    enable_llm: bool = False,
 ) -> JobAnalysis:
-    """Convenience function to analyze a job description."""
+    """Convenience function to analyze a job description.
+
+    LLM extraction is opt-in (repository policy): with Ollama reachable but
+    slow it blocked for the full 120 s timeout before falling back.
+    """
     engine = JDIntelligenceEngine(enable_llm=enable_llm)
     return engine.analyze(raw_text, job_id, title, company_name, source_url)

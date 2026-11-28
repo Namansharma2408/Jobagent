@@ -117,3 +117,28 @@ companyIntel:
     - security
   # ISO-2 codes eligible for on-site/hybrid work. Empty = no geography gate.
   eligibleCountries: []
+
+# Form-answer pipeline. The local-LLM key picker only *points at* an
+# existing fact key (value read from the fact store and type-checked);
+# it never writes a value. Off by default; JOBAGENT_LLM_KEY_PICKER=1/0
+# overrides. See apps/forms/llm_key_picker.py.
+answers:
+  llm_key_picker:
+    enabled: false
+    model: qwen3.5:9b
+    url: http://localhost:11434
+    min_confidence: 0.8
+    timeout_s: 20
+
+# Per-job resume tailoring (apps/application_intelligence/resume/latex_tailor.py).
+# Reorders bullets/projects/skills of data/resume.tex by JD relevance; never
+# rewrites or adds text. Jobs below min_fit, or any build/verification
+# failure, get the freshly compiled master. JOBAGENT_RESUME_TAILORING=0/1
+# overrides `enabled`.
+resume_tailoring:
+  enabled: true
+  master_tex: data/resume.tex
+  output_dir: data/tailored_resumes
+  min_fit: 0.40
+  use_compiled_master: true
+  compile_timeout_s: 60

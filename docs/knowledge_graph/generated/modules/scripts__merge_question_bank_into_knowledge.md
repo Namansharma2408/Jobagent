@@ -73,6 +73,7 @@ Generated structural note. Source file is authoritative: `scripts/merge_question
 
 Name-based candidates (weak evidence, not verified by imports):
 - [[tests__test_knowledge_graph|tests/test_knowledge_graph.py]] — evidence: `name_heuristic`
+- [[tests__test_question_intents|tests/test_question_intents.py]] — evidence: `name_heuristic`
 - [[tests__test_question_ontology_compiler|tests/test_question_ontology_compiler.py]] — evidence: `name_heuristic`
 
 ## Configuration referenced

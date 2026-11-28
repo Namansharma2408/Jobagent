@@ -968,29 +968,6 @@ ALIASES: dict[str, tuple[str, ...]] = {
         "isd country code",
         "international code",
     ),
-    "current_ctc": (
-        "current ctc",
-        "current salary",
-        "current compensation",
-        "current annual compensation",
-        "current annual salary",
-        "present ctc",
-        "present salary",
-        "current package",
-        "current annual package",
-    ),
-
-    "expected_ctc": (
-        "expected ctc",
-        "expected salary",
-        "expected compensation",
-        "expected annual compensation",
-        "expected annual salary",
-        "expected package",
-        "desired ctc",
-        "desired salary",
-        "salary expectation",
-    ),
 }
 
 
@@ -2079,6 +2056,9 @@ class FormResolver:
         self.profile = profile
         self.knowledge = knowledge
         self.validator = FormValidator()
+        # Per-job resume PDF (tailored or freshly compiled master) set by
+        # the application agent; falls back to profile resume_path.
+        self.resume_override: str | None = None
 
     def deterministic(
         self,
@@ -2106,10 +2086,15 @@ class FormResolver:
         # ============================================================
 
         if field.kind == FieldKind.FILE:
-            resume_path = _profile_value(
-                "resume_path",
-                self.profile,
-            )
+            resume_path = None
+            override = getattr(self, "resume_override", None)
+            if override and Path(override).expanduser().is_file():
+                resume_path = override
+            if resume_path is None:
+                resume_path = _profile_value(
+                    "resume_path",
+                    self.profile,
+                )
 
             if resume_path:
                 path = Path(

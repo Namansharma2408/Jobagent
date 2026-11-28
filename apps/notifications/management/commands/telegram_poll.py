@@ -265,6 +265,11 @@ class Command(BaseCommand):
         pending_question.telegram_update_id = update_id
         pending_question.save()
 
+        # Reuse the answer: exact-question memory + canonical intent fact.
+        from apps.forms.answer_learning import learn_from_pending_question
+
+        learn_from_pending_question(pending_question)
+
         # Mark application ready to resume
         try:
             from apps.applications.services import mark_application_ready_to_resume

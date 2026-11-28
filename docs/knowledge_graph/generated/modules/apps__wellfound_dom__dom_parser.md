@@ -65,6 +65,7 @@ Generated structural note. Source file is authoritative: `apps/wellfound_dom/dom
 
 ## Dependents
 
+- [[apps__jobboards__boards__wellfound|apps/jobboards/boards/wellfound.py]] — evidence: `static_import`
 - [[apps__wellfound_dom__normalizer|apps/wellfound_dom/normalizer.py]] — evidence: `static_import`
 - [[apps__wellfound_dom__pipeline|apps/wellfound_dom/pipeline.py]] — evidence: `static_import`
 - [[tests__test_wellfound_dom_linkedin|tests/test_wellfound_dom_linkedin.py]] — evidence: `static_import`

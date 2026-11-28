@@ -60,6 +60,7 @@ Generated structural note. Source file is authoritative: `apps/candidate_intelli
 
 Name-based candidates (weak evidence, not verified by imports):
 - [[tests__test_resume_integrity_hardening|tests/test_resume_integrity_hardening.py]] — evidence: `name_heuristic`
+- [[tests__test_resume_tailoring|tests/test_resume_tailoring.py]] — evidence: `name_heuristic`
 
 ## Configuration referenced
 

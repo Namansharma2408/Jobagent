@@ -65,6 +65,11 @@ class Command(BaseCommand):
         )
 
     def handle(self, *args, **options):
+        self.stderr.write(self.style.WARNING(
+            "WARNING: this legacy pipeline rewrites bullets and has been observed appending "
+            "JD technologies to unrelated bullets (KNOWN_ISSUES #K25). Do not upload its output. "
+            "Use `python manage.py tailor_resume`, which only reorders data/resume.tex."
+        ))
         job_id = options["job_id"]
         title = options["title"]
         company = options["company"]

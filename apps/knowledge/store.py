@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import Any
 from apps.forms.normalizer import (
     canonicalize,
+    legacy_canonicalize,
     matches_alias,
     normalize,
 )
@@ -826,6 +827,9 @@ class KnowledgeStore:
         # --------------------------------------------------------------
 
         entry = self._index_canonical.get(canonical_q)
+        if entry is None:
+            # Keys written before canonicalize() kept non-ASCII letters.
+            entry = self._index_canonical.get(legacy_canonicalize(question))
 
         if isinstance(entry, dict):
             add_candidate(

@@ -7,12 +7,12 @@ evidence_type: static_analysis
 subsystem: applications
 language: python
 extraction: exact
-sha256: 315513ba3ee100db640e71817e8800dce7ff24e1956eea323de4e9c1f4442dd0
+sha256: dc049c26bd0e67c31147ea12592655089185b59dfcb3a5036aea841f2c2a2cbb
 ---
 
 # apps/applications/application.py
 
-Generated structural note. Source file is authoritative: `apps/applications/application.py` (sha256 `315513ba3ee100db…`).
+Generated structural note. Source file is authoritative: `apps/applications/application.py` (sha256 `dc049c26bd0e67c3…`).
 
 ## Metadata
 
@@ -23,8 +23,8 @@ Generated structural note. Source file is authoritative: `apps/applications/appl
 | Language | `python` |
 | Extraction | `exact` |
 | Role | `module` |
-| Source size | 76252 bytes |
-| Source sha256 | `315513ba3ee100db640e71817e8800dce7ff24e1956eea323de4e9c1f4442dd0` |
+| Source size | 79801 bytes |
+| Source sha256 | `dc049c26bd0e67c31147ea12592655089185b59dfcb3a5036aea841f2c2a2cbb` |
 
 ## Entry points
 
@@ -35,14 +35,17 @@ Generated structural note. Source file is authoritative: `apps/applications/appl
 
 - `ApplicationResult` (line 46)
 - `DeterministicApplicationAgent` (line 58) — High-level application workflow controller. This class is responsible only for: JOB_DETAILS ↓ EASY APPLY ↓ APPLICATION_FORM ↓ REVIEW ↓ SUBMITTED All form-specific intelligence is delegated to FormEng…
-  - methods: `__init__`, `_result`, `run`, `_record_intelligence_outcome`, `_reset`, `_validate_state_preconditions`, `_wait_for_readiness`, `_transition_state`, `_update_state`, `_handle_job_details`, `_verify_application_form_loaded`, `_handle_form`, `_safe_next`, `_safe_review`, `_safe_submit`, `_next_key`, `_wait_transition`, `_handle_review`, `_validated_application_id`
+  - methods: `__init__`, `_result`, `run`, `_job_description_text`, `_prepare_resume`, `_record_intelligence_outcome`, `_reset`, `_validate_state_preconditions`, `_wait_for_readiness`, `_transition_state`, `_update_state`, `_handle_job_details`, `_verify_application_form_loaded`, `_handle_form`, `_safe_next`, `_safe_review`, `_safe_submit`, `_next_key`, `_wait_transition`, `_handle_review`, `_validated_application_id`
 
 ## Functions
 
-- `_send_telegram_hitl_question(pending_question_id: int, application_id: int)` (line 2347) — Send a HITL question to the authorized Telegram user. This function is normally called after the pending question has been persisted, often through ``transaction.on_commit``. Args: pending_question_i…
+- `_new_question_token()` (line 2383)
+- `_hitl_answer_shape(field)` (line 2395) — Map a form control to the HITL answer type and option labels. Choice controls now carry their options, so the human sees the real choices and the answer can be replayed into the same control.
+- `_send_telegram_hitl_question(pending_question_id: int, application_id: int)` (line 2423) — Send a HITL question to the authorized Telegram user. This function is normally called after the pending question has been persisted, often through ``transaction.on_commit``. Args: pending_question_i…
 
 ## Imports (first-party)
 
+- [[apps__application_intelligence__resume__latex_tailor|apps/application_intelligence/resume/latex_tailor.py]] — evidence: `static_import`
 - [[apps__applications__application_method|apps/applications/application_method.py]] — evidence: `static_import`
 - [[apps__applications__easy_apply|apps/applications/easy_apply.py]] — evidence: `static_import`
 - [[apps__applications__intelligence__adaptive_hints|apps/applications/intelligence/adaptive_hints.py]] — evidence: `static_import`
@@ -68,6 +71,7 @@ Generated structural note. Source file is authoritative: `apps/applications/appl
 - [[tests__test_failure_injection|tests/test_failure_injection.py]] — evidence: `static_import`
 - [[tests__test_form_readiness|tests/test_form_readiness.py]] — evidence: `static_import`
 - [[tests__test_health_transitions|tests/test_health_transitions.py]] — evidence: `static_import`
+- [[tests__test_question_intents|tests/test_question_intents.py]] — evidence: `static_import`
 - [[tests__test_recovery_verification|tests/test_recovery_verification.py]] — evidence: `static_import`
 
 ## Related tests
@@ -76,6 +80,7 @@ Generated structural note. Source file is authoritative: `apps/applications/appl
 - [[tests__test_failure_injection|tests/test_failure_injection.py]] — evidence: `test_reference`
 - [[tests__test_form_readiness|tests/test_form_readiness.py]] — evidence: `test_reference`
 - [[tests__test_health_transitions|tests/test_health_transitions.py]] — evidence: `test_reference`
+- [[tests__test_question_intents|tests/test_question_intents.py]] — evidence: `test_reference`
 - [[tests__test_recovery_verification|tests/test_recovery_verification.py]] — evidence: `test_reference`
 
 Name-based candidates (weak evidence, not verified by imports):

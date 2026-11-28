@@ -203,9 +203,11 @@ Name-based candidates (weak evidence, not verified by imports):
 - [[tests__test_people_workflow|tests/test_people_workflow.py]] — evidence: `name_heuristic`
 - [[tests__test_phase10_facts_rules|tests/test_phase10_facts_rules.py]] — evidence: `name_heuristic`
 - [[tests__test_profile_facts|tests/test_profile_facts.py]] — evidence: `name_heuristic`
+- [[tests__test_question_intents|tests/test_question_intents.py]] — evidence: `name_heuristic`
 - [[tests__test_question_ontology_compiler|tests/test_question_ontology_compiler.py]] — evidence: `name_heuristic`
 - [[tests__test_recovery_verification|tests/test_recovery_verification.py]] — evidence: `name_heuristic`
 - [[tests__test_resume_integrity_hardening|tests/test_resume_integrity_hardening.py]] — evidence: `name_heuristic`
+- [[tests__test_resume_tailoring|tests/test_resume_tailoring.py]] — evidence: `name_heuristic`
 - [[tests__test_role_classification|tests/test_role_classification.py]] — evidence: `name_heuristic`
 - [[tests__test_role_classification_regression|tests/test_role_classification_regression.py]] — evidence: `name_heuristic`
 - [[tests__test_scanner_bulk|tests/test_scanner_bulk.py]] — evidence: `name_heuristic`

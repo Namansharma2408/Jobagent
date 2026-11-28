@@ -7,12 +7,12 @@ evidence_type: static_analysis
 subsystem: knowledge
 language: python
 extraction: exact
-sha256: a62ba7f5c1de19f1f7e11b0c90cb02485630450c97c16a4af190316500a6ec1c
+sha256: da8f00da7fd9d3bf80a1cdfb4395875ed649b3bbb3c39d2c2cb50535c0da0bc5
 ---
 
 # apps/knowledge/store.py
 
-Generated structural note. Source file is authoritative: `apps/knowledge/store.py` (sha256 `a62ba7f5c1de19f1…`).
+Generated structural note. Source file is authoritative: `apps/knowledge/store.py` (sha256 `da8f00da7fd9d3bf…`).
 
 ## Metadata
 
@@ -23,16 +23,16 @@ Generated structural note. Source file is authoritative: `apps/knowledge/store.p
 | Language | `python` |
 | Extraction | `exact` |
 | Role | `module` |
-| Source size | 27920 bytes |
-| Source sha256 | `a62ba7f5c1de19f1f7e11b0c90cb02485630450c97c16a4af190316500a6ec1c` |
+| Source size | 28121 bytes |
+| Source sha256 | `da8f00da7fd9d3bf80a1cdfb4395875ed649b3bbb3c39d2c2cb50535c0da0bc5` |
 
 ## Entry points
 
-- `KnowledgeStore` (public_class, line 14)
+- `KnowledgeStore` (public_class, line 15)
 
 ## Classes
 
-- `KnowledgeStore` (line 14) — Persistent knowledge store for form answers. Important distinction: 1. Trusted answers - profile-derived - manually supplied - deterministic - previously verified 2. Unknown questions - questions we…
+- `KnowledgeStore` (line 15) — Persistent knowledge store for form answers. Important distinction: 1. Trusted answers - profile-derived - manually supplied - deterministic - previously verified 2. Unknown questions - questions we…
   - methods: `__init__`, `_load`, `_save`, `_build_indexes`, `_ensure_indexes`, `canonical`, `_normalize`, `get_answer`, `_extract_answer`, `save`, `save_generated`, `record_unknown`, `answer_exists`, `clear_answer`, `retrieve`, `invalidate_indexes`
 
 ## Functions

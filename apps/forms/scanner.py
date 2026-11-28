@@ -758,6 +758,11 @@ def _kind(locator: Locator) -> FieldKind:
         return FieldKind.PHONE
     if input_type == "number":
         return FieldKind.NUMBER
+    # LinkedIn numeric screening inputs are type="text" with an id ending
+    # in "numeric". As text they accepted "4.5 LPA" / "2 years", which
+    # LinkedIn rejects inline, so the step never advanced.
+    if input_type in {"text", ""} and _safe_attr(locator, "id").lower().endswith("numeric"):
+        return FieldKind.NUMBER
     if input_type == "date":
         return FieldKind.DATE
     if input_type == "url":
@@ -1152,6 +1157,8 @@ def _kind_from_meta(meta: dict) -> FieldKind:
     if input_type == "tel":
         return FieldKind.PHONE
     if input_type == "number":
+        return FieldKind.NUMBER
+    if input_type in {"text", ""} and str(meta.get("id") or "").lower().endswith("numeric"):
         return FieldKind.NUMBER
     if input_type == "date":
         return FieldKind.DATE

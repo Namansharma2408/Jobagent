@@ -54,6 +54,7 @@ Generated structural note. Source file is authoritative: `apps/wellfound_dom/job
 
 ## Dependents
 
+- [[apps__jobboards__boards__wellfound|apps/jobboards/boards/wellfound.py]] — evidence: `static_import`
 - [[apps__wellfound_dom__answer_generator|apps/wellfound_dom/answer_generator.py]] — evidence: `static_import`
 - [[scripts__wellfound_live_apply|scripts/wellfound_live_apply.py]] — evidence: `static_import`
 - [[tests__test_wellfound_hardening|tests/test_wellfound_hardening.py]] — evidence: `static_import`

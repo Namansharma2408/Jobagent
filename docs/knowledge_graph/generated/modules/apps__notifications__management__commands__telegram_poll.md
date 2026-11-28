@@ -7,14 +7,14 @@ evidence_type: static_analysis
 subsystem: notifications
 language: python
 extraction: exact
-sha256: 44985d3cf1a6af228147bb4d8fca3673befefee7a192f588ce26ec968b196744
+sha256: a67edce74cb79ba970b465f56ac5c16300d41ae655f0474bf093539dd3abdd22
 ---
 
 # apps/notifications/management/commands/telegram_poll.py
 
 > Management command to run Telegram long polling (getUpdates). Usage: python manage.py telegram_poll Calls Telegram's getUpdates method in a loop, processing updates through the same inbound processing service as the webhook. Note: - Do not use this and the webhook simultaneously. - Telegram explicitly treats webhook and polling as mutually exclusive update-delivery modes. - Use this for developme…
 
-Generated structural note. Source file is authoritative: `apps/notifications/management/commands/telegram_poll.py` (sha256 `44985d3cf1a6af22…`).
+Generated structural note. Source file is authoritative: `apps/notifications/management/commands/telegram_poll.py` (sha256 `a67edce74cb79ba9…`).
 
 ## Metadata
 
@@ -25,8 +25,8 @@ Generated structural note. Source file is authoritative: `apps/notifications/man
 | Language | `python` |
 | Extraction | `exact` |
 | Role | `module` |
-| Source size | 10125 bytes |
-| Source sha256 | `44985d3cf1a6af228147bb4d8fca3673befefee7a192f588ce26ec968b196744` |
+| Source size | 10331 bytes |
+| Source sha256 | `a67edce74cb79ba970b465f56ac5c16300d41ae655f0474bf093539dd3abdd22` |
 
 ## Entry points
 
@@ -46,6 +46,7 @@ Generated structural note. Source file is authoritative: `apps/notifications/man
 ## Imports (first-party)
 
 - [[apps__applications__services|apps/applications/services.py]] — evidence: `static_import`
+- [[apps__forms__answer_learning|apps/forms/answer_learning.py]] — evidence: `static_import`
 - [[apps__notifications__models|apps/notifications/models.py]] — evidence: `static_import`
 - [[apps__notifications__webhook|apps/notifications/webhook.py]] — evidence: `static_import`
 

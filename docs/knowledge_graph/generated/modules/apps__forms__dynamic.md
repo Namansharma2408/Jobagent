@@ -7,12 +7,12 @@ evidence_type: static_analysis
 subsystem: forms
 language: python
 extraction: exact
-sha256: 30f3d5337abcf32a061a09fec2c8ecc7ec0803cf0a9b935e33d8513ff41411e8
+sha256: 6e81e0ca46ffa4a6888ee9e02d229e56872884e54d8f0a78e6085e6ec92cad65
 ---
 
 # apps/forms/dynamic.py
 
-Generated structural note. Source file is authoritative: `apps/forms/dynamic.py` (sha256 `30f3d5337abcf32a…`).
+Generated structural note. Source file is authoritative: `apps/forms/dynamic.py` (sha256 `6e81e0ca46ffa4a6…`).
 
 ## Metadata
 
@@ -23,8 +23,8 @@ Generated structural note. Source file is authoritative: `apps/forms/dynamic.py`
 | Language | `python` |
 | Extraction | `exact` |
 | Role | `module` |
-| Source size | 59916 bytes |
-| Source sha256 | `30f3d5337abcf32a061a09fec2c8ecc7ec0803cf0a9b935e33d8513ff41411e8` |
+| Source size | 66965 bytes |
+| Source sha256 | `6e81e0ca46ffa4a6888ee9e02d229e56872884e54d8f0a78e6085e6ec92cad65` |
 
 ## Entry points
 
@@ -35,7 +35,7 @@ Generated structural note. Source file is authoritative: `apps/forms/dynamic.py`
 
 - `FormRunResult` (line 153)
 - `DynamicFormRunner` (line 230) — Stable scan -> resolve -> validate -> execute -> rescan loop. Required fields: - Must be resolved. - May use LLM fallback (with structured pipeline). - Block completion if unresolved. Optional fields…
-  - methods: `__init__`, `set_scanner_hints`, `set_resolver_hints`, `_record_scan_reason`, `_llm_cache_key`, `_get_cached_llm`, `_set_cached_llm`, `_cache_options_sig`, `_get_verified_answer`, `_store_verified_answer`, `_resolve_with_pipeline`, `_resolve`, `_resolve_optional`, `_record_unknown`, `_optional_fill_candidates`, `_mark_verified_fields`, `_is_frame_scope`, `_scan_scope`, `_wait_for_form_ready`, `run`
+  - methods: `__init__`, `set_scanner_hints`, `set_resolver_hints`, `_record_scan_reason`, `_llm_cache_key`, `_get_cached_llm`, `_set_cached_llm`, `_cache_options_sig`, `_get_verified_answer`, `_store_verified_answer`, `_fact_lookup`, `_field_option_labels`, `_resolve_by_intent`, `_intent_precedence`, `_key_picker`, `_resolve_by_key_picker`, `_resolve_with_pipeline`, `_resolve`, `_resolve_optional`, `_record_unknown`, `_optional_fill_candidates`, `_mark_verified_fields`, `_is_frame_scope`, `_scan_scope`, `_wait_for_form_ready`, `run`
 
 ## Functions
 
@@ -46,7 +46,7 @@ Generated structural note. Source file is authoritative: `apps/forms/dynamic.py`
 - `_unresolved_signature(self, fields: list[FormField])` (line 161) — Signature of unresolved live field state. Unlike the structural scanner signature, this includes current values and checked state so normal input filling counts as progress.
 - `_is_middle_name_question(field)` (line 194) — True for any middle-name/initial question. The applicant profile has no middle name, so these questions must never be answered — not from cache, not from deterministic aliases ("middle name" contains…
 - `_is_identity_question(field)` (line 208) — True for first/last/full/middle name identity questions. Identity answers are single-source-of-truth profile facts. A stale cross-run cache must never outrank live deterministic resolution for these…
-- `_signature(fields)` (line 1517) — Structural form signature. Covers identity/kind/required/visibility/enabled/checked state and option shape — but NOT field values, so ordinary typing does not read as a structural DOM mutation (no fi…
+- `_signature(fields)` (line 1693) — Structural form signature. Covers identity/kind/required/visibility/enabled/checked state and option shape — but NOT field values, so ordinary typing does not read as a structural DOM mutation (no fi…
 
 ## Imports (first-party)
 
@@ -56,6 +56,8 @@ Generated structural note. Source file is authoritative: `apps/forms/dynamic.py`
 - [[apps__forms__context_pack|apps/forms/context_pack.py]] — evidence: `static_import`
 - [[apps__forms__country_resolver|apps/forms/country_resolver.py]] — evidence: `static_import`
 - [[apps__forms__executor|apps/forms/executor.py]] — evidence: `static_import`
+- [[apps__forms__intents|apps/forms/intents.py]] — evidence: `static_import`
+- [[apps__forms__llm_key_picker|apps/forms/llm_key_picker.py]] — evidence: `static_import`
 - [[apps__forms__models|apps/forms/models.py]] — evidence: `static_import`
 - [[apps__forms__resolver|apps/forms/resolver.py]] — evidence: `static_import`
 - [[apps__forms__scanner|apps/forms/scanner.py]] — evidence: `static_import`
@@ -67,6 +69,8 @@ Generated structural note. Source file is authoritative: `apps/forms/dynamic.py`
 - [[apps__observability__field_trace|apps/observability/field_trace.py]] — evidence: `static_import`
 - [[apps__observability__pii|apps/observability/pii.py]] — evidence: `static_import`
 - [[apps__profile__adapter|apps/profile/adapter.py]] — evidence: `static_import`
+- [[apps__profile__models|apps/profile/models.py]] — evidence: `static_import`
+- [[apps__profile__services|apps/profile/services.py]] — evidence: `static_import`
 
 ## Dependents
 

@@ -1,0 +1,80 @@
+---
+kind: source-module
+source_path: apps/forms/llm_key_picker.py
+generated: true
+status: indexed
+evidence_type: static_analysis
+subsystem: forms
+language: python
+extraction: exact
+sha256: 72d1953b418c479df63c7fe5a5e8bc758aa53b26ea23bef0eb1d942e565d7360
+---
+
+# apps/forms/llm_key_picker.py
+
+> Optional local-LLM fact-key picker (opt-in). When neither the deterministic resolver nor ``apps.forms.intents`` can answer a field, a local model (Ollama) may *point at* one of the applicant's existing fact keys. The model never writes the value: the value is read from the fact store and validated here, so the worst case is a wrong pointer, which the type checks below are designed to catch. Disab…
+
+Generated structural note. Source file is authoritative: `apps/forms/llm_key_picker.py` (sha256 `72d1953b418c479d…`).
+
+## Metadata
+
+| Property | Value |
+| --- | --- |
+| Repository path | `apps/forms/llm_key_picker.py` |
+| Subsystem | `forms` |
+| Language | `python` |
+| Extraction | `exact` |
+| Role | `module` |
+| Source size | 8368 bytes |
+| Source sha256 | `72d1953b418c479df63c7fe5a5e8bc758aa53b26ea23bef0eb1d942e565d7360` |
+
+## Entry points
+
+- `KeyPick` (public_class, line 62) — via `dataclass(frozen=True)`
+- `load_settings` (public_function, line 69)
+- `LLMKeyPicker` (public_class, line 126)
+
+## Classes
+
+- `KeyPick` (line 62)
+- `LLMKeyPicker` (line 126) — Ask a local model which fact key answers a question.
+  - methods: `__init__`, `enabled`, `_http`, `keys`, `pick`, `_pick`
+
+## Functions
+
+- `load_settings(path: Path | None=None)` (line 69)
+- `_is_number(text: str)` (line 87)
+- `_compatible(question: str, kind: str, options: list[str], value: Any)` (line 95) — Return the form-ready string for ``value`` or None if it does not fit.
+
+## Imports (first-party)
+
+- No first-party imports detected.
+
+## Dependents
+
+- [[apps__forms__dynamic|apps/forms/dynamic.py]] — evidence: `static_import`
+- [[tests__test_question_intents|tests/test_question_intents.py]] — evidence: `static_import`
+
+## Related tests
+
+- [[tests__test_question_intents|tests/test_question_intents.py]] — evidence: `test_reference`
+
+## Configuration referenced
+
+Environment variables:
+- `JOBAGENT_AUTOMATION_CONFIG`
+- `JOBAGENT_LLM_KEY_PICKER`
+
+Config/data paths:
+- `config/automation.yaml`
+
+## Architecture notes
+
+- Subsystem: [[docs/knowledge_graph/systems/Applications]]
+- [[docs/knowledge_graph/SYSTEM_MAP]]
+- [[docs/knowledge_graph/ARCHITECTURE]]
+
+## Extraction limitations
+
+Static analysis only. Import edges prove a module reference, not that a symbol is executed at runtime. Decorated, injected and dynamically dispatched call sites are not resolved.
+

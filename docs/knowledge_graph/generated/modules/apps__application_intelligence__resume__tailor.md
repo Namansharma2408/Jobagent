@@ -63,6 +63,9 @@ Generated structural note. Source file is authoritative: `apps/application_intel
 
 - No test imports this module directly.
 
+Name-based candidates (weak evidence, not verified by imports):
+- [[tests__test_resume_tailoring|tests/test_resume_tailoring.py]] — evidence: `name_heuristic`
+
 ## Configuration referenced
 
 - None detected statically.

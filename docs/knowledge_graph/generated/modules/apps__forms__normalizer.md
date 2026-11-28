@@ -7,12 +7,12 @@ evidence_type: static_analysis
 subsystem: forms
 language: python
 extraction: exact
-sha256: fd805a0db621cbc5e066ed386b337ce6308d6fa691736af3649940add35b3105
+sha256: 493255a6e183cd8dc3d91bb88d9fe7169782833cb37a16c6c84077b850b76465
 ---
 
 # apps/forms/normalizer.py
 
-Generated structural note. Source file is authoritative: `apps/forms/normalizer.py` (sha256 `fd805a0db621cbc5…`).
+Generated structural note. Source file is authoritative: `apps/forms/normalizer.py` (sha256 `493255a6e183cd8d…`).
 
 ## Metadata
 
@@ -23,15 +23,16 @@ Generated structural note. Source file is authoritative: `apps/forms/normalizer.
 | Language | `python` |
 | Extraction | `exact` |
 | Role | `module` |
-| Source size | 943 bytes |
-| Source sha256 | `fd805a0db621cbc5e066ed386b337ce6308d6fa691736af3649940add35b3105` |
+| Source size | 1897 bytes |
+| Source sha256 | `493255a6e183cd8dc3d91bb88d9fe7169782833cb37a16c6c84077b850b76465` |
 
 ## Entry points
 
-- `clean_text` (public_function, line 7)
-- `normalize` (public_function, line 11)
-- `canonicalize` (public_function, line 18)
-- `matches_alias` (public_function, line 24)
+- `clean_text` (public_function, line 8)
+- `normalize` (public_function, line 12)
+- `legacy_canonicalize` (public_function, line 19)
+- `canonicalize` (public_function, line 28)
+- `matches_alias` (public_function, line 47)
 
 ## Classes
 
@@ -39,10 +40,11 @@ Generated structural note. Source file is authoritative: `apps/forms/normalizer.
 
 ## Functions
 
-- `clean_text(value: object)` (line 7)
-- `normalize(value: object)` (line 11)
-- `canonicalize(value: object)` (line 18)
-- `matches_alias(text: str, aliases: Iterable[str])` (line 24)
+- `clean_text(value: object)` (line 8)
+- `normalize(value: object)` (line 12)
+- `legacy_canonicalize(value: object)` (line 19) — Pre-2026-11 canonical form: drops every non-ASCII character. Kept only so keys stored with it (knowledge.json) still match.
+- `canonicalize(value: object)` (line 28) — Stable snake_case key for a question. Accented Latin letters are folded (inglés -> ingles) instead of being dropped (the old form produced "ingl_s"), and scripts without Latin letters (邮箱地址, メールアドレス)…
+- `matches_alias(text: str, aliases: Iterable[str])` (line 47)
 
 ## Imports (first-party)
 
@@ -56,16 +58,19 @@ Generated structural note. Source file is authoritative: `apps/forms/normalizer.
 - [[apps__applications__intelligence__integration|apps/applications/intelligence/integration.py]] — evidence: `static_import`
 - [[apps__external_applications__google_forms__resolver|apps/external_applications/google_forms/resolver.py]] — evidence: `static_import`
 - [[apps__external_applications__google_forms__submitter|apps/external_applications/google_forms/submitter.py]] — evidence: `static_import`
+- [[apps__forms__answer_learning|apps/forms/answer_learning.py]] — evidence: `static_import`
 - [[apps__forms__phone|apps/forms/phone.py]] — evidence: `static_import`
 - [[apps__forms__resolver|apps/forms/resolver.py]] — evidence: `static_import`
 - [[apps__forms__scanner|apps/forms/scanner.py]] — evidence: `static_import`
 - [[apps__knowledge__store|apps/knowledge/store.py]] — evidence: `static_import`
 - [[tests__test_application_hardening|tests/test_application_hardening.py]] — evidence: `static_import`
+- [[tests__test_question_intents|tests/test_question_intents.py]] — evidence: `static_import`
 - [[tests__test_upload_validation|tests/test_upload_validation.py]] — evidence: `static_import`
 
 ## Related tests
 
 - [[tests__test_application_hardening|tests/test_application_hardening.py]] — evidence: `test_reference`
+- [[tests__test_question_intents|tests/test_question_intents.py]] — evidence: `test_reference`
 - [[tests__test_upload_validation|tests/test_upload_validation.py]] — evidence: `test_reference`
 
 ## Configuration referenced

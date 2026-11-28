@@ -1,0 +1,44 @@
+{"question": "How many years of experience do you have with React.js?", "intent": "skill_years", "slot": "react.js", "qualifier": ""}
+{"question": "Years of experience in Node.js", "intent": "skill_years", "slot": "node.js", "qualifier": ""}
+{"question": "How many years of Kubernetes experience do you have?", "intent": "skill_years", "slot": "kubernetes", "qualifier": ""}
+{"question": "Wie viele Jahre Erfahrung haben Sie mit: TypeScript?", "intent": "skill_years", "slot": "typescript", "qualifier": ""}
+{"question": "Combien d'années d'expérience avez-vous avec Django ?", "intent": "skill_years", "slot": "django", "qualifier": ""}
+{"question": "¿Cuántos años de experiencia tienes con Docker?", "intent": "skill_years", "slot": "docker", "qualifier": ""}
+{"question": "Quanti anni di esperienza hai con Java?", "intent": "skill_years", "slot": "java", "qualifier": ""}
+{"question": "Hoeveel jaar ervaring heb je met Python?", "intent": "skill_years", "slot": "python", "qualifier": ""}
+{"question": "Quantos anos de experiência você tem com SQL?", "intent": "skill_years", "slot": "sql", "qualifier": ""}
+{"question": "How many years of total work experience do you have?", "intent": "total_years", "slot": "", "qualifier": ""}
+{"question": "Total years of professional experience", "intent": "total_years", "slot": "", "qualifier": ""}
+{"question": "How many years of software engineering experience do you have?", "intent": "total_years", "slot": "", "qualifier": ""}
+{"question": "Years of full-time experience, excluding internships", "intent": "total_years", "slot": "", "qualifier": "excluding_internships"}
+{"question": "How many years of relevant experience do you have for this role?", "intent": "none", "slot": "", "qualifier": ""}
+{"question": "Current CTC (in LPA)", "intent": "current_ctc", "slot": "", "qualifier": ""}
+{"question": "What is your current salary?", "intent": "current_ctc", "slot": "", "qualifier": ""}
+{"question": "Expected CTC", "intent": "expected_ctc", "slot": "", "qualifier": ""}
+{"question": "What are your salary expectations?", "intent": "expected_ctc", "slot": "", "qualifier": ""}
+{"question": "Expected salary in USD", "intent": "none", "slot": "", "qualifier": ""}
+{"question": "What is your expected daily rate?", "intent": "none", "slot": "", "qualifier": ""}
+{"question": "Current monthly in-hand salary", "intent": "none", "slot": "", "qualifier": ""}
+{"question": "Gehaltsvorstellung (brutto/Jahr)", "intent": "none", "slot": "", "qualifier": ""}
+{"question": "What is your notice period (in days)?", "intent": "notice_days", "slot": "", "qualifier": ""}
+{"question": "Notice period", "intent": "start_date", "slot": "", "qualifier": ""}
+{"question": "When can you join?", "intent": "start_date", "slot": "", "qualifier": ""}
+{"question": "Earliest start date", "intent": "start_date", "slot": "", "qualifier": ""}
+{"question": "Ab wann sind Sie verfügbar?", "intent": "none", "slot": "", "qualifier": ""}
+{"question": "Email", "intent": "email", "slot": "", "qualifier": ""}
+{"question": "Adresse e-mail", "intent": "email", "slot": "", "qualifier": ""}
+{"question": "Correo electrónico", "intent": "email", "slot": "", "qualifier": ""}
+{"question": "电子邮件", "intent": "email", "slot": "", "qualifier": ""}
+{"question": "I agree to receive marketing emails", "intent": "none", "slot": "", "qualifier": ""}
+{"question": "What is your English proficiency level?", "intent": "language_level", "slot": "english", "qualifier": ""}
+{"question": "Wie gut sprechen Sie Französisch?", "intent": "language_level", "slot": "french", "qualifier": ""}
+{"question": "¿Cuál es tu nivel de alemán?", "intent": "language_level", "slot": "german", "qualifier": ""}
+{"question": "Which programming languages do you know?", "intent": "none", "slot": "", "qualifier": ""}
+{"question": "Rate your proficiency in Python on a scale of 1 to 5", "intent": "skill_rating", "slot": "python", "qualifier": ""}
+{"question": "On a scale of 1-10, how strong are your SQL skills?", "intent": "skill_rating", "slot": "sql", "qualifier": ""}
+{"question": "What is your nationality?", "intent": "nationality", "slot": "", "qualifier": ""}
+{"question": "Do you require visa sponsorship?", "intent": "none", "slot": "", "qualifier": ""}
+{"question": "Why do you want to work here?", "intent": "none", "slot": "", "qualifier": ""}
+{"question": "Describe your experience with AWS.", "intent": "none", "slot": "", "qualifier": ""}
+{"question": "How many months of experience do you have with Go?", "intent": "none", "slot": "", "qualifier": ""}
+{"question": "您有多少年的Java经验?", "intent": "skill_years", "slot": "java", "qualifier": ""}

@@ -64,7 +64,10 @@ Generated structural note. Source file is authoritative: `apps/profile/services.
 
 ## Dependents
 
+- [[apps__application_intelligence__resume__latex_tailor|apps/application_intelligence/resume/latex_tailor.py]] — evidence: `static_import`
 - [[apps__configs__views|apps/configs/views.py]] — evidence: `static_import`
+- [[apps__forms__answer_learning|apps/forms/answer_learning.py]] — evidence: `static_import`
+- [[apps__forms__dynamic|apps/forms/dynamic.py]] — evidence: `static_import`
 - [[apps__forms__resolver|apps/forms/resolver.py]] — evidence: `static_import`
 - [[apps__profile__importer|apps/profile/importer.py]] — evidence: `static_import`
 - [[apps__profile__management__commands__profile_facts|apps/profile/management/commands/profile_facts.py]] — evidence: `static_import`

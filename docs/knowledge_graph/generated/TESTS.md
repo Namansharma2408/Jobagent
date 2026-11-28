@@ -10,7 +10,7 @@ scope: source-tests
 
 Test files and the first-party modules they import. The import link is the strongest available static signal; it does not prove the test exercises every symbol in the module.
 
-Indexed test files: **131**
+Indexed test files: **133**
 
 ## [[tests__browser__test_identity|tests/browser/test_identity.py]]
 
@@ -1361,6 +1361,22 @@ Imports under test:
 
 Test functions: 17
 
+## [[tests__test_question_intents|tests/test_question_intents.py]]
+
+> Question-answer mechanism: intents, fact-backed answers, learning, key picker. The labelled fixtures come from the real HITL question log (``labelled_questions…
+
+Imports under test:
+- [[apps__applications__application|apps/applications/application.py]] — evidence: `test_reference`
+- [[apps__forms__init|apps/forms/__init__.py]] — evidence: `test_reference`
+- [[apps__forms__answer_learning|apps/forms/answer_learning.py]] — evidence: `test_reference`
+- [[apps__forms__intents|apps/forms/intents.py]] — evidence: `test_reference`
+- [[apps__forms__llm_key_picker|apps/forms/llm_key_picker.py]] — evidence: `test_reference`
+- [[apps__forms__models|apps/forms/models.py]] — evidence: `test_reference`
+- [[apps__forms__normalizer|apps/forms/normalizer.py]] — evidence: `test_reference`
+- [[apps__forms__scanner|apps/forms/scanner.py]] — evidence: `test_reference`
+
+Test functions: 23
+
 ## [[tests__test_question_ontology_compiler|tests/test_question_ontology_compiler.py]]
 
 Imports under test:
@@ -1394,6 +1410,18 @@ Imports under test:
 - [[apps__candidate_intelligence__evidence__schemas|apps/candidate_intelligence/evidence/schemas.py]] — evidence: `test_reference`
 
 Test functions: 9
+
+## [[tests__test_resume_tailoring|tests/test_resume_tailoring.py]]
+
+> Reorder-only resume tailoring (latex_tailor) and JD fit scoring (jd_skills). Uses a synthetic LaTeX resume; never the applicant's data/resume.tex. Compilation…
+
+Imports under test:
+- [[apps__application_intelligence__resume__jd_skills|apps/application_intelligence/resume/jd_skills.py]] — evidence: `test_reference`
+- [[apps__application_intelligence__resume__latex_tailor|apps/application_intelligence/resume/latex_tailor.py]] — evidence: `test_reference`
+- [[apps__forms__models|apps/forms/models.py]] — evidence: `test_reference`
+- [[apps__forms__resolver|apps/forms/resolver.py]] — evidence: `test_reference`
+
+Test functions: 17
 
 ## [[tests__test_role_classification|tests/test_role_classification.py]]
 

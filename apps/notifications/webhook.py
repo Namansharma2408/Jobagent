@@ -480,11 +480,17 @@ def telegram_webhook(request):
     pending_question.telegram_update_id = update_id
     pending_question.save()
 
+    # Never log the answer itself: it is applicant personal data.
     logger.info(
-        "[telegram] answer stored for question %s: %s",
+        "[telegram] answer stored for question %s (length=%d)",
         pending_question.question_token,
-        raw_answer,
+        len(str(raw_answer or "")),
     )
+
+    # Reuse the answer: exact-question memory + canonical intent fact.
+    from apps.forms.answer_learning import learn_from_pending_question
+
+    learn_from_pending_question(pending_question)
 
     # 11. Mark application as ready to resume
     # Import here to avoid circular imports
