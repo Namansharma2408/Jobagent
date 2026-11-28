@@ -149,6 +149,7 @@ Name-based candidates (weak evidence, not verified by imports):
 - [[tests__test_indeed_integration|tests/test_indeed_integration.py]] — evidence: `name_heuristic`
 - [[tests__test_indeed_surface_observation|tests/test_indeed_surface_observation.py]] — evidence: `name_heuristic`
 - [[tests__test_integration_flow|tests/test_integration_flow.py]] — evidence: `name_heuristic`
+- [[tests__test_job_policy|tests/test_job_policy.py]] — evidence: `name_heuristic`
 - [[tests__test_job_queue|tests/test_job_queue.py]] — evidence: `name_heuristic`
 - [[tests__test_jobagent_throughput|tests/test_jobagent_throughput.py]] — evidence: `name_heuristic`
 - [[tests__test_knowledge_graph|tests/test_knowledge_graph.py]] — evidence: `name_heuristic`

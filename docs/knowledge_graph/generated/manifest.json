@@ -16,8 +16,8 @@
     },
     "config/automation.yaml": {
       "language": "yaml",
-      "sha256": "0e6d918f5dea9fde710dcdd3bfd985aea2a53f535e8515e9efc971be5cc81f40",
-      "size": 3749
+      "sha256": "0232cb2bd7060695bd95e60c54b452c67f1bddd65e6f7d1df2cae5e58cd55e1f",
+      "size": 4445
     },
     "config/people_campaign.yaml": {
       "language": "yaml",
@@ -38,9 +38,9 @@
   "counts": {
     "config_files": 5,
     "non_code_assets": 29,
-    "notes": 694,
-    "source_files": 694,
-    "test_files": 134
+    "notes": 696,
+    "source_files": 696,
+    "test_files": 135
   },
   "files": {
     "apps/analytics/apps.py": {
@@ -2901,8 +2901,8 @@
       "limitations": "Static analysis only. Import edges prove a module reference, not that a symbol is executed at runtime. Decorated, injected and dynamically dispatched call sites are not resolved.",
       "models": [],
       "path": "apps/application_intelligence/resume/latex_tailor.py",
-      "sha256": "3c7492ed993e4d560109b5b071d3a49b37baa35b097d6f85a64ba7bbea517024",
-      "size": 28849,
+      "sha256": "a423e4bbf62d2a58014436aa512b73c008f1f61e076efb77d9f716fa2e9501dd",
+      "size": 29090,
       "subsystem": "application_intelligence",
       "symbols": [
         {
@@ -3803,8 +3803,18 @@
           "target": "apps/applications/services.py"
         },
         {
+          "dotted": "apps.applications",
+          "line": 723,
+          "target": "apps/applications/__init__.py"
+        },
+        {
+          "dotted": "apps.applications",
+          "line": 723,
+          "target": "apps/applications/job_policy.py"
+        },
+        {
           "dotted": "apps.notifications.telegram_client",
-          "line": 2875,
+          "line": 2885,
           "target": "apps/notifications/telegram_client.py"
         },
         {
@@ -3819,27 +3829,27 @@
         },
         {
           "dotted": "apps.application_intelligence.resume.latex_tailor",
-          "line": 745,
+          "line": 754,
           "target": "apps/application_intelligence/resume/latex_tailor.py"
         },
         {
           "dotted": "apps.applications.application_method",
-          "line": 1082,
+          "line": 1092,
           "target": "apps/applications/application_method.py"
         },
         {
           "dotted": "apps.observability.code_stats",
-          "line": 2526,
+          "line": 2536,
           "target": "apps/observability/code_stats.py"
         },
         {
           "dotted": "apps.applications.easy_apply",
-          "line": 2621,
+          "line": 2631,
           "target": "apps/applications/easy_apply.py"
         },
         {
           "dotted": "apps.configs.models",
-          "line": 2626,
+          "line": 2636,
           "target": "apps/configs/models.py"
         },
         {
@@ -3849,31 +3859,33 @@
         },
         {
           "dotted": "apps.forms.scanner",
-          "line": 786,
+          "line": 796,
           "target": "apps/forms/scanner.py"
         },
         {
           "dotted": "apps.applications.intelligence.adaptive_hints",
-          "line": 1558,
+          "line": 1568,
           "target": "apps/applications/intelligence/adaptive_hints.py"
         },
         {
           "dotted": "apps.forms.scanner",
-          "line": 2476,
+          "line": 2486,
           "target": "apps/forms/scanner.py"
         },
         {
           "dotted": "apps.forms.scanner",
-          "line": 1524,
+          "line": 1534,
           "target": "apps/forms/scanner.py"
         }
       ],
       "imports": [
         "apps/application_intelligence/resume/latex_tailor.py",
+        "apps/applications/__init__.py",
         "apps/applications/application_method.py",
         "apps/applications/easy_apply.py",
         "apps/applications/intelligence/adaptive_hints.py",
         "apps/applications/intelligence/integration.py",
+        "apps/applications/job_policy.py",
         "apps/applications/services.py",
         "apps/browser/detector.py",
         "apps/browser/state.py",
@@ -3891,8 +3903,8 @@
       "limitations": "Static analysis only. Import edges prove a module reference, not that a symbol is executed at runtime. Decorated, injected and dynamically dispatched call sites are not resolved.",
       "models": [],
       "path": "apps/applications/application.py",
-      "sha256": "747a0404b52dcd846a5177d805c296b678b4372a9dec5742eeeb616a606615d9",
-      "size": 95570,
+      "sha256": "897385ba7b2c515b2747fcb3a570ca2532b92474f167a4e8ab8ade1ca5eabdc0",
+      "size": 96010,
       "subsystem": "applications",
       "symbols": [
         {
@@ -3945,21 +3957,21 @@
         },
         {
           "kind": "function",
-          "line": 2739,
+          "line": 2749,
           "name": "_new_question_token",
           "signature": "_new_question_token()"
         },
         {
           "doc": "Map a form control to the HITL answer type and option labels. Choice controls now carry their options, so the human sees the real choices and the answer can be replayed into the same control.",
           "kind": "function",
-          "line": 2751,
+          "line": 2761,
           "name": "_hitl_answer_shape",
           "signature": "_hitl_answer_shape(field)"
         },
         {
           "doc": "Send a HITL question to the authorized Telegram user. This function is normally called after the pending question has been persisted, often through ``transaction.on_commit``. Args: pending_question_i\u2026",
           "kind": "function",
-          "line": 2779,
+          "line": 2789,
           "name": "_send_telegram_hitl_question",
           "signature": "_send_telegram_hitl_question(pending_question_id: int, application_id: int)"
         }
@@ -7599,6 +7611,141 @@
             "get_history"
           ],
           "name": "WorkflowStateTracker"
+        }
+      ],
+      "tables": []
+    },
+    "apps/applications/job_policy.py": {
+      "config_refs": [
+        "config/automation.yaml"
+      ],
+      "docstring": "Which jobs are worth applying to, decided before Easy Apply opens.",
+      "entry_points": [
+        {
+          "kind": "public_class",
+          "line": 109,
+          "name": "PolicyDecision",
+          "via": "dataclass"
+        },
+        {
+          "kind": "public_function",
+          "line": 115,
+          "name": "load_policy",
+          "via": ""
+        },
+        {
+          "kind": "public_function",
+          "line": 130,
+          "name": "title_above_level",
+          "via": ""
+        },
+        {
+          "kind": "public_function",
+          "line": 168,
+          "name": "job_country",
+          "via": ""
+        },
+        {
+          "kind": "public_function",
+          "line": 191,
+          "name": "role_family_ok",
+          "via": ""
+        },
+        {
+          "kind": "public_function",
+          "line": 253,
+          "name": "bad_terms",
+          "via": ""
+        },
+        {
+          "kind": "public_function",
+          "line": 266,
+          "name": "evaluate",
+          "via": ""
+        }
+      ],
+      "env_vars": [
+        "JOBAGENT_AUTOMATION_CONFIG"
+      ],
+      "extraction": "exact",
+      "import_details": [
+        {
+          "dotted": "apps.application_intelligence.resume.jd_skills",
+          "line": 193,
+          "target": "apps/application_intelligence/resume/jd_skills.py"
+        }
+      ],
+      "imports": [
+        "apps/application_intelligence/resume/jd_skills.py"
+      ],
+      "kind": "module",
+      "language": "python",
+      "limitations": "Static analysis only. Import edges prove a module reference, not that a symbol is executed at runtime. Decorated, injected and dynamically dispatched call sites are not resolved.",
+      "models": [],
+      "path": "apps/applications/job_policy.py",
+      "sha256": "4530da32c10d89558312394dffe59df45cd2a96077281dffd9b054eeb0c2243b",
+      "size": 14602,
+      "subsystem": "applications",
+      "symbols": [
+        {
+          "decorators": [
+            "dataclass"
+          ],
+          "kind": "class",
+          "line": 109,
+          "name": "PolicyDecision"
+        },
+        {
+          "kind": "function",
+          "line": 115,
+          "name": "load_policy",
+          "signature": "load_policy(path: Path | None=None)"
+        },
+        {
+          "kind": "function",
+          "line": 130,
+          "name": "title_above_level",
+          "signature": "title_above_level(title: str)"
+        },
+        {
+          "doc": "The country a location string names; None when unknown or global.",
+          "kind": "function",
+          "line": 168,
+          "name": "job_country",
+          "signature": "job_country(location: str)"
+        },
+        {
+          "doc": "Why the title is outside the target role families, or None.",
+          "kind": "function",
+          "line": 191,
+          "name": "role_family_ok",
+          "signature": "role_family_ok(title: str)"
+        },
+        {
+          "kind": "function",
+          "line": 207,
+          "name": "_geography",
+          "signature": "_geography(location: str, jd_text: str, settings: dict)"
+        },
+        {
+          "kind": "function",
+          "line": 231,
+          "name": "_language",
+          "signature": "_language(jd_text: str, settings: dict)"
+        },
+        {
+          "doc": "The first unacceptable-terms phrase, ignoring negated mentions (\"we never charge a placement fee\") and benefits (\"unpaid leave\").",
+          "kind": "function",
+          "line": 253,
+          "name": "bad_terms",
+          "signature": "bad_terms(jd_text: str)"
+        },
+        {
+          "doc": "Decide whether to apply. ``fit`` is a ``FitReport.as_dict()``.",
+          "kind": "function",
+          "line": 266,
+          "name": "evaluate",
+          "signature": "evaluate(*, title: str, location: str='', jd_text: str='', fit: dict | None=None, settings: dict | None=None)"
         }
       ],
       "tables": []
@@ -76891,6 +77038,308 @@
       ],
       "tables": []
     },
+    "tests/test_job_policy.py": {
+      "config_refs": [],
+      "docstring": "Job selection policy: level, years, geography, language, terms, fit.",
+      "entry_points": [
+        {
+          "kind": "public_function",
+          "line": 13,
+          "name": "decide",
+          "via": ""
+        },
+        {
+          "kind": "public_function",
+          "line": 21,
+          "name": "test_titles_above_level_are_skipped",
+          "via": "pytest.mark.parametrize('title', ['Senior Software Engineer', 'Sr. Backend Developer', 'Staff Engineer', 'Tech Lead - AI', 'Principal Engineer', 'AI Architect', 'Engineering Manager', 'Head of AI', 'Chief Technology Officer'])"
+        },
+        {
+          "kind": "public_function",
+          "line": 29,
+          "name": "test_target_titles_pass",
+          "via": "pytest.mark.parametrize('title', ['Member of Technical Staff', 'Software Developer', 'AI Engineer', 'Forward Deployed Engineer', 'Backend Developer (Python)', 'Frontend Engineer', 'SDE I'])"
+        },
+        {
+          "kind": "public_function",
+          "line": 33,
+          "name": "test_years_above_five_skipped_three_to_five_kept",
+          "via": ""
+        },
+        {
+          "kind": "public_function",
+          "line": 39,
+          "name": "test_fit_floor_is_lower_for_junior_jobs",
+          "via": ""
+        },
+        {
+          "kind": "public_function",
+          "line": 50,
+          "name": "test_india_and_unknown_locations_pass",
+          "via": "pytest.mark.parametrize('location', ['India', 'Bengaluru, Karnataka, India (Hybrid)', 'Gurugram, Haryana', 'Pune (On-site)', 'Remote', ''])"
+        },
+        {
+          "kind": "public_function",
+          "line": 54,
+          "name": "test_foreign_onsite_needs_sponsorship",
+          "via": ""
+        },
+        {
+          "kind": "public_function",
+          "line": 61,
+          "name": "test_foreign_remote_passes_unless_restricted",
+          "via": ""
+        },
+        {
+          "kind": "public_function",
+          "line": 73,
+          "name": "test_required_foreign_language_is_skipped",
+          "via": ""
+        },
+        {
+          "kind": "public_function",
+          "line": 79,
+          "name": "test_non_english_posting_is_skipped",
+          "via": ""
+        },
+        {
+          "kind": "public_function",
+          "line": 91,
+          "name": "test_bad_terms_are_skipped",
+          "via": "pytest.mark.parametrize('jd', ['This is an unpaid internship for six months.', 'Commission-only role with uncapped earnings.', 'Candidates must pay a registration fee of Rs 2000.', 'A refundable security deposit is collected at joining.'])"
+        },
+        {
+          "kind": "public_function",
+          "line": 100,
+          "name": "test_negated_terms_bonds_and_shifts_are_fine",
+          "via": "pytest.mark.parametrize('jd', ['We never charge a placement fee to candidates.', 'Benefits: paid and unpaid leave, insurance.', 'Rotational shifts and a 2-year service agreement apply.'])"
+        },
+        {
+          "kind": "public_function",
+          "line": 104,
+          "name": "test_policy_can_be_disabled",
+          "via": ""
+        },
+        {
+          "kind": "public_function",
+          "line": 109,
+          "name": "test_agent_uses_policy",
+          "via": ""
+        },
+        {
+          "kind": "public_function",
+          "line": 129,
+          "name": "test_job_country",
+          "via": "pytest.mark.parametrize('location,country', [('IN / Remote (IN)', 'India'), ('San Francisco, CA, US', 'United States'), ('London, England, GB', 'United Kingdom'), ('Remote', None), ('Worldwide', None), ('Berlin, Germany', 'other'), ('Palo Alto, CA', 'United States'), ('Mumbai, MH, IN', 'India')])"
+        },
+        {
+          "kind": "public_function",
+          "line": 133,
+          "name": "test_remote_inside_another_country_is_skipped",
+          "via": ""
+        },
+        {
+          "kind": "public_function",
+          "line": 142,
+          "name": "test_off_target_titles_are_skipped",
+          "via": "pytest.mark.parametrize('title', ['User Researcher', 'Complaints Analyst III', 'Associate General Counsel, EU Legal', 'Forward Deployed Construction Engineer (Spain)', 'Product Designer', 'Sales Executive', 'Customer Support'])"
+        },
+        {
+          "kind": "public_function",
+          "line": 146,
+          "name": "test_research_engineer_is_kept",
+          "via": ""
+        },
+        {
+          "kind": "public_function",
+          "line": 150,
+          "name": "test_language_words_need_capitals",
+          "via": ""
+        },
+        {
+          "kind": "public_function",
+          "line": 154,
+          "name": "test_training_fee_needs_an_amount",
+          "via": ""
+        }
+      ],
+      "env_vars": [],
+      "extraction": "exact",
+      "import_details": [
+        {
+          "dotted": "apps.applications",
+          "line": 7,
+          "target": "apps/applications/__init__.py"
+        },
+        {
+          "dotted": "apps.applications",
+          "line": 7,
+          "target": "apps/applications/job_policy.py"
+        },
+        {
+          "dotted": "apps.applications.application",
+          "line": 112,
+          "target": "apps/applications/application.py"
+        }
+      ],
+      "imports": [
+        "apps/applications/__init__.py",
+        "apps/applications/application.py",
+        "apps/applications/job_policy.py"
+      ],
+      "kind": "test",
+      "language": "python",
+      "limitations": "Static analysis only. Import edges prove a module reference, not that a symbol is executed at runtime. Decorated, injected and dynamically dispatched call sites are not resolved.",
+      "models": [],
+      "path": "tests/test_job_policy.py",
+      "sha256": "437e736f2e9481965ccec285e8f4285ab93214fe5c1d3728e80eeb5cf9696c58",
+      "size": 6978,
+      "subsystem": "tests",
+      "symbols": [
+        {
+          "kind": "function",
+          "line": 13,
+          "name": "decide",
+          "signature": "decide(title='Software Engineer', location='Bengaluru, Karnataka, India', jd='', fit=None)"
+        },
+        {
+          "decorators": [
+            "pytest.mark.parametrize('title', ['Senior Software Engineer', 'Sr. Backend Developer', 'Staff Engineer', 'Tech Lead - AI', 'Principal Engineer', 'AI Architect', 'Engineering Manager', 'Head of AI', 'Chief Technology Officer'])"
+          ],
+          "kind": "function",
+          "line": 21,
+          "name": "test_titles_above_level_are_skipped",
+          "signature": "test_titles_above_level_are_skipped(title)"
+        },
+        {
+          "decorators": [
+            "pytest.mark.parametrize('title', ['Member of Technical Staff', 'Software Developer', 'AI Engineer', 'Forward Deployed Engineer', 'Backend Developer (Python)', 'Frontend Engineer', 'SDE I'])"
+          ],
+          "kind": "function",
+          "line": 29,
+          "name": "test_target_titles_pass",
+          "signature": "test_target_titles_pass(title)"
+        },
+        {
+          "kind": "function",
+          "line": 33,
+          "name": "test_years_above_five_skipped_three_to_five_kept",
+          "signature": "test_years_above_five_skipped_three_to_five_kept()"
+        },
+        {
+          "kind": "function",
+          "line": 39,
+          "name": "test_fit_floor_is_lower_for_junior_jobs",
+          "signature": "test_fit_floor_is_lower_for_junior_jobs()"
+        },
+        {
+          "decorators": [
+            "pytest.mark.parametrize('location', ['India', 'Bengaluru, Karnataka, India (Hybrid)', 'Gurugram, Haryana', 'Pune (On-site)', 'Remote', ''])"
+          ],
+          "kind": "function",
+          "line": 50,
+          "name": "test_india_and_unknown_locations_pass",
+          "signature": "test_india_and_unknown_locations_pass(location)"
+        },
+        {
+          "kind": "function",
+          "line": 54,
+          "name": "test_foreign_onsite_needs_sponsorship",
+          "signature": "test_foreign_onsite_needs_sponsorship()"
+        },
+        {
+          "kind": "function",
+          "line": 61,
+          "name": "test_foreign_remote_passes_unless_restricted",
+          "signature": "test_foreign_remote_passes_unless_restricted()"
+        },
+        {
+          "kind": "function",
+          "line": 73,
+          "name": "test_required_foreign_language_is_skipped",
+          "signature": "test_required_foreign_language_is_skipped()"
+        },
+        {
+          "kind": "function",
+          "line": 79,
+          "name": "test_non_english_posting_is_skipped",
+          "signature": "test_non_english_posting_is_skipped()"
+        },
+        {
+          "decorators": [
+            "pytest.mark.parametrize('jd', ['This is an unpaid internship for six months.', 'Commission-only role with uncapped earnings.', 'Candidates must pay a registration fee of Rs 2000.', 'A refundable security deposit is collected at joining.'])"
+          ],
+          "kind": "function",
+          "line": 91,
+          "name": "test_bad_terms_are_skipped",
+          "signature": "test_bad_terms_are_skipped(jd)"
+        },
+        {
+          "decorators": [
+            "pytest.mark.parametrize('jd', ['We never charge a placement fee to candidates.', 'Benefits: paid and unpaid leave, insurance.', 'Rotational shifts and a 2-year service agreement apply.'])"
+          ],
+          "kind": "function",
+          "line": 100,
+          "name": "test_negated_terms_bonds_and_shifts_are_fine",
+          "signature": "test_negated_terms_bonds_and_shifts_are_fine(jd)"
+        },
+        {
+          "kind": "function",
+          "line": 104,
+          "name": "test_policy_can_be_disabled",
+          "signature": "test_policy_can_be_disabled()"
+        },
+        {
+          "kind": "function",
+          "line": 109,
+          "name": "test_agent_uses_policy",
+          "signature": "test_agent_uses_policy(monkeypatch)"
+        },
+        {
+          "decorators": [
+            "pytest.mark.parametrize('location,country', [('IN / Remote (IN)', 'India'), ('San Francisco, CA, US', 'United States'), ('London, England, GB', 'United Kingdom'), ('Remote', None), ('Worldwide', None), ('Berlin, Germany', 'other'), ('Palo Alto, CA', 'United States'), ('Mumbai, MH, IN', 'India')])"
+          ],
+          "kind": "function",
+          "line": 129,
+          "name": "test_job_country",
+          "signature": "test_job_country(location, country)"
+        },
+        {
+          "kind": "function",
+          "line": 133,
+          "name": "test_remote_inside_another_country_is_skipped",
+          "signature": "test_remote_inside_another_country_is_skipped()"
+        },
+        {
+          "decorators": [
+            "pytest.mark.parametrize('title', ['User Researcher', 'Complaints Analyst III', 'Associate General Counsel, EU Legal', 'Forward Deployed Construction Engineer (Spain)', 'Product Designer', 'Sales Executive', 'Customer Support'])"
+          ],
+          "kind": "function",
+          "line": 142,
+          "name": "test_off_target_titles_are_skipped",
+          "signature": "test_off_target_titles_are_skipped(title)"
+        },
+        {
+          "kind": "function",
+          "line": 146,
+          "name": "test_research_engineer_is_kept",
+          "signature": "test_research_engineer_is_kept()"
+        },
+        {
+          "kind": "function",
+          "line": 150,
+          "name": "test_language_words_need_capitals",
+          "signature": "test_language_words_need_capitals()"
+        },
+        {
+          "kind": "function",
+          "line": 154,
+          "name": "test_training_fee_needs_an_amount",
+          "signature": "test_training_fee_needs_an_amount()"
+        }
+      ],
+      "tables": []
+    },
     "tests/test_job_queue.py": {
       "config_refs": [],
       "docstring": "",
@@ -94522,6 +94971,7 @@
     "apps/applications/intelligence/form_fingerprint.py": "docs/knowledge_graph/generated/modules/apps__applications__intelligence__form_fingerprint.md",
     "apps/applications/intelligence/integration.py": "docs/knowledge_graph/generated/modules/apps__applications__intelligence__integration.md",
     "apps/applications/intelligence/workflow_state.py": "docs/knowledge_graph/generated/modules/apps__applications__intelligence__workflow_state.md",
+    "apps/applications/job_policy.py": "docs/knowledge_graph/generated/modules/apps__applications__job_policy.md",
     "apps/applications/management/commands/application_dry_run.py": "docs/knowledge_graph/generated/modules/apps__applications__management__commands__application_dry_run.md",
     "apps/applications/management/commands/application_submit.py": "docs/knowledge_graph/generated/modules/apps__applications__management__commands__application_submit.md",
     "apps/applications/management/commands/application_worker.py": "docs/knowledge_graph/generated/modules/apps__applications__management__commands__application_worker.md",
@@ -95088,6 +95538,7 @@
     "tests/test_indeed_integration.py": "docs/knowledge_graph/generated/modules/tests__test_indeed_integration.md",
     "tests/test_indeed_surface_observation.py": "docs/knowledge_graph/generated/modules/tests__test_indeed_surface_observation.md",
     "tests/test_integration_flow.py": "docs/knowledge_graph/generated/modules/tests__test_integration_flow.md",
+    "tests/test_job_policy.py": "docs/knowledge_graph/generated/modules/tests__test_job_policy.md",
     "tests/test_job_queue.py": "docs/knowledge_graph/generated/modules/tests__test_job_queue.md",
     "tests/test_jobagent_throughput.py": "docs/knowledge_graph/generated/modules/tests__test_jobagent_throughput.md",
     "tests/test_knowledge_graph.py": "docs/knowledge_graph/generated/modules/tests__test_knowledge_graph.md",

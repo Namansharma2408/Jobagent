@@ -65,6 +65,7 @@ Generated structural note. Source file is authoritative: `apps/wellfound_dom/llm
 
 Name-based candidates (weak evidence, not verified by imports):
 - [[tests__browser__test_profile_policy|tests/browser/test_profile_policy.py]] — evidence: `name_heuristic`
+- [[tests__test_job_policy|tests/test_job_policy.py]] — evidence: `name_heuristic`
 
 ## Configuration referenced
 

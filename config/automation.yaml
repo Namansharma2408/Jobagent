@@ -130,6 +130,23 @@ answers:
     min_confidence: 0.8
     timeout_s: 20
 
+# Which jobs to apply to, decided before Easy Apply opens
+# (apps/applications/job_policy.py). Titles above the candidate's level,
+# postings asking more than max_years_required, foreign jobs that are
+# neither remote-for-India nor sponsoring, postings that need a language
+# outside spoken_languages, and unpaid / pay-to-apply postings are
+# skipped. Fit must reach min_fit, or min_fit_junior when the job asks for
+# at most junior_years (or no years).
+job_selection:
+  enabled: true
+  min_fit: 0.5
+  min_fit_junior: 0.4
+  junior_years: 2
+  max_years_required: 5
+  home_country: India
+  sponsor_countries: [United States, United Kingdom, Canada, Australia]
+  spoken_languages: [english, hindi]
+
 # Per-job resume tailoring (apps/application_intelligence/resume/latex_tailor.py).
 # Reorders bullets/projects/skills of data/resume.tex by JD relevance; never
 # rewrites or adds text. Jobs below min_fit, or any build/verification

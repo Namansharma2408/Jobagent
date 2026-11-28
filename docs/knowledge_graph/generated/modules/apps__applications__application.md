@@ -7,12 +7,12 @@ evidence_type: static_analysis
 subsystem: applications
 language: python
 extraction: exact
-sha256: 747a0404b52dcd846a5177d805c296b678b4372a9dec5742eeeb616a606615d9
+sha256: 897385ba7b2c515b2747fcb3a570ca2532b92474f167a4e8ab8ade1ca5eabdc0
 ---
 
 # apps/applications/application.py
 
-Generated structural note. Source file is authoritative: `apps/applications/application.py` (sha256 `747a0404b52dcd84…`).
+Generated structural note. Source file is authoritative: `apps/applications/application.py` (sha256 `897385ba7b2c515b…`).
 
 ## Metadata
 
@@ -23,8 +23,8 @@ Generated structural note. Source file is authoritative: `apps/applications/appl
 | Language | `python` |
 | Extraction | `exact` |
 | Role | `module` |
-| Source size | 95570 bytes |
-| Source sha256 | `747a0404b52dcd846a5177d805c296b678b4372a9dec5742eeeb616a606615d9` |
+| Source size | 96010 bytes |
+| Source sha256 | `897385ba7b2c515b2747fcb3a570ca2532b92474f167a4e8ab8ade1ca5eabdc0` |
 
 ## Entry points
 
@@ -39,17 +39,19 @@ Generated structural note. Source file is authoritative: `apps/applications/appl
 
 ## Functions
 
-- `_new_question_token()` (line 2739)
-- `_hitl_answer_shape(field)` (line 2751) — Map a form control to the HITL answer type and option labels. Choice controls now carry their options, so the human sees the real choices and the answer can be replayed into the same control.
-- `_send_telegram_hitl_question(pending_question_id: int, application_id: int)` (line 2779) — Send a HITL question to the authorized Telegram user. This function is normally called after the pending question has been persisted, often through ``transaction.on_commit``. Args: pending_question_i…
+- `_new_question_token()` (line 2749)
+- `_hitl_answer_shape(field)` (line 2761) — Map a form control to the HITL answer type and option labels. Choice controls now carry their options, so the human sees the real choices and the answer can be replayed into the same control.
+- `_send_telegram_hitl_question(pending_question_id: int, application_id: int)` (line 2789) — Send a HITL question to the authorized Telegram user. This function is normally called after the pending question has been persisted, often through ``transaction.on_commit``. Args: pending_question_i…
 
 ## Imports (first-party)
 
 - [[apps__application_intelligence__resume__latex_tailor|apps/application_intelligence/resume/latex_tailor.py]] — evidence: `static_import`
+- apps/applications/__init__.py — evidence: `static_import`
 - [[apps__applications__application_method|apps/applications/application_method.py]] — evidence: `static_import`
 - [[apps__applications__easy_apply|apps/applications/easy_apply.py]] — evidence: `static_import`
 - [[apps__applications__intelligence__adaptive_hints|apps/applications/intelligence/adaptive_hints.py]] — evidence: `static_import`
 - [[apps__applications__intelligence__integration|apps/applications/intelligence/integration.py]] — evidence: `static_import`
+- [[apps__applications__job_policy|apps/applications/job_policy.py]] — evidence: `static_import`
 - [[apps__applications__services|apps/applications/services.py]] — evidence: `static_import`
 - [[apps__browser__detector|apps/browser/detector.py]] — evidence: `static_import`
 - [[apps__browser__state|apps/browser/state.py]] — evidence: `static_import`
@@ -72,6 +74,7 @@ Generated structural note. Source file is authoritative: `apps/applications/appl
 - [[tests__test_failure_injection|tests/test_failure_injection.py]] — evidence: `static_import`
 - [[tests__test_form_readiness|tests/test_form_readiness.py]] — evidence: `static_import`
 - [[tests__test_health_transitions|tests/test_health_transitions.py]] — evidence: `static_import`
+- [[tests__test_job_policy|tests/test_job_policy.py]] — evidence: `static_import`
 - [[tests__test_question_intents|tests/test_question_intents.py]] — evidence: `static_import`
 - [[tests__test_recovery_verification|tests/test_recovery_verification.py]] — evidence: `static_import`
 - [[tests__test_selective_apply|tests/test_selective_apply.py]] — evidence: `static_import`
@@ -82,6 +85,7 @@ Generated structural note. Source file is authoritative: `apps/applications/appl
 - [[tests__test_failure_injection|tests/test_failure_injection.py]] — evidence: `test_reference`
 - [[tests__test_form_readiness|tests/test_form_readiness.py]] — evidence: `test_reference`
 - [[tests__test_health_transitions|tests/test_health_transitions.py]] — evidence: `test_reference`
+- [[tests__test_job_policy|tests/test_job_policy.py]] — evidence: `test_reference`
 - [[tests__test_question_intents|tests/test_question_intents.py]] — evidence: `test_reference`
 - [[tests__test_recovery_verification|tests/test_recovery_verification.py]] — evidence: `test_reference`
 - [[tests__test_selective_apply|tests/test_selective_apply.py]] — evidence: `test_reference`

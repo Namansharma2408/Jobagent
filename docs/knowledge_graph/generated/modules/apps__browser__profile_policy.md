@@ -78,6 +78,7 @@ Generated structural note. Source file is authoritative: `apps/browser/profile_p
 - [[tests__browser__test_profile_policy|tests/browser/test_profile_policy.py]] — evidence: `test_reference`
 
 Name-based candidates (weak evidence, not verified by imports):
+- [[tests__test_job_policy|tests/test_job_policy.py]] — evidence: `name_heuristic`
 - [[tests__test_profile_facts|tests/test_profile_facts.py]] — evidence: `name_heuristic`
 
 ## Configuration referenced

@@ -58,6 +58,7 @@ Generated structural note. Source file is authoritative: `apps/application_intel
 ## Dependents
 
 - [[apps__application_intelligence__resume__latex_tailor|apps/application_intelligence/resume/latex_tailor.py]] — evidence: `static_import`
+- [[apps__applications__job_policy|apps/applications/job_policy.py]] — evidence: `static_import`
 - [[apps__forms__resolver|apps/forms/resolver.py]] — evidence: `static_import`
 - [[tests__test_resume_tailoring|tests/test_resume_tailoring.py]] — evidence: `static_import`
 

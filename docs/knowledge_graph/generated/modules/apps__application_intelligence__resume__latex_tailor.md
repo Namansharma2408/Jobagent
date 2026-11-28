@@ -7,14 +7,14 @@ evidence_type: static_analysis
 subsystem: application_intelligence
 language: python
 extraction: exact
-sha256: 3c7492ed993e4d560109b5b071d3a49b37baa35b097d6f85a64ba7bbea517024
+sha256: a423e4bbf62d2a58014436aa512b73c008f1f61e076efb77d9f716fa2e9501dd
 ---
 
 # apps/application_intelligence/resume/latex_tailor.py
 
 > Fact-preserving per-job resume tailoring from the applicant's own LaTeX. The master is ``data/resume.tex`` (git-ignored, the applicant's real resume). Tailoring only **reorders** what is already there: * bullets inside each Experience / Projects / Achievements entry, most JD-relevant first (pinned bullets such as "Live Links" stay last); * project entries, most relevant first (Experience stays ch…
 
-Generated structural note. Source file is authoritative: `apps/application_intelligence/resume/latex_tailor.py` (sha256 `3c7492ed993e4d56…`).
+Generated structural note. Source file is authoritative: `apps/application_intelligence/resume/latex_tailor.py` (sha256 `a423e4bbf62d2a58…`).
 
 ## Metadata
 
@@ -25,8 +25,8 @@ Generated structural note. Source file is authoritative: `apps/application_intel
 | Language | `python` |
 | Extraction | `exact` |
 | Role | `module` |
-| Source size | 28849 bytes |
-| Source sha256 | `3c7492ed993e4d560109b5b071d3a49b37baa35b097d6f85a64ba7bbea517024` |
+| Source size | 29090 bytes |
+| Source sha256 | `a423e4bbf62d2a58014436aa512b73c008f1f61e076efb77d9f716fa2e9501dd` |
 
 ## Entry points
 

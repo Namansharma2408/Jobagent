@@ -24,7 +24,7 @@ Configuration and data files that are part of the first-party repository. Secret
 - `EMAIL` — read by [[apps__authagent__auth_universal|apps/authagent/auth_universal.py]]
 - `EMAIL_DISCOVERY_CONFIG_PATH` — read by [[apps__email_discovery__config|apps/email_discovery/config.py]]
 - `JOBAGENT_ALLOW_SUBMIT` — read by [[apps__applications__management__commands__application_submit|apps/applications/management/commands/application_submit.py]]
-- `JOBAGENT_AUTOMATION_CONFIG` — read by [[apps__application_intelligence__resume__latex_tailor|apps/application_intelligence/resume/latex_tailor.py]], [[apps__forms__llm_key_picker|apps/forms/llm_key_picker.py]]
+- `JOBAGENT_AUTOMATION_CONFIG` — read by [[apps__application_intelligence__resume__latex_tailor|apps/application_intelligence/resume/latex_tailor.py]], [[apps__applications__job_policy|apps/applications/job_policy.py]], [[apps__forms__llm_key_picker|apps/forms/llm_key_picker.py]]
 - `JOBAGENT_INDEED_AUTHORIZED_APPLY` — read by [[apps__jobboards__boards__indeed|apps/jobboards/boards/indeed.py]]
 - `JOBAGENT_INDEED_AUTHORIZED_BROWSER` — read by [[apps__jobboards__boards__indeed|apps/jobboards/boards/indeed.py]]
 - `JOBAGENT_LLM_KEY_PICKER` — read by [[apps__forms__llm_key_picker|apps/forms/llm_key_picker.py]]
@@ -66,7 +66,7 @@ Configuration and data files that are part of the first-party repository. Secret
 ## Configuration files
 
 - `config/ats_config.json` — json, sha256 `2e9db8d16a0d373a…`
-- `config/automation.yaml` — yaml, sha256 `0e6d918f5dea9fde…`
+- `config/automation.yaml` — yaml, sha256 `0232cb2bd7060695…`
 - `config/people_campaign.yaml` — yaml, sha256 `666a9b614454aace…`
 - `config/profile.example.json` — json, sha256 `e3c2dbcc1b93b7ca…`
 - `config/search_config.example.json` — json, sha256 `96c290dfcc538cf9…`

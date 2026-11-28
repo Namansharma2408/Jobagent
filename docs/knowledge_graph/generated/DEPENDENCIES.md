@@ -10,7 +10,7 @@ scope: dependency-edges
 
 Directed first-party import edges (`importer` -> `imported`). Evidence category: `static_import`. An import proves a reference, not an executed call.
 
-Total edges: **1964**
+Total edges: **1970**
 
 - [[apps__analytics__urls|apps/analytics/urls.py]] → [[apps__analytics__views|apps/analytics/views.py]]
 - [[apps__analytics__views|apps/analytics/views.py]] → [[apps__core__api|apps/core/api.py]]
@@ -77,10 +77,12 @@ Total edges: **1964**
 - [[apps__application_intelligence__resume__tailor|apps/application_intelligence/resume/tailor.py]] → [[apps__candidate_intelligence__profile__schemas|apps/candidate_intelligence/profile/schemas.py]]
 - [[apps__applications__admin|apps/applications/admin.py]] → [[apps__applications__models|apps/applications/models.py]]
 - [[apps__applications__application|apps/applications/application.py]] → [[apps__application_intelligence__resume__latex_tailor|apps/application_intelligence/resume/latex_tailor.py]]
+- [[apps__applications__application|apps/applications/application.py]] → apps/applications/__init__.py
 - [[apps__applications__application|apps/applications/application.py]] → [[apps__applications__application_method|apps/applications/application_method.py]]
 - [[apps__applications__application|apps/applications/application.py]] → [[apps__applications__easy_apply|apps/applications/easy_apply.py]]
 - [[apps__applications__application|apps/applications/application.py]] → [[apps__applications__intelligence__adaptive_hints|apps/applications/intelligence/adaptive_hints.py]]
 - [[apps__applications__application|apps/applications/application.py]] → [[apps__applications__intelligence__integration|apps/applications/intelligence/integration.py]]
+- [[apps__applications__application|apps/applications/application.py]] → [[apps__applications__job_policy|apps/applications/job_policy.py]]
 - [[apps__applications__application|apps/applications/application.py]] → [[apps__applications__services|apps/applications/services.py]]
 - [[apps__applications__application|apps/applications/application.py]] → [[apps__browser__detector|apps/browser/detector.py]]
 - [[apps__applications__application|apps/applications/application.py]] → [[apps__browser__state|apps/browser/state.py]]
@@ -154,6 +156,7 @@ Total edges: **1964**
 - [[apps__applications__intelligence__integration|apps/applications/intelligence/integration.py]] → [[apps__candidate_intelligence__answering__schemas|apps/candidate_intelligence/answering/schemas.py]]
 - [[apps__applications__intelligence__integration|apps/applications/intelligence/integration.py]] → [[apps__candidate_intelligence__orchestrator|apps/candidate_intelligence/orchestrator.py]]
 - [[apps__applications__intelligence__integration|apps/applications/intelligence/integration.py]] → [[apps__forms__normalizer|apps/forms/normalizer.py]]
+- [[apps__applications__job_policy|apps/applications/job_policy.py]] → [[apps__application_intelligence__resume__jd_skills|apps/application_intelligence/resume/jd_skills.py]]
 - [[apps__applications__management__commands__application_dry_run|apps/applications/management/commands/application_dry_run.py]] → [[apps__applications__worker|apps/applications/worker.py]]
 - [[apps__applications__management__commands__application_dry_run|apps/applications/management/commands/application_dry_run.py]] → apps/browser/__init__.py
 - [[apps__applications__management__commands__application_dry_run|apps/applications/management/commands/application_dry_run.py]] → [[apps__browser__manager|apps/browser/manager.py]]
@@ -1708,6 +1711,9 @@ Total edges: **1964**
 - [[tests__test_integration_flow|tests/test_integration_flow.py]] → [[apps__jobboards__boards__wellfound|apps/jobboards/boards/wellfound.py]]
 - [[tests__test_integration_flow|tests/test_integration_flow.py]] → [[apps__jobboards__search|apps/jobboards/search.py]]
 - [[tests__test_integration_flow|tests/test_integration_flow.py]] → [[main|main.py]]
+- [[tests__test_job_policy|tests/test_job_policy.py]] → apps/applications/__init__.py
+- [[tests__test_job_policy|tests/test_job_policy.py]] → [[apps__applications__application|apps/applications/application.py]]
+- [[tests__test_job_policy|tests/test_job_policy.py]] → [[apps__applications__job_policy|apps/applications/job_policy.py]]
 - [[tests__test_job_queue|tests/test_job_queue.py]] → apps/discovery/__init__.py
 - [[tests__test_job_queue|tests/test_job_queue.py]] → [[apps__discovery__models|apps/discovery/models.py]]
 - [[tests__test_job_queue|tests/test_job_queue.py]] → [[apps__discovery__queue|apps/discovery/queue.py]]

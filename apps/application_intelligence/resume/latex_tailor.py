@@ -657,9 +657,13 @@ def candidate_years_from_facts(profile: dict[str, Any] | None = None) -> float |
     try:
         from apps.profile.services import get_value
 
-        value = get_value("default", "experience.total_years")
-        if value is not None:
-            return float(value)
+        # Fit compares with the years a JD asks for, which count all
+        # development experience (student/freelance work included), not
+        # only paid employment.
+        for key in ("experience.developer_years", "experience.total_years"):
+            value = get_value("default", key)
+            if value is not None:
+                return float(value)
     except Exception:
         pass
     try:

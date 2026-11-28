@@ -190,10 +190,25 @@ LinkedIn Easy Apply now decides before typing:
 
 1. **Fit gate** — in `_handle_job_details`, after the auth / security /
    unavailable checks and before Easy Apply is clicked:
-   `_prepare_resume` → `_selection_decision`. Fit below
-   `resume_tailoring.min_fit` → `skipped` with `CODE=SELECT_LOW_FIT`;
-   no readable JD → `CODE=SELECT_NO_JD`. Toggle:
-   `resume_tailoring.select_jobs_by_fit`.
+   `_prepare_resume` → `_selection_decision` → `job_policy.evaluate`
+   (`apps/applications/job_policy.py`, settings `job_selection` in
+   `config/automation.yaml`, 2026-11-29). Skip codes, in order:
+   `SELECT_TITLE_LEVEL` (senior/staff/lead/principal/architect/manager/
+   head/director/VP/chief; "Member of Technical Staff" is kept),
+   `SELECT_ROLE_FAMILY` (off-target or non-engineering title),
+   `SELECT_BAD_TERMS` (unpaid, commission-only, pay-to-apply; negated
+   mentions and "unpaid leave" ignored), `SELECT_GEOGRAPHY` (abroad:
+   kept only when remote and stated open to India/APAC/worldwide, or in a
+   sponsor country with sponsorship offered; "Remote (KE)" is in-country),
+   `SELECT_LANGUAGE` (required non-spoken language, or non-English JD),
+   `SELECT_TOO_SENIOR` (asks > `max_years_required`), `SELECT_LOW_FIT`
+   (`min_fit` 0.5, or `min_fit_junior` 0.4 when ≤ 2 or no years asked).
+   No readable JD → `CODE=SELECT_NO_JD`. Fit compares against
+   `experience.developer_years` (all development experience), falling
+   back to `experience.total_years`. Toggles: `job_selection.enabled`,
+   `resume_tailoring.select_jobs_by_fit`. Verified by
+   `tests/test_job_policy.py` and a dry evaluation of 2,089 stored JDs;
+   not yet live-run.
 2. **Plan gate** — `_handle_form` Phase 1.5 `_plan_unanswerable`: every
    required empty field is resolved offline first. Any unanswerable →
    nothing is typed, all of them go to HITL in one batch, the dialog is

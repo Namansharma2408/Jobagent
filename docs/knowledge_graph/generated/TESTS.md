@@ -10,7 +10,7 @@ scope: source-tests
 
 Test files and the first-party modules they import. The import link is the strongest available static signal; it does not prove the test exercises every symbol in the module.
 
-Indexed test files: **134**
+Indexed test files: **135**
 
 ## [[tests__browser__test_identity|tests/browser/test_identity.py]]
 
@@ -834,6 +834,17 @@ Imports under test:
 - [[main|main.py]] — evidence: `test_reference`
 
 Test functions: 8
+
+## [[tests__test_job_policy|tests/test_job_policy.py]]
+
+> Job selection policy: level, years, geography, language, terms, fit.
+
+Imports under test:
+- apps/applications/__init__.py — evidence: `test_reference`
+- [[apps__applications__application|apps/applications/application.py]] — evidence: `test_reference`
+- [[apps__applications__job_policy|apps/applications/job_policy.py]] — evidence: `test_reference`
+
+Test functions: 20
 
 ## [[tests__test_job_queue|tests/test_job_queue.py]]
 

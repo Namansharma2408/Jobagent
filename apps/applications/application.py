@@ -720,18 +720,27 @@ class DeterministicApplicationAgent:
         if "job description missing" in reason:
             print("[select] skipped: no job description to judge fit.")
             return self._result("skipped", "CODE=SELECT_NO_JD job description not found; fit unknown.")
-        if score < float(settings.get("min_fit", 0.4)):
-            missing = ", ".join(fit.get("missing_required", [])[:6])
-            print(f"[select] skipped: fit {score:.2f} ({fit.get('band')}); {'; '.join(fit.get('reasons', []))}")
-            return self._result(
-                "skipped",
-                f"CODE=SELECT_LOW_FIT fit={score:.2f} band={fit.get('band')} missing={missing}",
-            )
+        from apps.applications import job_policy
+
+        job = getattr(self, "_current_job", None)
+        title = (getattr(self, "_resolved_job_header", None) or ("", ""))[0] or str(getattr(job, "title", "") or "")
+        decision = job_policy.evaluate(
+            title=title,
+            location=str(getattr(job, "location", "") or ""),
+            jd_text=getattr(self, "_jd_text", "") or "",
+            fit=fit,
+        )
+        if decision.skip:
+            notes = "; ".join(fit.get("reasons", []))
+            print(f"[select] skipped: {decision.code} {decision.reason}" + (f" ({notes})" if notes else ""))
+            return self._result("skipped", f"CODE={decision.code} {decision.reason}")
+        print(f"[select] applying: fit {score:.2f} ({fit.get('band')})")
         return None
 
     def _prepare_resume(self, job) -> None:
         """Choose the resume PDF for this job and hand it to the form engine."""
         self.resume_choice = None
+        self._jd_text = ""
         title = str(getattr(job, "title", "") or "").strip()
         company = str(getattr(job, "company", "") or "").strip()
         if len(title) < 4 or title.lower() in {"more", "see more", "view", "apply"} or not company:
@@ -747,10 +756,11 @@ class DeterministicApplicationAgent:
                 tailor_resume_for_job,
             )
 
+            self._jd_text = self._job_description_text(job)
             result = tailor_resume_for_job(
                 title=title,
                 company=company,
-                jd_text=self._job_description_text(job),
+                jd_text=self._jd_text,
                 job_id=str(getattr(job, "job_id", "") or getattr(job, "id", "") or ""),
                 candidate_years=candidate_years_from_facts(self.profile),
             )
