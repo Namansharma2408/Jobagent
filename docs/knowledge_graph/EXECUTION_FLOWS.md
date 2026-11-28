@@ -181,8 +181,9 @@ python manage.py application_submit --job-id <ID> --submit
    `IdempotencyStore.already_submitted(provider, job_id, applicant_id)` —
    if the job was already submitted, the worker sets `SUBMITTED` and stops.
 3. **Provider lookup.** An unknown provider sets `FAILED` and stops.
-4. **Approval gate.** `is_approved(job.id)`
-   (`apps/applications/readiness.py`) — no approval means
+4. **Approval gate (optional since 2026-11-29,
+   `applications.require_per_job_approval`).** `is_approved(job.id)`
+   (`apps/applications/readiness.py`) — when required, no approval means
    `AWAITING_HUMAN_REVIEW` and a hard stop. The approval ledger is
    `data/review_approvals.jsonl`; approval is per job id, never "all".
 5. **Record the start.** `IdempotencyStore.record_submission_started(...)`.
@@ -208,7 +209,8 @@ python manage.py application_submit --job-id <ID> --submit
 dry-run by default. Real submission requires **all** of:
 
 - `--submit` on the command line,
-- an explicit per-job approval in the review ledger,
+- an explicit per-job approval in the review ledger (only when
+  `applications.require_per_job_approval` is true),
 - `JOBAGENT_ALLOW_SUBMIT=1` in the environment,
 - a passing readiness gate,
 - a recognised submit control.

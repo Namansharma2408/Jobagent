@@ -7,14 +7,14 @@ evidence_type: static_analysis
 subsystem: applications
 language: python
 extraction: exact
-sha256: 067f79308904fb88b37314950b964b685cda4c3e8e01869c8cd7b480c2f337fb
+sha256: 205ee0b0462b6f046d64b0f4f7cfd764128d79b9876805c3c8ddd26640a41ef3
 ---
 
 # apps/applications/worker.py
 
-> Application worker with per-job isolation and fail-closed transitions. This worker never discovers jobs. It processes only jobs claimed by the existing queue and preserves the approval, revalidation, and idempotency gates.
+> Application worker with per-job isolation and fail-closed transitions. This worker never discovers jobs. It processes only jobs claimed by the existing queue and preserves the revalidation and idempotency gates. Per-job approval (``data/review_approvals.jsonl``) is optional since 2026-11-29: the operator removed it from the submission policy. It is enforced only when ``applications.require_per_jo…
 
-Generated structural note. Source file is authoritative: `apps/applications/worker.py` (sha256 `067f79308904fb88…`).
+Generated structural note. Source file is authoritative: `apps/applications/worker.py` (sha256 `205ee0b0462b6f04…`).
 
 ## Metadata
 
@@ -25,22 +25,24 @@ Generated structural note. Source file is authoritative: `apps/applications/work
 | Language | `python` |
 | Extraction | `exact` |
 | Role | `module` |
-| Source size | 10074 bytes |
-| Source sha256 | `067f79308904fb88b37314950b964b685cda4c3e8e01869c8cd7b480c2f337fb` |
+| Source size | 10935 bytes |
+| Source sha256 | `205ee0b0462b6f046d64b0f4f7cfd764128d79b9876805c3c8ddd26640a41ef3` |
 
 ## Entry points
 
-- `build_worker_id` (public_function, line 28)
-- `ApplicationWorker` (public_class, line 32)
+- `approval_required_by_config` (public_function, line 33)
+- `build_worker_id` (public_function, line 44)
+- `ApplicationWorker` (public_class, line 48)
 
 ## Classes
 
-- `ApplicationWorker` (line 32)
+- `ApplicationWorker` (line 48)
   - methods: `__init__`, `_safe_set_status`, `_mark_unknown`, `_requires_human`, `process_job`, `run_once`
 
 ## Functions
 
-- `build_worker_id()` (line 28)
+- `approval_required_by_config()` (line 33) — ``applications.require_per_job_approval`` (default False).
+- `build_worker_id()` (line 44)
 
 ## Imports (first-party)
 
@@ -77,7 +79,8 @@ Name-based candidates (weak evidence, not verified by imports):
 
 ## Configuration referenced
 
-- None detected statically.
+Config/data paths:
+- `config/automation.yaml`
 
 ## Architecture notes
 

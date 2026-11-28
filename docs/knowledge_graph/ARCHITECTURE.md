@@ -196,7 +196,8 @@ See [[docs/knowledge_graph/decisions/INDEX]] for the full list with rationale an
   unified.
 - [[docs/knowledge_graph/decisions/ADR-0003]] — Telegram is the only HITL transport.
 - [[docs/knowledge_graph/decisions/ADR-0004]] — submission requires a readiness gate, a
-  per-job approval, an environment flag and verified confirmation.
+  per-job approval, an environment flag and verified confirmation
+  (per-job approval made optional on 2026-11-29).
 - [[docs/knowledge_graph/decisions/ADR-0005]] — Indeed is fail-closed.
 - [[docs/knowledge_graph/decisions/ADR-0006]] — the knowledge graph lives in the repository
   root vault and is regenerated explicitly.

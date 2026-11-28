@@ -1,7 +1,12 @@
 """Application worker with per-job isolation and fail-closed transitions.
 
 This worker never discovers jobs. It processes only jobs claimed by the
-existing queue and preserves the approval, revalidation, and idempotency gates.
+existing queue and preserves the revalidation and idempotency gates.
+
+Per-job approval (``data/review_approvals.jsonl``) is optional since
+2026-11-29: the operator removed it from the submission policy. It is
+enforced only when ``applications.require_per_job_approval`` is true in
+``config/automation.yaml`` or ``require_approval=True`` is passed.
 """
 
 from __future__ import annotations
@@ -25,6 +30,17 @@ from apps.applications.readiness import is_approved
 logger = logging.getLogger(__name__)
 
 
+def approval_required_by_config() -> bool:
+    """``applications.require_per_job_approval`` (default False)."""
+    try:
+        import yaml
+
+        raw = yaml.safe_load(Path("config/automation.yaml").read_text(encoding="utf-8")) or {}
+        return bool((raw.get("applications") or {}).get("require_per_job_approval", False))
+    except Exception:
+        return False
+
+
 def build_worker_id() -> str:
     return f"worker-{socket.gethostname()}-{uuid.uuid4().hex[:6]}"
 
@@ -37,6 +53,7 @@ class ApplicationWorker:
         idempotency: IdempotencyStore | None = None,
         worker_id: str | None = None,
         approval_ledger: Path | None = None,
+        require_approval: bool | None = None,
     ) -> None:
         self.providers = providers
         self.idempotency = idempotency or IdempotencyStore()
@@ -44,6 +61,9 @@ class ApplicationWorker:
         # Production may use the default ledger. Tests MUST inject a temporary
         # ledger explicitly; see the worker tests and test fixtures.
         self.approval_ledger = approval_ledger
+        self.require_approval = (
+            approval_required_by_config() if require_approval is None else bool(require_approval)
+        )
 
     @staticmethod
     def _safe_set_status(job_id: int, status: str) -> None:
@@ -115,7 +135,7 @@ class ApplicationWorker:
             # Approval lookup failures fail closed. Do not continue on an
             # unreadable or malformed approval ledger.
             try:
-                approved = is_approved(job.id, self.approval_ledger)
+                approved = (not self.require_approval) or is_approved(job.id, self.approval_ledger)
             except Exception:
                 logger.exception("Approval verification failed for job %s", job.id)
                 self._safe_set_status(

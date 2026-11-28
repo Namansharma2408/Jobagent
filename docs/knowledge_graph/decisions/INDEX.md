@@ -42,6 +42,7 @@ is invented history.
 | [[docs/knowledge_graph/decisions/ADR-0007]] | A refused source is paused, not retried; the operator's browser may be driven | accepted |
 | [[docs/knowledge_graph/decisions/ADR-0008]] | Form answers come from facts via intents; an LLM may only point at a fact | accepted |
 | [[docs/knowledge_graph/decisions/ADR-0009]] | Per-job resume tailoring only reorders the applicant's own LaTeX | accepted |
+| [[docs/knowledge_graph/decisions/ADR-0010]] | Per-job approval is optional; submission is automatic after the gates | accepted |
 
 ## How to write a new ADR
 

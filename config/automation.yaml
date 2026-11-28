@@ -130,6 +130,13 @@ answers:
     min_confidence: 0.8
     timeout_s: 20
 
+# Submission policy. Per-job approval (data/review_approvals.jsonl) was
+# removed by the operator on 2026-11-29; set true to bring it back for
+# the queue worker. --dry-run, the readiness/error gates and verified
+# confirmation still apply.
+applications:
+  require_per_job_approval: false
+
 # Which jobs to apply to, decided before Easy Apply opens
 # (apps/applications/job_policy.py). Titles above the candidate's level,
 # postings asking more than max_years_required, foreign jobs that are

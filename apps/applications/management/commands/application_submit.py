@@ -3,7 +3,8 @@
 
 Default mode is DRY-RUN. Submission requires:
 - --submit
-- explicit per-job approval
+- explicit per-job approval, only when
+  ``applications.require_per_job_approval`` is true (off since 2026-11-29)
 - JOBAGENT_ALLOW_SUBMIT=1
 - a passing readiness gate
 - no previous or unknown submission
@@ -147,7 +148,7 @@ class Command(BaseCommand):
         parser.add_argument(
             "--submit",
             action="store_true",
-            help="Actually submit; requires approval and environment flag.",
+            help="Actually submit; requires the environment flag (and an approval when configured).",
         )
         parser.add_argument(
             "--knowledge-path",
@@ -341,7 +342,9 @@ class Command(BaseCommand):
                         job, worker_id, report, claim_released
                     )
 
-                if not is_approved(job.pk):
+                from apps.applications.worker import approval_required_by_config
+
+                if approval_required_by_config() and not is_approved(job.pk):
                     report.outcome = "blocked: not approved"
                     report.blockers.append(
                         "No explicit per-job approval found."

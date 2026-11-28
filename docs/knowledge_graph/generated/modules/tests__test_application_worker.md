@@ -7,12 +7,12 @@ evidence_type: static_analysis
 subsystem: tests
 language: python
 extraction: exact
-sha256: e95363adbbda7e622aea705400dd9092abaf0a035c938af55faf650e1dbff821
+sha256: 5ecec9d84bcdc5af448dc94d887a5884d45fb4b80308d518496752217ea44c18
 ---
 
 # tests/test_application_worker.py
 
-Generated structural note. Source file is authoritative: `tests/test_application_worker.py` (sha256 `e95363adbbda7e62…`).
+Generated structural note. Source file is authoritative: `tests/test_application_worker.py` (sha256 `5ecec9d84bcdc5af…`).
 
 ## Metadata
 
@@ -23,8 +23,8 @@ Generated structural note. Source file is authoritative: `tests/test_application
 | Language | `python` |
 | Extraction | `exact` |
 | Role | `test` |
-| Source size | 3926 bytes |
-| Source sha256 | `e95363adbbda7e622aea705400dd9092abaf0a035c938af55faf650e1dbff821` |
+| Source size | 4910 bytes |
+| Source sha256 | `5ecec9d84bcdc5af448dc94d887a5884d45fb4b80308d518496752217ea44c18` |
 
 ## Entry points
 
@@ -34,6 +34,8 @@ Generated structural note. Source file is authoritative: `tests/test_application
 - `test_worker_expired_job` (public_function, line 80) — via `pytest.mark.django_db`
 - `test_worker_auth_required_goes_to_human` (public_function, line 97) — via `pytest.mark.django_db`
 - `queue_claim` (public_function, line 112)
+- `test_worker_submits_without_approval_by_default` (public_function, line 120) — via `pytest.mark.django_db`
+- `test_worker_blocks_unapproved_when_required` (public_function, line 134) — via `pytest.mark.django_db`
 
 ## Classes
 
@@ -48,6 +50,8 @@ Generated structural note. Source file is authoritative: `tests/test_application
 - `test_worker_expired_job(tmp_path)` (line 80)
 - `test_worker_auth_required_goes_to_human(tmp_path)` (line 97)
 - `queue_claim(worker)` (line 112)
+- `test_worker_submits_without_approval_by_default(tmp_path)` (line 120) — Operator policy 2026-11-29: per-job approval is off unless configured.
+- `test_worker_blocks_unapproved_when_required(tmp_path)` (line 134)
 
 ## Imports (first-party)
 

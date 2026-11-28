@@ -212,6 +212,7 @@ def test_worker_without_an_injected_ledger_follows_the_module_default(
     worker = ApplicationWorker(
         {"fake": FakeApplicationProvider()},
         idempotency=IdempotencyStore(db_path=tmp_path / "idem.db"),
+        require_approval=True,
     )
 
     from apps.discovery import queue as discovery_queue

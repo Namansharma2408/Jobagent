@@ -155,10 +155,9 @@ Read that note before touching anything in `apps/browser/`,
 - **Never bypass a security control.** No CAPTCHA solving, no
   protection evasion, no auth-wall workarounds. Detection only; the
   operator resolves the challenge manually.
-- **Final submission is gated.** A real submission needs a passing
-  readiness gate, a per-job approval in `data/review_approvals.jsonl`,
-  `JOBAGENT_ALLOW_SUBMIT=1`, and a verified confirmation. `--dry-run`
-  always wins over `--auto-submit`.
+- **Submission is automatic after the gates** (ADR-0010). Per-job
+  approval is off unless `applications.require_per_job_approval` is
+  true. `--dry-run` always wins over `--auto-submit`.
 - **A click is never proof of a submission.** Without an observable
   confirmation the job becomes `UNKNOWN_SUBMISSION_STATE` and is never
   auto-resubmitted.

@@ -114,3 +114,27 @@ def queue_claim(worker):
 
     claimed = queue.claim_next(worker.worker_id)
     return claimed[0] if claimed else None
+
+
+@pytest.mark.django_db
+def test_worker_submits_without_approval_by_default(tmp_path):
+    """Operator policy 2026-11-29: per-job approval is off unless configured."""
+    job = _job()
+    store = IdempotencyStore(db_path=tmp_path / "idem.db")
+    provider = FakeApplicationProvider()
+    worker = ApplicationWorker({"fake": provider}, idempotency=store, approval_ledger=tmp_path / "empty.jsonl")
+    assert worker.require_approval is False
+    claimed = queue_claim(worker)
+    assert worker.process_job(claimed).status == "SUBMITTED"
+    job.refresh_from_db()
+    assert provider.applied == [job.id]
+
+
+@pytest.mark.django_db
+def test_worker_blocks_unapproved_when_required(tmp_path):
+    _job()
+    worker = ApplicationWorker(
+        {"fake": FakeApplicationProvider()}, idempotency=IdempotencyStore(db_path=tmp_path / "idem.db"),
+        approval_ledger=tmp_path / "empty.jsonl", require_approval=True,
+    )
+    assert "approval" in worker.process_job(queue_claim(worker)).note

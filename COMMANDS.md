@@ -122,7 +122,8 @@ python main.py --boards linkedin --dry-run --limit 1 --headless
 `explore_applications` is instrumentation only and never submits.
 `application_dry_run` requires a queued job. `application_submit` without
 `--submit` is a dry run. Real submission is guarded by the readiness gate,
-per-job approval, `JOBAGENT_ALLOW_SUBMIT=1`, and verified confirmation; see
+`JOBAGENT_ALLOW_SUBMIT=1`, and verified confirmation (per-job approval only
+when `applications.require_per_job_approval` is true); see
 `docs/knowledge_graph/SAFETY_AND_POLICIES.md`. `application_worker` processes
 the application queue and is not a dry-run command; do not use it for a safe
 pipeline check.

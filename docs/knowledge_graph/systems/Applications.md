@@ -117,11 +117,12 @@ Two independent gates, described in full in [[docs/knowledge_graph/SAFETY_AND_PO
 1. **Readiness gate** — `apps/applications/readiness.py:readiness_gate`.
    Any unknown blocks.
 2. **Per-job approval** — `data/review_approvals.jsonl`, via
-   `approve()` / `is_approved()`. One job id only.
+   `approve()` / `is_approved()`. One job id only. **Optional since
+   2026-11-29** (`applications.require_per_job_approval`, default false).
 
 `apps/applications/worker.py:ApplicationWorker` enforces the approval
-before any provider work and refuses to resubmit a job whose submission
-state is unknown.
+(when configured) before any provider work and refuses to resubmit a job
+whose submission state is unknown.
 
 `apps/applications/management/commands/application_submit.py` adds two
 more requirements on top: `--submit` and `JOBAGENT_ALLOW_SUBMIT=1`.

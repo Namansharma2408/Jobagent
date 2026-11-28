@@ -147,7 +147,7 @@ Imports under test:
 - [[apps__pacing__idempotency|apps/pacing/idempotency.py]] — evidence: `test_reference`
 - [[apps__pacing__state_machine|apps/pacing/state_machine.py]] — evidence: `test_reference`
 
-Test functions: 7
+Test functions: 9
 
 ## [[tests__test_approval_ledger_isolation|tests/test_approval_ledger_isolation.py]]
 

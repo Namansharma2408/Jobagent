@@ -16,8 +16,8 @@
     },
     "config/automation.yaml": {
       "language": "yaml",
-      "sha256": "0232cb2bd7060695bd95e60c54b452c67f1bddd65e6f7d1df2cae5e58cd55e1f",
-      "size": 4445
+      "sha256": "51dc1104004559eca5b198a0991cffadb199fc3678af4ca18e550bb22c87ba69",
+      "size": 4735
     },
     "config/people_campaign.yaml": {
       "language": "yaml",
@@ -7921,13 +7921,13 @@
       "entry_points": [
         {
           "kind": "public_class",
-          "line": 46,
+          "line": 47,
           "name": "SubmitReport",
           "via": "dataclass"
         },
         {
           "kind": "public_class",
-          "line": 142,
+          "line": 143,
           "name": "Command",
           "via": ""
         },
@@ -7945,57 +7945,62 @@
       "import_details": [
         {
           "dotted": "apps.applications.worker",
-          "line": 28,
+          "line": 29,
           "target": "apps/applications/worker.py"
         },
         {
           "dotted": "apps.applications.readiness",
-          "line": 29,
+          "line": 30,
           "target": "apps/applications/readiness.py"
         },
         {
           "dotted": "apps.discovery",
-          "line": 34,
+          "line": 35,
           "target": "apps/discovery/__init__.py"
         },
         {
           "dotted": "apps.discovery",
-          "line": 34,
+          "line": 35,
           "target": "apps/discovery/queue.py"
         },
         {
           "dotted": "apps.discovery.models",
-          "line": 35,
+          "line": 36,
           "target": "apps/discovery/models.py"
         },
         {
           "dotted": "apps.forms.engine",
-          "line": 36,
+          "line": 37,
           "target": "apps/forms/engine.py"
         },
         {
           "dotted": "apps.pacing.idempotency",
-          "line": 37,
+          "line": 38,
           "target": "apps/pacing/idempotency.py"
         },
         {
           "dotted": "apps.pacing.state_machine",
-          "line": 38,
+          "line": 39,
           "target": "apps/pacing/state_machine.py"
         },
         {
           "dotted": "apps.browser",
-          "line": 60,
+          "line": 61,
           "target": "apps/browser/__init__.py"
         },
         {
           "dotted": "apps.browser",
-          "line": 60,
+          "line": 61,
           "target": "apps/browser/manager.py"
         },
         {
+          "dotted": "apps.applications.worker",
+          "line": 345,
+          "target": "apps/applications/worker.py"
+        },
+        {
           "dotted": "apps.external_applications.google_forms.submitter",
-          "line": 423,
+          "line": 426,
           "target": "apps/external_applications/google_forms/submitter.py"
         }
       ],
@@ -8017,8 +8022,8 @@
       "limitations": "Static analysis only. Import edges prove a module reference, not that a symbol is executed at runtime. Decorated, injected and dynamically dispatched call sites are not resolved.",
       "models": [],
       "path": "apps/applications/management/commands/application_submit.py",
-      "sha256": "2398760c9663c3dbaa063f0827cc42db720bb1e3b277f8e8c5a62e10ac3ddda8",
-      "size": 20631,
+      "sha256": "9ba2fd35ea5eeaa0d2dec3f92841aba52b44c8b5ba5193879b718cd29480126b",
+      "size": 20858,
       "subsystem": "applications",
       "symbols": [
         {
@@ -8026,53 +8031,53 @@
             "dataclass"
           ],
           "kind": "class",
-          "line": 46,
+          "line": 47,
           "name": "SubmitReport"
         },
         {
           "doc": "Use the configured application browser profile.",
           "kind": "function",
-          "line": 58,
+          "line": 59,
           "name": "_main_profile_page",
           "signature": "_main_profile_page()"
         },
         {
           "doc": "Use one stable applicant identifier for all idempotency operations.",
           "kind": "function",
-          "line": 65,
+          "line": 66,
           "name": "_applicant_key",
           "signature": "_applicant_key(profile: dict)"
         },
         {
           "kind": "function",
-          "line": 74,
+          "line": 75,
           "name": "_valid_http_url",
           "signature": "_valid_http_url(url: str)"
         },
         {
           "doc": "Require the final page to remain on the application URL's host.",
           "kind": "function",
-          "line": 82,
+          "line": 83,
           "name": "_same_host",
           "signature": "_same_host(expected_url: str, actual_url: str)"
         },
         {
           "kind": "function",
-          "line": 92,
+          "line": 93,
           "name": "_required_fields",
           "signature": "_required_fields(snapshot)"
         },
         {
           "doc": "Find a visible submit control; never click an arbitrary first button.",
           "kind": "function",
-          "line": 96,
+          "line": 97,
           "name": "_find_submit_button",
           "signature": "_find_submit_button(page)"
         },
         {
           "doc": "Persist an uncertain outcome and prevent automatic resubmission.",
           "kind": "function",
-          "line": 127,
+          "line": 128,
           "name": "_mark_unknown",
           "signature": "_mark_unknown(job, worker_id, idem, applicant_key)"
         },
@@ -8081,7 +8086,7 @@
             "BaseCommand"
           ],
           "kind": "class",
-          "line": 142,
+          "line": 143,
           "methods": [
             "add_arguments",
             "handle",
@@ -9890,18 +9895,26 @@
       "tables": []
     },
     "apps/applications/worker.py": {
-      "config_refs": [],
+      "config_refs": [
+        "config/automation.yaml"
+      ],
       "docstring": "Application worker with per-job isolation and fail-closed transitions.",
       "entry_points": [
         {
           "kind": "public_function",
-          "line": 28,
+          "line": 33,
+          "name": "approval_required_by_config",
+          "via": ""
+        },
+        {
+          "kind": "public_function",
+          "line": 44,
           "name": "build_worker_id",
           "via": ""
         },
         {
           "kind": "public_class",
-          "line": 32,
+          "line": 48,
           "name": "ApplicationWorker",
           "via": ""
         }
@@ -9911,42 +9924,42 @@
       "import_details": [
         {
           "dotted": "apps.core.config",
-          "line": 14,
+          "line": 19,
           "target": "apps/core/config.py"
         },
         {
           "dotted": "apps.discovery",
-          "line": 15,
+          "line": 20,
           "target": "apps/discovery/__init__.py"
         },
         {
           "dotted": "apps.discovery",
-          "line": 15,
+          "line": 20,
           "target": "apps/discovery/queue.py"
         },
         {
           "dotted": "apps.discovery.models",
-          "line": 16,
+          "line": 21,
           "target": "apps/discovery/models.py"
         },
         {
           "dotted": "apps.pacing.idempotency",
-          "line": 17,
+          "line": 22,
           "target": "apps/pacing/idempotency.py"
         },
         {
           "dotted": "apps.pacing.state_machine",
-          "line": 18,
+          "line": 23,
           "target": "apps/pacing/state_machine.py"
         },
         {
           "dotted": "apps.applications.providers.base",
-          "line": 19,
+          "line": 24,
           "target": "apps/applications/providers/base.py"
         },
         {
           "dotted": "apps.applications.readiness",
-          "line": 23,
+          "line": 28,
           "target": "apps/applications/readiness.py"
         }
       ],
@@ -9965,19 +9978,26 @@
       "limitations": "Static analysis only. Import edges prove a module reference, not that a symbol is executed at runtime. Decorated, injected and dynamically dispatched call sites are not resolved.",
       "models": [],
       "path": "apps/applications/worker.py",
-      "sha256": "067f79308904fb88b37314950b964b685cda4c3e8e01869c8cd7b480c2f337fb",
-      "size": 10074,
+      "sha256": "205ee0b0462b6f046d64b0f4f7cfd764128d79b9876805c3c8ddd26640a41ef3",
+      "size": 10935,
       "subsystem": "applications",
       "symbols": [
         {
+          "doc": "``applications.require_per_job_approval`` (default False).",
           "kind": "function",
-          "line": 28,
+          "line": 33,
+          "name": "approval_required_by_config",
+          "signature": "approval_required_by_config()"
+        },
+        {
+          "kind": "function",
+          "line": 44,
           "name": "build_worker_id",
           "signature": "build_worker_id()"
         },
         {
           "kind": "class",
-          "line": 32,
+          "line": 48,
           "methods": [
             "__init__",
             "_safe_set_status",
@@ -66410,6 +66430,18 @@
           "line": 112,
           "name": "queue_claim",
           "via": ""
+        },
+        {
+          "kind": "public_function",
+          "line": 120,
+          "name": "test_worker_submits_without_approval_by_default",
+          "via": "pytest.mark.django_db"
+        },
+        {
+          "kind": "public_function",
+          "line": 134,
+          "name": "test_worker_blocks_unapproved_when_required",
+          "via": "pytest.mark.django_db"
         }
       ],
       "env_vars": [],
@@ -66471,8 +66503,8 @@
       "limitations": "Static analysis only. Import edges prove a module reference, not that a symbol is executed at runtime. Decorated, injected and dynamically dispatched call sites are not resolved.",
       "models": [],
       "path": "tests/test_application_worker.py",
-      "sha256": "e95363adbbda7e622aea705400dd9092abaf0a035c938af55faf650e1dbff821",
-      "size": 3926,
+      "sha256": "5ecec9d84bcdc5af448dc94d887a5884d45fb4b80308d518496752217ea44c18",
+      "size": 4910,
       "subsystem": "tests",
       "symbols": [
         {
@@ -66531,6 +66563,25 @@
           "line": 112,
           "name": "queue_claim",
           "signature": "queue_claim(worker)"
+        },
+        {
+          "decorators": [
+            "pytest.mark.django_db"
+          ],
+          "doc": "Operator policy 2026-11-29: per-job approval is off unless configured.",
+          "kind": "function",
+          "line": 120,
+          "name": "test_worker_submits_without_approval_by_default",
+          "signature": "test_worker_submits_without_approval_by_default(tmp_path)"
+        },
+        {
+          "decorators": [
+            "pytest.mark.django_db"
+          ],
+          "kind": "function",
+          "line": 134,
+          "name": "test_worker_blocks_unapproved_when_required",
+          "signature": "test_worker_blocks_unapproved_when_required(tmp_path)"
         }
       ],
       "tables": []
@@ -66663,12 +66714,12 @@
         },
         {
           "dotted": "apps.discovery",
-          "line": 217,
+          "line": 218,
           "target": "apps/discovery/__init__.py"
         },
         {
           "dotted": "apps.discovery",
-          "line": 217,
+          "line": 218,
           "target": "apps/discovery/queue.py"
         }
       ],
@@ -66688,8 +66739,8 @@
       "limitations": "Static analysis only. Import edges prove a module reference, not that a symbol is executed at runtime. Decorated, injected and dynamically dispatched call sites are not resolved.",
       "models": [],
       "path": "tests/test_approval_ledger_isolation.py",
-      "sha256": "7337f49a5af18cb3a4b9d04586164f4140cfcea5a6f9098970c73eb98a36cce7",
-      "size": 8409,
+      "sha256": "278144193356cf444e9c44c5d2d80956bd1d283c1fb4c6a18469ca6b3c2b81c6",
+      "size": 8440,
       "subsystem": "tests",
       "symbols": [
         {

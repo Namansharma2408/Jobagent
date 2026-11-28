@@ -46,19 +46,26 @@ where the value comes from for the code path you touch.
 
 **Status:** `verified_from_source` (command) / `verified_by_test` (worker)
 
+**Changed 2026-11-29 by the operator:** per-job approval is no longer
+part of the submission policy (removed from `AGENTS.md`). It is enforced
+only when `applications.require_per_job_approval: true` is set in
+`config/automation.yaml` (default `false`).
+
 `manage.py application_submit` performs a submission only when **all**
 of these hold:
 
 1. `--submit` is on the command line,
-2. the exact job id has an approval in `data/review_approvals.jsonl`
-   (`apps/applications/readiness.py:is_approved`),
-3. `JOBAGENT_ALLOW_SUBMIT=1` is in the environment
-   (`apps/applications/management/commands/application_submit.py:160`),
+2. *(only when configured)* the exact job id has an approval in
+   `data/review_approvals.jsonl` (`apps/applications/readiness.py:is_approved`),
+3. `JOBAGENT_ALLOW_SUBMIT=1` is in the environment,
 4. the readiness gate passes.
 
-`ApplicationWorker.process_job` (`apps/applications/worker.py:44`)
-enforces (2) independently: without an approval the job is moved to
-`AWAITING_HUMAN_REVIEW` and the worker returns immediately.
+`ApplicationWorker.process_job` (`apps/applications/worker.py`) applies
+(2) the same way (`require_approval`, default from config): when
+required and missing, the job is moved to `AWAITING_HUMAN_REVIEW`.
+LinkedIn Easy Apply (`main.py --auto-submit`) never read the ledger; it
+submits when not `--dry-run`, after the plan, error and Review gates, and
+records success only on a verified confirmation.
 
 ---
 

@@ -7,14 +7,14 @@ evidence_type: static_analysis
 subsystem: tests
 language: python
 extraction: exact
-sha256: 7337f49a5af18cb3a4b9d04586164f4140cfcea5a6f9098970c73eb98a36cce7
+sha256: 278144193356cf444e9c44c5d2d80956bd1d283c1fb4c6a18469ca6b3c2b81c6
 ---
 
 # tests/test_approval_ledger_isolation.py
 
 > Regression tests: the test suite must never touch the operator's real approval ledger. ``data/review_approvals.jsonl`` authorises real submissions. The e2e suite once wrote 110 fake approvals into it (``{"job_id": 1, "approver": "test"}``), which means a stale test record could satisfy the production submission gate. These tests pin the two properties that prevent a recurrence: 1. the default led…
 
-Generated structural note. Source file is authoritative: `tests/test_approval_ledger_isolation.py` (sha256 `7337f49a5af18cb3…`).
+Generated structural note. Source file is authoritative: `tests/test_approval_ledger_isolation.py` (sha256 `278144193356cf44…`).
 
 ## Metadata
 
@@ -25,8 +25,8 @@ Generated structural note. Source file is authoritative: `tests/test_approval_le
 | Language | `python` |
 | Extraction | `exact` |
 | Role | `test` |
-| Source size | 8409 bytes |
-| Source sha256 | `7337f49a5af18cb3a4b9d04586164f4140cfcea5a6f9098970c73eb98a36cce7` |
+| Source size | 8440 bytes |
+| Source sha256 | `278144193356cf444e9c44c5d2d80956bd1d283c1fb4c6a18469ca6b3c2b81c6` |
 
 ## Entry points
 
