@@ -674,25 +674,25 @@
         },
         {
           "kind": "public_class",
-          "line": 551,
+          "line": 553,
           "name": "CompatibilityResult",
           "via": "dataclass"
         },
         {
           "kind": "public_class",
-          "line": 565,
+          "line": 567,
           "name": "CandidateJobCompatibility",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 919,
+          "line": 921,
           "name": "classify_job",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 927,
+          "line": 929,
           "name": "assess_candidate_compatibility",
           "via": ""
         }
@@ -714,8 +714,8 @@
       "limitations": "Static analysis only. Import edges prove a module reference, not that a symbol is executed at runtime. Decorated, injected and dynamically dispatched call sites are not resolved.",
       "models": [],
       "path": "apps/application_intelligence/context/job_classifier.py",
-      "sha256": "b13d9d7844a0ca4fbaaebcec84dd96a3163a7964c634f10f5f982ddeced4ac38",
-      "size": 41161,
+      "sha256": "532f4d2996f179da9b60dd9660c94d66290a051ff5e6eeeb52352e4735f5153e",
+      "size": 41376,
       "subsystem": "application_intelligence",
       "symbols": [
         {
@@ -759,13 +759,13 @@
           ],
           "doc": "Result of candidate-job compatibility assessment.",
           "kind": "class",
-          "line": 551,
+          "line": 553,
           "name": "CompatibilityResult"
         },
         {
           "doc": "Assesses candidate-job compatibility using JobClassification and CandidateProfile. This is a SEPARATE operation from job classification. Requires both JobClassification and CandidateProfile.",
           "kind": "class",
-          "line": 565,
+          "line": 567,
           "methods": [
             "__init__",
             "_infer_candidate_seniority",
@@ -784,14 +784,14 @@
         {
           "doc": "Classify job attributes only. candidate_profile is accepted for call compatibility.",
           "kind": "function",
-          "line": 919,
+          "line": 921,
           "name": "classify_job",
           "signature": "classify_job(job_context: JobContext, candidate_profile: Any=None)"
         },
         {
           "doc": "Convenience function to assess candidate-job compatibility.",
           "kind": "function",
-          "line": 927,
+          "line": 929,
           "name": "assess_candidate_compatibility",
           "signature": "assess_candidate_compatibility(job_classification: JobClassification, job_context: JobContext, candidate_profile: Any)"
         }
@@ -1954,7 +1954,7 @@
         },
         {
           "kind": "public_function",
-          "line": 673,
+          "line": 687,
           "name": "extract_questions_from_page",
           "via": ""
         }
@@ -1984,12 +1984,12 @@
         },
         {
           "dotted": "apps.forms.resolver",
-          "line": 224,
+          "line": 238,
           "target": "apps/forms/resolver.py"
         },
         {
           "dotted": "apps.forms.resolver",
-          "line": 580,
+          "line": 594,
           "target": "apps/forms/resolver.py"
         }
       ],
@@ -2005,8 +2005,8 @@
       "limitations": "Static analysis only. Import edges prove a module reference, not that a symbol is executed at runtime. Decorated, injected and dynamically dispatched call sites are not resolved.",
       "models": [],
       "path": "apps/application_intelligence/questions/extractor.py",
-      "sha256": "ce36464aed6a31172f924b874a8d7835556ebe0b507842b13ebde72291ac316d",
-      "size": 33523,
+      "sha256": "2bb4f33ab5c42e4cc1b0e9ada5e70f35b61cdd426a17a3f68aac491f2f59914e",
+      "size": 34286,
       "subsystem": "application_intelligence",
       "symbols": [
         {
@@ -2046,7 +2046,7 @@
         {
           "doc": "Convenience function to extract questions from a page.",
           "kind": "function",
-          "line": 673,
+          "line": 687,
           "name": "extract_questions_from_page",
           "signature": "extract_questions_from_page(page: Page, form_id: str='', page_url: str='')"
         }
@@ -2620,19 +2620,19 @@
         },
         {
           "kind": "public_function",
-          "line": 134,
+          "line": 135,
           "name": "extract_requirements",
           "via": ""
         },
         {
           "kind": "public_class",
-          "line": 191,
+          "line": 197,
           "name": "FitReport",
           "via": "dataclass"
         },
         {
           "kind": "public_function",
-          "line": 206,
+          "line": 212,
           "name": "score_fit",
           "via": ""
         }
@@ -2646,8 +2646,8 @@
       "limitations": "Static analysis only. Import edges prove a module reference, not that a symbol is executed at runtime. Decorated, injected and dynamically dispatched call sites are not resolved.",
       "models": [],
       "path": "apps/application_intelligence/resume/jd_skills.py",
-      "sha256": "8386be94c46bd6b877f47ab4d42c37e83eba8869c10239f75f9a6a17dde9d457",
-      "size": 13849,
+      "sha256": "5c3fb9d5c6039d964f5d49d28da3c3c237de9f534ad54e0030e5306d1403ff2d",
+      "size": 14393,
       "subsystem": "application_intelligence",
       "symbols": [
         {
@@ -2680,7 +2680,7 @@
         {
           "doc": "Split a JD into required/preferred skills plus years and seniority.",
           "kind": "function",
-          "line": 134,
+          "line": 135,
           "name": "extract_requirements",
           "signature": "extract_requirements(jd_text: str, title: str='', extra_skills: Iterable[str]=())"
         },
@@ -2689,7 +2689,7 @@
             "dataclass"
           ],
           "kind": "class",
-          "line": 191,
+          "line": 197,
           "methods": [
             "as_dict"
           ],
@@ -2698,7 +2698,7 @@
         {
           "doc": "0..1 chance-of-shortlist proxy: skill coverage, years, seniority.",
           "kind": "function",
-          "line": 206,
+          "line": 212,
           "name": "score_fit",
           "signature": "score_fit(requirements: JobRequirements, candidate_skills: set[str], candidate_years: float | None)"
         }
@@ -3746,13 +3746,13 @@
       "entry_points": [
         {
           "kind": "public_class",
-          "line": 47,
+          "line": 48,
           "name": "ApplicationResult",
           "via": "dataclass"
         },
         {
           "kind": "public_class",
-          "line": 59,
+          "line": 60,
           "name": "DeterministicApplicationAgent",
           "via": ""
         }
@@ -3764,102 +3764,107 @@
       "import_details": [
         {
           "dotted": "apps.browser.detector",
-          "line": 9,
+          "line": 10,
           "target": "apps/browser/detector.py"
         },
         {
           "dotted": "apps.applications.easy_apply",
-          "line": 16,
+          "line": 17,
           "target": "apps/applications/easy_apply.py"
         },
         {
           "dotted": "apps.forms.engine",
-          "line": 25,
+          "line": 26,
           "target": "apps/forms/engine.py"
         },
         {
           "dotted": "apps.jobboards.remote_filter",
-          "line": 27,
+          "line": 28,
           "target": "apps/jobboards/remote_filter.py"
         },
         {
           "dotted": "apps.browser.state",
-          "line": 29,
+          "line": 30,
           "target": "apps/browser/state.py"
         },
         {
           "dotted": "apps.core.logging",
-          "line": 31,
+          "line": 32,
           "target": "apps/core/logging.py"
         },
         {
           "dotted": "apps.applications.intelligence.integration",
-          "line": 32,
+          "line": 33,
           "target": "apps/applications/intelligence/integration.py"
         },
         {
           "dotted": "apps.applications.services",
-          "line": 35,
+          "line": 36,
           "target": "apps/applications/services.py"
         },
         {
           "dotted": "apps.notifications.telegram_client",
-          "line": 2693,
+          "line": 2875,
           "target": "apps/notifications/telegram_client.py"
         },
         {
+          "dotted": "apps.jobboards.search",
+          "line": 685,
+          "target": "apps/jobboards/search.py"
+        },
+        {
           "dotted": "apps.application_intelligence.resume.latex_tailor",
-          "line": 559,
+          "line": 707,
           "target": "apps/application_intelligence/resume/latex_tailor.py"
         },
         {
           "dotted": "apps.application_intelligence.resume.latex_tailor",
-          "line": 588,
+          "line": 745,
           "target": "apps/application_intelligence/resume/latex_tailor.py"
         },
         {
           "dotted": "apps.applications.application_method",
-          "line": 925,
+          "line": 1082,
           "target": "apps/applications/application_method.py"
         },
         {
           "dotted": "apps.observability.code_stats",
-          "line": 2344,
+          "line": 2526,
           "target": "apps/observability/code_stats.py"
         },
         {
           "dotted": "apps.applications.easy_apply",
-          "line": 2439,
+          "line": 2621,
           "target": "apps/applications/easy_apply.py"
         },
         {
           "dotted": "apps.configs.models",
-          "line": 2444,
+          "line": 2626,
           "target": "apps/configs/models.py"
         },
         {
-          "dotted": "apps.forms.scanner",
-          "line": 629,
-          "target": "apps/forms/scanner.py"
+          "dotted": "apps.application_intelligence.resume.latex_tailor",
+          "line": 512,
+          "target": "apps/application_intelligence/resume/latex_tailor.py"
         },
         {
           "dotted": "apps.forms.scanner",
-          "line": 1350,
+          "line": 786,
           "target": "apps/forms/scanner.py"
         },
         {
           "dotted": "apps.applications.intelligence.adaptive_hints",
-          "line": 1384,
+          "line": 1558,
           "target": "apps/applications/intelligence/adaptive_hints.py"
         },
         {
-          "dotted": "apps.applications.easy_apply",
-          "line": 1730,
-          "target": "apps/applications/easy_apply.py"
+          "dotted": "apps.forms.scanner",
+          "line": 2476,
+          "target": "apps/forms/scanner.py"
         },
         {
           "dotted": "apps.forms.scanner",
-          "line": 2294,
+          "line": 1524,
           "target": "apps/forms/scanner.py"
         }
       ],
@@ -3877,6 +3882,7 @@
         "apps/forms/engine.py",
         "apps/forms/scanner.py",
         "apps/jobboards/remote_filter.py",
+        "apps/jobboards/search.py",
         "apps/notifications/telegram_client.py",
         "apps/observability/code_stats.py"
       ],
@@ -3885,8 +3891,8 @@
       "limitations": "Static analysis only. Import edges prove a module reference, not that a symbol is executed at runtime. Decorated, injected and dynamically dispatched call sites are not resolved.",
       "models": [],
       "path": "apps/applications/application.py",
-      "sha256": "3248e02c0ec5d904485ce0b0d9a71e9fa80195f183d9a1513c04da64012de059",
-      "size": 87440,
+      "sha256": "747a0404b52dcd846a5177d805c296b678b4372a9dec5742eeeb616a606615d9",
+      "size": 95570,
       "subsystem": "applications",
       "symbols": [
         {
@@ -3894,13 +3900,13 @@
             "dataclass"
           ],
           "kind": "class",
-          "line": 47,
+          "line": 48,
           "name": "ApplicationResult"
         },
         {
           "doc": "High-level application workflow controller. This class is responsible only for: JOB_DETAILS \u2193 EASY APPLY \u2193 APPLICATION_FORM \u2193 REVIEW \u2193 SUBMITTED All form-specific intelligence is delegated to FormEng\u2026",
           "kind": "class",
-          "line": 59,
+          "line": 60,
           "methods": [
             "__init__",
             "_result",
@@ -3908,8 +3914,13 @@
             "_field_is_empty",
             "_plan_unanswerable",
             "_ask_human",
+            "_resume_radio_state",
+            "_ensure_resume_uploaded",
+            "_looks_like_error",
             "_inline_form_errors",
+            "_validation_stop",
             "_discard_application",
+            "_page_job_header",
             "_job_description_text",
             "_selection_decision",
             "_prepare_resume",
@@ -3934,21 +3945,21 @@
         },
         {
           "kind": "function",
-          "line": 2557,
+          "line": 2739,
           "name": "_new_question_token",
           "signature": "_new_question_token()"
         },
         {
           "doc": "Map a form control to the HITL answer type and option labels. Choice controls now carry their options, so the human sees the real choices and the answer can be replayed into the same control.",
           "kind": "function",
-          "line": 2569,
+          "line": 2751,
           "name": "_hitl_answer_shape",
           "signature": "_hitl_answer_shape(field)"
         },
         {
           "doc": "Send a HITL question to the authorized Telegram user. This function is normally called after the pending question has been persisted, often through ``transaction.on_commit``. Args: pending_question_i\u2026",
           "kind": "function",
-          "line": 2597,
+          "line": 2779,
           "name": "_send_telegram_hitl_question",
           "signature": "_send_telegram_hitl_question(pending_question_id: int, application_id: int)"
         }
@@ -7217,37 +7228,37 @@
         },
         {
           "kind": "public_class",
-          "line": 482,
+          "line": 481,
           "name": "ApplicationIntelligenceContext",
           "via": "dataclass"
         },
         {
           "kind": "public_class",
-          "line": 524,
+          "line": 523,
           "name": "ApplicationIntelligenceEngine",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 1087,
+          "line": 1086,
           "name": "get_application_intelligence",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 1107,
+          "line": 1106,
           "name": "reset_application_intelligence",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 1121,
+          "line": 1120,
           "name": "extract_job_intelligence",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 1153,
+          "line": 1152,
           "name": "extract_question_intelligence",
           "via": ""
         }
@@ -7292,17 +7303,17 @@
         },
         {
           "dotted": "apps.application_intelligence.questions.schemas",
-          "line": 761,
+          "line": 760,
           "target": "apps/application_intelligence/questions/schemas.py"
         },
         {
           "dotted": "apps.forms.normalizer",
-          "line": 944,
+          "line": 943,
           "target": "apps/forms/normalizer.py"
         },
         {
           "dotted": "apps.applications.intelligence.adaptive_hints",
-          "line": 729,
+          "line": 728,
           "target": "apps/applications/intelligence/adaptive_hints.py"
         }
       ],
@@ -7321,8 +7332,8 @@
       "limitations": "Static analysis only. Import edges prove a module reference, not that a symbol is executed at runtime. Decorated, injected and dynamically dispatched call sites are not resolved.",
       "models": [],
       "path": "apps/applications/intelligence/integration.py",
-      "sha256": "a2e141fd6b34acff6e6bf1f016869da27fd3aed1112afe51f569661553995f05",
-      "size": 44887,
+      "sha256": "11869d290fa5abafa621ac1cd06b8e9b6e7f8f7687ccabd6248d7d2f09da32db",
+      "size": 44933,
       "subsystem": "applications",
       "symbols": [
         {
@@ -7433,13 +7444,13 @@
           ],
           "doc": "Runtime context for an application with intelligence data.",
           "kind": "class",
-          "line": 482,
+          "line": 481,
           "name": "ApplicationIntelligenceContext"
         },
         {
           "doc": "Main engine for Application Intelligence - orchestrates JD and Question intelligence.",
           "kind": "class",
-          "line": 524,
+          "line": 523,
           "methods": [
             "__init__",
             "start_application",
@@ -7468,28 +7479,28 @@
         {
           "doc": "Get or create the global Application Intelligence Engine.",
           "kind": "function",
-          "line": 1087,
+          "line": 1086,
           "name": "get_application_intelligence",
           "signature": "get_application_intelligence(ollama_model: str='qwen3.5:9b', ollama_base_url: str='http://127.0.0.1:11434', ollama_timeout: float=120.0, enable_llm: bool=False, confidence_threshold: float=0.6)"
         },
         {
           "doc": "Reset the global engine (for testing).",
           "kind": "function",
-          "line": 1107,
+          "line": 1106,
           "name": "reset_application_intelligence",
           "signature": "reset_application_intelligence()"
         },
         {
           "doc": "Convenience function to extract and classify job intelligence.",
           "kind": "function",
-          "line": 1121,
+          "line": 1120,
           "name": "extract_job_intelligence",
           "signature": "extract_job_intelligence(jd_text: str, job_id: str, job_url: str='', title: str='', company_name: str='', enable_llm: bool=False)"
         },
         {
           "doc": "Convenience function to extract and classify question intelligence.",
           "kind": "function",
-          "line": 1153,
+          "line": 1152,
           "name": "extract_question_intelligence",
           "signature": "extract_question_intelligence(page: Page, job_id: str, job_url: str='', enable_llm: bool=False)"
         }
@@ -11076,19 +11087,19 @@
         },
         {
           "kind": "public_function",
-          "line": 62,
+          "line": 94,
           "name": "is_locked",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 70,
+          "line": 103,
           "name": "assert_no_env_override",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 87,
+          "line": 120,
           "name": "assert_profile_launchable",
           "via": ""
         }
@@ -11102,8 +11113,8 @@
       "limitations": "Static analysis only. Import edges prove a module reference, not that a symbol is executed at runtime. Decorated, injected and dynamically dispatched call sites are not resolved.",
       "models": [],
       "path": "apps/browser/profile_policy.py",
-      "sha256": "f9c02119dcbc73627a054113d580dba783845436068eb74b7ce022e8c5b3668d",
-      "size": 3212,
+      "sha256": "6815b8592f648353adc2b7075bbc13e05cd9d55cc10a92742d6b2e60afba01df",
+      "size": 4272,
       "subsystem": "browser",
       "symbols": [
         {
@@ -11171,22 +11182,29 @@
           "signature": "default_chrome_dirs()"
         },
         {
-          "doc": "Check Chrome's lock paths without following dangling symlinks.",
+          "doc": "Remove Chrome's lock files when their owner provably died. ``SingletonLock`` is a symlink to ``<hostname>-<pid>``. Only when the host is this machine and that pid no longer exists is the lock stale (\u2026",
           "kind": "function",
           "line": 62,
+          "name": "_clear_stale_lock",
+          "signature": "_clear_stale_lock(path: Path)"
+        },
+        {
+          "doc": "Check Chrome's lock paths without following dangling symlinks.",
+          "kind": "function",
+          "line": 94,
           "name": "is_locked",
           "signature": "is_locked(path: Path)"
         },
         {
           "kind": "function",
-          "line": 70,
+          "line": 103,
           "name": "assert_no_env_override",
           "signature": "assert_no_env_override()"
         },
         {
           "doc": "Validate every invariant before starting Chrome.",
           "kind": "function",
-          "line": 87,
+          "line": 120,
           "name": "assert_profile_launchable",
           "signature": "assert_profile_launchable(*, require_exists: bool=True)"
         }
@@ -28033,13 +28051,13 @@
         },
         {
           "kind": "public_function",
-          "line": 538,
+          "line": 542,
           "name": "resolve",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 706,
+          "line": 710,
           "name": "human_only_reason",
           "via": ""
         }
@@ -28053,8 +28071,8 @@
       "limitations": "Static analysis only. Import edges prove a module reference, not that a symbol is executed at runtime. Decorated, injected and dynamically dispatched call sites are not resolved.",
       "models": [],
       "path": "apps/forms/intents.py",
-      "sha256": "7a903b62682e393e7eef9f0019544ab35d9d9f6743d87ee5205669a97a310119",
-      "size": 33007,
+      "sha256": "3b222d02de7b63adea587eed87757c5953ae877c0641be4f2d7df68b3d695dd5",
+      "size": 33330,
       "subsystem": "forms",
       "symbols": [
         {
@@ -28173,14 +28191,14 @@
         {
           "doc": "Answer ``question`` from facts via ``lookup(key)``, or return None.",
           "kind": "function",
-          "line": 538,
+          "line": 542,
           "name": "resolve",
           "signature": "resolve(question: str, *, kind: str='', options: Iterable[str]=(), lookup: Lookup, intent: Intent | None=None)"
         },
         {
           "doc": "Why no automatic layer may answer this question, or None. Used to stop the legacy alias resolver from filling a value that the question's qualifier makes untrue: an INR CTC for a EUR/USD/AUD or hourl\u2026",
           "kind": "function",
-          "line": 706,
+          "line": 710,
           "name": "human_only_reason",
           "signature": "human_only_reason(question: str, kind: str='')"
         }
@@ -28546,25 +28564,25 @@
       "entry_points": [
         {
           "kind": "public_function",
-          "line": 974,
+          "line": 1006,
           "name": "normalize",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 1187,
+          "line": 1219,
           "name": "deterministic_answer",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 2019,
+          "line": 2060,
           "name": "is_generative_question",
           "via": ""
         },
         {
           "kind": "public_class",
-          "line": 2038,
+          "line": 2079,
           "name": "FormResolver",
           "via": ""
         }
@@ -28576,61 +28594,67 @@
       "import_details": [
         {
           "dotted": "models",
-          "line": 6,
+          "line": 7,
           "target": "apps/forms/models.py"
         },
         {
           "dotted": "apps.knowledge.store",
-          "line": 12,
+          "line": 13,
           "target": "apps/knowledge/store.py"
         },
         {
           "dotted": "validator",
-          "line": 13,
+          "line": 14,
           "target": "apps/forms/validator.py"
         },
         {
           "dotted": "apps.applications.timing",
-          "line": 25,
+          "line": 26,
           "target": "apps/applications/timing.py"
         },
         {
           "dotted": "normalizer",
-          "line": 975,
+          "line": 1007,
           "target": "apps/forms/normalizer.py"
         },
         {
           "dotted": "normalizer",
-          "line": 1124,
+          "line": 1156,
           "target": "apps/forms/normalizer.py"
         },
         {
+          "dotted": "apps.application_intelligence.resume.jd_skills",
+          "line": 43,
+          "target": "apps/application_intelligence/resume/jd_skills.py"
+        },
+        {
           "dotted": "apps.profile.aliases",
-          "line": 1019,
+          "line": 1051,
           "target": "apps/profile/aliases.py"
         },
         {
           "dotted": "apps.profile.services",
-          "line": 1020,
+          "line": 1052,
           "target": "apps/profile/services.py"
         },
         {
           "dotted": "apps.profile.models",
-          "line": 1048,
+          "line": 1080,
           "target": "apps/profile/models.py"
         },
         {
           "dotted": "apps.observability.field_trace",
-          "line": 2229,
+          "line": 2270,
           "target": "apps/observability/field_trace.py"
         },
         {
           "dotted": "apps.application_intelligence.resume.latex_tailor",
-          "line": 2102,
+          "line": 2143,
           "target": "apps/application_intelligence/resume/latex_tailor.py"
         }
       ],
       "imports": [
+        "apps/application_intelligence/resume/jd_skills.py",
         "apps/application_intelligence/resume/latex_tailor.py",
         "apps/applications/timing.py",
         "apps/forms/models.py",
@@ -28647,19 +28671,33 @@
       "limitations": "Static analysis only. Import edges prove a module reference, not that a symbol is executed at runtime. Decorated, injected and dynamically dispatched call sites are not resolved.",
       "models": [],
       "path": "apps/forms/resolver.py",
-      "sha256": "b232932a5711916266dfc06083bfa9d7f089d1516ae6283b21b02305df803345",
-      "size": 68105,
+      "sha256": "318bd6a6096d462889451db13b2e75ab2b31379835442d56d4665084f2913e63",
+      "size": 69830,
       "subsystem": "forms",
       "symbols": [
         {
+          "doc": "Technologies named in ``text`` with no recorded years (> 0).",
           "kind": "function",
-          "line": 39,
+          "line": 40,
+          "name": "_unrecorded_technologies",
+          "signature": "_unrecorded_technologies(text: str, skill_exp)"
+        },
+        {
+          "doc": "Years as a floored whole number unless the question asks for decimals.",
+          "kind": "function",
+          "line": 60,
+          "name": "_whole_years",
+          "signature": "_whole_years(value, text: str, field)"
+        },
+        {
+          "kind": "function",
+          "line": 71,
           "name": "_alias_pattern",
           "signature": "_alias_pattern(alias: str)"
         },
         {
           "kind": "class",
-          "line": 54,
+          "line": 86,
           "methods": [
             "__enter__",
             "__exit__"
@@ -28668,83 +28706,83 @@
         },
         {
           "kind": "function",
-          "line": 974,
+          "line": 1006,
           "name": "normalize",
           "signature": "normalize(value: object)"
         },
         {
           "kind": "function",
-          "line": 980,
+          "line": 1012,
           "name": "_matches",
           "signature": "_matches(text: str, alias: str)"
         },
         {
           "doc": "Canonical DB-first lookup. Returns None when unavailable/unresolved. Never raises: resolver must fail open to the next source during migrations, tests without DB, or legacy call sites.",
           "kind": "function",
-          "line": 1012,
+          "line": 1044,
           "name": "_db_fact_value",
           "signature": "_db_fact_value(key: str)"
         },
         {
           "kind": "function",
-          "line": 1036,
+          "line": 1068,
           "name": "_profile_value",
           "signature": "_profile_value(key: str, profile: dict[str, Any])"
         },
         {
           "doc": "Map configured booleans to yes/no answers. Profile booleans surface as \"True\"/\"False\" strings. LinkedIn yes/no controls (radios/selects/checkboxes/text) expect literal yes/no \u2014 answering \"False\" woul\u2026",
           "kind": "function",
-          "line": 1092,
+          "line": 1124,
           "name": "_yes_no",
           "signature": "_yes_no(value: str | None)"
         },
         {
           "kind": "function",
-          "line": 1121,
+          "line": 1153,
           "name": "_canonical",
           "signature": "_canonical(value: str)"
         },
         {
           "kind": "function",
-          "line": 1129,
+          "line": 1161,
           "name": "_default_answer",
           "signature": "_default_answer(field: FormField, profile: dict[str, Any])"
         },
         {
           "doc": "Resolve only from trusted deterministic profile data. Never invent an answer.",
           "kind": "function",
-          "line": 1187,
+          "line": 1219,
           "name": "deterministic_answer",
           "signature": "deterministic_answer(field: FormField, profile: dict[str, Any], timing_ctx: TimingContext | None=None)"
         },
         {
           "doc": "Normalize phone country code: strip '+' and return digits only. Ensures exact matching: +91 -> 91, +591 -> 591. Never matches +591 when looking for +91.",
           "kind": "function",
-          "line": 1210,
+          "line": 1242,
           "name": "_normalize_phone_country_code",
           "signature": "_normalize_phone_country_code(value: str | None)"
         },
         {
           "kind": "function",
-          "line": 1228,
+          "line": 1260,
           "name": "_normalize_phone_number",
           "signature": "_normalize_phone_number(value: str | None, country_code: str | None=None)"
         },
         {
           "kind": "function",
-          "line": 1264,
+          "line": 1296,
           "name": "_deterministic_inner",
           "signature": "_deterministic_inner(field: FormField, profile: dict[str, Any])"
         },
         {
           "kind": "function",
-          "line": 2019,
+          "line": 2060,
           "name": "is_generative_question",
           "signature": "is_generative_question(field: FormField)"
         },
         {
           "kind": "class",
-          "line": 2038,
+          "line": 2079,
           "methods": [
             "__init__",
             "deterministic",
@@ -28872,8 +28910,8 @@
       "limitations": "Static analysis only. Import edges prove a module reference, not that a symbol is executed at runtime. Decorated, injected and dynamically dispatched call sites are not resolved.",
       "models": [],
       "path": "apps/forms/scanner.py",
-      "sha256": "0966ab244bd589d9b036686f9901676edbcbc91e6539f6e3eb3c840f9f39d460",
-      "size": 75606,
+      "sha256": "c654d67e95d4d29bc5c905fce54739ca6eccc11784d22af37fd0034dbad9e17e",
+      "size": 75690,
       "subsystem": "forms",
       "symbols": [
         {
@@ -32241,73 +32279,73 @@
       "entry_points": [
         {
           "kind": "public_class",
-          "line": 117,
+          "line": 126,
           "name": "JobCard",
           "via": "dataclass"
         },
         {
           "kind": "public_class",
-          "line": 209,
+          "line": 218,
           "name": "KeywordStats",
           "via": "dataclass"
         },
         {
           "kind": "public_class",
-          "line": 231,
+          "line": 240,
           "name": "KeywordScheduler",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 417,
+          "line": 426,
           "name": "build_search_url",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 532,
+          "line": 541,
           "name": "parse_salary",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 679,
+          "line": 688,
           "name": "extract_posted_text",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 695,
+          "line": 704,
           "name": "extract_applicants_text",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 707,
+          "line": 716,
           "name": "header_meta_from_detail",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 1256,
+          "line": 1351,
           "name": "extract_job_detail",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 1404,
+          "line": 1499,
           "name": "enrich_job_card",
           "via": ""
         },
         {
           "kind": "public_class",
-          "line": 1978,
+          "line": 2078,
           "name": "QueryTelemetry",
           "via": "dataclass"
         },
         {
           "kind": "public_function",
-          "line": 2118,
+          "line": 2218,
           "name": "stream_jobs",
           "via": ""
         }
@@ -32327,17 +32365,17 @@
         },
         {
           "dotted": "apps.observability.code_stats",
-          "line": 1790,
+          "line": 1889,
           "target": "apps/observability/code_stats.py"
         },
         {
           "dotted": "apps.pacing.linkedin",
-          "line": 1383,
+          "line": 1478,
           "target": "apps/pacing/linkedin.py"
         },
         {
           "dotted": "apps.observability.code_stats",
-          "line": 1626,
+          "line": 1719,
           "target": "apps/observability/code_stats.py"
         }
       ],
@@ -32352,8 +32390,8 @@
       "limitations": "Static analysis only. Import edges prove a module reference, not that a symbol is executed at runtime. Decorated, injected and dynamically dispatched call sites are not resolved.",
       "models": [],
       "path": "apps/jobboards/search.py",
-      "sha256": "4d786504b1a03c646d42b91e9ca546b749acbd9920d1a726a6877188b801a73e",
-      "size": 72703,
+      "sha256": "0c45ff18d71976b74eb0b07cc76220d9643451ac415a27965af23ce45f1b8461",
+      "size": 76879,
       "subsystem": "jobboards",
       "symbols": [
         {
@@ -32361,7 +32399,7 @@
             "dataclass"
           ],
           "kind": "class",
-          "line": 117,
+          "line": 126,
           "name": "JobCard"
         },
         {
@@ -32370,7 +32408,7 @@
           ],
           "doc": "Statistics for a search keyword.",
           "kind": "class",
-          "line": 209,
+          "line": 218,
           "methods": [
             "unique_job_ratio",
             "time_since_last_used"
@@ -32380,7 +32418,7 @@
         {
           "doc": "Scheduler for search keyword selection. Selects keywords based on: - Avoiding immediate repetition - Preferring keywords not recently used - Preferring keywords with high unique job yield - Penalizin\u2026",
           "kind": "class",
-          "line": 231,
+          "line": 240,
           "methods": [
             "__init__",
             "record_keyword_result",
@@ -32393,193 +32431,213 @@
         {
           "doc": "Convert min_salary (annual INR) to LinkedIn salary bucket.",
           "kind": "function",
-          "line": 396,
+          "line": 405,
           "name": "_salary_to_bucket",
           "signature": "_salary_to_bucket(min_salary: float)"
         },
         {
           "doc": "Convert experience level names to LinkedIn codes.",
           "kind": "function",
-          "line": 407,
+          "line": 416,
           "name": "_experience_levels_to_codes",
           "signature": "_experience_levels_to_codes(levels: list[str])"
         },
         {
           "kind": "function",
-          "line": 417,
+          "line": 426,
           "name": "build_search_url",
           "signature": "build_search_url(keyword: str, location: str, job_types: list[str], easy_apply_only: bool, min_salary: float=0, experience_levels: list[str] | None=None, date_posted: str | None=None, workplace_types: list[str] | None=None, industries: list[str] | None=None, start: int=0, remote_only: bool=True)"
         },
         {
           "kind": "function",
-          "line": 532,
+          "line": 541,
           "name": "parse_salary",
           "signature": "parse_salary(text: str)"
         },
         {
           "kind": "function",
-          "line": 612,
+          "line": 621,
           "name": "_job_id_from_href",
           "signature": "_job_id_from_href(href: str)"
         },
         {
           "kind": "function",
-          "line": 664,
+          "line": 673,
           "name": "_direct_job_url",
           "signature": "_direct_job_url(job_id: str)"
         },
         {
           "doc": "Return the first posting-age phrase in card text, or \"\". Handles \"Posted 2 days ago\" and the doubled \"2 days ago\" tail the current DOM appends. Missing information stays \"\" \u2014 never invented.",
           "kind": "function",
-          "line": 679,
+          "line": 688,
           "name": "extract_posted_text",
           "signature": "extract_posted_text(text: str)"
         },
         {
           "doc": "Return an applicant-count phrase from detail text, or \"\".",
           "kind": "function",
-          "line": 695,
+          "line": 704,
           "name": "extract_applicants_text",
           "signature": "extract_applicants_text(text: str)"
         },
         {
           "doc": "Recover company/location from the detail-page header block. Verified live detail layout (Oct 2026, f_AL search): the visible body leads with chrome, then the job header as separate lines \u2014 company li\u2026",
           "kind": "function",
-          "line": 707,
+          "line": 716,
           "name": "header_meta_from_detail",
           "signature": "header_meta_from_detail(body_text: str, job_title_hint: str)"
         },
         {
           "doc": "Structure fallback for fully-obfuscated detail DOM. Verified live (Oct/Nov 2026): the detail body is an H2 reading \"About the job\" whose ancestor container carries the description text; every class o\u2026",
           "kind": "function",
-          "line": 759,
+          "line": 768,
           "name": "_extract_description_by_heading",
           "signature": "_extract_description_by_heading(page: Page)"
         },
         {
           "doc": "Collapse presentation whitespace out of a description blob.",
           "kind": "function",
-          "line": 805,
+          "line": 814,
           "name": "_clean_description",
           "signature": "_clean_description(text: str)"
         },
         {
           "kind": "function",
-          "line": 832,
+          "line": 841,
           "name": "_clean_title",
           "signature": "_clean_title(text: str)"
         },
         {
           "doc": "Split search-card text \"Title Title Company \u2022 Location meta\". LinkedIn renders the title twice (second copy sometimes truncated), then company/location/meta glued with \" \u2022 \". Returns (title, company)\u2026",
           "kind": "function",
-          "line": 865,
+          "line": 874,
           "name": "_split_doubled_card_text",
           "signature": "_split_doubled_card_text(text: str)"
         },
         {
           "kind": "function",
-          "line": 918,
+          "line": 927,
           "name": "_parse_search_link",
           "signature": "_parse_search_link(link: dict[str, str], keyword: str)"
         },
         {
           "kind": "function",
-          "line": 1014,
+          "line": 1023,
           "name": "_clean_company",
           "signature": "_clean_company(text: str)"
         },
         {
           "doc": "Convert one raw job-card dict into a JobCard. Expected keys: job_id, title, company, location, href, footer. Pure function \u2014 unit-testable without a browser.",
           "kind": "function",
-          "line": 1036,
+          "line": 1045,
           "name": "_card_to_job",
           "signature": "_card_to_job(card: dict[str, str], keyword: str)"
         },
         {
+          "doc": "Parse a search-results card's innerText into the raw card dict. Live shape: \"Selected, Full Stack Developer (Verified job) Full Stack Developer Deloitte Bengaluru (Hybrid) \u2026\".",
+          "kind": "function",
+          "line": 1115,
+          "name": "_parse_component_card",
+          "signature": "_parse_component_card(job_id: str, text: str)"
+        },
+        {
+          "kind": "function",
+          "line": 1141,
+          "name": "_extract_component_cards",
+          "signature": "_extract_component_cards(page: Page)"
+        },
+        {
           "doc": "Extract structured job cards from the two-pane search list. Each card carries its own title/company/location, which the old bare-link extractor could not provide.",
           "kind": "function",
-          "line": 1106,
+          "line": 1165,
           "name": "_extract_job_cards",
           "signature": "_extract_job_cards(page: Page)"
         },
         {
           "kind": "function",
-          "line": 1191,
+          "line": 1252,
           "name": "_extract_job_links",
           "signature": "_extract_job_links(page: Page)"
         },
         {
+          "doc": "Keep one link per job id: the real title link, in first-seen order.",
+          "kind": "function",
+          "line": 1325,
+          "name": "_best_link_per_job",
+          "signature": "_best_link_per_job(links: list[dict[str, str]])"
+        },
+        {
           "doc": "Extract description/posted/applicants/company/location from an open job-detail view. The caller is responsible for navigation and returning to the search list. Every extraction step is individually g\u2026",
           "kind": "function",
-          "line": 1256,
+          "line": 1351,
           "name": "extract_job_detail",
           "signature": "extract_job_detail(page: Page, *, nav_timeout_ms: int=20000, rate_limiter: SourceRateLimiter | None=None, job_title_hint: str='')"
         },
         {
           "doc": "Open a job's detail URL, extract its description, and return to the caller-supplied ``restore_url`` (or the job's own URL on failure) so the search session survives enrichment. -- Enrichment is ALWAY\u2026",
           "kind": "function",
-          "line": 1404,
+          "line": 1499,
           "name": "enrich_job_card",
           "signature": "enrich_job_card(page: Page, job: JobCard, *, nav_timeout_ms: int=20000, restore_url: str | None=None, rate_limiter: SourceRateLimiter | None=None)"
         },
         {
           "kind": "function",
-          "line": 1507,
+          "line": 1602,
           "name": "_is_linkedin_jobs_page",
           "signature": "_is_linkedin_jobs_page(page: Page)"
         },
         {
           "kind": "function",
-          "line": 1528,
+          "line": 1623,
           "name": "_page_has_job_links",
           "signature": "_page_has_job_links(page: Page)"
         },
         {
           "doc": "Navigate to a LinkedIn search page. Important: We do not treat DOMContentLoaded as proof that the search results are ready. LinkedIn renders job cards dynamically. Success criteria: navigation commit\u2026",
           "kind": "function",
-          "line": 1548,
+          "line": 1641,
           "name": "_goto_search",
           "signature": "_goto_search(page: Page, url: str, *, timeout_ms: int=30000, settle_ms: int=1500, rate_limiter: SourceRateLimiter | None=None)"
         },
         {
           "doc": "Number of rendered results: job cards preferred, links fallback.",
           "kind": "function",
-          "line": 1690,
+          "line": 1783,
           "name": "_results_count",
           "signature": "_results_count(page: Page)"
         },
         {
           "doc": "Wait until LinkedIn has rendered the search results. We wait for job-card containers first (the two-pane list) and fall back to direct job links (/jobs/view/<id> or ?currentJobId=<id>; detail pane /\u2026",
           "kind": "function",
-          "line": 1706,
+          "line": 1805,
           "name": "_wait_for_search_results",
           "signature": "_wait_for_search_results(page: Page, *, timeout_ms: int=12000)"
         },
         {
           "doc": "Restore the search page after processing a job. We use the same robust navigation path as initial search.",
           "kind": "function",
-          "line": 1803,
+          "line": 1902,
           "name": "_restore_search_page",
           "signature": "_restore_search_page(page: Page, search_url: str, page_number: int, rate_limiter: SourceRateLimiter | None=None)"
         },
         {
           "doc": "Locate the inner scrollable job-list container. LinkedIn's two-pane search scrolls an inner div (overflow-y: auto), NOT the main viewport \u2014 page-level mouse.wheel() alone rarely triggers lazy-loading\u2026",
           "kind": "function",
-          "line": 1860,
+          "line": 1959,
           "name": "_find_results_scroll_container",
           "signature": "_find_results_scroll_container(page: Page)"
         },
         {
           "doc": "Scroll the results container once and verify movement. Returns {\"scrolled\": bool, \"scroll_top\": int|None, \"scroll_height\": int|None}.",
           "kind": "function",
-          "line": 1900,
+          "line": 1999,
           "name": "_scroll_results_once",
           "signature": "_scroll_results_once(page: Page, *, pixels: int=1800)"
         },
         {
           "doc": "All job ids currently rendered (cards + bare links).",
           "kind": "function",
-          "line": 1944,
+          "line": 2043,
           "name": "_collect_ids",
           "signature": "_collect_ids(page: Page)"
         },
@@ -32588,39 +32646,39 @@
             "dataclass"
           ],
           "kind": "class",
-          "line": 1978,
+          "line": 2078,
           "name": "QueryTelemetry"
         },
         {
           "kind": "function",
-          "line": 1990,
+          "line": 2090,
           "name": "_log_telemetry",
           "signature": "_log_telemetry(tel: QueryTelemetry)"
         },
         {
           "doc": "Normalised company identity for diversity tracking.",
           "kind": "function",
-          "line": 2011,
+          "line": 2111,
           "name": "_company_key",
           "signature": "_company_key(company: str)"
         },
         {
           "doc": "Apply dedup / salary / remote / company-cap filters.",
           "kind": "function",
-          "line": 2018,
+          "line": 2118,
           "name": "_accept_candidate",
           "signature": "_accept_candidate(job: JobCard, *, min_salary: float, remote_only: bool, max_jobs_per_company: int | None, company_counts: dict[str, int], seen: set[str], tel: QueryTelemetry)"
         },
         {
           "doc": "Extract every candidate JobCard currently rendered. Job-card containers first (title/company/location), then bare job links (/jobs/view/<id> or ?currentJobId=<id>) as a fallback for ids the cards mis\u2026",
           "kind": "function",
-          "line": 2083,
+          "line": 2183,
           "name": "_collect_candidates",
           "signature": "_collect_candidates(page: Page, keyword: str)"
         },
         {
           "kind": "function",
-          "line": 2118,
+          "line": 2218,
           "name": "stream_jobs",
           "signature": "stream_jobs(page: Page, keywords: list[str], location: str, job_types: list[str], min_salary: float, easy_apply_only: bool=True, max_pages_per_keyword: int=1, remote_only: bool=True, experience_levels: list[str] | None=None, date_posted: str | None=None, workplace_types: list[str] | None=None, industries: list[str] | None=None, max_jobs_per_company: int | None=None, max_jobs_to_discover: int | None=None, keyword_scheduler: 'KeywordScheduler | None'=None, locations: list[str] | None=None, max_search_combinations_per_run: int | None=40, rate_limiter: SourceRateLimiter | None=None, enrich_details: bool=False)"
         }
@@ -63700,12 +63758,30 @@
         {
           "kind": "public_function",
           "line": 46,
+          "name": "test_lock_of_dead_local_process_is_cleared",
+          "via": ""
+        },
+        {
+          "kind": "public_function",
+          "line": 62,
+          "name": "test_lock_of_live_process_is_kept",
+          "via": ""
+        },
+        {
+          "kind": "public_function",
+          "line": 72,
+          "name": "test_lock_from_other_host_is_kept",
+          "via": ""
+        },
+        {
+          "kind": "public_function",
+          "line": 80,
           "name": "test_conflicting_profile_environment_override_is_rejected",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 55,
+          "line": 89,
           "name": "test_same_path_environment_override_is_allowed",
           "via": ""
         }
@@ -63733,8 +63809,8 @@
       "limitations": "Static analysis only. Import edges prove a module reference, not that a symbol is executed at runtime. Decorated, injected and dynamically dispatched call sites are not resolved.",
       "models": [],
       "path": "tests/browser/test_profile_policy.py",
-      "sha256": "e45bcc43a64ae47a60f7047af5c884aebd36bacc95d10982590868b199f23a92",
-      "size": 2370,
+      "sha256": "650b052c0dea0c576dba6f5c7f8e9b18e7808fc11612f21052a16a226df45a87",
+      "size": 3553,
       "subsystem": "tests",
       "symbols": [
         {
@@ -63773,12 +63849,30 @@
         {
           "kind": "function",
           "line": 46,
+          "name": "test_lock_of_dead_local_process_is_cleared",
+          "signature": "test_lock_of_dead_local_process_is_cleared(monkeypatch, tmp_path)"
+        },
+        {
+          "kind": "function",
+          "line": 62,
+          "name": "test_lock_of_live_process_is_kept",
+          "signature": "test_lock_of_live_process_is_kept(monkeypatch, tmp_path)"
+        },
+        {
+          "kind": "function",
+          "line": 72,
+          "name": "test_lock_from_other_host_is_kept",
+          "signature": "test_lock_from_other_host_is_kept(monkeypatch, tmp_path)"
+        },
+        {
+          "kind": "function",
+          "line": 80,
           "name": "test_conflicting_profile_environment_override_is_rejected",
           "signature": "test_conflicting_profile_environment_override_is_rejected(monkeypatch, tmp_path)"
         },
         {
           "kind": "function",
-          "line": 55,
+          "line": 89,
           "name": "test_same_path_environment_override_is_allowed",
           "signature": "test_same_path_environment_override_is_allowed(monkeypatch, tmp_path)"
         }
@@ -89605,97 +89699,97 @@
         },
         {
           "kind": "public_function",
-          "line": 116,
+          "line": 117,
           "name": "test_resolves_from_facts",
-          "via": "pytest.mark.parametrize('question,kind,expected', [('what is your ctc?', 'text', '4.5 LPA'), ('whats your cctc?', 'number', '4.5'), ('what is your current annual ctc in lpa?', 'text', '4.5'), ('what is your current annual ctc? (please provide answers in full numeric values e.g. 100,000 or 200,000)', 'number', '450000'), ('what is your ctc requirement?', 'text', '8 LPA'), ('wie viele jahre erfahrung haben sie mit: python (programmiersprache)?', 'number', '3'), (\"depuis combien d'ann\u00e9es utilisez-vous c++ ?\", 'text', '2'), ('how many years of work experience do you have with nodejs?', 'number', '1'), ('how many years of work experience do you have with nodejs?', 'text', '1.5'), ('how many yrs of exp do you have working as golang developer?', 'number', '0'), ('how many years of engineering experience do you currently have?', 'number', '3'), ('e-mailadres', 'text', 'applicant@example.com'), ('\u90ae\u7bb1\u5730\u5740', 'email', 'applicant@example.com'), ('in how many days can you join us?', 'number', '30'), ('when are you available to start working with us?', 'text', 'Immediately'), ('wie gut beherrschen sie deutsch?', 'text', 'Basic'), ('quel est votre niveau en anglais ?', 'text', 'Professional working'), ('what nationalities do you have? (all)', 'text', 'Indian')])"
+          "via": "pytest.mark.parametrize('question,kind,expected', [('what is your ctc?', 'text', '4.5 LPA'), ('whats your cctc?', 'number', '4.5'), ('what is your current annual ctc in lpa?', 'text', '4.5'), ('what is your current annual ctc? (please provide answers in full numeric values e.g. 100,000 or 200,000)', 'number', '450000'), ('what is your ctc requirement?', 'text', '8 LPA'), ('wie viele jahre erfahrung haben sie mit: python (programmiersprache)?', 'number', '3'), (\"depuis combien d'ann\u00e9es utilisez-vous c++ ?\", 'text', '2'), ('how many years of work experience do you have with nodejs?', 'number', '1'), ('how many years of work experience do you have with nodejs?', 'text', '1'), ('years of experience with nodejs? (decimal, e.g. 2.5)', 'text', '1.5'), ('how many yrs of exp do you have working as golang developer?', 'number', '0'), ('how many years of engineering experience do you currently have?', 'number', '3'), ('e-mailadres', 'text', 'applicant@example.com'), ('\u90ae\u7bb1\u5730\u5740', 'email', 'applicant@example.com'), ('in how many days can you join us?', 'number', '30'), ('when are you available to start working with us?', 'text', 'Immediately'), ('wie gut beherrschen sie deutsch?', 'text', 'Basic'), ('quel est votre niveau en anglais ?', 'text', 'Professional working'), ('what nationalities do you have? (all)', 'text', 'Indian')])"
         },
         {
           "kind": "public_function",
-          "line": 137,
+          "line": 138,
           "name": "test_refuses_without_a_matching_fact_or_with_unhonourable_qualifier",
           "via": "pytest.mark.parametrize('question', ['wie viele jahre erfahrung haben sie mit: java?', 'how many years of banking experience do you currently have?', 'what is your total number of years of professional software development experience, excluding internships and freelance work?', 'what is your current fixed compensation (or last fixed, if not working)?', 'what is your expected yearly compensation in eur?', 'wie hoch ist ihr erwartetes bruttojahresgehalt in eur?', 'what is your expected hourly rate?', 'what was your previous stipend?', 'what is your level of proficiency in japanese?', 'on a scale of 1\u201310, how would you rate your expertise in nodejs?', 'how many years of direct experience do you have for this position?', 'please mention last working day (ddmmyyyy)'])"
         },
         {
           "kind": "public_function",
-          "line": 141,
+          "line": 142,
           "name": "test_java_never_reuses_javascript_years",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 146,
+          "line": 147,
           "name": "test_choice_controls_map_to_option_labels",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 155,
+          "line": 156,
           "name": "test_learned_skill_years_answer_generalises_across_languages",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 162,
+          "line": 163,
           "name": "test_rating_converts_between_scales",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 170,
+          "line": 171,
           "name": "test_canonicalize_keeps_non_latin_and_folds_accents",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 189,
+          "line": 190,
           "name": "test_learning_stores_question_memory_and_intent_fact",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 203,
+          "line": 204,
           "name": "test_learning_maps_option_index_and_skips_non_numeric_years",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 214,
+          "line": 215,
           "name": "test_learning_never_raises",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 234,
+          "line": 235,
           "name": "test_key_picker_returns_fact_value_not_model_text",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 249,
+          "line": 250,
           "name": "test_key_picker_rejects_unknown_low_confidence_incompatible_and_secret",
           "via": "pytest.mark.parametrize('reply,question,kind', [({'key': 'made.up.key', 'confidence': 1}, 'q?', 'text'), ({'key': 'contact.email', 'confidence': 0.5}, 'q?', 'text'), ({'key': 'contact.email', 'confidence': 1}, 'how many years?', 'number'), ({'key': 'account_password', 'confidence': 1}, 'password?', 'text')])"
         },
         {
           "kind": "public_function",
-          "line": 254,
+          "line": 255,
           "name": "test_key_picker_is_off_by_default_and_when_disabled",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 259,
+          "line": 260,
           "name": "test_key_picker_survives_transport_failure",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 273,
+          "line": 274,
           "name": "test_hitl_answer_shape_carries_choice_options",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 286,
+          "line": 287,
           "name": "test_scanner_meta_detects_linkedin_numeric_text_inputs",
           "via": ""
         }
@@ -89730,22 +89824,22 @@
         },
         {
           "dotted": "apps.applications.application",
-          "line": 274,
+          "line": 275,
           "target": "apps/applications/application.py"
         },
         {
           "dotted": "apps.forms.models",
-          "line": 275,
+          "line": 276,
           "target": "apps/forms/models.py"
         },
         {
           "dotted": "apps.forms.models",
-          "line": 287,
+          "line": 288,
           "target": "apps/forms/models.py"
         },
         {
           "dotted": "apps.forms.scanner",
-          "line": 288,
+          "line": 289,
           "target": "apps/forms/scanner.py"
         }
       ],
@@ -89764,8 +89858,8 @@
       "limitations": "Static analysis only. Import edges prove a module reference, not that a symbol is executed at runtime. Decorated, injected and dynamically dispatched call sites are not resolved.",
       "models": [],
       "path": "tests/test_question_intents.py",
-      "sha256": "e13e3b49330cf88aa7a6469aa3461630f489f18e67ec690e488a78fb10107db8",
-      "size": 12828,
+      "sha256": "470a869b13a3477d812a77169db8c16d9943915467209483abe3679375a6a2a1",
+      "size": 12911,
       "subsystem": "tests",
       "symbols": [
         {
@@ -89807,10 +89901,10 @@
         },
         {
           "decorators": [
-            "pytest.mark.parametrize('question,kind,expected', [('what is your ctc?', 'text', '4.5 LPA'), ('whats your cctc?', 'number', '4.5'), ('what is your current annual ctc in lpa?', 'text', '4.5'), ('what is your current annual ctc? (please provide answers in full numeric values e.g. 100,000 or 200,000)', 'number', '450000'), ('what is your ctc requirement?', 'text', '8 LPA'), ('wie viele jahre erfahrung haben sie mit: python (programmiersprache)?', 'number', '3'), (\"depuis combien d'ann\u00e9es utilisez-vous c++ ?\", 'text', '2'), ('how many years of work experience do you have with nodejs?', 'number', '1'), ('how many years of work experience do you have with nodejs?', 'text', '1.5'), ('how many yrs of exp do you have working as golang developer?', 'number', '0'), ('how many years of engineering experience do you currently have?', 'number', '3'), ('e-mailadres', 'text', 'applicant@example.com'), ('\u90ae\u7bb1\u5730\u5740', 'email', 'applicant@example.com'), ('in how many days can you join us?', 'number', '30'), ('when are you available to start working with us?', 'text', 'Immediately'), ('wie gut beherrschen sie deutsch?', 'text', 'Basic'), ('quel est votre niveau en anglais ?', 'text', 'Professional working'), ('what nationalities do you have? (all)', 'text', 'Indian')])"
+            "pytest.mark.parametrize('question,kind,expected', [('what is your ctc?', 'text', '4.5 LPA'), ('whats your cctc?', 'number', '4.5'), ('what is your current annual ctc in lpa?', 'text', '4.5'), ('what is your current annual ctc? (please provide answers in full numeric values e.g. 100,000 or 200,000)', 'number', '450000'), ('what is your ctc requirement?', 'text', '8 LPA'), ('wie viele jahre erfahrung haben sie mit: python (programmiersprache)?', 'number', '3'), (\"depuis combien d'ann\u00e9es utilisez-vous c++ ?\", 'text', '2'), ('how many years of work experience do you have with nodejs?', 'number', '1'), ('how many years of work experience do you have with nodejs?', 'text', '1'), ('years of experience with nodejs? (decimal, e.g. 2.5)', 'text', '1.5'), ('how many yrs of exp do you have working as golang developer?', 'number', '0'), ('how many years of engineering experience do you currently have?', 'number', '3'), ('e-mailadres', 'text', 'applicant@example.com'), ('\u90ae\u7bb1\u5730\u5740', 'email', 'applicant@example.com'), ('in how many days can you join us?', 'number', '30'), ('when are you available to start working with us?', 'text', 'Immediately'), ('wie gut beherrschen sie deutsch?', 'text', 'Basic'), ('quel est votre niveau en anglais ?', 'text', 'Professional working'), ('what nationalities do you have? (all)', 'text', 'Indian')])"
           ],
           "kind": "function",
-          "line": 116,
+          "line": 117,
           "name": "test_resolves_from_facts",
           "signature": "test_resolves_from_facts(question, kind, expected)"
         },
@@ -89819,43 +89913,43 @@
             "pytest.mark.parametrize('question', ['wie viele jahre erfahrung haben sie mit: java?', 'how many years of banking experience do you currently have?', 'what is your total number of years of professional software development experience, excluding internships and freelance work?', 'what is your current fixed compensation (or last fixed, if not working)?', 'what is your expected yearly compensation in eur?', 'wie hoch ist ihr erwartetes bruttojahresgehalt in eur?', 'what is your expected hourly rate?', 'what was your previous stipend?', 'what is your level of proficiency in japanese?', 'on a scale of 1\u201310, how would you rate your expertise in nodejs?', 'how many years of direct experience do you have for this position?', 'please mention last working day (ddmmyyyy)'])"
           ],
           "kind": "function",
-          "line": 137,
+          "line": 138,
           "name": "test_refuses_without_a_matching_fact_or_with_unhonourable_qualifier",
           "signature": "test_refuses_without_a_matching_fact_or_with_unhonourable_qualifier(question)"
         },
         {
           "kind": "function",
-          "line": 141,
+          "line": 142,
           "name": "test_java_never_reuses_javascript_years",
           "signature": "test_java_never_reuses_javascript_years()"
         },
         {
           "kind": "function",
-          "line": 146,
+          "line": 147,
           "name": "test_choice_controls_map_to_option_labels",
           "signature": "test_choice_controls_map_to_option_labels()"
         },
         {
           "kind": "function",
-          "line": 155,
+          "line": 156,
           "name": "test_learned_skill_years_answer_generalises_across_languages",
           "signature": "test_learned_skill_years_answer_generalises_across_languages()"
         },
         {
           "kind": "function",
-          "line": 162,
+          "line": 163,
           "name": "test_rating_converts_between_scales",
           "signature": "test_rating_converts_between_scales()"
         },
         {
           "kind": "function",
-          "line": 170,
+          "line": 171,
           "name": "test_canonicalize_keeps_non_latin_and_folds_accents",
           "signature": "test_canonicalize_keeps_non_latin_and_folds_accents()"
         },
         {
           "kind": "class",
-          "line": 180,
+          "line": 181,
           "methods": [
             "__init__",
             "put"
@@ -89864,31 +89958,31 @@
         },
         {
           "kind": "function",
-          "line": 189,
+          "line": 190,
           "name": "test_learning_stores_question_memory_and_intent_fact",
           "signature": "test_learning_stores_question_memory_and_intent_fact(monkeypatch)"
         },
         {
           "kind": "function",
-          "line": 203,
+          "line": 204,
           "name": "test_learning_maps_option_index_and_skips_non_numeric_years",
           "signature": "test_learning_maps_option_index_and_skips_non_numeric_years(monkeypatch)"
         },
         {
           "kind": "function",
-          "line": 214,
+          "line": 215,
           "name": "test_learning_never_raises",
           "signature": "test_learning_never_raises(monkeypatch)"
         },
         {
           "kind": "function",
-          "line": 225,
+          "line": 226,
           "name": "_picker",
           "signature": "_picker(reply: dict, facts: dict, enabled: bool=True)"
         },
         {
           "kind": "function",
-          "line": 234,
+          "line": 235,
           "name": "test_key_picker_returns_fact_value_not_model_text",
           "signature": "test_key_picker_returns_fact_value_not_model_text()"
         },
@@ -89897,31 +89991,31 @@
             "pytest.mark.parametrize('reply,question,kind', [({'key': 'made.up.key', 'confidence': 1}, 'q?', 'text'), ({'key': 'contact.email', 'confidence': 0.5}, 'q?', 'text'), ({'key': 'contact.email', 'confidence': 1}, 'how many years?', 'number'), ({'key': 'account_password', 'confidence': 1}, 'password?', 'text')])"
           ],
           "kind": "function",
-          "line": 249,
+          "line": 250,
           "name": "test_key_picker_rejects_unknown_low_confidence_incompatible_and_secret",
           "signature": "test_key_picker_rejects_unknown_low_confidence_incompatible_and_secret(reply, question, kind)"
         },
         {
           "kind": "function",
-          "line": 254,
+          "line": 255,
           "name": "test_key_picker_is_off_by_default_and_when_disabled",
           "signature": "test_key_picker_is_off_by_default_and_when_disabled()"
         },
         {
           "kind": "function",
-          "line": 259,
+          "line": 260,
           "name": "test_key_picker_survives_transport_failure",
           "signature": "test_key_picker_survives_transport_failure()"
         },
         {
           "kind": "function",
-          "line": 273,
+          "line": 274,
           "name": "test_hitl_answer_shape_carries_choice_options",
           "signature": "test_hitl_answer_shape_carries_choice_options()"
         },
         {
           "kind": "function",
-          "line": 286,
+          "line": 287,
           "name": "test_scanner_meta_detects_linkedin_numeric_text_inputs",
           "signature": "test_scanner_meta_detects_linkedin_numeric_text_inputs()"
         }
@@ -90412,84 +90506,90 @@
         {
           "kind": "public_function",
           "line": 129,
+          "name": "test_title_skill_is_core_requirement",
+          "via": ""
+        },
+        {
+          "kind": "public_function",
+          "line": 139,
           "name": "test_fit_smooths_tiny_skill_lists",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 136,
+          "line": 146,
           "name": "test_reorders_by_skill_evidence_and_keeps_pinned_last",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 148,
+          "line": 158,
           "name": "test_leadership_and_comments_are_untouched",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 156,
+          "line": 166,
           "name": "test_no_reorder_without_skill_evidence",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 163,
+          "line": 173,
           "name": "test_tailored_source_is_a_permutation",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 169,
+          "line": 179,
           "name": "test_verification_catches_added_or_changed_content",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 181,
+          "line": 191,
           "name": "test_low_fit_short_jd_and_disabled_use_master",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 195,
+          "line": 205,
           "name": "test_unreadable_master_never_raises",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 205,
+          "line": 215,
           "name": "test_builds_verifies_and_caches_a_tailored_pdf",
           "via": "needs_latex"
         },
         {
           "kind": "public_function",
-          "line": 216,
+          "line": 226,
           "name": "test_missing_unused_package_is_stubbed",
           "via": "needs_latex"
         },
         {
           "kind": "public_function",
-          "line": 227,
+          "line": 237,
           "name": "test_resolver_uploads_the_per_job_resume",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 248,
+          "line": 258,
           "name": "test_adds_only_jd_requested_verified_skills_to_the_right_row",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 262,
+          "line": 272,
           "name": "test_verification_rejects_unverified_additions",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 270,
+          "line": 280,
           "name": "test_tailored_pdf_includes_verified_skill",
           "via": "needs_latex"
         }
@@ -90509,12 +90609,12 @@
         },
         {
           "dotted": "apps.forms.models",
-          "line": 228,
+          "line": 238,
           "target": "apps/forms/models.py"
         },
         {
           "dotted": "apps.forms.resolver",
-          "line": 229,
+          "line": 239,
           "target": "apps/forms/resolver.py"
         }
       ],
@@ -90529,8 +90629,8 @@
       "limitations": "Static analysis only. Import edges prove a module reference, not that a symbol is executed at runtime. Decorated, injected and dynamically dispatched call sites are not resolved.",
       "models": [],
       "path": "tests/test_resume_tailoring.py",
-      "sha256": "a5bdf9e72c0e9b3de118a922691b91ba93574a9200928ae247710441a07345e8",
-      "size": 11802,
+      "sha256": "e0db2e422f258c4b9aabd61b32a92f6762114bc4c2ace9e23393665014bd9fce",
+      "size": 12296,
       "subsystem": "tests",
       "symbols": [
         {
@@ -90585,48 +90685,54 @@
         {
           "kind": "function",
           "line": 129,
+          "name": "test_title_skill_is_core_requirement",
+          "signature": "test_title_skill_is_core_requirement()"
+        },
+        {
+          "kind": "function",
+          "line": 139,
           "name": "test_fit_smooths_tiny_skill_lists",
           "signature": "test_fit_smooths_tiny_skill_lists()"
         },
         {
           "kind": "function",
-          "line": 136,
+          "line": 146,
           "name": "test_reorders_by_skill_evidence_and_keeps_pinned_last",
           "signature": "test_reorders_by_skill_evidence_and_keeps_pinned_last(master_file)"
         },
         {
           "kind": "function",
-          "line": 148,
+          "line": 158,
           "name": "test_leadership_and_comments_are_untouched",
           "signature": "test_leadership_and_comments_are_untouched(master_file)"
         },
         {
           "kind": "function",
-          "line": 156,
+          "line": 166,
           "name": "test_no_reorder_without_skill_evidence",
           "signature": "test_no_reorder_without_skill_evidence(master_file)"
         },
         {
           "kind": "function",
-          "line": 163,
+          "line": 173,
           "name": "test_tailored_source_is_a_permutation",
           "signature": "test_tailored_source_is_a_permutation(master_file)"
         },
         {
           "kind": "function",
-          "line": 169,
+          "line": 179,
           "name": "test_verification_catches_added_or_changed_content",
           "signature": "test_verification_catches_added_or_changed_content(master_file)"
         },
         {
           "kind": "function",
-          "line": 181,
+          "line": 191,
           "name": "test_low_fit_short_jd_and_disabled_use_master",
           "signature": "test_low_fit_short_jd_and_disabled_use_master(tmp_path, master_file, monkeypatch)"
         },
         {
           "kind": "function",
-          "line": 195,
+          "line": 205,
           "name": "test_unreadable_master_never_raises",
           "signature": "test_unreadable_master_never_raises(tmp_path)"
         },
@@ -90635,7 +90741,7 @@
             "needs_latex"
           ],
           "kind": "function",
-          "line": 205,
+          "line": 215,
           "name": "test_builds_verifies_and_caches_a_tailored_pdf",
           "signature": "test_builds_verifies_and_caches_a_tailored_pdf(tmp_path, master_file)"
         },
@@ -90644,25 +90750,25 @@
             "needs_latex"
           ],
           "kind": "function",
-          "line": 216,
+          "line": 226,
           "name": "test_missing_unused_package_is_stubbed",
           "signature": "test_missing_unused_package_is_stubbed(tmp_path)"
         },
         {
           "kind": "function",
-          "line": 227,
+          "line": 237,
           "name": "test_resolver_uploads_the_per_job_resume",
           "signature": "test_resolver_uploads_the_per_job_resume(tmp_path)"
         },
         {
           "kind": "function",
-          "line": 248,
+          "line": 258,
           "name": "test_adds_only_jd_requested_verified_skills_to_the_right_row",
           "signature": "test_adds_only_jd_requested_verified_skills_to_the_right_row(master_file)"
         },
         {
           "kind": "function",
-          "line": 262,
+          "line": 272,
           "name": "test_verification_rejects_unverified_additions",
           "signature": "test_verification_rejects_unverified_additions(master_file)"
         },
@@ -90671,7 +90777,7 @@
             "needs_latex"
           ],
           "kind": "function",
-          "line": 270,
+          "line": 280,
           "name": "test_tailored_pdf_includes_verified_skill",
           "signature": "test_tailored_pdf_includes_verified_skill(tmp_path, master_file)"
         }
@@ -91618,6 +91724,30 @@
           "line": 57,
           "name": "test_selection_can_be_disabled",
           "via": ""
+        },
+        {
+          "kind": "public_function",
+          "line": 66,
+          "name": "test_search_link_choice_skips_card_chrome_live_shape",
+          "via": ""
+        },
+        {
+          "kind": "public_function",
+          "line": 81,
+          "name": "test_component_card_parsing_live_shape",
+          "via": ""
+        },
+        {
+          "kind": "public_function",
+          "line": 94,
+          "name": "test_success_toast_is_not_a_validation_error",
+          "via": ""
+        },
+        {
+          "kind": "public_function",
+          "line": 105,
+          "name": "test_validation_stop_discards_and_reports",
+          "via": ""
         }
       ],
       "env_vars": [],
@@ -91637,20 +91767,36 @@
           "dotted": "apps.application_intelligence.resume.latex_tailor",
           "line": 58,
           "target": "apps/application_intelligence/resume/latex_tailor.py"
+        },
+        {
+          "dotted": "apps.jobboards.search",
+          "line": 68,
+          "target": "apps/jobboards/search.py"
+        },
+        {
+          "dotted": "apps.jobboards.search",
+          "line": 82,
+          "target": "apps/jobboards/search.py"
+        },
+        {
+          "dotted": "apps.applications.application",
+          "line": 95,
+          "target": "apps/applications/application.py"
         }
       ],
       "imports": [
         "apps/application_intelligence/resume/latex_tailor.py",
         "apps/applications/application.py",
-        "apps/forms/models.py"
+        "apps/forms/models.py",
+        "apps/jobboards/search.py"
       ],
       "kind": "test",
       "language": "python",
       "limitations": "Static analysis only. Import edges prove a module reference, not that a symbol is executed at runtime. Decorated, injected and dynamically dispatched call sites are not resolved.",
       "models": [],
       "path": "tests/test_selective_apply.py",
-      "sha256": "c49c9c3f1458f43350aa923c3655a2b6aeeb0572c10a7a3093de153a5f12e5a3",
-      "size": 3042,
+      "sha256": "65cb9e3a2537da7801b7f304cb27f506bd0569e1db7b18f38a40a26d56b73e90",
+      "size": 6126,
       "subsystem": "tests",
       "symbols": [
         {
@@ -91688,6 +91834,31 @@
           "line": 57,
           "name": "test_selection_can_be_disabled",
           "signature": "test_selection_can_be_disabled(monkeypatch)"
+        },
+        {
+          "doc": "Live /jobs/search-results/ layout (2026-11-28): chrome links precede the title.",
+          "kind": "function",
+          "line": 66,
+          "name": "test_search_link_choice_skips_card_chrome_live_shape",
+          "signature": "test_search_link_choice_skips_card_chrome_live_shape()"
+        },
+        {
+          "kind": "function",
+          "line": 81,
+          "name": "test_component_card_parsing_live_shape",
+          "signature": "test_component_card_parsing_live_shape()"
+        },
+        {
+          "kind": "function",
+          "line": 94,
+          "name": "test_success_toast_is_not_a_validation_error",
+          "signature": "test_success_toast_is_not_a_validation_error()"
+        },
+        {
+          "kind": "function",
+          "line": 105,
+          "name": "test_validation_stop_discards_and_reports",
+          "signature": "test_validation_stop_discards_and_reports(monkeypatch)"
         }
       ],
       "tables": []

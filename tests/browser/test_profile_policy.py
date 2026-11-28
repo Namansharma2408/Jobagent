@@ -43,6 +43,40 @@ def test_dangling_singleton_lock_is_treated_as_in_use(monkeypatch, tmp_path):
         policy.assert_profile_launchable()
 
 
+def test_lock_of_dead_local_process_is_cleared(monkeypatch, tmp_path):
+    import os
+    import subprocess
+
+    monkeypatch.setattr(policy, "_REPOSITORY_ROOT", tmp_path)
+    path = policy.profile_dir()
+    path.mkdir(parents=True)
+    proc = subprocess.Popen(["true"])
+    proc.wait()
+    (path / "SingletonLock").symlink_to(f"{os.uname().nodename}-{proc.pid}")
+    (path / "SingletonSocket").symlink_to("/nonexistent/SingletonSocket")
+    assert not policy.is_locked(path)
+    assert not os.path.lexists(path / "SingletonLock")
+    assert policy.assert_profile_launchable() == path
+
+
+def test_lock_of_live_process_is_kept(monkeypatch, tmp_path):
+    import os
+
+    monkeypatch.setattr(policy, "_REPOSITORY_ROOT", tmp_path)
+    path = policy.profile_dir()
+    path.mkdir(parents=True)
+    (path / "SingletonLock").symlink_to(f"{os.uname().nodename}-{os.getpid()}")
+    assert policy.is_locked(path)
+
+
+def test_lock_from_other_host_is_kept(monkeypatch, tmp_path):
+    monkeypatch.setattr(policy, "_REPOSITORY_ROOT", tmp_path)
+    path = policy.profile_dir()
+    path.mkdir(parents=True)
+    (path / "SingletonLock").symlink_to("some-other-host-1")
+    assert policy.is_locked(path)
+
+
 def test_conflicting_profile_environment_override_is_rejected(
     monkeypatch, tmp_path
 ):

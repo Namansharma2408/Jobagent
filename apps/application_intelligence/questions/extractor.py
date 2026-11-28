@@ -75,8 +75,20 @@ class QuestionExtractor:
             else:
                 raise RuntimeError("No application form found on page")
 
+        if not hasattr(snapshot, "fields"):
+            # scan_page() returns list[FormField]; wrap it so the
+            # form id / ExtractionResult see a real FormSnapshot.
+            fields_list = list(snapshot or [])
+            snapshot = FormSnapshot(
+                fields=fields_list,
+                signature="|".join(f"{f.field_id}:{f.question}" for f in fields_list)[:2000],
+                timestamp=time.monotonic(),
+            )
+
         # Convert FormFields to ExtractedQuestions
-        questions = self._convert_form_fields(snapshot.fields, page_url)
+        # scan_page() returns list[FormField]; scan_frame() a FormSnapshot.
+        fields = snapshot.fields if hasattr(snapshot, "fields") else list(snapshot or [])
+        questions = self._convert_form_fields(fields, page_url)
 
         # Build question set
         question_set = QuestionSet(
@@ -101,7 +113,9 @@ class QuestionExtractor:
 
     def extract_from_snapshot(self, snapshot: FormSnapshot, page_url: str = "") -> QuestionSet:
         """Extract questions from an existing FormSnapshot."""
-        questions = self._convert_form_fields(snapshot.fields, page_url)
+        # scan_page() returns list[FormField]; scan_frame() a FormSnapshot.
+        fields = snapshot.fields if hasattr(snapshot, "fields") else list(snapshot or [])
+        questions = self._convert_form_fields(fields, page_url)
 
         return QuestionSet(
             form_id=self._generate_form_id(snapshot),

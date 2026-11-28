@@ -126,6 +126,16 @@ def test_fit_rewards_target_roles_and_caps_off_target_and_senior():
     assert mts.band == "strong"
 
 
+def test_title_skill_is_core_requirement():
+    jd = "We build backend services. Requirements: 2+ years building APIs with Python and PostgreSQL."
+    have = {"Python", "PostgreSQL"}
+    rust = score_fit(extract_requirements(jd, "Software Engineer - RUST"), have, 1.0)
+    plain = score_fit(extract_requirements(jd, "Software Engineer"), have, 1.0)
+    assert "Rust" in rust.missing_required
+    assert rust.score < 0.4 <= plain.score
+    assert any("title skill" in r for r in rust.reasons)
+
+
 def test_fit_smooths_tiny_skill_lists():
     single = score_fit(extract_requirements("Requirements:\nPython\n" + "x " * 200, "Engineer"), {"Python"}, 1.0)
     assert single.score < 1.0

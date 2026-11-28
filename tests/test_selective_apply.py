@@ -61,3 +61,57 @@ def test_selection_can_be_disabled(monkeypatch):
     agent = _agent({})
     agent.resume_choice = SimpleNamespace(fit={"score": 0.0}, reason="low")
     assert agent._selection_decision() is None
+
+
+def test_search_link_choice_skips_card_chrome_live_shape():
+    """Live /jobs/search-results/ layout (2026-11-28): chrome links precede the title."""
+    from apps.jobboards.search import _best_link_per_job
+
+    links = [
+        {"href": "https://www.linkedin.com/jobs/search-results/?currentJobId=4462509397&", "text": "More"},
+        {"href": "https://www.linkedin.com/jobs/search-results/?currentJobId=4462509397&", "text": "Hybrid"},
+        {"href": "https://www.linkedin.com/jobs/view/4462509397/?trackingId=x", "text": "Full Stack Developer"},
+        {"href": "https://www.linkedin.com/jobs/search-results/?currentJobId=4462509397&", "text": "Show all"},
+        {"href": "https://www.linkedin.com/jobs/search-results/?currentJobId=111&", "text": "More"},
+    ]
+    picked = _best_link_per_job(links)
+    assert [p["text"] for p in picked] == ["Full Stack Developer"]
+
+
+def test_component_card_parsing_live_shape():
+    from apps.jobboards.search import _card_to_job, _parse_component_card
+
+    text = ("Selected, Full Stack Developer (Verified job)\nFull Stack Developer \n\nDeloitte\n\n"
+            "Bengaluru (Hybrid)\n\nActively reviewing applicants\n\nEasy Apply")
+    card = _parse_component_card("4462509397", text)
+    assert (card["title"], card["company"], card["location"]) == ("Full Stack Developer", "Deloitte", "Bengaluru (Hybrid)")
+    job = _card_to_job(card, "software engineer")
+    assert job.job_id == "4462509397" and job.title == "Full Stack Developer" and job.list_easy_apply
+    single = _parse_component_card("1", "Fullstack Developer\n\nVenxr\n\nMumbai (Hybrid)\n\nPosted 2 days ago")
+    assert single["company"] == "Venxr"
+
+
+def test_success_toast_is_not_a_validation_error():
+    from apps.applications.application import DeterministicApplicationAgent as A
+
+    assert not A._looks_like_error("Resume uploaded successfully")
+    assert not A._looks_like_error("Saved")
+    assert A._looks_like_error("Please enter a valid answer")
+    assert A._looks_like_error("Enter a whole number between 0 and 99")
+    assert A._looks_like_error("Upload failed: file too large")
+    assert A._looks_like_error("This field is required")
+
+
+def test_validation_stop_discards_and_reports(monkeypatch):
+    agent = DeterministicApplicationAgent.__new__(DeterministicApplicationAgent)
+    calls = []
+    monkeypatch.setattr(agent, "_inline_form_errors", lambda: ["Enter a whole number between 0 and 99"], raising=False)
+    monkeypatch.setattr(agent, "_discard_application", lambda: calls.append("discard"), raising=False)
+    monkeypatch.setattr(agent, "_record_intelligence_outcome", lambda *a, **k: None, raising=False)
+    monkeypatch.setattr(agent, "_result", lambda status, msg: SimpleNamespace(status=status, message=msg), raising=False)
+    result = agent._validation_stop("before Review")
+    assert calls == ["discard"]
+    assert result.status == "needs_review" and "FORM_VALIDATION_ERROR" in result.message
+
+    monkeypatch.setattr(agent, "_inline_form_errors", lambda: [], raising=False)
+    assert agent._validation_stop("before Review") is None

@@ -7,12 +7,12 @@ evidence_type: static_analysis
 subsystem: jobboards
 language: python
 extraction: exact
-sha256: 4d786504b1a03c646d42b91e9ca546b749acbd9920d1a726a6877188b801a73e
+sha256: 0c45ff18d71976b74eb0b07cc76220d9643451ac415a27965af23ce45f1b8461
 ---
 
 # apps/jobboards/search.py
 
-Generated structural note. Source file is authoritative: `apps/jobboards/search.py` (sha256 `4d786504b1a03c64…`).
+Generated structural note. Source file is authoritative: `apps/jobboards/search.py` (sha256 `0c45ff18d71976b7…`).
 
 ## Metadata
 
@@ -23,69 +23,72 @@ Generated structural note. Source file is authoritative: `apps/jobboards/search.
 | Language | `python` |
 | Extraction | `exact` |
 | Role | `module` |
-| Source size | 72703 bytes |
-| Source sha256 | `4d786504b1a03c646d42b91e9ca546b749acbd9920d1a726a6877188b801a73e` |
+| Source size | 76879 bytes |
+| Source sha256 | `0c45ff18d71976b74eb0b07cc76220d9643451ac415a27965af23ce45f1b8461` |
 
 ## Entry points
 
-- `JobCard` (public_class, line 117) — via `dataclass`
-- `KeywordStats` (public_class, line 209) — via `dataclass`
-- `KeywordScheduler` (public_class, line 231)
-- `build_search_url` (public_function, line 417)
-- `parse_salary` (public_function, line 532)
-- `extract_posted_text` (public_function, line 679)
-- `extract_applicants_text` (public_function, line 695)
-- `header_meta_from_detail` (public_function, line 707)
-- `extract_job_detail` (public_function, line 1256)
-- `enrich_job_card` (public_function, line 1404)
-- `QueryTelemetry` (public_class, line 1978) — via `dataclass`
-- `stream_jobs` (public_function, line 2118)
+- `JobCard` (public_class, line 126) — via `dataclass`
+- `KeywordStats` (public_class, line 218) — via `dataclass`
+- `KeywordScheduler` (public_class, line 240)
+- `build_search_url` (public_function, line 426)
+- `parse_salary` (public_function, line 541)
+- `extract_posted_text` (public_function, line 688)
+- `extract_applicants_text` (public_function, line 704)
+- `header_meta_from_detail` (public_function, line 716)
+- `extract_job_detail` (public_function, line 1351)
+- `enrich_job_card` (public_function, line 1499)
+- `QueryTelemetry` (public_class, line 2078) — via `dataclass`
+- `stream_jobs` (public_function, line 2218)
 
 ## Classes
 
-- `JobCard` (line 117)
-- `KeywordStats` (line 209) — Statistics for a search keyword.
+- `JobCard` (line 126)
+- `KeywordStats` (line 218) — Statistics for a search keyword.
   - methods: `unique_job_ratio`, `time_since_last_used`
-- `KeywordScheduler` (line 231) — Scheduler for search keyword selection. Selects keywords based on: - Avoiding immediate repetition - Preferring keywords not recently used - Preferring keywords with high unique job yield - Penalizin…
+- `KeywordScheduler` (line 240) — Scheduler for search keyword selection. Selects keywords based on: - Avoiding immediate repetition - Preferring keywords not recently used - Preferring keywords with high unique job yield - Penalizin…
   - methods: `__init__`, `record_keyword_result`, `select_next_keyword`, `save`, `load`
-- `QueryTelemetry` (line 1978)
+- `QueryTelemetry` (line 2078)
 
 ## Functions
 
-- `_salary_to_bucket(min_salary: float)` (line 396) — Convert min_salary (annual INR) to LinkedIn salary bucket.
-- `_experience_levels_to_codes(levels: list[str])` (line 407) — Convert experience level names to LinkedIn codes.
-- `build_search_url(keyword: str, location: str, job_types: list[str], easy_apply_only: bool, min_salary: float=0, experience_levels: list[str] | None=None, date_posted: str | None=None, workplace_types: list[str] | None=None, industries: list[str] | None=None, start: int=0, remote_only: bool=True)` (line 417)
-- `parse_salary(text: str)` (line 532)
-- `_job_id_from_href(href: str)` (line 612)
-- `_direct_job_url(job_id: str)` (line 664)
-- `extract_posted_text(text: str)` (line 679) — Return the first posting-age phrase in card text, or "". Handles "Posted 2 days ago" and the doubled "2 days ago" tail the current DOM appends. Missing information stays "" — never invented.
-- `extract_applicants_text(text: str)` (line 695) — Return an applicant-count phrase from detail text, or "".
-- `header_meta_from_detail(body_text: str, job_title_hint: str)` (line 707) — Recover company/location from the detail-page header block. Verified live detail layout (Oct 2026, f_AL search): the visible body leads with chrome, then the job header as separate lines — company li…
-- `_extract_description_by_heading(page: Page)` (line 759) — Structure fallback for fully-obfuscated detail DOM. Verified live (Oct/Nov 2026): the detail body is an H2 reading "About the job" whose ancestor container carries the description text; every class o…
-- `_clean_description(text: str)` (line 805) — Collapse presentation whitespace out of a description blob.
-- `_clean_title(text: str)` (line 832)
-- `_split_doubled_card_text(text: str)` (line 865) — Split search-card text "Title Title Company • Location meta". LinkedIn renders the title twice (second copy sometimes truncated), then company/location/meta glued with " • ". Returns (title, company)…
-- `_parse_search_link(link: dict[str, str], keyword: str)` (line 918)
-- `_clean_company(text: str)` (line 1014)
-- `_card_to_job(card: dict[str, str], keyword: str)` (line 1036) — Convert one raw job-card dict into a JobCard. Expected keys: job_id, title, company, location, href, footer. Pure function — unit-testable without a browser.
-- `_extract_job_cards(page: Page)` (line 1106) — Extract structured job cards from the two-pane search list. Each card carries its own title/company/location, which the old bare-link extractor could not provide.
-- `_extract_job_links(page: Page)` (line 1191)
-- `extract_job_detail(page: Page, *, nav_timeout_ms: int=20000, rate_limiter: SourceRateLimiter | None=None, job_title_hint: str='')` (line 1256) — Extract description/posted/applicants/company/location from an open job-detail view. The caller is responsible for navigation and returning to the search list. Every extraction step is individually g…
-- `enrich_job_card(page: Page, job: JobCard, *, nav_timeout_ms: int=20000, restore_url: str | None=None, rate_limiter: SourceRateLimiter | None=None)` (line 1404) — Open a job's detail URL, extract its description, and return to the caller-supplied ``restore_url`` (or the job's own URL on failure) so the search session survives enrichment. -- Enrichment is ALWAY…
-- `_is_linkedin_jobs_page(page: Page)` (line 1507)
-- `_page_has_job_links(page: Page)` (line 1528)
-- `_goto_search(page: Page, url: str, *, timeout_ms: int=30000, settle_ms: int=1500, rate_limiter: SourceRateLimiter | None=None)` (line 1548) — Navigate to a LinkedIn search page. Important: We do not treat DOMContentLoaded as proof that the search results are ready. LinkedIn renders job cards dynamically. Success criteria: navigation commit…
-- `_results_count(page: Page)` (line 1690) — Number of rendered results: job cards preferred, links fallback.
-- `_wait_for_search_results(page: Page, *, timeout_ms: int=12000)` (line 1706) — Wait until LinkedIn has rendered the search results. We wait for job-card containers first (the two-pane list) and fall back to direct job links (/jobs/view/<id> or ?currentJobId=<id>; detail pane /…
-- `_restore_search_page(page: Page, search_url: str, page_number: int, rate_limiter: SourceRateLimiter | None=None)` (line 1803) — Restore the search page after processing a job. We use the same robust navigation path as initial search.
-- `_find_results_scroll_container(page: Page)` (line 1860) — Locate the inner scrollable job-list container. LinkedIn's two-pane search scrolls an inner div (overflow-y: auto), NOT the main viewport — page-level mouse.wheel() alone rarely triggers lazy-loading…
-- `_scroll_results_once(page: Page, *, pixels: int=1800)` (line 1900) — Scroll the results container once and verify movement. Returns {"scrolled": bool, "scroll_top": int|None, "scroll_height": int|None}.
-- `_collect_ids(page: Page)` (line 1944) — All job ids currently rendered (cards + bare links).
-- `_log_telemetry(tel: QueryTelemetry)` (line 1990)
-- `_company_key(company: str)` (line 2011) — Normalised company identity for diversity tracking.
-- `_accept_candidate(job: JobCard, *, min_salary: float, remote_only: bool, max_jobs_per_company: int | None, company_counts: dict[str, int], seen: set[str], tel: QueryTelemetry)` (line 2018) — Apply dedup / salary / remote / company-cap filters.
-- `_collect_candidates(page: Page, keyword: str)` (line 2083) — Extract every candidate JobCard currently rendered. Job-card containers first (title/company/location), then bare job links (/jobs/view/<id> or ?currentJobId=<id>) as a fallback for ids the cards mis…
-- `stream_jobs(page: Page, keywords: list[str], location: str, job_types: list[str], min_salary: float, easy_apply_only: bool=True, max_pages_per_keyword: int=1, remote_only: bool=True, experience_levels: list[str] | None=None, date_posted: str | None=None, workplace_types: list[str] | None=None, industries: list[str] | None=None, max_jobs_per_company: int | None=None, max_jobs_to_discover: int | None=None, keyword_scheduler: 'KeywordScheduler | None'=None, locations: list[str] | None=None, max_search_combinations_per_run: int | None=40, rate_limiter: SourceRateLimiter | None=None, enrich_details: bool=False)` (line 2118)
+- `_salary_to_bucket(min_salary: float)` (line 405) — Convert min_salary (annual INR) to LinkedIn salary bucket.
+- `_experience_levels_to_codes(levels: list[str])` (line 416) — Convert experience level names to LinkedIn codes.
+- `build_search_url(keyword: str, location: str, job_types: list[str], easy_apply_only: bool, min_salary: float=0, experience_levels: list[str] | None=None, date_posted: str | None=None, workplace_types: list[str] | None=None, industries: list[str] | None=None, start: int=0, remote_only: bool=True)` (line 426)
+- `parse_salary(text: str)` (line 541)
+- `_job_id_from_href(href: str)` (line 621)
+- `_direct_job_url(job_id: str)` (line 673)
+- `extract_posted_text(text: str)` (line 688) — Return the first posting-age phrase in card text, or "". Handles "Posted 2 days ago" and the doubled "2 days ago" tail the current DOM appends. Missing information stays "" — never invented.
+- `extract_applicants_text(text: str)` (line 704) — Return an applicant-count phrase from detail text, or "".
+- `header_meta_from_detail(body_text: str, job_title_hint: str)` (line 716) — Recover company/location from the detail-page header block. Verified live detail layout (Oct 2026, f_AL search): the visible body leads with chrome, then the job header as separate lines — company li…
+- `_extract_description_by_heading(page: Page)` (line 768) — Structure fallback for fully-obfuscated detail DOM. Verified live (Oct/Nov 2026): the detail body is an H2 reading "About the job" whose ancestor container carries the description text; every class o…
+- `_clean_description(text: str)` (line 814) — Collapse presentation whitespace out of a description blob.
+- `_clean_title(text: str)` (line 841)
+- `_split_doubled_card_text(text: str)` (line 874) — Split search-card text "Title Title Company • Location meta". LinkedIn renders the title twice (second copy sometimes truncated), then company/location/meta glued with " • ". Returns (title, company)…
+- `_parse_search_link(link: dict[str, str], keyword: str)` (line 927)
+- `_clean_company(text: str)` (line 1023)
+- `_card_to_job(card: dict[str, str], keyword: str)` (line 1045) — Convert one raw job-card dict into a JobCard. Expected keys: job_id, title, company, location, href, footer. Pure function — unit-testable without a browser.
+- `_parse_component_card(job_id: str, text: str)` (line 1115) — Parse a search-results card's innerText into the raw card dict. Live shape: "Selected, Full Stack Developer (Verified job) Full Stack Developer Deloitte Bengaluru (Hybrid) …".
+- `_extract_component_cards(page: Page)` (line 1141)
+- `_extract_job_cards(page: Page)` (line 1165) — Extract structured job cards from the two-pane search list. Each card carries its own title/company/location, which the old bare-link extractor could not provide.
+- `_extract_job_links(page: Page)` (line 1252)
+- `_best_link_per_job(links: list[dict[str, str]])` (line 1325) — Keep one link per job id: the real title link, in first-seen order.
+- `extract_job_detail(page: Page, *, nav_timeout_ms: int=20000, rate_limiter: SourceRateLimiter | None=None, job_title_hint: str='')` (line 1351) — Extract description/posted/applicants/company/location from an open job-detail view. The caller is responsible for navigation and returning to the search list. Every extraction step is individually g…
+- `enrich_job_card(page: Page, job: JobCard, *, nav_timeout_ms: int=20000, restore_url: str | None=None, rate_limiter: SourceRateLimiter | None=None)` (line 1499) — Open a job's detail URL, extract its description, and return to the caller-supplied ``restore_url`` (or the job's own URL on failure) so the search session survives enrichment. -- Enrichment is ALWAY…
+- `_is_linkedin_jobs_page(page: Page)` (line 1602)
+- `_page_has_job_links(page: Page)` (line 1623)
+- `_goto_search(page: Page, url: str, *, timeout_ms: int=30000, settle_ms: int=1500, rate_limiter: SourceRateLimiter | None=None)` (line 1641) — Navigate to a LinkedIn search page. Important: We do not treat DOMContentLoaded as proof that the search results are ready. LinkedIn renders job cards dynamically. Success criteria: navigation commit…
+- `_results_count(page: Page)` (line 1783) — Number of rendered results: job cards preferred, links fallback.
+- `_wait_for_search_results(page: Page, *, timeout_ms: int=12000)` (line 1805) — Wait until LinkedIn has rendered the search results. We wait for job-card containers first (the two-pane list) and fall back to direct job links (/jobs/view/<id> or ?currentJobId=<id>; detail pane /…
+- `_restore_search_page(page: Page, search_url: str, page_number: int, rate_limiter: SourceRateLimiter | None=None)` (line 1902) — Restore the search page after processing a job. We use the same robust navigation path as initial search.
+- `_find_results_scroll_container(page: Page)` (line 1959) — Locate the inner scrollable job-list container. LinkedIn's two-pane search scrolls an inner div (overflow-y: auto), NOT the main viewport — page-level mouse.wheel() alone rarely triggers lazy-loading…
+- `_scroll_results_once(page: Page, *, pixels: int=1800)` (line 1999) — Scroll the results container once and verify movement. Returns {"scrolled": bool, "scroll_top": int|None, "scroll_height": int|None}.
+- `_collect_ids(page: Page)` (line 2043) — All job ids currently rendered (cards + bare links).
+- `_log_telemetry(tel: QueryTelemetry)` (line 2090)
+- `_company_key(company: str)` (line 2111) — Normalised company identity for diversity tracking.
+- `_accept_candidate(job: JobCard, *, min_salary: float, remote_only: bool, max_jobs_per_company: int | None, company_counts: dict[str, int], seen: set[str], tel: QueryTelemetry)` (line 2118) — Apply dedup / salary / remote / company-cap filters.
+- `_collect_candidates(page: Page, keyword: str)` (line 2183) — Extract every candidate JobCard currently rendered. Job-card containers first (title/company/location), then bare job links (/jobs/view/<id> or ?currentJobId=<id>) as a fallback for ids the cards mis…
+- `stream_jobs(page: Page, keywords: list[str], location: str, job_types: list[str], min_salary: float, easy_apply_only: bool=True, max_pages_per_keyword: int=1, remote_only: bool=True, experience_levels: list[str] | None=None, date_posted: str | None=None, workplace_types: list[str] | None=None, industries: list[str] | None=None, max_jobs_per_company: int | None=None, max_jobs_to_discover: int | None=None, keyword_scheduler: 'KeywordScheduler | None'=None, locations: list[str] | None=None, max_search_combinations_per_run: int | None=40, rate_limiter: SourceRateLimiter | None=None, enrich_details: bool=False)` (line 2218)
 
 ## Imports (first-party)
 
@@ -96,6 +99,7 @@ Generated structural note. Source file is authoritative: `apps/jobboards/search.
 
 ## Dependents
 
+- [[apps__applications__application|apps/applications/application.py]] — evidence: `static_import`
 - [[apps__jobboards__boards__ats|apps/jobboards/boards/ats.py]] — evidence: `static_import`
 - [[apps__jobboards__boards__base|apps/jobboards/boards/base.py]] — evidence: `static_import`
 - [[apps__jobboards__boards__glassdoor|apps/jobboards/boards/glassdoor.py]] — evidence: `static_import`
@@ -121,6 +125,7 @@ Generated structural note. Source file is authoritative: `apps/jobboards/search.
 - [[tests__test_linkedin_discovery|tests/test_linkedin_discovery.py]] — evidence: `static_import`
 - [[tests__test_linkedin_discovery_integration|tests/test_linkedin_discovery_integration.py]] — evidence: `static_import`
 - [[tests__test_linkedin_dom_fixtures|tests/test_linkedin_dom_fixtures.py]] — evidence: `static_import`
+- [[tests__test_selective_apply|tests/test_selective_apply.py]] — evidence: `static_import`
 
 ## Related tests
 
@@ -137,6 +142,7 @@ Generated structural note. Source file is authoritative: `apps/jobboards/search.
 - [[tests__test_linkedin_discovery|tests/test_linkedin_discovery.py]] — evidence: `test_reference`
 - [[tests__test_linkedin_discovery_integration|tests/test_linkedin_discovery_integration.py]] — evidence: `test_reference`
 - [[tests__test_linkedin_dom_fixtures|tests/test_linkedin_dom_fixtures.py]] — evidence: `test_reference`
+- [[tests__test_selective_apply|tests/test_selective_apply.py]] — evidence: `test_reference`
 
 ## Configuration referenced
 

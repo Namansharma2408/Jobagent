@@ -144,7 +144,7 @@ BULK_EXTRACT_JS = """(dialogRoot) => {
   let scoped = Boolean(dialogRoot);
   if (!dialogRoot) {
     try {
-      const dialogs = queryDeep(document, '[role="dialog"],[aria-modal="true"],.jobs-easy-apply-modal,.jobs-easy-apply-content');
+      const dialogs = queryDeep(document, 'dialog[open],dialog[data-testid="dialog"],[role="dialog"],[aria-modal="true"],.jobs-easy-apply-modal,.jobs-easy-apply-content');
       const visibleDialogs = dialogs.filter((d) => {
         try { return !!(d.offsetWidth || d.offsetHeight || (d.getClientRects && d.getClientRects().length)); }
         catch (e) { return false; }
@@ -343,7 +343,7 @@ LIGHTWEIGHT_SIGNATURE_JS = """(dialogRoot) => {
   const seen = new Set();
   let scopeRoot = dialogRoot || document;
   if (!dialogRoot) try {
-    const dialogs = queryDeep(document, '[role="dialog"],[aria-modal="true"],.jobs-easy-apply-modal,.jobs-easy-apply-content');
+    const dialogs = queryDeep(document, 'dialog[open],dialog[data-testid="dialog"],[role="dialog"],[aria-modal="true"],.jobs-easy-apply-modal,.jobs-easy-apply-content');
     const visibleDialogs = dialogs.filter((d) => {
       try { return !!(d.offsetWidth || d.offsetHeight || (d.getClientRects && d.getClientRects().length)); }
       catch (e) { return false; }

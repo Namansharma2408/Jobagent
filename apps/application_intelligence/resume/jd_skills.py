@@ -121,6 +121,7 @@ class JobRequirements:
     title_lead: bool = False
     title_junior: bool = False
     title_family: str = "unknown"
+    title_skills: set[str] = field(default_factory=set)
     keywords: dict[str, int] = field(default_factory=dict)
 
 
@@ -157,6 +158,11 @@ def extract_requirements(jd_text: str, title: str = "", extra_skills: Iterable[s
     req.preferred -= req.required
     if not saw_required_heading and not req.required:
         req.required = skills_in(jd_text, extra)
+    # A skill in the job title ("Software Engineer - RUST") is the core
+    # requirement even when the body never repeats it.
+    req.title_skills = skills_in(title or "", extra)
+    req.required |= req.title_skills
+    req.preferred -= req.title_skills
 
     years: list[float] = []
     for match in re.finditer(
@@ -248,6 +254,12 @@ def score_fit(
     if requirements.title_junior:
         seniority = min(1.0, seniority + 0.1)
 
+    core = 1.0
+    missing_core = sorted(s for s in requirements.title_skills if s.lower() not in have)
+    if missing_core:
+        core = 0.5
+        reasons.append("title skill not on profile: " + ", ".join(missing_core))
+
     family = 1.0
     if requirements.title_family == "off_target":
         family = 0.3
@@ -255,7 +267,7 @@ def score_fit(
     elif requirements.title_family == "unknown":
         family = 0.8
         reasons.append("role family unclear from title")
-    score = round(max(0.0, min(1.0, (0.65 * skill + 0.35 * years_fit) * seniority * family)), 3)
+    score = round(max(0.0, min(1.0, (0.65 * skill + 0.35 * years_fit) * seniority * family * core)), 3)
     band = "strong" if score >= 0.6 else "possible" if score >= 0.4 else "low"
     if missing_req:
         reasons.append("missing required: " + ", ".join(missing_req[:8]))

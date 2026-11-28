@@ -58,6 +58,15 @@ JOB_CARD_SELECTOR = (
     "div.job-card-container[data-job-id]"
 )
 
+# /jobs/search-results/ layout (verified live 2026-11-28): result cards
+# are role=button divs whose componentkey carries the job id; the list
+# has no /jobs/view/ anchors, so the link extractor only ever saw the
+# selected job's detail-pane links ("Job results detected: 2").
+COMPONENT_CARD_SELECTOR = (
+    "div[role='button'][componentkey^='job-card-component-ref-']"
+)
+_COMPONENT_KEY_RE = re.compile(r"job-card-component-ref-(\d+)")
+
 # LinkedIn Jobs landing page (https://www.linkedin.com/jobs/). Used as
 # the discovery entry point: it validates the session before any search
 # navigation and matches the documented workflow.
@@ -1103,6 +1112,56 @@ def _card_to_job(
 # ============================================================
 
 
+def _parse_component_card(job_id: str, text: str) -> dict[str, str] | None:
+    """Parse a search-results card's innerText into the raw card dict.
+
+    Live shape: "Selected, Full Stack Developer (Verified job)\n
+    Full Stack Developer \n\nDeloitte\n\nBengaluru (Hybrid)\n\n…".
+    """
+    lines: list[str] = []
+    for raw in (text or "").splitlines():
+        line = raw.strip()
+        if not line:
+            continue
+        line = re.sub(r"^selected,\s*", "", line, flags=re.I)
+        line = re.sub(r"\s*\((verified job|promoted)\)\s*$", "", line, flags=re.I).strip()
+        if line and (not lines or line != lines[-1]):
+            lines.append(line)
+    if not job_id or len(lines) < 2:
+        return None
+    return {
+        "job_id": job_id,
+        "title": lines[0],
+        "company": lines[1],
+        "location": lines[2] if len(lines) > 2 else "",
+        "footer": text or "",
+    }
+
+
+def _extract_component_cards(page: Page) -> list[dict[str, str]]:
+    try:
+        raw = page.evaluate(
+            """(sel) => [...document.querySelectorAll(sel)].map(el => ({
+                key: el.getAttribute('componentkey') || '',
+                text: el.innerText || '',
+            }))""",
+            COMPONENT_CARD_SELECTOR,
+        )
+    except Exception:
+        return []
+    cards: list[dict[str, str]] = []
+    seen: set[str] = set()
+    for item in raw or []:
+        match = _COMPONENT_KEY_RE.search(str(item.get("key", "")))
+        if not match or match.group(1) in seen:
+            continue
+        card = _parse_component_card(match.group(1), str(item.get("text", "")))
+        if card:
+            seen.add(match.group(1))
+            cards.append(card)
+    return cards
+
+
 def _extract_job_cards(
     page: Page,
 ) -> list[dict[str, str]]:
@@ -1185,6 +1244,8 @@ def _extract_job_cards(
         except Exception:
             continue
 
+    known = {card["job_id"] for card in result}
+    result.extend(card for card in _extract_component_cards(page) if card["job_id"] not in known)
     return result
 
 
@@ -1246,6 +1307,40 @@ def _extract_job_links(
             continue
 
     return result
+
+
+# Link labels that are card chrome, never a job title. Verified live
+# 2026-11-28 on the /jobs/search-results/ layout: every card carries
+# several ?currentJobId= links ("More", "Hybrid", "Full-time",
+# "Show all") before the /jobs/view/ title link, and the first one
+# used to become the job title ("More @ ").
+_NON_TITLE_LINK_TEXT = re.compile(
+    r"^(more|show all|show more|see more|see all|hybrid|remote|on-site|onsite|full-time|part-time|contract"
+    r"|temporary|internship|volunteer|easy apply|apply|promoted|viewed|applied|saved|new|actively recruiting"
+    r"|be an early applicant|\d+ (applicants?|connections?|alumni).*|.*\bago)$",
+    re.I,
+)
+
+
+def _best_link_per_job(links: list[dict[str, str]]) -> list[dict[str, str]]:
+    """Keep one link per job id: the real title link, in first-seen order."""
+    order: list[str] = []
+    best: dict[str, tuple[int, dict[str, str]]] = {}
+    for link in links:
+        job_id = _job_id_from_href(link.get("href", ""))
+        text = " ".join((link.get("text") or "").split())
+        if not job_id:
+            continue
+        if job_id not in best:
+            order.append(job_id)
+        first_line = (link.get("text") or "").strip().splitlines()[0].strip() if (link.get("text") or "").strip() else ""
+        if len(text) < 3 or _NON_TITLE_LINK_TEXT.match(first_line):
+            score = -1
+        else:
+            score = (2 if "/jobs/view/" in link.get("href", "") else 1)
+        if job_id not in best or score > best[job_id][0]:
+            best[job_id] = (score, dict(link))
+    return [best[j][1] for j in order if best[j][0] > 0]
 
 
 # ============================================================
@@ -1531,10 +1626,8 @@ def _page_has_job_links(
 
     try:
         return (
-            page.locator(
-                JOB_LINK_SELECTOR
-            ).count()
-            > 0
+            page.locator(JOB_LINK_SELECTOR).count() > 0
+            or page.locator(COMPONENT_CARD_SELECTOR).count() > 0
         )
     except Exception:
         return False
@@ -1695,6 +1788,12 @@ def _results_count(
         cards = page.locator(JOB_CARD_SELECTOR).count()
         if cards:
             return cards
+    except Exception:
+        pass
+    try:
+        components = page.locator(COMPONENT_CARD_SELECTOR).count()
+        if components:
+            return components
     except Exception:
         pass
     try:
@@ -1946,6 +2045,7 @@ def _collect_ids(
 ) -> set[str]:
     """All job ids currently rendered (cards + bare links)."""
     ids: set[str] = set()
+    ids.update(card["job_id"] for card in _extract_component_cards(page))
     try:
         cards = page.locator(JOB_CARD_SELECTOR)
         for index in range(cards.count()):
@@ -2102,7 +2202,7 @@ def _collect_candidates(
         found_ids.add(job.job_id)
         candidates.append(job)
 
-    for link in _extract_job_links(page):
+    for link in _best_link_per_job(_extract_job_links(page)):
         if _job_id_from_href(link.get("href", "")) in found_ids:
             continue
         job = _parse_search_link(link, keyword)

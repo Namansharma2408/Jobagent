@@ -59,8 +59,41 @@ def default_chrome_dirs() -> list[Path]:
     ]
 
 
+def _clear_stale_lock(path: Path) -> bool:
+    """Remove Chrome's lock files when their owner provably died.
+
+    ``SingletonLock`` is a symlink to ``<hostname>-<pid>``. Only when the
+    host is this machine and that pid no longer exists is the lock stale
+    (a crashed or killed run). Anything unparseable stays locked.
+    """
+    lock = path / "SingletonLock"
+    try:
+        target = os.readlink(lock)
+    except OSError:
+        return False
+    host, _, pid_text = target.rpartition("-")
+    if not pid_text.isdigit() or host != os.uname().nodename:
+        return False
+    try:
+        os.kill(int(pid_text), 0)
+        return False  # owner alive
+    except ProcessLookupError:
+        pass
+    except OSError:
+        return False  # exists but not ours to signal: treat as alive
+    for name in ("SingletonLock", "SingletonSocket", "SingletonCookie"):
+        try:
+            os.unlink(path / name)
+        except FileNotFoundError:
+            pass
+        except OSError:
+            return False
+    return True
+
+
 def is_locked(path: Path) -> bool:
     """Check Chrome's lock paths without following dangling symlinks."""
+    _clear_stale_lock(path)
     return any(
         os.path.lexists(path / name)
         for name in ("SingletonLock", "SingletonSocket")

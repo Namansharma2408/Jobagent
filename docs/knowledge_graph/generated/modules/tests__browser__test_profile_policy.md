@@ -7,12 +7,12 @@ evidence_type: static_analysis
 subsystem: tests
 language: python
 extraction: exact
-sha256: e45bcc43a64ae47a60f7047af5c884aebd36bacc95d10982590868b199f23a92
+sha256: 650b052c0dea0c576dba6f5c7f8e9b18e7808fc11612f21052a16a226df45a87
 ---
 
 # tests/browser/test_profile_policy.py
 
-Generated structural note. Source file is authoritative: `tests/browser/test_profile_policy.py` (sha256 `e45bcc43a64ae47a…`).
+Generated structural note. Source file is authoritative: `tests/browser/test_profile_policy.py` (sha256 `650b052c0dea0c57…`).
 
 ## Metadata
 
@@ -23,8 +23,8 @@ Generated structural note. Source file is authoritative: `tests/browser/test_pro
 | Language | `python` |
 | Extraction | `exact` |
 | Role | `test` |
-| Source size | 2370 bytes |
-| Source sha256 | `e45bcc43a64ae47a60f7047af5c884aebd36bacc95d10982590868b199f23a92` |
+| Source size | 3553 bytes |
+| Source sha256 | `650b052c0dea0c576dba6f5c7f8e9b18e7808fc11612f21052a16a226df45a87` |
 
 ## Entry points
 
@@ -33,8 +33,11 @@ Generated structural note. Source file is authoritative: `tests/browser/test_pro
 - `test_default_chrome_directory_is_rejected` (public_function, line 21)
 - `test_missing_profile_is_rejected` (public_function, line 30)
 - `test_dangling_singleton_lock_is_treated_as_in_use` (public_function, line 36)
-- `test_conflicting_profile_environment_override_is_rejected` (public_function, line 46)
-- `test_same_path_environment_override_is_allowed` (public_function, line 55)
+- `test_lock_of_dead_local_process_is_cleared` (public_function, line 46)
+- `test_lock_of_live_process_is_kept` (public_function, line 62)
+- `test_lock_from_other_host_is_kept` (public_function, line 72)
+- `test_conflicting_profile_environment_override_is_rejected` (public_function, line 80)
+- `test_same_path_environment_override_is_allowed` (public_function, line 89)
 
 ## Classes
 
@@ -47,8 +50,11 @@ Generated structural note. Source file is authoritative: `tests/browser/test_pro
 - `test_default_chrome_directory_is_rejected(monkeypatch, tmp_path)` (line 21)
 - `test_missing_profile_is_rejected(monkeypatch, tmp_path)` (line 30)
 - `test_dangling_singleton_lock_is_treated_as_in_use(monkeypatch, tmp_path)` (line 36)
-- `test_conflicting_profile_environment_override_is_rejected(monkeypatch, tmp_path)` (line 46)
-- `test_same_path_environment_override_is_allowed(monkeypatch, tmp_path)` (line 55)
+- `test_lock_of_dead_local_process_is_cleared(monkeypatch, tmp_path)` (line 46)
+- `test_lock_of_live_process_is_kept(monkeypatch, tmp_path)` (line 62)
+- `test_lock_from_other_host_is_kept(monkeypatch, tmp_path)` (line 72)
+- `test_conflicting_profile_environment_override_is_rejected(monkeypatch, tmp_path)` (line 80)
+- `test_same_path_environment_override_is_allowed(monkeypatch, tmp_path)` (line 89)
 
 ## Imports (first-party)
 

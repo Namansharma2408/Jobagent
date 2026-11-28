@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import re
 import time
+from pathlib import Path
 import uuid
 from dataclasses import dataclass
 from typing import Callable
@@ -478,6 +479,106 @@ class DeterministicApplicationAgent:
                 pass
         return asked
 
+    def _resume_radio_state(self, scope) -> tuple[int, str | None]:
+        """(number of resume radios, aria-label of the checked one)."""
+        try:
+            return tuple(scope.evaluate(
+                """(root) => {
+                    const radios = [...root.querySelectorAll("input[type='radio']")]
+                        .filter(r => /\\.(pdf|docx?)$/i.test(r.getAttribute('aria-label') || ''));
+                    const checked = radios.find(r => r.checked);
+                    return [radios.length, checked ? checked.getAttribute('aria-label') : null];
+                }"""
+            ))
+        except Exception:
+            return 0, None
+
+    def _ensure_resume_uploaded(self) -> str | None:
+        """Upload the per-job PDF on the resume step. Returns an error or None.
+
+        Verified live 2026-11-28: the step lists earlier uploads as radios
+        labelled with their file names (an old one preselected) and has no
+        file input until "Upload resume" is clicked, so without this the
+        tailored PDF was never attached.
+        """
+        if getattr(self, "_resume_uploaded", False):
+            return None
+        try:
+            path = self.form_engine.runner.resolver.resume_override
+        except Exception:
+            path = None
+        if not path:
+            try:
+                from apps.application_intelligence.resume.latex_tailor import compiled_master
+
+                built, _pages, _msg = compiled_master()
+                path = str(built) if built else None
+            except Exception:
+                path = None
+        try:
+            dialog = get_open_dialog(self.page)
+        except Exception:
+            dialog = None
+        if dialog is None:
+            return None
+        try:
+            upload = dialog.locator("button:has-text('Upload resume')").first
+            if not upload.count() or not upload.is_visible():
+                return None  # not the resume step
+        except Exception:
+            return None
+        if not path or not Path(path).is_file():
+            return "resume step reached but no compiled resume PDF is available"
+        name = Path(path).name
+        try:
+            handle = dialog.element_handle()
+            before_count, before_checked = self._resume_radio_state(handle)
+            with self.page.expect_file_chooser(timeout=8_000) as chooser:
+                upload.click(timeout=5_000)
+            chooser.value.set_files(path)
+        except Exception as exc:
+            return f"upload control failed ({type(exc).__name__})"
+        deadline = time.monotonic() + 15.0
+        after_count, after_checked = before_count, before_checked
+        while time.monotonic() < deadline:
+            try:
+                self.page.wait_for_timeout(500)
+            except Exception:
+                break
+            after_count, after_checked = self._resume_radio_state(handle)
+            if after_checked == name:
+                break
+        errors = self._inline_form_errors()
+        if after_checked != name:
+            return (
+                f"uploaded {name} but LinkedIn selected {after_checked!r}"
+                + (f"; errors: {'; '.join(errors)}" if errors else "")
+            )
+        self._resume_uploaded = True
+        print(
+            f"[resume] uploaded and selected {name} "
+            f"(resumes listed {before_count}->{after_count}; previously selected {before_checked!r})"
+        )
+        return None
+
+    # role=alert also hosts LinkedIn's success toasts ("Resume uploaded
+    # successfully"); only error-shaped text there blocks the form.
+    _NON_ERROR_ALERT = re.compile(
+        r"\b(success(fully)?|uploaded|saved|added|updated|copied)\b", re.I)
+    _ERROR_ALERT = re.compile(
+        r"\b(required|invalid|enter|please|must|error|select|provide|"
+        r"cannot|can't|too (long|short)|exceed|format|failed|whole number|"
+        r"larger than|less than|between)\b", re.I)
+
+    @classmethod
+    def _looks_like_error(cls, text: str) -> bool:
+        if not text:
+            return False
+        if cls._NON_ERROR_ALERT.search(text) and not re.search(
+                r"\b(fail|failed|error|not|couldn't|could not)\b", text, re.I):
+            return False
+        return bool(cls._ERROR_ALERT.search(text))
+
     def _inline_form_errors(self) -> list[str]:
         """Visible validation messages inside the application dialog."""
         messages: list[str] = []
@@ -494,11 +595,27 @@ class DeterministicApplicationAgent:
                     if not item.is_visible():
                         continue
                     text = " ".join((item.inner_text(timeout=500) or "").split())
+                    if selector == "[role='alert']" and not self._looks_like_error(text):
+                        continue
                     if text and text not in messages and len(text) < 300:
                         messages.append(text)
             except Exception:
                 continue
         return messages
+
+    def _validation_stop(self, where: str):
+        """Discard and return needs_review when the step shows errors."""
+        errors = self._inline_form_errors()
+        if not errors:
+            return None
+        print(f"[form] CODE=FORM_VALIDATION_ERROR {where}: {errors}")
+        self._discard_application()
+        result = self._result(
+            "needs_review",
+            "CODE=FORM_VALIDATION_ERROR " + "; ".join(errors)[:400],
+        )
+        self._record_intelligence_outcome(result)
+        return result
 
     def _discard_application(self) -> None:
         """Close the Easy Apply dialog and discard the draft (best effort)."""
@@ -538,10 +655,41 @@ class DeterministicApplicationAgent:
         "article",
     )
 
+    def _page_job_header(self) -> tuple[str, str]:
+        """(title, company) from the live job page; "" when unknown."""
+        title = company = ""
+        try:
+            raw = (self.page.title() or "").strip()
+            # LinkedIn: "<Title> | <Company> | LinkedIn"
+            parts = [p.strip() for p in raw.split("|")]
+            if len(parts) >= 3 and parts[-1].lower() == "linkedin":
+                title, company = parts[0], parts[1]
+        except Exception:
+            pass
+        if not title:
+            try:
+                heading = self.page.locator("h1").first
+                if heading.count():
+                    title = " ".join((heading.inner_text(timeout=1_000) or "").split())
+            except Exception:
+                pass
+        return title, company
+
     def _job_description_text(self, job) -> str:
         text = str(getattr(job, "job_description", "") or "").strip()
         if len(text) >= 200:
             return text
+        # Live-verified reader shared with discovery (handles the
+        # obfuscated i0l* DOM via data-testid / "About the job").
+        try:
+            from apps.jobboards.search import extract_job_detail
+
+            detail = extract_job_detail(self.page, job_title_hint=str(getattr(job, "title", "") or ""))
+            candidate = str(detail.get("job_description") or "").strip()
+            if len(candidate) >= 200:
+                return candidate
+        except Exception:
+            pass
         for selector in self._JD_SELECTORS:
             try:
                 locator = self.page.locator(selector).first
@@ -584,6 +732,15 @@ class DeterministicApplicationAgent:
     def _prepare_resume(self, job) -> None:
         """Choose the resume PDF for this job and hand it to the form engine."""
         self.resume_choice = None
+        title = str(getattr(job, "title", "") or "").strip()
+        company = str(getattr(job, "company", "") or "").strip()
+        if len(title) < 4 or title.lower() in {"more", "see more", "view", "apply"} or not company:
+            page_title, page_company = self._page_job_header()
+            if page_title and (len(title) < 4 or title.lower() in {"more", "see more", "view", "apply"}):
+                print(f"[resume] card title {title!r} replaced from page: {page_title!r}")
+                title = page_title
+            company = company or page_company
+        self._resolved_job_header = (title, company)
         try:
             from apps.application_intelligence.resume.latex_tailor import (
                 candidate_years_from_facts,
@@ -591,8 +748,8 @@ class DeterministicApplicationAgent:
             )
 
             result = tailor_resume_for_job(
-                title=str(getattr(job, "title", "") or ""),
-                company=str(getattr(job, "company", "") or ""),
+                title=title,
+                company=company,
                 jd_text=self._job_description_text(job),
                 job_id=str(getattr(job, "job_id", "") or getattr(job, "id", "") or ""),
                 candidate_years=candidate_years_from_facts(self.profile),
@@ -1309,6 +1466,18 @@ class DeterministicApplicationAgent:
             return result
 
         # ====================================================
+        # Phase 1.2: RESUME — on LinkedIn's resume step, upload this
+        # job's compiled/tailored PDF and verify it is the selected one.
+        # ====================================================
+        resume_error = self._ensure_resume_uploaded()
+        if resume_error:
+            print(f"[resume] CODE=RESUME_UPLOAD_FAILED {resume_error}")
+            self._discard_application()
+            result = self._result("needs_review", f"CODE=RESUME_UPLOAD_FAILED {resume_error}")
+            self._record_intelligence_outcome(result, snapshot)
+            return result
+
+        # ====================================================
         # Phase 1.5: PLAN — resolve every required empty field
         # offline BEFORE typing anything. If any cannot be answered
         # from facts, nothing is filled: the questions go to the
@@ -1329,8 +1498,9 @@ class DeterministicApplicationAgent:
                 "needs_review",
                 (
                     f"CODE=PLAN_BLOCKED {len(blocked)} required question(s) need answers "
-                    f"before this application is filled ({len(asked)} sent to Telegram); "
-                    "nothing was typed."
+                    f"before this application can be completed ({len(asked)} recorded"
+                    + (" and sent to Telegram" if self.send_hitl_notifications else "; Telegram suppressed in dry run")
+                    + "); nothing typed on this step; draft discarded."
                 ),
             )
             self._record_intelligence_outcome(result, snapshot)
@@ -1347,8 +1517,12 @@ class DeterministicApplicationAgent:
             # Detect if we're in a frame (for Greenhouse, etc.)
             frame = None
             try:
-                from apps.forms.scanner import find_application_frame
-                frame = find_application_frame(self.page)
+                # An open dialog in the main document is the form; only
+                # look for an application iframe when there is none
+                # (LinkedIn pages carry unrelated iframes).
+                if get_open_dialog(self.page) is None:
+                    from apps.forms.scanner import find_application_frame
+                    frame = find_application_frame(self.page)
             except Exception:
                 pass
 
@@ -1599,6 +1773,10 @@ class DeterministicApplicationAgent:
 
             print("[form] Review control detected.")
 
+            stop = self._validation_stop("before Review")
+            if stop is not None:
+                return stop
+
             try:
                 review_button.scroll_into_view_if_needed(
                     timeout=3000
@@ -1727,8 +1905,6 @@ class DeterministicApplicationAgent:
             # fails. This makes selector misses diagnosable without logging
             # page text or applicant-entered values.
             try:
-                from apps.applications.easy_apply import get_open_dialog
-
                 dialog = get_open_dialog(self.page)
                 button_labels: list[tuple[str, str]] = []
                 if dialog is not None:
@@ -1750,11 +1926,16 @@ class DeterministicApplicationAgent:
                     "Failed to collect safe review control diagnostics"
                 )
 
+            stop = self._validation_stop("after Review")
+            if stop is not None:
+                return stop
+            self._discard_application()
             result = self._result(
                 "needs_review",
                 (
                     "Review was clicked, but the final "
-                    "submission state could not be verified."
+                    "submission state could not be verified; "
+                    "draft discarded."
                 ),
             )
 
@@ -2071,6 +2252,7 @@ class DeterministicApplicationAgent:
         def _progress_text() -> str | None:
 
             selectors = (
+                'dialog[open]',
                 '[role="dialog"]',
                 '[aria-modal="true"]',
                 '.jobs-easy-apply-modal',

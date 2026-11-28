@@ -471,10 +471,9 @@ def classify_questions_with_job_context(
         enable_llm=enable_llm,
     )
 
-    # Enhance questions with job context before classification
-    for q in question_set.questions:
-        q.job_context = job_context  # Attach for LLM prompts
-
+    # ExtractedQuestion is a strict pydantic model with no job_context
+    # field, and the classifier never read one; assigning it raised and
+    # aborted the whole question-intelligence step on every form.
     return classifier.classify(question_set)
 
 

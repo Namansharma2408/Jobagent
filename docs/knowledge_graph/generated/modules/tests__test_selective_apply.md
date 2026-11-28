@@ -7,14 +7,14 @@ evidence_type: static_analysis
 subsystem: tests
 language: python
 extraction: exact
-sha256: c49c9c3f1458f43350aa923c3655a2b6aeeb0572c10a7a3093de153a5f12e5a3
+sha256: 65cb9e3a2537da7801b7f304cb27f506bd0569e1db7b18f38a40a26d56b73e90
 ---
 
 # tests/test_selective_apply.py
 
 > Selective LinkedIn application: fit gate and plan-before-typing gate.
 
-Generated structural note. Source file is authoritative: `tests/test_selective_apply.py` (sha256 `c49c9c3f1458f433…`).
+Generated structural note. Source file is authoritative: `tests/test_selective_apply.py` (sha256 `65cb9e3a2537da78…`).
 
 ## Metadata
 
@@ -25,8 +25,8 @@ Generated structural note. Source file is authoritative: `tests/test_selective_a
 | Language | `python` |
 | Extraction | `exact` |
 | Role | `test` |
-| Source size | 3042 bytes |
-| Source sha256 | `c49c9c3f1458f43350aa923c3655a2b6aeeb0572c10a7a3093de153a5f12e5a3` |
+| Source size | 6126 bytes |
+| Source sha256 | `65cb9e3a2537da7801b7f304cb27f506bd0569e1db7b18f38a40a26d56b73e90` |
 
 ## Entry points
 
@@ -34,6 +34,10 @@ Generated structural note. Source file is authoritative: `tests/test_selective_a
 - `test_placeholder_select_counts_as_empty` (public_function, line 40)
 - `test_selection_skips_low_fit_and_missing_jd` (public_function, line 45)
 - `test_selection_can_be_disabled` (public_function, line 57)
+- `test_search_link_choice_skips_card_chrome_live_shape` (public_function, line 66)
+- `test_component_card_parsing_live_shape` (public_function, line 81)
+- `test_success_toast_is_not_a_validation_error` (public_function, line 94)
+- `test_validation_stop_discards_and_reports` (public_function, line 105)
 
 ## Classes
 
@@ -47,12 +51,17 @@ Generated structural note. Source file is authoritative: `tests/test_selective_a
 - `test_placeholder_select_counts_as_empty()` (line 40)
 - `test_selection_skips_low_fit_and_missing_jd(monkeypatch)` (line 45)
 - `test_selection_can_be_disabled(monkeypatch)` (line 57)
+- `test_search_link_choice_skips_card_chrome_live_shape()` (line 66) — Live /jobs/search-results/ layout (2026-11-28): chrome links precede the title.
+- `test_component_card_parsing_live_shape()` (line 81)
+- `test_success_toast_is_not_a_validation_error()` (line 94)
+- `test_validation_stop_discards_and_reports(monkeypatch)` (line 105)
 
 ## Imports (first-party)
 
 - [[apps__application_intelligence__resume__latex_tailor|apps/application_intelligence/resume/latex_tailor.py]] — evidence: `static_import`
 - [[apps__applications__application|apps/applications/application.py]] — evidence: `static_import`
 - [[apps__forms__models|apps/forms/models.py]] — evidence: `static_import`
+- [[apps__jobboards__search|apps/jobboards/search.py]] — evidence: `static_import`
 
 ## Dependents
 

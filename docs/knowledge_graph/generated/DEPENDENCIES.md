@@ -10,7 +10,7 @@ scope: dependency-edges
 
 Directed first-party import edges (`importer` -> `imported`). Evidence category: `static_import`. An import proves a reference, not an executed call.
 
-Total edges: **1961**
+Total edges: **1964**
 
 - [[apps__analytics__urls|apps/analytics/urls.py]] → [[apps__analytics__views|apps/analytics/views.py]]
 - [[apps__analytics__views|apps/analytics/views.py]] → [[apps__core__api|apps/core/api.py]]
@@ -89,6 +89,7 @@ Total edges: **1961**
 - [[apps__applications__application|apps/applications/application.py]] → [[apps__forms__engine|apps/forms/engine.py]]
 - [[apps__applications__application|apps/applications/application.py]] → [[apps__forms__scanner|apps/forms/scanner.py]]
 - [[apps__applications__application|apps/applications/application.py]] → [[apps__jobboards__remote_filter|apps/jobboards/remote_filter.py]]
+- [[apps__applications__application|apps/applications/application.py]] → [[apps__jobboards__search|apps/jobboards/search.py]]
 - [[apps__applications__application|apps/applications/application.py]] → [[apps__notifications__telegram_client|apps/notifications/telegram_client.py]]
 - [[apps__applications__application|apps/applications/application.py]] → [[apps__observability__code_stats|apps/observability/code_stats.py]]
 - [[apps__applications__easy_apply|apps/applications/easy_apply.py]] → [[apps__configs__models|apps/configs/models.py]]
@@ -695,6 +696,7 @@ Total edges: **1961**
 - [[apps__forms__form_adapter|apps/forms/form_adapter.py]] → [[apps__forms__engine|apps/forms/engine.py]]
 - [[apps__forms__phone|apps/forms/phone.py]] → [[apps__forms__models|apps/forms/models.py]]
 - [[apps__forms__phone|apps/forms/phone.py]] → [[apps__forms__normalizer|apps/forms/normalizer.py]]
+- [[apps__forms__resolver|apps/forms/resolver.py]] → [[apps__application_intelligence__resume__jd_skills|apps/application_intelligence/resume/jd_skills.py]]
 - [[apps__forms__resolver|apps/forms/resolver.py]] → [[apps__application_intelligence__resume__latex_tailor|apps/application_intelligence/resume/latex_tailor.py]]
 - [[apps__forms__resolver|apps/forms/resolver.py]] → [[apps__applications__timing|apps/applications/timing.py]]
 - [[apps__forms__resolver|apps/forms/resolver.py]] → [[apps__forms__models|apps/forms/models.py]]
@@ -1907,6 +1909,7 @@ Total edges: **1961**
 - [[tests__test_selective_apply|tests/test_selective_apply.py]] → [[apps__application_intelligence__resume__latex_tailor|apps/application_intelligence/resume/latex_tailor.py]]
 - [[tests__test_selective_apply|tests/test_selective_apply.py]] → [[apps__applications__application|apps/applications/application.py]]
 - [[tests__test_selective_apply|tests/test_selective_apply.py]] → [[apps__forms__models|apps/forms/models.py]]
+- [[tests__test_selective_apply|tests/test_selective_apply.py]] → [[apps__jobboards__search|apps/jobboards/search.py]]
 - [[tests__test_soak|tests/test_soak.py]] → [[apps__core__failure|apps/core/failure.py]]
 - [[tests__test_soak|tests/test_soak.py]] → [[apps__core__queue_health|apps/core/queue_health.py]]
 - [[tests__test_soak|tests/test_soak.py]] → [[apps__core__resource_monitor|apps/core/resource_monitor.py]]

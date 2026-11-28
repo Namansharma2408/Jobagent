@@ -7,14 +7,14 @@ evidence_type: static_analysis
 subsystem: browser
 language: python
 extraction: exact
-sha256: f9c02119dcbc73627a054113d580dba783845436068eb74b7ce022e8c5b3668d
+sha256: 6815b8592f648353adc2b7075bbc13e05cd9d55cc10a92742d6b2e60afba01df
 ---
 
 # apps/browser/profile_policy.py
 
 > Fail-closed policy for JobAgent's sole persistent Chrome profile.
 
-Generated structural note. Source file is authoritative: `apps/browser/profile_policy.py` (sha256 `f9c02119dcbc7362…`).
+Generated structural note. Source file is authoritative: `apps/browser/profile_policy.py` (sha256 `6815b8592f648353…`).
 
 ## Metadata
 
@@ -25,8 +25,8 @@ Generated structural note. Source file is authoritative: `apps/browser/profile_p
 | Language | `python` |
 | Extraction | `exact` |
 | Role | `module` |
-| Source size | 3212 bytes |
-| Source sha256 | `f9c02119dcbc73627a054113d580dba783845436068eb74b7ce022e8c5b3668d` |
+| Source size | 4272 bytes |
+| Source sha256 | `6815b8592f648353adc2b7075bbc13e05cd9d55cc10a92742d6b2e60afba01df` |
 
 ## Entry points
 
@@ -38,9 +38,9 @@ Generated structural note. Source file is authoritative: `apps/browser/profile_p
 - `profile_dir` (public_function, line 44)
 - `marker_path` (public_function, line 49)
 - `default_chrome_dirs` (public_function, line 53)
-- `is_locked` (public_function, line 62)
-- `assert_no_env_override` (public_function, line 70)
-- `assert_profile_launchable` (public_function, line 87)
+- `is_locked` (public_function, line 94)
+- `assert_no_env_override` (public_function, line 103)
+- `assert_profile_launchable` (public_function, line 120)
 
 ## Classes
 
@@ -55,9 +55,10 @@ Generated structural note. Source file is authoritative: `apps/browser/profile_p
 - `profile_dir()` (line 44) — Return the one allowed profile directory as an absolute path.
 - `marker_path()` (line 49)
 - `default_chrome_dirs()` (line 53)
-- `is_locked(path: Path)` (line 62) — Check Chrome's lock paths without following dangling symlinks.
-- `assert_no_env_override()` (line 70)
-- `assert_profile_launchable(*, require_exists: bool=True)` (line 87) — Validate every invariant before starting Chrome.
+- `_clear_stale_lock(path: Path)` (line 62) — Remove Chrome's lock files when their owner provably died. ``SingletonLock`` is a symlink to ``<hostname>-<pid>``. Only when the host is this machine and that pid no longer exists is the lock stale (…
+- `is_locked(path: Path)` (line 94) — Check Chrome's lock paths without following dangling symlinks.
+- `assert_no_env_override()` (line 103)
+- `assert_profile_launchable(*, require_exists: bool=True)` (line 120) — Validate every invariant before starting Chrome.
 
 ## Imports (first-party)
 

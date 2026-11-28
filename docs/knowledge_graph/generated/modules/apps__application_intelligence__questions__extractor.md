@@ -7,14 +7,14 @@ evidence_type: static_analysis
 subsystem: application_intelligence
 language: python
 extraction: exact
-sha256: ce36464aed6a31172f924b874a8d7835556ebe0b507842b13ebde72291ac316d
+sha256: 2bb4f33ab5c42e4cc1b0e9ada5e70f35b61cdd426a17a3f68aac491f2f59914e
 ---
 
 # apps/application_intelligence/questions/extractor.py
 
 > Question Extractor - extracts and structures questions from application forms. Reuses the existing form scanner infrastructure to extract questions, then normalizes and enriches them for the question intelligence engine.
 
-Generated structural note. Source file is authoritative: `apps/application_intelligence/questions/extractor.py` (sha256 `ce36464aed6a3117…`).
+Generated structural note. Source file is authoritative: `apps/application_intelligence/questions/extractor.py` (sha256 `2bb4f33ab5c42e4c…`).
 
 ## Metadata
 
@@ -25,14 +25,14 @@ Generated structural note. Source file is authoritative: `apps/application_intel
 | Language | `python` |
 | Extraction | `exact` |
 | Role | `module` |
-| Source size | 33523 bytes |
-| Source sha256 | `ce36464aed6a31172f924b874a8d7835556ebe0b507842b13ebde72291ac316d` |
+| Source size | 34286 bytes |
+| Source sha256 | `2bb4f33ab5c42e4cc1b0e9ada5e70f35b61cdd426a17a3f68aac491f2f59914e` |
 
 ## Entry points
 
 - `ExtractionResult` (public_class, line 42) — via `dataclass`
 - `QuestionExtractor` (public_class, line 50)
-- `extract_questions_from_page` (public_function, line 673)
+- `extract_questions_from_page` (public_function, line 687)
 
 ## Classes
 
@@ -42,7 +42,7 @@ Generated structural note. Source file is authoritative: `apps/application_intel
 
 ## Functions
 
-- `extract_questions_from_page(page: Page, form_id: str='', page_url: str='')` (line 673) — Convenience function to extract questions from a page.
+- `extract_questions_from_page(page: Page, form_id: str='', page_url: str='')` (line 687) — Convenience function to extract questions from a page.
 
 ## Imports (first-party)
 

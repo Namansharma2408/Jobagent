@@ -7,12 +7,12 @@ evidence_type: static_analysis
 subsystem: forms
 language: python
 extraction: exact
-sha256: 0966ab244bd589d9b036686f9901676edbcbc91e6539f6e3eb3c840f9f39d460
+sha256: c654d67e95d4d29bc5c905fce54739ca6eccc11784d22af37fd0034dbad9e17e
 ---
 
 # apps/forms/scanner.py
 
-Generated structural note. Source file is authoritative: `apps/forms/scanner.py` (sha256 `0966ab244bd589d9…`).
+Generated structural note. Source file is authoritative: `apps/forms/scanner.py` (sha256 `c654d67e95d4d29b…`).
 
 ## Metadata
 
@@ -23,8 +23,8 @@ Generated structural note. Source file is authoritative: `apps/forms/scanner.py`
 | Language | `python` |
 | Extraction | `exact` |
 | Role | `module` |
-| Source size | 75606 bytes |
-| Source sha256 | `0966ab244bd589d9b036686f9901676edbcbc91e6539f6e3eb3c840f9f39d460` |
+| Source size | 75690 bytes |
+| Source sha256 | `c654d67e95d4d29bc5c905fce54739ca6eccc11784d22af37fd0034dbad9e17e` |
 
 ## Entry points
 

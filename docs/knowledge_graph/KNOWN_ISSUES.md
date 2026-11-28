@@ -612,9 +612,10 @@ rejected value ends as a transition timeout (67 jobs) or "Next/Review
 not detected" (206). Numeric LinkedIn inputs are now detected as
 `NUMBER` (ADR-0008). `_inline_form_errors` now reads visible messages
 before Next and after an unverified transition and aborts with
-`CODE=FORM_VALIDATION_ERROR`; the selectors are from LinkedIn's
-`artdeco-inline-feedback` markup and are **not yet verified live**.
-There is still no automatic correct-and-retry.
+`CODE=FORM_VALIDATION_ERROR`; it also runs before and after Review. Live
+runs (2026-11-28) showed `role=alert` carries success toasts, now
+filtered. The error selectors themselves have not yet caught a real
+LinkedIn error live. There is still no automatic correct-and-retry.
 
 ## K25 — The legacy resume-tailoring pipeline fabricates claims
 
@@ -648,8 +649,14 @@ still passes because it does not exercise the rewriter's appending.
   by the master; builds write a stub `.sty` into the temp build dir.
 - The fit score is a heuristic shortlist proxy, not a prediction; it is
   used only to decide whether to tailor, not whether to apply.
-- LinkedIn may preselect a previously uploaded resume; whether the
-  scanner always sees the upload control is unverified live.
+- LinkedIn preselects a previously uploaded resume; the agent now
+  uploads and selects the compiled PDF explicitly (verified live). Each
+  upload adds to the LinkedIn resume library (same filename appears to
+  replace the earlier copy: the list stayed at 3 across runs).
+- Skills named in the job title ("Software Engineer - RUST") count as
+  required; missing one halves the fit.
+- A dry run records the job as seen (`needs_review`), so later runs
+  with `only_unseen_jobs` skip it.
 - Wellfound (`apps/jobboards/boards/wellfound.py`) still uploads the
   profile `resume_path`; it was not changed while that file had
   uncommitted operator edits.

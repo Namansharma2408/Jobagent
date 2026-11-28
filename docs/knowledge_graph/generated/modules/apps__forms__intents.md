@@ -7,14 +7,14 @@ evidence_type: static_analysis
 subsystem: forms
 language: python
 extraction: exact
-sha256: 7a903b62682e393e7eef9f0019544ab35d9d9f6743d87ee5205669a97a310119
+sha256: 3b222d02de7b63adea587eed87757c5953ae877c0641be4f2d7df68b3d695dd5
 ---
 
 # apps/forms/intents.py
 
 > Multilingual question-intent detection with fact-backed answers. This layer sits between the deterministic alias resolver (``apps.forms.resolver``) and human-in-the-loop. It recognises the *shape* of the everyday screening questions that the English-only alias tables miss — "wie viele jahre erfahrung haben sie mit: java?", "what is your ctc?", "quel est votre niveau en anglais ?" — and answers th…
 
-Generated structural note. Source file is authoritative: `apps/forms/intents.py` (sha256 `7a903b62682e393e…`).
+Generated structural note. Source file is authoritative: `apps/forms/intents.py` (sha256 `3b222d02de7b63ad…`).
 
 ## Metadata
 
@@ -25,8 +25,8 @@ Generated structural note. Source file is authoritative: `apps/forms/intents.py`
 | Language | `python` |
 | Extraction | `exact` |
 | Role | `module` |
-| Source size | 33007 bytes |
-| Source sha256 | `7a903b62682e393e7eef9f0019544ab35d9d9f6743d87ee5205669a97a310119` |
+| Source size | 33330 bytes |
+| Source sha256 | `3b222d02de7b63adea587eed87757c5953ae877c0641be4f2d7df68b3d695dd5` |
 
 ## Entry points
 
@@ -38,8 +38,8 @@ Generated structural note. Source file is authoritative: `apps/forms/intents.py`
 - `choose_numeric_option` (public_function, line 473)
 - `level_rank` (public_function, line 502)
 - `choose_level_option` (public_function, line 510)
-- `resolve` (public_function, line 538)
-- `human_only_reason` (public_function, line 706)
+- `resolve` (public_function, line 542)
+- `human_only_reason` (public_function, line 710)
 
 ## Classes
 
@@ -64,8 +64,8 @@ Generated structural note. Source file is authoritative: `apps/forms/intents.py`
 - `level_rank(text: str)` (line 502)
 - `choose_level_option(level_text: str, options: list[str])` (line 510)
 - `_years_answer(years: float, kind: str, options: list[str], text: str)` (line 530)
-- `resolve(question: str, *, kind: str='', options: Iterable[str]=(), lookup: Lookup, intent: Intent | None=None)` (line 538) — Answer ``question`` from facts via ``lookup(key)``, or return None.
-- `human_only_reason(question: str, kind: str='')` (line 706) — Why no automatic layer may answer this question, or None. Used to stop the legacy alias resolver from filling a value that the question's qualifier makes untrue: an INR CTC for a EUR/USD/AUD or hourl…
+- `resolve(question: str, *, kind: str='', options: Iterable[str]=(), lookup: Lookup, intent: Intent | None=None)` (line 542) — Answer ``question`` from facts via ``lookup(key)``, or return None.
+- `human_only_reason(question: str, kind: str='')` (line 710) — Why no automatic layer may answer this question, or None. Used to stop the legacy alias resolver from filling a value that the question's qualifier makes untrue: an INR CTC for a EUR/USD/AUD or hourl…
 
 ## Imports (first-party)
 

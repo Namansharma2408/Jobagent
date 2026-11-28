@@ -7,14 +7,14 @@ evidence_type: static_analysis
 subsystem: tests
 language: python
 extraction: exact
-sha256: a5bdf9e72c0e9b3de118a922691b91ba93574a9200928ae247710441a07345e8
+sha256: e0db2e422f258c4b9aabd61b32a92f6762114bc4c2ace9e23393665014bd9fce
 ---
 
 # tests/test_resume_tailoring.py
 
 > Reorder-only resume tailoring (latex_tailor) and JD fit scoring (jd_skills). Uses a synthetic LaTeX resume; never the applicant's data/resume.tex. Compilation tests skip when pdflatex is not installed.
 
-Generated structural note. Source file is authoritative: `tests/test_resume_tailoring.py` (sha256 `a5bdf9e72c0e9b3d…`).
+Generated structural note. Source file is authoritative: `tests/test_resume_tailoring.py` (sha256 `e0db2e422f258c4b…`).
 
 ## Metadata
 
@@ -25,8 +25,8 @@ Generated structural note. Source file is authoritative: `tests/test_resume_tail
 | Language | `python` |
 | Extraction | `exact` |
 | Role | `test` |
-| Source size | 11802 bytes |
-| Source sha256 | `a5bdf9e72c0e9b3de118a922691b91ba93574a9200928ae247710441a07345e8` |
+| Source size | 12296 bytes |
+| Source sha256 | `e0db2e422f258c4b9aabd61b32a92f6762114bc4c2ace9e23393665014bd9fce` |
 
 ## Entry points
 
@@ -34,20 +34,21 @@ Generated structural note. Source file is authoritative: `tests/test_resume_tail
 - `test_skill_matching_respects_word_boundaries` (public_function, line 101)
 - `test_requirements_split_required_and_preferred` (public_function, line 109)
 - `test_fit_rewards_target_roles_and_caps_off_target_and_senior` (public_function, line 116)
-- `test_fit_smooths_tiny_skill_lists` (public_function, line 129)
-- `test_reorders_by_skill_evidence_and_keeps_pinned_last` (public_function, line 136)
-- `test_leadership_and_comments_are_untouched` (public_function, line 148)
-- `test_no_reorder_without_skill_evidence` (public_function, line 156)
-- `test_tailored_source_is_a_permutation` (public_function, line 163)
-- `test_verification_catches_added_or_changed_content` (public_function, line 169)
-- `test_low_fit_short_jd_and_disabled_use_master` (public_function, line 181)
-- `test_unreadable_master_never_raises` (public_function, line 195)
-- `test_builds_verifies_and_caches_a_tailored_pdf` (public_function, line 205) — via `needs_latex`
-- `test_missing_unused_package_is_stubbed` (public_function, line 216) — via `needs_latex`
-- `test_resolver_uploads_the_per_job_resume` (public_function, line 227)
-- `test_adds_only_jd_requested_verified_skills_to_the_right_row` (public_function, line 248)
-- `test_verification_rejects_unverified_additions` (public_function, line 262)
-- `test_tailored_pdf_includes_verified_skill` (public_function, line 270) — via `needs_latex`
+- `test_title_skill_is_core_requirement` (public_function, line 129)
+- `test_fit_smooths_tiny_skill_lists` (public_function, line 139)
+- `test_reorders_by_skill_evidence_and_keeps_pinned_last` (public_function, line 146)
+- `test_leadership_and_comments_are_untouched` (public_function, line 158)
+- `test_no_reorder_without_skill_evidence` (public_function, line 166)
+- `test_tailored_source_is_a_permutation` (public_function, line 173)
+- `test_verification_catches_added_or_changed_content` (public_function, line 179)
+- `test_low_fit_short_jd_and_disabled_use_master` (public_function, line 191)
+- `test_unreadable_master_never_raises` (public_function, line 205)
+- `test_builds_verifies_and_caches_a_tailored_pdf` (public_function, line 215) — via `needs_latex`
+- `test_missing_unused_package_is_stubbed` (public_function, line 226) — via `needs_latex`
+- `test_resolver_uploads_the_per_job_resume` (public_function, line 237)
+- `test_adds_only_jd_requested_verified_skills_to_the_right_row` (public_function, line 258)
+- `test_verification_rejects_unverified_additions` (public_function, line 272)
+- `test_tailored_pdf_includes_verified_skill` (public_function, line 280) — via `needs_latex`
 
 ## Classes
 
@@ -62,20 +63,21 @@ Generated structural note. Source file is authoritative: `tests/test_resume_tail
 - `test_skill_matching_respects_word_boundaries()` (line 101)
 - `test_requirements_split_required_and_preferred()` (line 109)
 - `test_fit_rewards_target_roles_and_caps_off_target_and_senior()` (line 116)
-- `test_fit_smooths_tiny_skill_lists()` (line 129)
-- `test_reorders_by_skill_evidence_and_keeps_pinned_last(master_file)` (line 136)
-- `test_leadership_and_comments_are_untouched(master_file)` (line 148)
-- `test_no_reorder_without_skill_evidence(master_file)` (line 156)
-- `test_tailored_source_is_a_permutation(master_file)` (line 163)
-- `test_verification_catches_added_or_changed_content(master_file)` (line 169)
-- `test_low_fit_short_jd_and_disabled_use_master(tmp_path, master_file, monkeypatch)` (line 181)
-- `test_unreadable_master_never_raises(tmp_path)` (line 195)
-- `test_builds_verifies_and_caches_a_tailored_pdf(tmp_path, master_file)` (line 205)
-- `test_missing_unused_package_is_stubbed(tmp_path)` (line 216)
-- `test_resolver_uploads_the_per_job_resume(tmp_path)` (line 227)
-- `test_adds_only_jd_requested_verified_skills_to_the_right_row(master_file)` (line 248)
-- `test_verification_rejects_unverified_additions(master_file)` (line 262)
-- `test_tailored_pdf_includes_verified_skill(tmp_path, master_file)` (line 270)
+- `test_title_skill_is_core_requirement()` (line 129)
+- `test_fit_smooths_tiny_skill_lists()` (line 139)
+- `test_reorders_by_skill_evidence_and_keeps_pinned_last(master_file)` (line 146)
+- `test_leadership_and_comments_are_untouched(master_file)` (line 158)
+- `test_no_reorder_without_skill_evidence(master_file)` (line 166)
+- `test_tailored_source_is_a_permutation(master_file)` (line 173)
+- `test_verification_catches_added_or_changed_content(master_file)` (line 179)
+- `test_low_fit_short_jd_and_disabled_use_master(tmp_path, master_file, monkeypatch)` (line 191)
+- `test_unreadable_master_never_raises(tmp_path)` (line 205)
+- `test_builds_verifies_and_caches_a_tailored_pdf(tmp_path, master_file)` (line 215)
+- `test_missing_unused_package_is_stubbed(tmp_path)` (line 226)
+- `test_resolver_uploads_the_per_job_resume(tmp_path)` (line 237)
+- `test_adds_only_jd_requested_verified_skills_to_the_right_row(master_file)` (line 258)
+- `test_verification_rejects_unverified_additions(master_file)` (line 272)
+- `test_tailored_pdf_includes_verified_skill(tmp_path, master_file)` (line 280)
 
 ## Imports (first-party)
 

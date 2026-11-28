@@ -7,12 +7,12 @@ evidence_type: static_analysis
 subsystem: applications
 language: python
 extraction: exact
-sha256: 3248e02c0ec5d904485ce0b0d9a71e9fa80195f183d9a1513c04da64012de059
+sha256: 747a0404b52dcd846a5177d805c296b678b4372a9dec5742eeeb616a606615d9
 ---
 
 # apps/applications/application.py
 
-Generated structural note. Source file is authoritative: `apps/applications/application.py` (sha256 `3248e02c0ec5d904…`).
+Generated structural note. Source file is authoritative: `apps/applications/application.py` (sha256 `747a0404b52dcd84…`).
 
 ## Metadata
 
@@ -23,25 +23,25 @@ Generated structural note. Source file is authoritative: `apps/applications/appl
 | Language | `python` |
 | Extraction | `exact` |
 | Role | `module` |
-| Source size | 87440 bytes |
-| Source sha256 | `3248e02c0ec5d904485ce0b0d9a71e9fa80195f183d9a1513c04da64012de059` |
+| Source size | 95570 bytes |
+| Source sha256 | `747a0404b52dcd846a5177d805c296b678b4372a9dec5742eeeb616a606615d9` |
 
 ## Entry points
 
-- `ApplicationResult` (public_class, line 47) — via `dataclass`
-- `DeterministicApplicationAgent` (public_class, line 59)
+- `ApplicationResult` (public_class, line 48) — via `dataclass`
+- `DeterministicApplicationAgent` (public_class, line 60)
 
 ## Classes
 
-- `ApplicationResult` (line 47)
-- `DeterministicApplicationAgent` (line 59) — High-level application workflow controller. This class is responsible only for: JOB_DETAILS ↓ EASY APPLY ↓ APPLICATION_FORM ↓ REVIEW ↓ SUBMITTED All form-specific intelligence is delegated to FormEng…
-  - methods: `__init__`, `_result`, `run`, `_field_is_empty`, `_plan_unanswerable`, `_ask_human`, `_inline_form_errors`, `_discard_application`, `_job_description_text`, `_selection_decision`, `_prepare_resume`, `_record_intelligence_outcome`, `_reset`, `_validate_state_preconditions`, `_wait_for_readiness`, `_transition_state`, `_update_state`, `_handle_job_details`, `_verify_application_form_loaded`, `_handle_form`, `_safe_next`, `_safe_review`, `_safe_submit`, `_next_key`, `_wait_transition`, `_handle_review`, `_validated_application_id`
+- `ApplicationResult` (line 48)
+- `DeterministicApplicationAgent` (line 60) — High-level application workflow controller. This class is responsible only for: JOB_DETAILS ↓ EASY APPLY ↓ APPLICATION_FORM ↓ REVIEW ↓ SUBMITTED All form-specific intelligence is delegated to FormEng…
+  - methods: `__init__`, `_result`, `run`, `_field_is_empty`, `_plan_unanswerable`, `_ask_human`, `_resume_radio_state`, `_ensure_resume_uploaded`, `_looks_like_error`, `_inline_form_errors`, `_validation_stop`, `_discard_application`, `_page_job_header`, `_job_description_text`, `_selection_decision`, `_prepare_resume`, `_record_intelligence_outcome`, `_reset`, `_validate_state_preconditions`, `_wait_for_readiness`, `_transition_state`, `_update_state`, `_handle_job_details`, `_verify_application_form_loaded`, `_handle_form`, `_safe_next`, `_safe_review`, `_safe_submit`, `_next_key`, `_wait_transition`, `_handle_review`, `_validated_application_id`
 
 ## Functions
 
-- `_new_question_token()` (line 2557)
-- `_hitl_answer_shape(field)` (line 2569) — Map a form control to the HITL answer type and option labels. Choice controls now carry their options, so the human sees the real choices and the answer can be replayed into the same control.
-- `_send_telegram_hitl_question(pending_question_id: int, application_id: int)` (line 2597) — Send a HITL question to the authorized Telegram user. This function is normally called after the pending question has been persisted, often through ``transaction.on_commit``. Args: pending_question_i…
+- `_new_question_token()` (line 2739)
+- `_hitl_answer_shape(field)` (line 2751) — Map a form control to the HITL answer type and option labels. Choice controls now carry their options, so the human sees the real choices and the answer can be replayed into the same control.
+- `_send_telegram_hitl_question(pending_question_id: int, application_id: int)` (line 2779) — Send a HITL question to the authorized Telegram user. This function is normally called after the pending question has been persisted, often through ``transaction.on_commit``. Args: pending_question_i…
 
 ## Imports (first-party)
 
@@ -58,6 +58,7 @@ Generated structural note. Source file is authoritative: `apps/applications/appl
 - [[apps__forms__engine|apps/forms/engine.py]] — evidence: `static_import`
 - [[apps__forms__scanner|apps/forms/scanner.py]] — evidence: `static_import`
 - [[apps__jobboards__remote_filter|apps/jobboards/remote_filter.py]] — evidence: `static_import`
+- [[apps__jobboards__search|apps/jobboards/search.py]] — evidence: `static_import`
 - [[apps__notifications__telegram_client|apps/notifications/telegram_client.py]] — evidence: `static_import`
 - [[apps__observability__code_stats|apps/observability/code_stats.py]] — evidence: `static_import`
 

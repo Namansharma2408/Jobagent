@@ -36,7 +36,7 @@ Imports under test:
 - apps/browser/__init__.py — evidence: `test_reference`
 - [[apps__browser__profile_policy|apps/browser/profile_policy.py]] — evidence: `test_reference`
 
-Test functions: 7
+Test functions: 10
 
 ## [[tests__browser__test_single_launch_point|tests/browser/test_single_launch_point.py]]
 
@@ -1422,7 +1422,7 @@ Imports under test:
 - [[apps__forms__models|apps/forms/models.py]] — evidence: `test_reference`
 - [[apps__forms__resolver|apps/forms/resolver.py]] — evidence: `test_reference`
 
-Test functions: 21
+Test functions: 22
 
 ## [[tests__test_role_classification|tests/test_role_classification.py]]
 
@@ -1461,8 +1461,9 @@ Imports under test:
 - [[apps__application_intelligence__resume__latex_tailor|apps/application_intelligence/resume/latex_tailor.py]] — evidence: `test_reference`
 - [[apps__applications__application|apps/applications/application.py]] — evidence: `test_reference`
 - [[apps__forms__models|apps/forms/models.py]] — evidence: `test_reference`
+- [[apps__jobboards__search|apps/jobboards/search.py]] — evidence: `test_reference`
 
-Test functions: 6
+Test functions: 10
 
 ## [[tests__test_soak|tests/test_soak.py]]
 

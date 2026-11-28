@@ -198,9 +198,29 @@ LinkedIn Easy Apply now decides before typing:
    required empty field is resolved offline first. Any unanswerable →
    nothing is typed, all of them go to HITL in one batch, the dialog is
    discarded (`_discard_application`), `CODE=PLAN_BLOCKED`.
-3. **Error gate** — `_inline_form_errors` before Next and after an
-   unverified transition; any visible validation message →
-   `CODE=FORM_VALIDATION_ERROR`, dialog discarded.
+3. **Error gate** — `_inline_form_errors` before Next, before Review,
+   after an unverified transition and when Review does not reach the
+   submit state (`_validation_stop`); any visible validation message →
+   `CODE=FORM_VALIDATION_ERROR`, dialog discarded. `role=alert` text
+   counts only when it looks like an error (`_looks_like_error`), because
+   LinkedIn's success toast "Resume uploaded successfully" uses it too.
+4. **Resume upload** — Phase 1.2 `_ensure_resume_uploaded`: on the step
+   that lists earlier resumes as radios, click "Upload resume", feed the
+   compiled PDF to the file chooser and wait until the radio for that
+   filename is checked; otherwise `CODE=RESUME_UPLOAD_FAILED`, dialog
+   discarded. Verified live 2026-11-28 (runs 4 and 6).
+
+Live LinkedIn markup (2026-11-28): the modal is `<dialog open
+data-testid="dialog">`; search results are
+`div[role=button][componentkey^=job-card-component-ref-<id>]`; the JD is
+`span[data-testid=expandable-text-box]`. The intelligence layer scans an
+iframe only when the main document has no open dialog (LinkedIn pages
+carry unrelated iframes).
+
+Years answers are floored whole numbers unless the question asks for a
+decimal, and a years question that names a technology with no recorded
+years (`skills.experience_years`) is not answered from another skill or
+the total — it goes to the plan gate.
 
 Resume: `config/resume.pdf` was removed; every upload is compiled from
 `data/resume.tex` (tailored, or the compiled master;

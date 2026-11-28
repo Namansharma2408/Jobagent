@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import logging
+import math
 import re
 from typing import Any
 from .models import (
@@ -34,6 +35,37 @@ except Exception:  # pragma: no cover - timing is observability only
 # Precompiled alias patterns: avoids re.compile via re.search on every
 # field x alias comparison in deterministic_answer hot path.
 _ALIAS_PATTERNS: dict[str, re.Pattern[str]] = {}
+
+
+def _unrecorded_technologies(text: str, skill_exp) -> list[str]:
+    """Technologies named in ``text`` with no recorded years (> 0)."""
+    try:
+        from apps.application_intelligence.resume.jd_skills import canonical_skill, skills_in
+    except Exception:
+        return []
+    mentioned = skills_in(text or "")
+    if not mentioned:
+        return []
+    known = set()
+    if isinstance(skill_exp, dict):
+        for name, years in skill_exp.items():
+            try:
+                if name and float(years) > 0:
+                    known.add(canonical_skill(str(name)).lower())
+            except (TypeError, ValueError):
+                continue
+    return sorted(m for m in mentioned if m.lower() not in known)
+
+
+def _whole_years(value, text: str, field) -> str:
+    """Years as a floored whole number unless the question asks for decimals."""
+    try:
+        number = float(value)
+    except (TypeError, ValueError):
+        return str(value)
+    if re.search(r"\bdecimal\b|e\.g\.?\s*\d+\.\d", text or "", re.I):
+        return f"{number:g}"
+    return str(int(math.floor(number + 1e-9)))
 
 
 def _alias_pattern(alias: str) -> re.Pattern[str]:
@@ -1732,6 +1764,13 @@ def _deterministic_inner(
             term in text
             for term in ("year", "how many", "number of", "how much")
         )
+        unknown_tech = _unrecorded_technologies(text, skill_exp)
+        if unknown_tech and quantity_shaped:
+            # "Years with .NET in Azure": answering with another skill's
+            # years or the overall total would claim experience the
+            # profile does not record. Leave it for the plan gate/HITL.
+            print(f"[resolver] years asked for unrecorded skill(s) {unknown_tech}; not answering")
+            return None
         for skill, years in skill_exp.items():
             if not skill or not years:
                 continue
@@ -1750,7 +1789,7 @@ def _deterministic_inner(
             # answers).
             if any(term in text for term in ("year", "experience", "exp")):
                 print(f"[resolver] skill experience match: {skill} -> {years} years")
-                return str(years)
+                return _whole_years(years, text, field)
 
     # ================================================================
     # TOTAL YEARS OF EXPERIENCE
@@ -1771,7 +1810,9 @@ def _deterministic_inner(
     ):
         _years = _profile_value("experience_years", profile)
         if _years is not None:
-            return str(_years)
+            if _unrecorded_technologies(text, profile.get("skill_experience_years") or {}):
+                return None
+            return _whole_years(_years, text, field)
 
     # ================================================================
     # WORK AUTHORIZATION (explicit yes/no from configured booleans)

@@ -532,7 +532,11 @@ def _years_answer(years: float, kind: str, options: list[str], text: str) -> str
         return choose_numeric_option(years, options)
     if kind in _CHOICE_KINDS:
         return None
-    return _format_number(years, integer=kind in _NUMERIC_KINDS)
+    # LinkedIn's new screening inputs are plain text that often reject
+    # decimals ("Enter a whole number"). A floored whole number is valid
+    # everywhere and never overstates; keep decimals only when asked.
+    wants_decimal = bool(re.search(r"\bdecimal\b|e\.g\.?\s*\d+\.\d", text or "", re.I))
+    return _format_number(years, integer=kind in _NUMERIC_KINDS or not wants_decimal)
 
 
 def resolve(

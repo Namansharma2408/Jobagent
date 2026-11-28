@@ -379,17 +379,19 @@ class JobClassifier:
         """
         disqualifiers = []
 
-        # Test job detection
-        if ctx.is_test_job:
+        # The fraud flags live on JobClassification and are computed after
+        # this method runs, so detect them here instead of reading
+        # attributes JobContext does not have (AttributeError on every
+        # live job, observed 2026-11-28).
+        if self._detect_test_job(ctx):
             disqualifiers.append("Job appears to be a test/fake posting")
 
-        # Placeholder detection
-        if ctx.is_placeholder:
+        if self._detect_placeholder(ctx):
             disqualifiers.append("Job appears to be a placeholder/evergreen requisition")
 
-        # Suspicious indicators
-        if ctx.suspicious_indicators:
-            disqualifiers.extend(ctx.suspicious_indicators)
+        suspicious = self._detect_suspicious_indicators(ctx)
+        if suspicious:
+            disqualifiers.extend(suspicious)
 
         return disqualifiers
 
