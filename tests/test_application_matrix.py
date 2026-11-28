@@ -265,7 +265,11 @@ class TestResolutionMatrix:
         assert resolution.answer is not None
         assert Path(resolution.answer).is_file()
 
-    def test_resume_file_missing_stays_unknown(self, profile, tmp_path):
+    def test_resume_file_missing_stays_unknown(self, profile, tmp_path, monkeypatch):
+        # No static PDF and no compilable master -> unknown (never invented).
+        import apps.application_intelligence.resume.latex_tailor as lt
+
+        monkeypatch.setattr(lt, "compiled_master", lambda settings=None: (None, None, "no master"))
         profile["resume_path"] = str(tmp_path / "nope.pdf")
         local = FormResolver(
             profile=profile,
@@ -275,6 +279,18 @@ class TestResolutionMatrix:
             _field("Upload your resume", kind=FieldKind.FILE)
         )
         assert resolution.answer is None
+
+    def test_resume_file_missing_uses_compiled_master(self, profile, tmp_path, monkeypatch):
+        # config/resume.pdf is gone by design: the master LaTeX is compiled instead.
+        import apps.application_intelligence.resume.latex_tailor as lt
+
+        built = tmp_path / "Master.pdf"
+        built.write_bytes(b"%PDF-1.4\n")
+        monkeypatch.setattr(lt, "compiled_master", lambda settings=None: (built, 1, "stub"))
+        profile["resume_path"] = str(tmp_path / "nope.pdf")
+        local = FormResolver(profile=profile, knowledge=KnowledgeStore(tmp_path / "k2.json"))
+        resolution = local.resolve(_field("Upload your resume", kind=FieldKind.FILE))
+        assert resolution.answer == str(built.resolve())
 
     def test_unknown_required_field_never_invented(self, resolver):
         resolution = resolver.resolve(

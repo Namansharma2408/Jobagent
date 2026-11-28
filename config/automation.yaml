@@ -142,3 +142,8 @@ resume_tailoring:
   min_fit: 0.40
   use_compiled_master: true
   compile_timeout_s: 60
+  # Add JD-requested skills that are in the dashboard-verified
+  # skills.experience_years fact but missing from the resume.
+  add_verified_skills: true
+  # Skip a job before opening Easy Apply when fit < min_fit.
+  select_jobs_by_fit: true

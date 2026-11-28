@@ -19,6 +19,7 @@ from apps.applications.easy_apply import (
     find_review_button,
     find_submit_button,
     is_easy_apply_dialog_open,
+    get_open_dialog,
 )
 
 from apps.forms.engine import FormEngine
@@ -231,7 +232,8 @@ class DeterministicApplicationAgent:
         # Per-job resume (tailored when the fit is good enough;
         # otherwise the freshly compiled master). Never blocks.
         # ----------------------------------------------------
-        self._prepare_resume(job)
+        self._current_job = job
+        self.resume_choice = None
 
         # ----------------------------------------------------
         # State machine
@@ -392,6 +394,141 @@ class DeterministicApplicationAgent:
         self._record_intelligence_outcome(result)
         return result
 
+    # ========================================================
+    # Selective application helpers
+    # ========================================================
+
+    _ERROR_SELECTORS = (
+        ".artdeco-inline-feedback--error",
+        "[data-test-form-element-error-messages]",
+        ".fb-dash-form-element-error",
+        "[role='alert']",
+    )
+
+    @staticmethod
+    def _field_is_empty(field) -> bool:
+        kind = getattr(getattr(field, "kind", None), "value", "")
+        if kind in {"radio", "checkbox"}:
+            if getattr(field, "checked", False):
+                return False
+            return not any(getattr(o, "selected", False) for o in (getattr(field, "options", None) or []))
+        value = str(getattr(field, "value", "") or "").strip()
+        if kind in {"select", "combobox"} and value.lower().startswith(("select", "choose", "--")):
+            return True
+        return not value
+
+    def _plan_unanswerable(self, snapshot) -> list:
+        """Required empty fields the pipeline cannot answer (nothing typed)."""
+        runner = self.form_engine.runner
+        blocked = []
+        for field in getattr(snapshot, "fields", []) or []:
+            if not getattr(field, "required", False) or not self._field_is_empty(field):
+                continue
+            try:
+                resolution = runner._resolve_with_pipeline(field)
+            except Exception:
+                resolution = None
+            if resolution is None or resolution.answer is None:
+                blocked.append(field)
+        return blocked
+
+    def _ask_human(self, fields) -> list[str]:
+        """Send every given field to HITL in one batch (deduplicated)."""
+        asked: list[str] = []
+        seen: set[str] = set()
+        for field in fields:
+            question_text = (getattr(field, "question", "") or "").strip()
+            key = " ".join(question_text.lower().split())
+            if not question_text or key in seen:
+                continue
+            seen.add(key)
+            answer_type, options_list = _hitl_answer_shape(field)
+            try:
+                pending_question = request_user_answer(
+                    application_id=self.application_id,
+                    question_token=_new_question_token(),
+                    question_text=question_text,
+                    answer_type=answer_type,
+                    options=options_list,
+                    application_question_field_id=None,
+                )
+            except Exception as exc:
+                self.logger.warning("HITL question not recorded: %s", type(exc).__name__)
+                continue
+            asked.append(pending_question.question_token)
+            if self.send_hitl_notifications:
+                _send_telegram_hitl_question(
+                    pending_question_id=pending_question.id,
+                    application_id=self.application_id,
+                )
+            else:
+                self.logger.info(
+                    "[application] dry run: suppressed Telegram HITL notification "
+                    "for question_id=%s application_id=%s",
+                    pending_question.id, self.application_id,
+                )
+        if self.intel_context and fields:
+            try:
+                self.intelligence.on_needs_review(
+                    self.intel_context,
+                    "Unresolved required fields presented via HITL: "
+                    + "; ".join(getattr(f, "question", "") for f in fields)[:500],
+                )
+            except Exception:
+                pass
+        return asked
+
+    def _inline_form_errors(self) -> list[str]:
+        """Visible validation messages inside the application dialog."""
+        messages: list[str] = []
+        try:
+            dialog = get_open_dialog(self.page)
+        except Exception:
+            dialog = None
+        scope = dialog if dialog is not None else self.page
+        for selector in self._ERROR_SELECTORS:
+            try:
+                locator = scope.locator(selector)
+                for index in range(min(locator.count(), 8)):
+                    item = locator.nth(index)
+                    if not item.is_visible():
+                        continue
+                    text = " ".join((item.inner_text(timeout=500) or "").split())
+                    if text and text not in messages and len(text) < 300:
+                        messages.append(text)
+            except Exception:
+                continue
+        return messages
+
+    def _discard_application(self) -> None:
+        """Close the Easy Apply dialog and discard the draft (best effort)."""
+        try:
+            if not is_easy_apply_dialog_open(self.page):
+                return
+        except Exception:
+            return
+        for selector in ("button[aria-label='Dismiss']", "button[aria-label*='Dismiss']"):
+            try:
+                button = self.page.locator(selector).first
+                if button.count() and button.is_visible():
+                    button.click(timeout=3_000)
+                    break
+            except Exception:
+                continue
+        for selector in (
+            "button[data-control-name='discard_application_confirm_btn']",
+            "button[data-test-dialog-secondary-btn]",
+            "button:has-text('Discard')",
+        ):
+            try:
+                button = self.page.locator(selector).first
+                if button.count() and button.is_visible():
+                    button.click(timeout=3_000)
+                    print("[form] application draft discarded.")
+                    return
+            except Exception:
+                continue
+
     _JD_SELECTORS = (
         "#job-details",
         ".jobs-description__content",
@@ -415,6 +552,34 @@ class DeterministicApplicationAgent:
             except Exception:
                 continue
         return text
+
+    def _selection_decision(self) -> ApplicationResult | None:
+        """Skip the job before opening Easy Apply when the fit is too low."""
+        try:
+            from apps.application_intelligence.resume.latex_tailor import load_settings
+
+            settings = load_settings()
+        except Exception:
+            return None
+        if not settings.get("select_jobs_by_fit", True):
+            return None
+        choice = getattr(self, "resume_choice", None)
+        fit = (getattr(choice, "fit", None) or {}) if choice else {}
+        score = fit.get("score")
+        if choice is None or score is None:
+            return None
+        reason = getattr(choice, "reason", "")
+        if "job description missing" in reason:
+            print("[select] skipped: no job description to judge fit.")
+            return self._result("skipped", "CODE=SELECT_NO_JD job description not found; fit unknown.")
+        if score < float(settings.get("min_fit", 0.4)):
+            missing = ", ".join(fit.get("missing_required", [])[:6])
+            print(f"[select] skipped: fit {score:.2f} ({fit.get('band')}); {'; '.join(fit.get('reasons', []))}")
+            return self._result(
+                "skipped",
+                f"CODE=SELECT_LOW_FIT fit={score:.2f} band={fit.get('band')} missing={missing}",
+            )
+        return None
 
     def _prepare_resume(self, job) -> None:
         """Choose the resume PDF for this job and hand it to the form engine."""
@@ -718,6 +883,7 @@ class DeterministicApplicationAgent:
             self.state = WorkflowState.APPLICATION_FORM
             return None
 
+
         # ========================================================
         # Initialize application intelligence
         # ========================================================
@@ -857,6 +1023,18 @@ class DeterministicApplicationAgent:
 
             self._record_intelligence_outcome(result)
             return result
+
+        # ========================================================
+        # Selection: build the per-job resume, then skip the job
+        # here (job details visible, before Easy Apply) when the fit
+        # is too low. Runs after the auth / security / unavailable checks so those
+        # keep their own outcomes.
+        # ========================================================
+        if getattr(self, "resume_choice", None) is None and getattr(self, "_current_job", None) is not None:
+            self._prepare_resume(self._current_job)
+            skip = self._selection_decision()
+            if skip is not None:
+                return skip
 
         # ========================================================
         # External application
@@ -1131,6 +1309,34 @@ class DeterministicApplicationAgent:
             return result
 
         # ====================================================
+        # Phase 1.5: PLAN — resolve every required empty field
+        # offline BEFORE typing anything. If any cannot be answered
+        # from facts, nothing is filled: the questions go to the
+        # human in one batch and the dialog is discarded. The job is
+        # retried later, when the learned answers make it complete.
+        # ====================================================
+        blocked = self._plan_unanswerable(snapshot)
+        if blocked:
+            print(
+                f"[plan] {len(blocked)} required question(s) cannot be answered "
+                "from facts; not filling this application:"
+            )
+            for field in blocked:
+                print(f"[plan]   - {field.question[:100]!r}")
+            asked = self._ask_human(blocked)
+            self._discard_application()
+            result = self._result(
+                "needs_review",
+                (
+                    f"CODE=PLAN_BLOCKED {len(blocked)} required question(s) need answers "
+                    f"before this application is filled ({len(asked)} sent to Telegram); "
+                    "nothing was typed."
+                ),
+            )
+            self._record_intelligence_outcome(result, snapshot)
+            return result
+
+        # ====================================================
         # Phase 2: INTELLIGENCE PROCESSING
         # - Extract & classify questions
         # - Generate candidate answers
@@ -1277,57 +1483,8 @@ class DeterministicApplicationAgent:
         ]
 
         if required_unresolved:
-
-            # ------------------------------------------------
-            # Human-in-the-loop: ask EVERY unresolved required
-            # field of this step in one batch (previously only the
-            # first one, which cost one full run per missing answer).
-            # ------------------------------------------------
-            asked: list[str] = []
-            seen_questions: set[str] = set()
-
-            for unresolved in required_unresolved:
-                question_text = (unresolved.question or "").strip()
-                dedupe_key = " ".join(question_text.lower().split())
-                if not question_text or dedupe_key in seen_questions:
-                    continue
-                seen_questions.add(dedupe_key)
-
-                answer_type, options_list = _hitl_answer_shape(unresolved)
-
-                pending_question = request_user_answer(
-                    application_id=self.application_id,
-                    question_token=_new_question_token(),
-                    question_text=question_text,
-                    answer_type=answer_type,
-                    options=options_list,
-                    application_question_field_id=None,
-                )
-                asked.append(pending_question.question_token)
-
-                if self.send_hitl_notifications:
-                    _send_telegram_hitl_question(
-                        pending_question_id=pending_question.id,
-                        application_id=self.application_id,
-                    )
-                else:
-                    self.logger.info(
-                        "[application] dry run: suppressed Telegram HITL "
-                        "notification for question_id=%s application_id=%s",
-                        pending_question.id,
-                        self.application_id,
-                    )
-
-            if self.intel_context:
-                self.intelligence.on_needs_review(
-                    self.intel_context,
-                    (
-                        "Unresolved required fields presented via HITL: "
-                        + "; ".join(f.question for f in required_unresolved)[:500]
-                    ),
-                )
-
-            # Pause until Telegram answers arrive.
+            asked = self._ask_human(required_unresolved)
+            self._discard_application()
             return self._result(
                 "needs_review",
                 (
@@ -1669,6 +1826,20 @@ class DeterministicApplicationAgent:
             return result
 
         # ====================================================
+        # No inline validation errors may remain before Next.
+        # ====================================================
+        errors = self._inline_form_errors()
+        if errors:
+            print(f"[form] CODE=FORM_VALIDATION_ERROR before Next: {errors}")
+            self._discard_application()
+            result = self._result(
+                "needs_review",
+                "CODE=FORM_VALIDATION_ERROR " + "; ".join(errors)[:400],
+            )
+            self._record_intelligence_outcome(result)
+            return result
+
+        # ====================================================
         # Click Next
         # ====================================================
         try:
@@ -1767,11 +1938,14 @@ class DeterministicApplicationAgent:
         # ====================================================
         # Transition could not be verified
         # ====================================================
+        errors = self._inline_form_errors()
+        self._discard_application()
         result = self._result(
             "needs_review",
             (
-                "Next was clicked but the form transition "
-                "could not be verified."
+                "CODE=FORM_VALIDATION_ERROR " + "; ".join(errors)[:400]
+                if errors
+                else "Next was clicked but the form transition could not be verified."
             ),
         )
 

@@ -10,7 +10,7 @@ scope: source-tests
 
 Test files and the first-party modules they import. The import link is the strongest available static signal; it does not prove the test exercises every symbol in the module.
 
-Indexed test files: **133**
+Indexed test files: **134**
 
 ## [[tests__browser__test_identity|tests/browser/test_identity.py]]
 
@@ -116,6 +116,7 @@ Test functions: 3
 > Phase-2 application-engine test matrix. Detection ......... agent routing per application method (fakes) Form complexity ... scanner breakdown across control k…
 
 Imports under test:
+- [[apps__application_intelligence__resume__latex_tailor|apps/application_intelligence/resume/latex_tailor.py]] — evidence: `test_reference`
 - [[apps__applications__application|apps/applications/application.py]] — evidence: `test_reference`
 - [[apps__applications__application_method|apps/applications/application_method.py]] — evidence: `test_reference`
 - [[apps__applications__sqlite_logger|apps/applications/sqlite_logger.py]] — evidence: `test_reference`
@@ -1421,7 +1422,7 @@ Imports under test:
 - [[apps__forms__models|apps/forms/models.py]] — evidence: `test_reference`
 - [[apps__forms__resolver|apps/forms/resolver.py]] — evidence: `test_reference`
 
-Test functions: 17
+Test functions: 21
 
 ## [[tests__test_role_classification|tests/test_role_classification.py]]
 
@@ -1451,6 +1452,17 @@ Imports under test:
 - [[apps__forms__scanner|apps/forms/scanner.py]] — evidence: `test_reference`
 
 Test functions: 13
+
+## [[tests__test_selective_apply|tests/test_selective_apply.py]]
+
+> Selective LinkedIn application: fit gate and plan-before-typing gate.
+
+Imports under test:
+- [[apps__application_intelligence__resume__latex_tailor|apps/application_intelligence/resume/latex_tailor.py]] — evidence: `test_reference`
+- [[apps__applications__application|apps/applications/application.py]] — evidence: `test_reference`
+- [[apps__forms__models|apps/forms/models.py]] — evidence: `test_reference`
+
+Test functions: 6
 
 ## [[tests__test_soak|tests/test_soak.py]]
 

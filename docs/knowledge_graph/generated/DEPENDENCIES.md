@@ -10,7 +10,7 @@ scope: dependency-edges
 
 Directed first-party import edges (`importer` -> `imported`). Evidence category: `static_import`. An import proves a reference, not an executed call.
 
-Total edges: **1956**
+Total edges: **1961**
 
 - [[apps__analytics__urls|apps/analytics/urls.py]] → [[apps__analytics__views|apps/analytics/views.py]]
 - [[apps__analytics__views|apps/analytics/views.py]] → [[apps__core__api|apps/core/api.py]]
@@ -695,6 +695,7 @@ Total edges: **1956**
 - [[apps__forms__form_adapter|apps/forms/form_adapter.py]] → [[apps__forms__engine|apps/forms/engine.py]]
 - [[apps__forms__phone|apps/forms/phone.py]] → [[apps__forms__models|apps/forms/models.py]]
 - [[apps__forms__phone|apps/forms/phone.py]] → [[apps__forms__normalizer|apps/forms/normalizer.py]]
+- [[apps__forms__resolver|apps/forms/resolver.py]] → [[apps__application_intelligence__resume__latex_tailor|apps/application_intelligence/resume/latex_tailor.py]]
 - [[apps__forms__resolver|apps/forms/resolver.py]] → [[apps__applications__timing|apps/applications/timing.py]]
 - [[apps__forms__resolver|apps/forms/resolver.py]] → [[apps__forms__models|apps/forms/models.py]]
 - [[apps__forms__resolver|apps/forms/resolver.py]] → [[apps__forms__normalizer|apps/forms/normalizer.py]]
@@ -1415,6 +1416,7 @@ Total edges: **1956**
 - [[tests__test_application_llm_disabled|tests/test_application_llm_disabled.py]] → [[apps__application_intelligence__context__jd_extractor|apps/application_intelligence/context/jd_extractor.py]]
 - [[tests__test_application_llm_disabled|tests/test_application_llm_disabled.py]] → [[apps__candidate_intelligence__answering__orchestrator|apps/candidate_intelligence/answering/orchestrator.py]]
 - [[tests__test_application_llm_disabled|tests/test_application_llm_disabled.py]] → [[apps__candidate_intelligence__answering__schemas|apps/candidate_intelligence/answering/schemas.py]]
+- [[tests__test_application_matrix|tests/test_application_matrix.py]] → [[apps__application_intelligence__resume__latex_tailor|apps/application_intelligence/resume/latex_tailor.py]]
 - [[tests__test_application_matrix|tests/test_application_matrix.py]] → [[apps__applications__application|apps/applications/application.py]]
 - [[tests__test_application_matrix|tests/test_application_matrix.py]] → [[apps__applications__application_method|apps/applications/application_method.py]]
 - [[tests__test_application_matrix|tests/test_application_matrix.py]] → [[apps__applications__sqlite_logger|apps/applications/sqlite_logger.py]]
@@ -1902,6 +1904,9 @@ Total edges: **1956**
 - [[tests__test_role_classification_regression|tests/test_role_classification_regression.py]] → [[apps__outreach__ranking|apps/outreach/ranking.py]]
 - [[tests__test_scanner_bulk|tests/test_scanner_bulk.py]] → [[apps__forms__models|apps/forms/models.py]]
 - [[tests__test_scanner_bulk|tests/test_scanner_bulk.py]] → [[apps__forms__scanner|apps/forms/scanner.py]]
+- [[tests__test_selective_apply|tests/test_selective_apply.py]] → [[apps__application_intelligence__resume__latex_tailor|apps/application_intelligence/resume/latex_tailor.py]]
+- [[tests__test_selective_apply|tests/test_selective_apply.py]] → [[apps__applications__application|apps/applications/application.py]]
+- [[tests__test_selective_apply|tests/test_selective_apply.py]] → [[apps__forms__models|apps/forms/models.py]]
 - [[tests__test_soak|tests/test_soak.py]] → [[apps__core__failure|apps/core/failure.py]]
 - [[tests__test_soak|tests/test_soak.py]] → [[apps__core__queue_health|apps/core/queue_health.py]]
 - [[tests__test_soak|tests/test_soak.py]] → [[apps__core__resource_monitor|apps/core/resource_monitor.py]]

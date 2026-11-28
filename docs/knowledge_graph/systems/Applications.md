@@ -184,3 +184,25 @@ Any failure falls back to the compiled master, then to profile
 `python manage.py tailor_resume --discovered-job <id> --show-diff`
 reproduces one decision.
 
+## Selective application (2026-11-28)
+
+LinkedIn Easy Apply now decides before typing:
+
+1. **Fit gate** — in `_handle_job_details`, after the auth / security /
+   unavailable checks and before Easy Apply is clicked:
+   `_prepare_resume` → `_selection_decision`. Fit below
+   `resume_tailoring.min_fit` → `skipped` with `CODE=SELECT_LOW_FIT`;
+   no readable JD → `CODE=SELECT_NO_JD`. Toggle:
+   `resume_tailoring.select_jobs_by_fit`.
+2. **Plan gate** — `_handle_form` Phase 1.5 `_plan_unanswerable`: every
+   required empty field is resolved offline first. Any unanswerable →
+   nothing is typed, all of them go to HITL in one batch, the dialog is
+   discarded (`_discard_application`), `CODE=PLAN_BLOCKED`.
+3. **Error gate** — `_inline_form_errors` before Next and after an
+   unverified transition; any visible validation message →
+   `CODE=FORM_VALIDATION_ERROR`, dialog discarded.
+
+Resume: `config/resume.pdf` was removed; every upload is compiled from
+`data/resume.tex` (tailored, or the compiled master;
+`FormResolver` falls back to `latex_tailor.compiled_master()`).
+

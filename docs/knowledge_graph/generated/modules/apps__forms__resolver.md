@@ -7,12 +7,12 @@ evidence_type: static_analysis
 subsystem: forms
 language: python
 extraction: exact
-sha256: 461273b6db695fcfb600ddfbb27d367cc8eaeca0c3cdfaf292a807496b2aa7a4
+sha256: b232932a5711916266dfc06083bfa9d7f089d1516ae6283b21b02305df803345
 ---
 
 # apps/forms/resolver.py
 
-Generated structural note. Source file is authoritative: `apps/forms/resolver.py` (sha256 `461273b6db695fcf…`).
+Generated structural note. Source file is authoritative: `apps/forms/resolver.py` (sha256 `b232932a57119162…`).
 
 ## Metadata
 
@@ -23,8 +23,8 @@ Generated structural note. Source file is authoritative: `apps/forms/resolver.py
 | Language | `python` |
 | Extraction | `exact` |
 | Role | `module` |
-| Source size | 67552 bytes |
-| Source sha256 | `461273b6db695fcfb600ddfbb27d367cc8eaeca0c3cdfaf292a807496b2aa7a4` |
+| Source size | 68105 bytes |
+| Source sha256 | `b232932a5711916266dfc06083bfa9d7f089d1516ae6283b21b02305df803345` |
 
 ## Entry points
 
@@ -58,6 +58,7 @@ Generated structural note. Source file is authoritative: `apps/forms/resolver.py
 
 ## Imports (first-party)
 
+- [[apps__application_intelligence__resume__latex_tailor|apps/application_intelligence/resume/latex_tailor.py]] — evidence: `static_import`
 - [[apps__applications__timing|apps/applications/timing.py]] — evidence: `static_import`
 - [[apps__forms__models|apps/forms/models.py]] — evidence: `static_import`
 - [[apps__forms__normalizer|apps/forms/normalizer.py]] — evidence: `static_import`

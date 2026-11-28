@@ -602,7 +602,7 @@ automatic resume worker. LinkedIn also maps both `needs_review` and
 (`linkedin_board.py` `update_status`), so 612 of 804 waiting rows have
 no recorded cause.
 
-## K24 — Inline validation errors are not read after Next
+## K24 — Inline validation errors after Next (partly resolved 2026-11-28)
 
 **Confidence:** medium — `inferred_from_static_analysis`
 
@@ -610,8 +610,11 @@ no recorded cause.
 but never reads `[aria-invalid="true"]` / LinkedIn inline errors, so a
 rejected value ends as a transition timeout (67 jobs) or "Next/Review
 not detected" (206). Numeric LinkedIn inputs are now detected as
-`NUMBER` (ADR-0008), which removes one known cause; the error reader is
-not implemented.
+`NUMBER` (ADR-0008). `_inline_form_errors` now reads visible messages
+before Next and after an unverified transition and aborts with
+`CODE=FORM_VALIDATION_ERROR`; the selectors are from LinkedIn's
+`artdeco-inline-feedback` markup and are **not yet verified live**.
+There is still no automatic correct-and-retry.
 
 ## K25 — The legacy resume-tailoring pipeline fabricates claims
 
@@ -633,14 +636,16 @@ still passes because it does not exercise the rewriter's appending.
 **Confidence:** high — `verified_from_source`
 
 - `config/resume.pdf` (14 Aug) contained 9 of the 19 active bullets of
-  `data/resume.tex` (5 Nov). With `resume_tailoring.use_compiled_master`
-  the agent now uploads a PDF compiled from the current master; set it
-  to `false` to keep the old file.
+  `data/resume.tex` (5 Nov). It was **removed** (operator decision); every
+  upload is compiled from `data/resume.tex`. `config/profile.json`,
+  `config/facts.json` and the dashboard fact `contact.resume_path` still
+  name the old path; the resolver falls back to the compiled master.
+- Verified-skill additions (`skills.experience_years`, years > 0) are
+  added only when the JD asks for them and the page still fits; on the
+  operator's one-page resume Node.js never fits the Frontend & Backend
+  row and is dropped for length.
 - `marvosym` is not installed in this TeX Live and is loaded but unused
   by the master; builds write a stub `.sty` into the temp build dir.
-- Reorder-only tailoring cannot add a skill the master omits (e.g.
-  Node.js, GraphQL and Git are in `skills.experience_years` but not on
-  the resume); gaps are reported, not filled.
 - The fit score is a heuristic shortlist proxy, not a prediction; it is
   used only to decide whether to tailor, not whether to apply.
 - LinkedIn may preselect a previously uploaded resume; whether the

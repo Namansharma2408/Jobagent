@@ -2095,6 +2095,17 @@ class FormResolver:
                     "resume_path",
                     self.profile,
                 )
+            if not resume_path or not Path(resume_path).expanduser().is_file():
+                # No static PDF is kept (config/resume.pdf was removed):
+                # compile the current master data/resume.tex instead.
+                try:
+                    from apps.application_intelligence.resume.latex_tailor import compiled_master
+
+                    built, _pages, _msg = compiled_master()
+                    if built is not None:
+                        resume_path = str(built)
+                except Exception:
+                    pass
 
             if resume_path:
                 path = Path(

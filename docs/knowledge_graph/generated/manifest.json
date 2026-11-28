@@ -16,8 +16,8 @@
     },
     "config/automation.yaml": {
       "language": "yaml",
-      "sha256": "d041939d8a94d9836eb0e1eb3373e416ec7158f5cbfd5956c1921ad21f1cd25d",
-      "size": 3508
+      "sha256": "0e6d918f5dea9fde710dcdd3bfd985aea2a53f535e8515e9efc971be5cc81f40",
+      "size": 3749
     },
     "config/people_campaign.yaml": {
       "language": "yaml",
@@ -37,10 +37,10 @@
   },
   "counts": {
     "config_files": 5,
-    "non_code_assets": 30,
-    "notes": 693,
-    "source_files": 693,
-    "test_files": 133
+    "non_code_assets": 29,
+    "notes": 694,
+    "source_files": 694,
+    "test_files": 134
   },
   "files": {
     "apps/analytics/apps.py": {
@@ -2781,79 +2781,91 @@
       "entry_points": [
         {
           "kind": "public_function",
-          "line": 75,
+          "line": 66,
+          "name": "verified_profile_skills",
+          "via": ""
+        },
+        {
+          "kind": "public_function",
+          "line": 85,
+          "name": "skill_additions",
+          "via": ""
+        },
+        {
+          "kind": "public_function",
+          "line": 131,
           "name": "load_settings",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 97,
+          "line": 153,
           "name": "latex_to_text",
           "via": ""
         },
         {
           "kind": "public_class",
-          "line": 116,
+          "line": 172,
           "name": "Section",
           "via": "dataclass"
         },
         {
           "kind": "public_class",
-          "line": 123,
+          "line": 179,
           "name": "MasterResume",
           "via": "dataclass"
         },
         {
           "kind": "public_function",
-          "line": 135,
+          "line": 191,
           "name": "parse_master",
           "via": ""
         },
         {
           "kind": "public_class",
-          "line": 184,
+          "line": 240,
           "name": "Relevance",
           "via": "dataclass"
         },
         {
           "kind": "public_function",
-          "line": 296,
+          "line": 364,
           "name": "tailor_source",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 316,
+          "line": 391,
           "name": "verify_permutation",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 360,
+          "line": 448,
           "name": "compile_pdf",
           "via": ""
         },
         {
           "kind": "public_class",
-          "line": 410,
+          "line": 498,
           "name": "TailorResult",
           "via": "dataclass"
         },
         {
           "kind": "public_function",
-          "line": 428,
+          "line": 516,
           "name": "compiled_master",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 452,
+          "line": 540,
           "name": "tailor_resume_for_job",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 546,
+          "line": 656,
           "name": "candidate_years_from_facts",
           "via": ""
         }
@@ -2871,7 +2883,12 @@
         },
         {
           "dotted": "apps.profile.services",
-          "line": 548,
+          "line": 69,
+          "target": "apps/profile/services.py"
+        },
+        {
+          "dotted": "apps.profile.services",
+          "line": 658,
           "target": "apps/profile/services.py"
         }
       ],
@@ -2884,26 +2901,40 @@
       "limitations": "Static analysis only. Import edges prove a module reference, not that a symbol is executed at runtime. Decorated, injected and dynamically dispatched call sites are not resolved.",
       "models": [],
       "path": "apps/application_intelligence/resume/latex_tailor.py",
-      "sha256": "59fa7c60bdd97466cfc6f0875bfbf88e52cf5015aa22804cf28e085517fdf12a",
-      "size": 23399,
+      "sha256": "3c7492ed993e4d560109b5b071d3a49b37baa35b097d6f85a64ba7bbea517024",
+      "size": 28849,
       "subsystem": "application_intelligence",
       "symbols": [
         {
+          "doc": "Skills the applicant confirmed with years (dashboard fact), years > 0.",
           "kind": "function",
-          "line": 75,
+          "line": 66,
+          "name": "verified_profile_skills",
+          "signature": "verified_profile_skills()"
+        },
+        {
+          "doc": "JD skills the applicant verifiably has but the resume omits. Returns {display name: row-label regex}. Only lexicon skills with a known Skills row qualify, so the item lands in a sensible row.",
+          "kind": "function",
+          "line": 85,
+          "name": "skill_additions",
+          "signature": "skill_additions(master: 'MasterResume', wanted: set[str], profile_skills: dict[str, float])"
+        },
+        {
+          "kind": "function",
+          "line": 131,
           "name": "load_settings",
           "signature": "load_settings(path: Path | None=None)"
         },
         {
           "doc": "Rough plain text of a LaTeX fragment (for scoring, not rendering).",
           "kind": "function",
-          "line": 97,
+          "line": 153,
           "name": "latex_to_text",
           "signature": "latex_to_text(fragment: str)"
         },
         {
           "kind": "function",
-          "line": 107,
+          "line": 163,
           "name": "_active",
           "signature": "_active(line: str)"
         },
@@ -2912,7 +2943,7 @@
             "dataclass"
           ],
           "kind": "class",
-          "line": 116,
+          "line": 172,
           "name": "Section"
         },
         {
@@ -2920,7 +2951,7 @@
             "dataclass"
           ],
           "kind": "class",
-          "line": 123,
+          "line": 179,
           "methods": [
             "text"
           ],
@@ -2928,14 +2959,14 @@
         },
         {
           "kind": "function",
-          "line": 135,
+          "line": 191,
           "name": "parse_master",
           "signature": "parse_master(path: Path)"
         },
         {
           "doc": "Split a comma list, ignoring commas inside braces/parentheses.",
           "kind": "function",
-          "line": 162,
+          "line": 218,
           "name": "_split_items",
           "signature": "_split_items(items: str)"
         },
@@ -2944,7 +2975,7 @@
             "dataclass"
           ],
           "kind": "class",
-          "line": 184,
+          "line": 240,
           "methods": [
             "skill_score",
             "score"
@@ -2953,59 +2984,59 @@
         },
         {
           "kind": "function",
-          "line": 202,
+          "line": 258,
           "name": "_stable_sorted",
           "signature": "_stable_sorted(items: list[tuple[int, Any]], key: Callable[[Any], float])"
         },
         {
           "doc": "Reorder \\resumeItem lines inside each item list; returns moves.",
           "kind": "function",
-          "line": 210,
+          "line": 266,
           "name": "_reorder_bullet_runs",
           "signature": "_reorder_bullet_runs(lines: list[str], start: int, end: int, rel: Relevance)"
         },
         {
           "doc": "Reorder project entries inside a section; returns (new section lines, moved?).",
           "kind": "function",
-          "line": 247,
+          "line": 303,
           "name": "_reorder_entries",
           "signature": "_reorder_entries(lines: list[str], section: Section, rel: Relevance)"
         },
         {
           "kind": "function",
-          "line": 269,
+          "line": 325,
           "name": "_reorder_skills",
-          "signature": "_reorder_skills(lines: list[str], start: int, end: int, rel: Relevance)"
+          "signature": "_reorder_skills(lines: list[str], start: int, end: int, rel: Relevance, additions: dict[str, str] | None=None, added: list[str] | None=None)"
         },
         {
           "kind": "function",
-          "line": 296,
+          "line": 364,
           "name": "tailor_source",
-          "signature": "tailor_source(master: MasterResume, rel: Relevance)"
+          "signature": "tailor_source(master: MasterResume, rel: Relevance, additions: dict[str, str] | None=None)"
         },
         {
-          "doc": "Return problems; empty means the tailored source adds/drops nothing.",
+          "doc": "Return problems; empty means nothing was dropped and the only new content is skill items from ``allowed_additions`` (verified facts).",
           "kind": "function",
-          "line": 316,
+          "line": 391,
           "name": "verify_permutation",
-          "signature": "verify_permutation(master_text: str, tailored_text: str)"
+          "signature": "verify_permutation(master_text: str, tailored_text: str, allowed_additions: Iterable[str]=())"
         },
         {
           "kind": "function",
-          "line": 346,
+          "line": 434,
           "name": "_package_installed",
           "signature": "_package_installed(name: str)"
         },
         {
           "doc": "Compile with pdflatex in a temp dir. Returns (ok, pages, message).",
           "kind": "function",
-          "line": 360,
+          "line": 448,
           "name": "compile_pdf",
           "signature": "compile_pdf(tex_source: str, out_pdf: Path, *, timeout_s: float=60)"
         },
         {
           "kind": "function",
-          "line": 393,
+          "line": 481,
           "name": "_pdf_text",
           "signature": "_pdf_text(path: Path)"
         },
@@ -3014,7 +3045,7 @@
             "dataclass"
           ],
           "kind": "class",
-          "line": 410,
+          "line": 498,
           "methods": [
             "as_dict"
           ],
@@ -3022,33 +3053,33 @@
         },
         {
           "kind": "function",
-          "line": 423,
+          "line": 511,
           "name": "_file_name",
           "signature": "_file_name(master: MasterResume)"
         },
         {
           "doc": "Build (or reuse) the PDF of the current master source.",
           "kind": "function",
-          "line": 428,
+          "line": 516,
           "name": "compiled_master",
           "signature": "compiled_master(settings: dict[str, Any] | None=None)"
         },
         {
           "doc": "Return the PDF to upload for this job (tailored, or master on any doubt).",
           "kind": "function",
-          "line": 452,
+          "line": 540,
           "name": "tailor_resume_for_job",
-          "signature": "tailor_resume_for_job(*, title: str, company: str, jd_text: str, job_id: str='', candidate_years: float | None=None, settings: dict[str, Any] | None=None)"
+          "signature": "tailor_resume_for_job(*, title: str, company: str, jd_text: str, job_id: str='', candidate_years: float | None=None, settings: dict[str, Any] | None=None, profile_skills: dict[str, float] | None=None)"
         },
         {
           "kind": "function",
-          "line": 530,
+          "line": 640,
           "name": "_append_index",
           "signature": "_append_index(settings: dict[str, Any], job_id: str, title: str, company: str, result: TailorResult)"
         },
         {
           "kind": "function",
-          "line": 546,
+          "line": 656,
           "name": "candidate_years_from_facts",
           "signature": "candidate_years_from_facts(profile: dict[str, Any] | None=None)"
         }
@@ -3715,13 +3746,13 @@
       "entry_points": [
         {
           "kind": "public_class",
-          "line": 46,
+          "line": 47,
           "name": "ApplicationResult",
           "via": "dataclass"
         },
         {
           "kind": "public_class",
-          "line": 58,
+          "line": 59,
           "name": "DeterministicApplicationAgent",
           "via": ""
         }
@@ -3743,87 +3774,92 @@
         },
         {
           "dotted": "apps.forms.engine",
-          "line": 24,
+          "line": 25,
           "target": "apps/forms/engine.py"
         },
         {
           "dotted": "apps.jobboards.remote_filter",
-          "line": 26,
+          "line": 27,
           "target": "apps/jobboards/remote_filter.py"
         },
         {
           "dotted": "apps.browser.state",
-          "line": 28,
+          "line": 29,
           "target": "apps/browser/state.py"
         },
         {
           "dotted": "apps.core.logging",
-          "line": 30,
+          "line": 31,
           "target": "apps/core/logging.py"
         },
         {
           "dotted": "apps.applications.intelligence.integration",
-          "line": 31,
+          "line": 32,
           "target": "apps/applications/intelligence/integration.py"
         },
         {
           "dotted": "apps.applications.services",
-          "line": 34,
+          "line": 35,
           "target": "apps/applications/services.py"
         },
         {
           "dotted": "apps.notifications.telegram_client",
-          "line": 2519,
+          "line": 2693,
           "target": "apps/notifications/telegram_client.py"
         },
         {
           "dotted": "apps.application_intelligence.resume.latex_tailor",
-          "line": 423,
+          "line": 559,
+          "target": "apps/application_intelligence/resume/latex_tailor.py"
+        },
+        {
+          "dotted": "apps.application_intelligence.resume.latex_tailor",
+          "line": 588,
           "target": "apps/application_intelligence/resume/latex_tailor.py"
         },
         {
           "dotted": "apps.applications.application_method",
-          "line": 759,
+          "line": 925,
           "target": "apps/applications/application_method.py"
         },
         {
           "dotted": "apps.observability.code_stats",
-          "line": 2170,
+          "line": 2344,
           "target": "apps/observability/code_stats.py"
         },
         {
           "dotted": "apps.applications.easy_apply",
-          "line": 2265,
+          "line": 2439,
           "target": "apps/applications/easy_apply.py"
         },
         {
           "dotted": "apps.configs.models",
-          "line": 2270,
+          "line": 2444,
           "target": "apps/configs/models.py"
         },
         {
           "dotted": "apps.forms.scanner",
-          "line": 464,
+          "line": 629,
           "target": "apps/forms/scanner.py"
         },
         {
           "dotted": "apps.forms.scanner",
-          "line": 1144,
+          "line": 1350,
           "target": "apps/forms/scanner.py"
         },
         {
           "dotted": "apps.applications.intelligence.adaptive_hints",
-          "line": 1178,
+          "line": 1384,
           "target": "apps/applications/intelligence/adaptive_hints.py"
         },
         {
           "dotted": "apps.applications.easy_apply",
-          "line": 1573,
+          "line": 1730,
           "target": "apps/applications/easy_apply.py"
         },
         {
           "dotted": "apps.forms.scanner",
-          "line": 2120,
+          "line": 2294,
           "target": "apps/forms/scanner.py"
         }
       ],
@@ -3849,8 +3885,8 @@
       "limitations": "Static analysis only. Import edges prove a module reference, not that a symbol is executed at runtime. Decorated, injected and dynamically dispatched call sites are not resolved.",
       "models": [],
       "path": "apps/applications/application.py",
-      "sha256": "dc049c26bd0e67c31147ea12592655089185b59dfcb3a5036aea841f2c2a2cbb",
-      "size": 79801,
+      "sha256": "3248e02c0ec5d904485ce0b0d9a71e9fa80195f183d9a1513c04da64012de059",
+      "size": 87440,
       "subsystem": "applications",
       "symbols": [
         {
@@ -3858,18 +3894,24 @@
             "dataclass"
           ],
           "kind": "class",
-          "line": 46,
+          "line": 47,
           "name": "ApplicationResult"
         },
         {
           "doc": "High-level application workflow controller. This class is responsible only for: JOB_DETAILS \u2193 EASY APPLY \u2193 APPLICATION_FORM \u2193 REVIEW \u2193 SUBMITTED All form-specific intelligence is delegated to FormEng\u2026",
           "kind": "class",
-          "line": 58,
+          "line": 59,
           "methods": [
             "__init__",
             "_result",
             "run",
+            "_field_is_empty",
+            "_plan_unanswerable",
+            "_ask_human",
+            "_inline_form_errors",
+            "_discard_application",
             "_job_description_text",
+            "_selection_decision",
             "_prepare_resume",
             "_record_intelligence_outcome",
             "_reset",
@@ -3892,21 +3934,21 @@
         },
         {
           "kind": "function",
-          "line": 2383,
+          "line": 2557,
           "name": "_new_question_token",
           "signature": "_new_question_token()"
         },
         {
           "doc": "Map a form control to the HITL answer type and option labels. Choice controls now carry their options, so the human sees the real choices and the answer can be replayed into the same control.",
           "kind": "function",
-          "line": 2395,
+          "line": 2569,
           "name": "_hitl_answer_shape",
           "signature": "_hitl_answer_shape(field)"
         },
         {
           "doc": "Send a HITL question to the authorized Telegram user. This function is normally called after the pending question has been persisted, often through ``transaction.on_commit``. Args: pending_question_i\u2026",
           "kind": "function",
-          "line": 2423,
+          "line": 2597,
           "name": "_send_telegram_hitl_question",
           "signature": "_send_telegram_hitl_question(pending_question_id: int, application_id: int)"
         }
@@ -28579,11 +28621,17 @@
         },
         {
           "dotted": "apps.observability.field_trace",
-          "line": 2218,
+          "line": 2229,
           "target": "apps/observability/field_trace.py"
+        },
+        {
+          "dotted": "apps.application_intelligence.resume.latex_tailor",
+          "line": 2102,
+          "target": "apps/application_intelligence/resume/latex_tailor.py"
         }
       ],
       "imports": [
+        "apps/application_intelligence/resume/latex_tailor.py",
         "apps/applications/timing.py",
         "apps/forms/models.py",
         "apps/forms/normalizer.py",
@@ -28599,8 +28647,8 @@
       "limitations": "Static analysis only. Import edges prove a module reference, not that a symbol is executed at runtime. Decorated, injected and dynamically dispatched call sites are not resolved.",
       "models": [],
       "path": "apps/forms/resolver.py",
-      "sha256": "461273b6db695fcfb600ddfbb27d367cc8eaeca0c3cdfaf292a807496b2aa7a4",
-      "size": 67552,
+      "sha256": "b232932a5711916266dfc06083bfa9d7f089d1516ae6283b21b02305df803345",
+      "size": 68105,
       "subsystem": "forms",
       "symbols": [
         {
@@ -65584,55 +65632,55 @@
         },
         {
           "kind": "public_class",
-          "line": 324,
+          "line": 340,
           "name": "TestValidatorMatrix",
           "via": ""
         },
         {
           "kind": "public_class",
-          "line": 517,
+          "line": 533,
           "name": "TestScannerMatrix",
           "via": ""
         },
         {
           "kind": "public_class",
-          "line": 869,
+          "line": 885,
           "name": "TestExecutorMatrix",
           "via": ""
         },
         {
           "kind": "public_class",
-          "line": 1029,
+          "line": 1045,
           "name": "TestVerifierMatrix",
           "via": ""
         },
         {
           "kind": "public_class",
-          "line": 1070,
+          "line": 1086,
           "name": "TestStateTaxonomy",
           "via": ""
         },
         {
           "kind": "public_class",
-          "line": 1176,
+          "line": 1192,
           "name": "TestAgentRouting",
           "via": ""
         },
         {
           "kind": "public_class",
-          "line": 1313,
+          "line": 1329,
           "name": "TestBatchIsolation",
           "via": ""
         },
         {
           "kind": "public_class",
-          "line": 1392,
+          "line": 1408,
           "name": "TestSubmissionSafety",
           "via": ""
         },
         {
           "kind": "public_class",
-          "line": 1439,
+          "line": 1455,
           "name": "TestStatePreconditionRaceFix",
           "via": ""
         }
@@ -65677,141 +65725,152 @@
         },
         {
           "dotted": "apps.applications.application",
-          "line": 1152,
+          "line": 1168,
           "target": "apps/applications/application.py"
         },
         {
+          "dotted": "apps.application_intelligence.resume.latex_tailor",
+          "line": 270,
+          "target": "apps/application_intelligence/resume/latex_tailor.py"
+        },
+        {
+          "dotted": "apps.application_intelligence.resume.latex_tailor",
+          "line": 285,
+          "target": "apps/application_intelligence/resume/latex_tailor.py"
+        },
+        {
           "dotted": "apps.forms.models",
-          "line": 551,
+          "line": 567,
           "target": "apps/forms/models.py"
         },
         {
           "dotted": "apps.forms.models",
-          "line": 948,
+          "line": 964,
           "target": "apps/forms/models.py"
         },
         {
           "dotted": "apps.browser.detector",
-          "line": 1078,
+          "line": 1094,
           "target": "apps/browser/detector.py"
         },
         {
           "dotted": "apps.browser.state",
-          "line": 1085,
+          "line": 1101,
           "target": "apps/browser/state.py"
         },
         {
           "dotted": "apps.browser.detector",
-          "line": 1090,
+          "line": 1106,
           "target": "apps/browser/detector.py"
         },
         {
           "dotted": "apps.browser.state",
-          "line": 1115,
+          "line": 1131,
           "target": "apps/browser/state.py"
         },
         {
           "dotted": "apps.browser.detector",
-          "line": 1120,
+          "line": 1136,
           "target": "apps/browser/detector.py"
         },
         {
           "dotted": "apps.browser.state",
-          "line": 1130,
+          "line": 1146,
           "target": "apps/browser/state.py"
         },
         {
           "dotted": "apps.browser.detector",
-          "line": 1135,
+          "line": 1151,
           "target": "apps/browser/detector.py"
         },
         {
           "dotted": "apps.browser.state",
-          "line": 1141,
+          "line": 1157,
           "target": "apps/browser/state.py"
         },
         {
           "dotted": "apps.applications.application_method",
-          "line": 1255,
+          "line": 1271,
           "target": "apps/applications/application_method.py"
         },
         {
           "dotted": "apps.applications.application_method",
-          "line": 1278,
+          "line": 1294,
           "target": "apps/applications/application_method.py"
         },
         {
           "dotted": "main",
-          "line": 1317,
+          "line": 1333,
           "target": "main.py"
         },
         {
           "dotted": "apps.jobboards.boards.base",
-          "line": 1318,
+          "line": 1334,
           "target": "apps/jobboards/boards/base.py"
         },
         {
           "dotted": "apps.applications.sqlite_logger",
-          "line": 1325,
+          "line": 1341,
           "target": "apps/applications/sqlite_logger.py"
         },
         {
           "dotted": "apps.jobboards.search",
-          "line": 1326,
+          "line": 1342,
           "target": "apps/jobboards/search.py"
         },
         {
           "dotted": "main",
-          "line": 1394,
+          "line": 1410,
           "target": "main.py"
         },
         {
           "dotted": "main",
-          "line": 1404,
+          "line": 1420,
           "target": "main.py"
         },
         {
           "dotted": "main",
-          "line": 1414,
+          "line": 1430,
           "target": "main.py"
         },
         {
           "dotted": "main",
-          "line": 1425,
+          "line": 1441,
           "target": "main.py"
         },
         {
           "dotted": "apps.applications.application",
-          "line": 1448,
+          "line": 1464,
           "target": "apps/applications/application.py"
         },
         {
           "dotted": "apps.browser.state",
-          "line": 1449,
+          "line": 1465,
           "target": "apps/browser/state.py"
         },
         {
           "dotted": "apps.applications.application",
-          "line": 1482,
+          "line": 1498,
           "target": "apps/applications/application.py"
         },
         {
           "dotted": "apps.browser.state",
-          "line": 1483,
+          "line": 1499,
           "target": "apps/browser/state.py"
         },
         {
           "dotted": "apps.applications.application",
-          "line": 1508,
+          "line": 1524,
           "target": "apps/applications/application.py"
         },
         {
           "dotted": "apps.browser.state",
-          "line": 1509,
+          "line": 1525,
           "target": "apps/browser/state.py"
         }
       ],
       "imports": [
+        "apps/application_intelligence/resume/latex_tailor.py",
         "apps/applications/application.py",
         "apps/applications/application_method.py",
         "apps/applications/sqlite_logger.py",
@@ -65833,8 +65892,8 @@
       "limitations": "Static analysis only. Import edges prove a module reference, not that a symbol is executed at runtime. Decorated, injected and dynamically dispatched call sites are not resolved.",
       "models": [],
       "path": "tests/test_application_matrix.py",
-      "sha256": "53a467cc130d61b34c446a5fbb17961017b9cc349495dda661cd1c7bfcd36731",
-      "size": 53378,
+      "sha256": "b39f7492d70145201499215258fb55c9e4f2b6f9b4b3a2888463b1e16546d006",
+      "size": 54363,
       "subsystem": "tests",
       "symbols": [
         {
@@ -65885,6 +65944,7 @@
             "test_contact_identities",
             "test_resume_file_resolves_when_present",
             "test_resume_file_missing_stays_unknown",
+            "test_resume_file_missing_uses_compiled_master",
             "test_unknown_required_field_never_invented",
             "test_generative_detection",
             "test_degree_completed_bool_maps_to_no",
@@ -65895,7 +65955,7 @@
         },
         {
           "kind": "class",
-          "line": 324,
+          "line": 340,
           "methods": [
             "test_email",
             "test_phone_length",
@@ -65913,13 +65973,13 @@
         },
         {
           "kind": "function",
-          "line": 420,
+          "line": 436,
           "name": "_scan_fixture_page",
           "signature": "_scan_fixture_page()"
         },
         {
           "kind": "class",
-          "line": 517,
+          "line": 533,
           "methods": [
             "test_control_breakdown",
             "test_required_detection",
@@ -65946,7 +66006,7 @@
         },
         {
           "kind": "class",
-          "line": 869,
+          "line": 885,
           "methods": [
             "test_text_fill_verified",
             "test_text_mismatch_reported",
@@ -65963,7 +66023,7 @@
         },
         {
           "kind": "class",
-          "line": 1029,
+          "line": 1045,
           "methods": [
             "test_text_match",
             "test_phone_digit_insensitive",
@@ -65974,7 +66034,7 @@
         },
         {
           "kind": "class",
-          "line": 1070,
+          "line": 1086,
           "methods": [
             "_page",
             "test_submitted",
@@ -65986,19 +66046,19 @@
         },
         {
           "kind": "function",
-          "line": 1151,
+          "line": 1167,
           "name": "_agent",
           "signature": "_agent(tmp_path, **kwargs)"
         },
         {
           "kind": "function",
-          "line": 1166,
+          "line": 1182,
           "name": "_detail_page",
           "signature": "_detail_page(url, body, buttons=())"
         },
         {
           "kind": "class",
-          "line": 1176,
+          "line": 1192,
           "methods": [
             "test_external_routing_when_disabled",
             "test_external_routing_when_enabled",
@@ -66012,7 +66072,7 @@
         },
         {
           "kind": "class",
-          "line": 1313,
+          "line": 1329,
           "methods": [
             "test_failure_then_success_then_failure"
           ],
@@ -66020,7 +66080,7 @@
         },
         {
           "kind": "class",
-          "line": 1392,
+          "line": 1408,
           "methods": [
             "test_dry_run_overrides_everything",
             "test_explicit_submit_flows_through",
@@ -66031,7 +66091,7 @@
         },
         {
           "kind": "class",
-          "line": 1439,
+          "line": 1455,
           "methods": [
             "test_transition_waits_for_readiness",
             "test_transition_readiness_timeout_still_transitions",
@@ -90327,93 +90387,111 @@
       "entry_points": [
         {
           "kind": "public_function",
-          "line": 76,
+          "line": 82,
           "name": "master_file",
           "via": "pytest.fixture"
         },
         {
           "kind": "public_function",
-          "line": 95,
+          "line": 101,
           "name": "test_skill_matching_respects_word_boundaries",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 103,
+          "line": 109,
           "name": "test_requirements_split_required_and_preferred",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 110,
+          "line": 116,
           "name": "test_fit_rewards_target_roles_and_caps_off_target_and_senior",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 123,
+          "line": 129,
           "name": "test_fit_smooths_tiny_skill_lists",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 130,
+          "line": 136,
           "name": "test_reorders_by_skill_evidence_and_keeps_pinned_last",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 142,
+          "line": 148,
           "name": "test_leadership_and_comments_are_untouched",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 150,
+          "line": 156,
           "name": "test_no_reorder_without_skill_evidence",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 157,
+          "line": 163,
           "name": "test_tailored_source_is_a_permutation",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 163,
+          "line": 169,
           "name": "test_verification_catches_added_or_changed_content",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 175,
+          "line": 181,
           "name": "test_low_fit_short_jd_and_disabled_use_master",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 189,
+          "line": 195,
           "name": "test_unreadable_master_never_raises",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 199,
+          "line": 205,
           "name": "test_builds_verifies_and_caches_a_tailored_pdf",
           "via": "needs_latex"
         },
         {
           "kind": "public_function",
-          "line": 210,
+          "line": 216,
           "name": "test_missing_unused_package_is_stubbed",
           "via": "needs_latex"
         },
         {
           "kind": "public_function",
-          "line": 221,
+          "line": 227,
           "name": "test_resolver_uploads_the_per_job_resume",
           "via": ""
+        },
+        {
+          "kind": "public_function",
+          "line": 248,
+          "name": "test_adds_only_jd_requested_verified_skills_to_the_right_row",
+          "via": ""
+        },
+        {
+          "kind": "public_function",
+          "line": 262,
+          "name": "test_verification_rejects_unverified_additions",
+          "via": ""
+        },
+        {
+          "kind": "public_function",
+          "line": 270,
+          "name": "test_tailored_pdf_includes_verified_skill",
+          "via": "needs_latex"
         }
       ],
       "env_vars": [],
@@ -90431,12 +90509,12 @@
         },
         {
           "dotted": "apps.forms.models",
-          "line": 222,
+          "line": 228,
           "target": "apps/forms/models.py"
         },
         {
           "dotted": "apps.forms.resolver",
-          "line": 223,
+          "line": 229,
           "target": "apps/forms/resolver.py"
         }
       ],
@@ -90451,94 +90529,104 @@
       "limitations": "Static analysis only. Import edges prove a module reference, not that a symbol is executed at runtime. Decorated, injected and dynamically dispatched call sites are not resolved.",
       "models": [],
       "path": "tests/test_resume_tailoring.py",
-      "sha256": "374cad1f05bab68bc3c293cd18c9d49630d6d9140e468ccf16167e49adeda3aa",
-      "size": 9751,
+      "sha256": "a5bdf9e72c0e9b3de118a922691b91ba93574a9200928ae247710441a07345e8",
+      "size": 11802,
       "subsystem": "tests",
       "symbols": [
+        {
+          "decorators": [
+            "pytest.fixture(autouse=True)"
+          ],
+          "doc": "Never read the applicant's real skills fact in tests.",
+          "kind": "function",
+          "line": 76,
+          "name": "_no_real_profile_skills",
+          "signature": "_no_real_profile_skills(monkeypatch)"
+        },
         {
           "decorators": [
             "pytest.fixture"
           ],
           "kind": "function",
-          "line": 76,
+          "line": 82,
           "name": "master_file",
           "signature": "master_file(tmp_path: Path)"
         },
         {
           "kind": "function",
-          "line": 82,
+          "line": 88,
           "name": "_settings",
           "signature": "_settings(tmp_path: Path, master: Path, **over)"
         },
         {
           "kind": "function",
-          "line": 88,
+          "line": 94,
           "name": "_relevance",
           "signature": "_relevance(jd: str=JD_AI, title: str='AI Engineer')"
         },
         {
           "kind": "function",
-          "line": 95,
+          "line": 101,
           "name": "test_skill_matching_respects_word_boundaries",
           "signature": "test_skill_matching_respects_word_boundaries()"
         },
         {
           "kind": "function",
-          "line": 103,
+          "line": 109,
           "name": "test_requirements_split_required_and_preferred",
           "signature": "test_requirements_split_required_and_preferred()"
         },
         {
           "kind": "function",
-          "line": 110,
+          "line": 116,
           "name": "test_fit_rewards_target_roles_and_caps_off_target_and_senior",
           "signature": "test_fit_rewards_target_roles_and_caps_off_target_and_senior()"
         },
         {
           "kind": "function",
-          "line": 123,
+          "line": 129,
           "name": "test_fit_smooths_tiny_skill_lists",
           "signature": "test_fit_smooths_tiny_skill_lists()"
         },
         {
           "kind": "function",
-          "line": 130,
+          "line": 136,
           "name": "test_reorders_by_skill_evidence_and_keeps_pinned_last",
           "signature": "test_reorders_by_skill_evidence_and_keeps_pinned_last(master_file)"
         },
         {
           "kind": "function",
-          "line": 142,
+          "line": 148,
           "name": "test_leadership_and_comments_are_untouched",
           "signature": "test_leadership_and_comments_are_untouched(master_file)"
         },
         {
           "kind": "function",
-          "line": 150,
+          "line": 156,
           "name": "test_no_reorder_without_skill_evidence",
           "signature": "test_no_reorder_without_skill_evidence(master_file)"
         },
         {
           "kind": "function",
-          "line": 157,
+          "line": 163,
           "name": "test_tailored_source_is_a_permutation",
           "signature": "test_tailored_source_is_a_permutation(master_file)"
         },
         {
           "kind": "function",
-          "line": 163,
+          "line": 169,
           "name": "test_verification_catches_added_or_changed_content",
           "signature": "test_verification_catches_added_or_changed_content(master_file)"
         },
         {
           "kind": "function",
-          "line": 175,
+          "line": 181,
           "name": "test_low_fit_short_jd_and_disabled_use_master",
           "signature": "test_low_fit_short_jd_and_disabled_use_master(tmp_path, master_file, monkeypatch)"
         },
         {
           "kind": "function",
-          "line": 189,
+          "line": 195,
           "name": "test_unreadable_master_never_raises",
           "signature": "test_unreadable_master_never_raises(tmp_path)"
         },
@@ -90547,7 +90635,7 @@
             "needs_latex"
           ],
           "kind": "function",
-          "line": 199,
+          "line": 205,
           "name": "test_builds_verifies_and_caches_a_tailored_pdf",
           "signature": "test_builds_verifies_and_caches_a_tailored_pdf(tmp_path, master_file)"
         },
@@ -90556,15 +90644,36 @@
             "needs_latex"
           ],
           "kind": "function",
-          "line": 210,
+          "line": 216,
           "name": "test_missing_unused_package_is_stubbed",
           "signature": "test_missing_unused_package_is_stubbed(tmp_path)"
         },
         {
           "kind": "function",
-          "line": 221,
+          "line": 227,
           "name": "test_resolver_uploads_the_per_job_resume",
           "signature": "test_resolver_uploads_the_per_job_resume(tmp_path)"
+        },
+        {
+          "kind": "function",
+          "line": 248,
+          "name": "test_adds_only_jd_requested_verified_skills_to_the_right_row",
+          "signature": "test_adds_only_jd_requested_verified_skills_to_the_right_row(master_file)"
+        },
+        {
+          "kind": "function",
+          "line": 262,
+          "name": "test_verification_rejects_unverified_additions",
+          "signature": "test_verification_rejects_unverified_additions(master_file)"
+        },
+        {
+          "decorators": [
+            "needs_latex"
+          ],
+          "kind": "function",
+          "line": 270,
+          "name": "test_tailored_pdf_includes_verified_skill",
+          "signature": "test_tailored_pdf_includes_verified_skill(tmp_path, master_file)"
         }
       ],
       "tables": []
@@ -91478,6 +91587,107 @@
             "test_50_field_linear_scaling"
           ],
           "name": "TestBenchmarks"
+        }
+      ],
+      "tables": []
+    },
+    "tests/test_selective_apply.py": {
+      "config_refs": [],
+      "docstring": "Selective LinkedIn application: fit gate and plan-before-typing gate.",
+      "entry_points": [
+        {
+          "kind": "public_function",
+          "line": 28,
+          "name": "test_plan_blocks_only_required_empty_unanswerable_fields",
+          "via": ""
+        },
+        {
+          "kind": "public_function",
+          "line": 40,
+          "name": "test_placeholder_select_counts_as_empty",
+          "via": ""
+        },
+        {
+          "kind": "public_function",
+          "line": 45,
+          "name": "test_selection_skips_low_fit_and_missing_jd",
+          "via": ""
+        },
+        {
+          "kind": "public_function",
+          "line": 57,
+          "name": "test_selection_can_be_disabled",
+          "via": ""
+        }
+      ],
+      "env_vars": [],
+      "extraction": "exact",
+      "import_details": [
+        {
+          "dotted": "apps.applications.application",
+          "line": 7,
+          "target": "apps/applications/application.py"
+        },
+        {
+          "dotted": "apps.forms.models",
+          "line": 8,
+          "target": "apps/forms/models.py"
+        },
+        {
+          "dotted": "apps.application_intelligence.resume.latex_tailor",
+          "line": 58,
+          "target": "apps/application_intelligence/resume/latex_tailor.py"
+        }
+      ],
+      "imports": [
+        "apps/application_intelligence/resume/latex_tailor.py",
+        "apps/applications/application.py",
+        "apps/forms/models.py"
+      ],
+      "kind": "test",
+      "language": "python",
+      "limitations": "Static analysis only. Import edges prove a module reference, not that a symbol is executed at runtime. Decorated, injected and dynamically dispatched call sites are not resolved.",
+      "models": [],
+      "path": "tests/test_selective_apply.py",
+      "sha256": "c49c9c3f1458f43350aa923c3655a2b6aeeb0572c10a7a3093de153a5f12e5a3",
+      "size": 3042,
+      "subsystem": "tests",
+      "symbols": [
+        {
+          "kind": "function",
+          "line": 11,
+          "name": "_agent",
+          "signature": "_agent(resolutions: dict[str, str | None])"
+        },
+        {
+          "kind": "function",
+          "line": 23,
+          "name": "_field",
+          "signature": "_field(question, kind=FieldKind.TEXT, required=True, value='', checked=False, options=())"
+        },
+        {
+          "kind": "function",
+          "line": 28,
+          "name": "test_plan_blocks_only_required_empty_unanswerable_fields",
+          "signature": "test_plan_blocks_only_required_empty_unanswerable_fields()"
+        },
+        {
+          "kind": "function",
+          "line": 40,
+          "name": "test_placeholder_select_counts_as_empty",
+          "signature": "test_placeholder_select_counts_as_empty()"
+        },
+        {
+          "kind": "function",
+          "line": 45,
+          "name": "test_selection_skips_low_fit_and_missing_jd",
+          "signature": "test_selection_skips_low_fit_and_missing_jd(monkeypatch)"
+        },
+        {
+          "kind": "function",
+          "line": 57,
+          "name": "test_selection_can_be_disabled",
+          "signature": "test_selection_can_be_disabled(monkeypatch)"
         }
       ],
       "tables": []
@@ -94761,6 +94971,7 @@
     "tests/test_role_classification.py": "docs/knowledge_graph/generated/modules/tests__test_role_classification.md",
     "tests/test_role_classification_regression.py": "docs/knowledge_graph/generated/modules/tests__test_role_classification_regression.md",
     "tests/test_scanner_bulk.py": "docs/knowledge_graph/generated/modules/tests__test_scanner_bulk.md",
+    "tests/test_selective_apply.py": "docs/knowledge_graph/generated/modules/tests__test_selective_apply.md",
     "tests/test_soak.py": "docs/knowledge_graph/generated/modules/tests__test_soak.md",
     "tests/test_source_registry.py": "docs/knowledge_graph/generated/modules/tests__test_source_registry.md",
     "tests/test_state_machine.py": "docs/knowledge_graph/generated/modules/tests__test_state_machine.md",

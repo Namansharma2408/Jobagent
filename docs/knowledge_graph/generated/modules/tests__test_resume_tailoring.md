@@ -7,14 +7,14 @@ evidence_type: static_analysis
 subsystem: tests
 language: python
 extraction: exact
-sha256: 374cad1f05bab68bc3c293cd18c9d49630d6d9140e468ccf16167e49adeda3aa
+sha256: a5bdf9e72c0e9b3de118a922691b91ba93574a9200928ae247710441a07345e8
 ---
 
 # tests/test_resume_tailoring.py
 
 > Reorder-only resume tailoring (latex_tailor) and JD fit scoring (jd_skills). Uses a synthetic LaTeX resume; never the applicant's data/resume.tex. Compilation tests skip when pdflatex is not installed.
 
-Generated structural note. Source file is authoritative: `tests/test_resume_tailoring.py` (sha256 `374cad1f05bab68b…`).
+Generated structural note. Source file is authoritative: `tests/test_resume_tailoring.py` (sha256 `a5bdf9e72c0e9b3d…`).
 
 ## Metadata
 
@@ -25,26 +25,29 @@ Generated structural note. Source file is authoritative: `tests/test_resume_tail
 | Language | `python` |
 | Extraction | `exact` |
 | Role | `test` |
-| Source size | 9751 bytes |
-| Source sha256 | `374cad1f05bab68bc3c293cd18c9d49630d6d9140e468ccf16167e49adeda3aa` |
+| Source size | 11802 bytes |
+| Source sha256 | `a5bdf9e72c0e9b3de118a922691b91ba93574a9200928ae247710441a07345e8` |
 
 ## Entry points
 
-- `master_file` (public_function, line 76) — via `pytest.fixture`
-- `test_skill_matching_respects_word_boundaries` (public_function, line 95)
-- `test_requirements_split_required_and_preferred` (public_function, line 103)
-- `test_fit_rewards_target_roles_and_caps_off_target_and_senior` (public_function, line 110)
-- `test_fit_smooths_tiny_skill_lists` (public_function, line 123)
-- `test_reorders_by_skill_evidence_and_keeps_pinned_last` (public_function, line 130)
-- `test_leadership_and_comments_are_untouched` (public_function, line 142)
-- `test_no_reorder_without_skill_evidence` (public_function, line 150)
-- `test_tailored_source_is_a_permutation` (public_function, line 157)
-- `test_verification_catches_added_or_changed_content` (public_function, line 163)
-- `test_low_fit_short_jd_and_disabled_use_master` (public_function, line 175)
-- `test_unreadable_master_never_raises` (public_function, line 189)
-- `test_builds_verifies_and_caches_a_tailored_pdf` (public_function, line 199) — via `needs_latex`
-- `test_missing_unused_package_is_stubbed` (public_function, line 210) — via `needs_latex`
-- `test_resolver_uploads_the_per_job_resume` (public_function, line 221)
+- `master_file` (public_function, line 82) — via `pytest.fixture`
+- `test_skill_matching_respects_word_boundaries` (public_function, line 101)
+- `test_requirements_split_required_and_preferred` (public_function, line 109)
+- `test_fit_rewards_target_roles_and_caps_off_target_and_senior` (public_function, line 116)
+- `test_fit_smooths_tiny_skill_lists` (public_function, line 129)
+- `test_reorders_by_skill_evidence_and_keeps_pinned_last` (public_function, line 136)
+- `test_leadership_and_comments_are_untouched` (public_function, line 148)
+- `test_no_reorder_without_skill_evidence` (public_function, line 156)
+- `test_tailored_source_is_a_permutation` (public_function, line 163)
+- `test_verification_catches_added_or_changed_content` (public_function, line 169)
+- `test_low_fit_short_jd_and_disabled_use_master` (public_function, line 181)
+- `test_unreadable_master_never_raises` (public_function, line 195)
+- `test_builds_verifies_and_caches_a_tailored_pdf` (public_function, line 205) — via `needs_latex`
+- `test_missing_unused_package_is_stubbed` (public_function, line 216) — via `needs_latex`
+- `test_resolver_uploads_the_per_job_resume` (public_function, line 227)
+- `test_adds_only_jd_requested_verified_skills_to_the_right_row` (public_function, line 248)
+- `test_verification_rejects_unverified_additions` (public_function, line 262)
+- `test_tailored_pdf_includes_verified_skill` (public_function, line 270) — via `needs_latex`
 
 ## Classes
 
@@ -52,23 +55,27 @@ Generated structural note. Source file is authoritative: `tests/test_resume_tail
 
 ## Functions
 
-- `master_file(tmp_path: Path)` (line 76)
-- `_settings(tmp_path: Path, master: Path, **over)` (line 82)
-- `_relevance(jd: str=JD_AI, title: str='AI Engineer')` (line 88)
-- `test_skill_matching_respects_word_boundaries()` (line 95)
-- `test_requirements_split_required_and_preferred()` (line 103)
-- `test_fit_rewards_target_roles_and_caps_off_target_and_senior()` (line 110)
-- `test_fit_smooths_tiny_skill_lists()` (line 123)
-- `test_reorders_by_skill_evidence_and_keeps_pinned_last(master_file)` (line 130)
-- `test_leadership_and_comments_are_untouched(master_file)` (line 142)
-- `test_no_reorder_without_skill_evidence(master_file)` (line 150)
-- `test_tailored_source_is_a_permutation(master_file)` (line 157)
-- `test_verification_catches_added_or_changed_content(master_file)` (line 163)
-- `test_low_fit_short_jd_and_disabled_use_master(tmp_path, master_file, monkeypatch)` (line 175)
-- `test_unreadable_master_never_raises(tmp_path)` (line 189)
-- `test_builds_verifies_and_caches_a_tailored_pdf(tmp_path, master_file)` (line 199)
-- `test_missing_unused_package_is_stubbed(tmp_path)` (line 210)
-- `test_resolver_uploads_the_per_job_resume(tmp_path)` (line 221)
+- `_no_real_profile_skills(monkeypatch)` (line 76) — Never read the applicant's real skills fact in tests.
+- `master_file(tmp_path: Path)` (line 82)
+- `_settings(tmp_path: Path, master: Path, **over)` (line 88)
+- `_relevance(jd: str=JD_AI, title: str='AI Engineer')` (line 94)
+- `test_skill_matching_respects_word_boundaries()` (line 101)
+- `test_requirements_split_required_and_preferred()` (line 109)
+- `test_fit_rewards_target_roles_and_caps_off_target_and_senior()` (line 116)
+- `test_fit_smooths_tiny_skill_lists()` (line 129)
+- `test_reorders_by_skill_evidence_and_keeps_pinned_last(master_file)` (line 136)
+- `test_leadership_and_comments_are_untouched(master_file)` (line 148)
+- `test_no_reorder_without_skill_evidence(master_file)` (line 156)
+- `test_tailored_source_is_a_permutation(master_file)` (line 163)
+- `test_verification_catches_added_or_changed_content(master_file)` (line 169)
+- `test_low_fit_short_jd_and_disabled_use_master(tmp_path, master_file, monkeypatch)` (line 181)
+- `test_unreadable_master_never_raises(tmp_path)` (line 195)
+- `test_builds_verifies_and_caches_a_tailored_pdf(tmp_path, master_file)` (line 205)
+- `test_missing_unused_package_is_stubbed(tmp_path)` (line 216)
+- `test_resolver_uploads_the_per_job_resume(tmp_path)` (line 227)
+- `test_adds_only_jd_requested_verified_skills_to_the_right_row(master_file)` (line 248)
+- `test_verification_rejects_unverified_additions(master_file)` (line 262)
+- `test_tailored_pdf_includes_verified_skill(tmp_path, master_file)` (line 270)
 
 ## Imports (first-party)
 
@@ -204,6 +211,7 @@ Name-based candidates (weak evidence, not verified by imports):
 - [[tests__test_role_classification|tests/test_role_classification.py]] — evidence: `name_heuristic`
 - [[tests__test_role_classification_regression|tests/test_role_classification_regression.py]] — evidence: `name_heuristic`
 - [[tests__test_scanner_bulk|tests/test_scanner_bulk.py]] — evidence: `name_heuristic`
+- [[tests__test_selective_apply|tests/test_selective_apply.py]] — evidence: `name_heuristic`
 - [[tests__test_soak|tests/test_soak.py]] — evidence: `name_heuristic`
 - [[tests__test_source_registry|tests/test_source_registry.py]] — evidence: `name_heuristic`
 - [[tests__test_state_machine|tests/test_state_machine.py]] — evidence: `name_heuristic`

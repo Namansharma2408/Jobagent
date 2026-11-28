@@ -7,12 +7,12 @@ evidence_type: static_analysis
 subsystem: applications
 language: python
 extraction: exact
-sha256: dc049c26bd0e67c31147ea12592655089185b59dfcb3a5036aea841f2c2a2cbb
+sha256: 3248e02c0ec5d904485ce0b0d9a71e9fa80195f183d9a1513c04da64012de059
 ---
 
 # apps/applications/application.py
 
-Generated structural note. Source file is authoritative: `apps/applications/application.py` (sha256 `dc049c26bd0e67c3…`).
+Generated structural note. Source file is authoritative: `apps/applications/application.py` (sha256 `3248e02c0ec5d904…`).
 
 ## Metadata
 
@@ -23,25 +23,25 @@ Generated structural note. Source file is authoritative: `apps/applications/appl
 | Language | `python` |
 | Extraction | `exact` |
 | Role | `module` |
-| Source size | 79801 bytes |
-| Source sha256 | `dc049c26bd0e67c31147ea12592655089185b59dfcb3a5036aea841f2c2a2cbb` |
+| Source size | 87440 bytes |
+| Source sha256 | `3248e02c0ec5d904485ce0b0d9a71e9fa80195f183d9a1513c04da64012de059` |
 
 ## Entry points
 
-- `ApplicationResult` (public_class, line 46) — via `dataclass`
-- `DeterministicApplicationAgent` (public_class, line 58)
+- `ApplicationResult` (public_class, line 47) — via `dataclass`
+- `DeterministicApplicationAgent` (public_class, line 59)
 
 ## Classes
 
-- `ApplicationResult` (line 46)
-- `DeterministicApplicationAgent` (line 58) — High-level application workflow controller. This class is responsible only for: JOB_DETAILS ↓ EASY APPLY ↓ APPLICATION_FORM ↓ REVIEW ↓ SUBMITTED All form-specific intelligence is delegated to FormEng…
-  - methods: `__init__`, `_result`, `run`, `_job_description_text`, `_prepare_resume`, `_record_intelligence_outcome`, `_reset`, `_validate_state_preconditions`, `_wait_for_readiness`, `_transition_state`, `_update_state`, `_handle_job_details`, `_verify_application_form_loaded`, `_handle_form`, `_safe_next`, `_safe_review`, `_safe_submit`, `_next_key`, `_wait_transition`, `_handle_review`, `_validated_application_id`
+- `ApplicationResult` (line 47)
+- `DeterministicApplicationAgent` (line 59) — High-level application workflow controller. This class is responsible only for: JOB_DETAILS ↓ EASY APPLY ↓ APPLICATION_FORM ↓ REVIEW ↓ SUBMITTED All form-specific intelligence is delegated to FormEng…
+  - methods: `__init__`, `_result`, `run`, `_field_is_empty`, `_plan_unanswerable`, `_ask_human`, `_inline_form_errors`, `_discard_application`, `_job_description_text`, `_selection_decision`, `_prepare_resume`, `_record_intelligence_outcome`, `_reset`, `_validate_state_preconditions`, `_wait_for_readiness`, `_transition_state`, `_update_state`, `_handle_job_details`, `_verify_application_form_loaded`, `_handle_form`, `_safe_next`, `_safe_review`, `_safe_submit`, `_next_key`, `_wait_transition`, `_handle_review`, `_validated_application_id`
 
 ## Functions
 
-- `_new_question_token()` (line 2383)
-- `_hitl_answer_shape(field)` (line 2395) — Map a form control to the HITL answer type and option labels. Choice controls now carry their options, so the human sees the real choices and the answer can be replayed into the same control.
-- `_send_telegram_hitl_question(pending_question_id: int, application_id: int)` (line 2423) — Send a HITL question to the authorized Telegram user. This function is normally called after the pending question has been persisted, often through ``transaction.on_commit``. Args: pending_question_i…
+- `_new_question_token()` (line 2557)
+- `_hitl_answer_shape(field)` (line 2569) — Map a form control to the HITL answer type and option labels. Choice controls now carry their options, so the human sees the real choices and the answer can be replayed into the same control.
+- `_send_telegram_hitl_question(pending_question_id: int, application_id: int)` (line 2597) — Send a HITL question to the authorized Telegram user. This function is normally called after the pending question has been persisted, often through ``transaction.on_commit``. Args: pending_question_i…
 
 ## Imports (first-party)
 
@@ -73,6 +73,7 @@ Generated structural note. Source file is authoritative: `apps/applications/appl
 - [[tests__test_health_transitions|tests/test_health_transitions.py]] — evidence: `static_import`
 - [[tests__test_question_intents|tests/test_question_intents.py]] — evidence: `static_import`
 - [[tests__test_recovery_verification|tests/test_recovery_verification.py]] — evidence: `static_import`
+- [[tests__test_selective_apply|tests/test_selective_apply.py]] — evidence: `static_import`
 
 ## Related tests
 
@@ -82,6 +83,7 @@ Generated structural note. Source file is authoritative: `apps/applications/appl
 - [[tests__test_health_transitions|tests/test_health_transitions.py]] — evidence: `test_reference`
 - [[tests__test_question_intents|tests/test_question_intents.py]] — evidence: `test_reference`
 - [[tests__test_recovery_verification|tests/test_recovery_verification.py]] — evidence: `test_reference`
+- [[tests__test_selective_apply|tests/test_selective_apply.py]] — evidence: `test_reference`
 
 Name-based candidates (weak evidence, not verified by imports):
 - [[tests__test_application_dry_run|tests/test_application_dry_run.py]] — evidence: `name_heuristic`

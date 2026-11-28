@@ -7,14 +7,14 @@ evidence_type: static_analysis
 subsystem: tests
 language: python
 extraction: exact
-sha256: 53a467cc130d61b34c446a5fbb17961017b9cc349495dda661cd1c7bfcd36731
+sha256: b39f7492d70145201499215258fb55c9e4f2b6f9b4b3a2888463b1e16546d006
 ---
 
 # tests/test_application_matrix.py
 
 > Phase-2 application-engine test matrix. Detection ......... agent routing per application method (fakes) Form complexity ... scanner breakdown across control kinds (fakes) Resolution ........ deterministic profile answers incl. the spec's question list (hermetic synthetic profile) Validation ........ per-kind answer validation + unresolved tracking Execution ......... fill + live-DOM verification…
 
-Generated structural note. Source file is authoritative: `tests/test_application_matrix.py` (sha256 `53a467cc130d61b3…`).
+Generated structural note. Source file is authoritative: `tests/test_application_matrix.py` (sha256 `b39f7492d7014520…`).
 
 ## Metadata
 
@@ -25,45 +25,45 @@ Generated structural note. Source file is authoritative: `tests/test_application
 | Language | `python` |
 | Extraction | `exact` |
 | Role | `test` |
-| Source size | 53378 bytes |
-| Source sha256 | `53a467cc130d61b34c446a5fbb17961017b9cc349495dda661cd1c7bfcd36731` |
+| Source size | 54363 bytes |
+| Source sha256 | `b39f7492d70145201499215258fb55c9e4f2b6f9b4b3a2888463b1e16546d006` |
 
 ## Entry points
 
 - `profile` (public_function, line 74) — via `pytest.fixture()`
 - `resolver` (public_function, line 101) — via `pytest.fixture()`
 - `TestResolutionMatrix` (public_class, line 120)
-- `TestValidatorMatrix` (public_class, line 324)
-- `TestScannerMatrix` (public_class, line 517)
-- `TestExecutorMatrix` (public_class, line 869)
-- `TestVerifierMatrix` (public_class, line 1029)
-- `TestStateTaxonomy` (public_class, line 1070)
-- `TestAgentRouting` (public_class, line 1176)
-- `TestBatchIsolation` (public_class, line 1313)
-- `TestSubmissionSafety` (public_class, line 1392)
-- `TestStatePreconditionRaceFix` (public_class, line 1439)
+- `TestValidatorMatrix` (public_class, line 340)
+- `TestScannerMatrix` (public_class, line 533)
+- `TestExecutorMatrix` (public_class, line 885)
+- `TestVerifierMatrix` (public_class, line 1045)
+- `TestStateTaxonomy` (public_class, line 1086)
+- `TestAgentRouting` (public_class, line 1192)
+- `TestBatchIsolation` (public_class, line 1329)
+- `TestSubmissionSafety` (public_class, line 1408)
+- `TestStatePreconditionRaceFix` (public_class, line 1455)
 
 ## Classes
 
 - `TestResolutionMatrix` (line 120)
-  - methods: `test_python_years_from_skill_table`, `test_authorized_uses_configured_boolean`, `test_sponsorship_maps_false_to_no`, `test_general_experience_years_from_profile`, `test_general_experience_years_alternative_phrasings`, `test_work_authorization_maps_true_to_yes`, `test_work_authorization_maps_false_to_no`, `test_sponsorship_maps_true_to_yes`, `test_salary_notice_links_profiles`, `test_profile_urls`, `test_narrative_textarea_never_gets_bare_number`, `test_contact_identities`, `test_resume_file_resolves_when_present`, `test_resume_file_missing_stays_unknown`, `test_unknown_required_field_never_invented`, `test_generative_detection`, `test_degree_completed_bool_maps_to_no`, `test_deterministic_answer_pure_function`, `test_description_blob_never_alias_matches`
-- `TestValidatorMatrix` (line 324)
+  - methods: `test_python_years_from_skill_table`, `test_authorized_uses_configured_boolean`, `test_sponsorship_maps_false_to_no`, `test_general_experience_years_from_profile`, `test_general_experience_years_alternative_phrasings`, `test_work_authorization_maps_true_to_yes`, `test_work_authorization_maps_false_to_no`, `test_sponsorship_maps_true_to_yes`, `test_salary_notice_links_profiles`, `test_profile_urls`, `test_narrative_textarea_never_gets_bare_number`, `test_contact_identities`, `test_resume_file_resolves_when_present`, `test_resume_file_missing_stays_unknown`, `test_resume_file_missing_uses_compiled_master`, `test_unknown_required_field_never_invented`, `test_generative_detection`, `test_degree_completed_bool_maps_to_no`, `test_deterministic_answer_pure_function`, `test_description_blob_never_alias_matches`
+- `TestValidatorMatrix` (line 340)
   - methods: `test_email`, `test_phone_length`, `test_url_scheme`, `test_number`, `test_checkbox_vocabulary`, `test_select_option_matching`, `test_radio_with_options_passes`, `test_file_must_exist`, `test_unresolved_tracks_required_only`, `test_satisfied_checkbox_radio`, `test_unknown_required_field_blocks_completion`
-- `TestScannerMatrix` (line 517)
+- `TestScannerMatrix` (line 533)
   - methods: `test_control_breakdown`, `test_required_detection`, `test_select_options_captured`, `test_summarize_describe`, `test_hidden_controls_skipped`, `test_required_visible_asterisk_in_aria_label`, `test_required_aria_required_true`, `test_required_native_required_attribute`, `test_required_data_required_true`, `test_required_data_required_variants`, `test_required_radio_group_via_fieldset_legend_asterisk`, `test_required_radio_group_via_aria_required_on_inputs`, `test_required_select_via_aria_required`, `test_required_checkbox_via_aria_required`, `test_optional_field_no_required_signals`, `test_optional_field_explicit_aria_required_false`, `test_required_nested_label_asterisk`, `test_required_normalized_label_still_detects_asterisk`, `test_required_keyword_in_context`, `test_radio_group_question_from_fieldset_legend`
-- `TestExecutorMatrix` (line 869)
+- `TestExecutorMatrix` (line 885)
   - methods: `test_text_fill_verified`, `test_text_mismatch_reported`, `test_select_matches_by_label`, `test_select_unknown_option_fails`, `test_checkbox_yes_no`, `test_radio_selects_matching_option`, `test_combobox_selects_visible_option`, `test_file_upload_verified`, `test_file_missing_path_fails`, `test_stale_locator_reported`
-- `TestVerifierMatrix` (line 1029)
+- `TestVerifierMatrix` (line 1045)
   - methods: `test_text_match`, `test_phone_digit_insensitive`, `test_checkbox_state`, `test_missing_locator_fails`
-- `TestStateTaxonomy` (line 1070)
+- `TestStateTaxonomy` (line 1086)
   - methods: `_page`, `test_submitted`, `test_review`, `test_security_challenge`, `test_job_details`
-- `TestAgentRouting` (line 1176)
+- `TestAgentRouting` (line 1192)
   - methods: `test_external_routing_when_disabled`, `test_external_routing_when_enabled`, `test_unavailable_job`, `test_checkpoint_maps_to_security`, `test_auth_required`, `test_no_controls_skips`, `test_easy_apply_open_failure_is_failed_not_skipped`
-- `TestBatchIsolation` (line 1313)
+- `TestBatchIsolation` (line 1329)
   - methods: `test_failure_then_success_then_failure`
-- `TestSubmissionSafety` (line 1392)
+- `TestSubmissionSafety` (line 1408)
   - methods: `test_dry_run_overrides_everything`, `test_explicit_submit_flows_through`, `test_defaults_to_no_submit`, `test_dry_run_flag_parses`
-- `TestStatePreconditionRaceFix` (line 1439)
+- `TestStatePreconditionRaceFix` (line 1455)
   - methods: `test_transition_waits_for_readiness`, `test_transition_readiness_timeout_still_transitions`, `test_transition_without_readiness_still_works`
 
 ## Functions
@@ -72,12 +72,13 @@ Generated structural note. Source file is authoritative: `tests/test_application
 - `profile(tmp_path)` (line 74)
 - `resolver(profile, tmp_path)` (line 101)
 - `_yes_no_options()` (line 108)
-- `_scan_fixture_page()` (line 420)
-- `_agent(tmp_path, **kwargs)` (line 1151)
-- `_detail_page(url, body, buttons=())` (line 1166)
+- `_scan_fixture_page()` (line 436)
+- `_agent(tmp_path, **kwargs)` (line 1167)
+- `_detail_page(url, body, buttons=())` (line 1182)
 
 ## Imports (first-party)
 
+- [[apps__application_intelligence__resume__latex_tailor|apps/application_intelligence/resume/latex_tailor.py]] — evidence: `static_import`
 - [[apps__applications__application|apps/applications/application.py]] — evidence: `static_import`
 - [[apps__applications__application_method|apps/applications/application_method.py]] — evidence: `static_import`
 - [[apps__applications__sqlite_logger|apps/applications/sqlite_logger.py]] — evidence: `static_import`
@@ -221,6 +222,7 @@ Name-based candidates (weak evidence, not verified by imports):
 - [[tests__test_role_classification|tests/test_role_classification.py]] — evidence: `name_heuristic`
 - [[tests__test_role_classification_regression|tests/test_role_classification_regression.py]] — evidence: `name_heuristic`
 - [[tests__test_scanner_bulk|tests/test_scanner_bulk.py]] — evidence: `name_heuristic`
+- [[tests__test_selective_apply|tests/test_selective_apply.py]] — evidence: `name_heuristic`
 - [[tests__test_soak|tests/test_soak.py]] — evidence: `name_heuristic`
 - [[tests__test_source_registry|tests/test_source_registry.py]] — evidence: `name_heuristic`
 - [[tests__test_state_machine|tests/test_state_machine.py]] — evidence: `name_heuristic`

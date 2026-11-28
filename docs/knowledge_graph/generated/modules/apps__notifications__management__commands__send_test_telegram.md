@@ -173,6 +173,7 @@ Name-based candidates (weak evidence, not verified by imports):
 - [[tests__test_role_classification|tests/test_role_classification.py]] — evidence: `name_heuristic`
 - [[tests__test_role_classification_regression|tests/test_role_classification_regression.py]] — evidence: `name_heuristic`
 - [[tests__test_scanner_bulk|tests/test_scanner_bulk.py]] — evidence: `name_heuristic`
+- [[tests__test_selective_apply|tests/test_selective_apply.py]] — evidence: `name_heuristic`
 - [[tests__test_soak|tests/test_soak.py]] — evidence: `name_heuristic`
 - [[tests__test_source_registry|tests/test_source_registry.py]] — evidence: `name_heuristic`
 - [[tests__test_state_machine|tests/test_state_machine.py]] — evidence: `name_heuristic`

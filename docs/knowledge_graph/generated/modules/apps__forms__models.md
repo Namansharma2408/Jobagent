@@ -91,6 +91,7 @@ Generated structural note. Source file is authoritative: `apps/forms/models.py` 
 - [[tests__test_question_intents|tests/test_question_intents.py]] — evidence: `static_import`
 - [[tests__test_resume_tailoring|tests/test_resume_tailoring.py]] — evidence: `static_import`
 - [[tests__test_scanner_bulk|tests/test_scanner_bulk.py]] — evidence: `static_import`
+- [[tests__test_selective_apply|tests/test_selective_apply.py]] — evidence: `static_import`
 - [[tests__test_upload_validation|tests/test_upload_validation.py]] — evidence: `static_import`
 
 ## Related tests
@@ -104,6 +105,7 @@ Generated structural note. Source file is authoritative: `apps/forms/models.py` 
 - [[tests__test_question_intents|tests/test_question_intents.py]] — evidence: `test_reference`
 - [[tests__test_resume_tailoring|tests/test_resume_tailoring.py]] — evidence: `test_reference`
 - [[tests__test_scanner_bulk|tests/test_scanner_bulk.py]] — evidence: `test_reference`
+- [[tests__test_selective_apply|tests/test_selective_apply.py]] — evidence: `test_reference`
 - [[tests__test_upload_validation|tests/test_upload_validation.py]] — evidence: `test_reference`
 
 Name-based candidates (weak evidence, not verified by imports):

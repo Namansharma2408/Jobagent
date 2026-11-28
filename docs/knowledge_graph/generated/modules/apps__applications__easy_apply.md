@@ -108,6 +108,7 @@ Generated structural note. Source file is authoritative: `apps/applications/easy
 - No test imports this module directly.
 
 Name-based candidates (weak evidence, not verified by imports):
+- [[tests__test_selective_apply|tests/test_selective_apply.py]] — evidence: `name_heuristic`
 - [[tests__test_wellfound_live_apply_resilience|tests/test_wellfound_live_apply_resilience.py]] — evidence: `name_heuristic`
 
 ## Configuration referenced

@@ -36,13 +36,67 @@ import tempfile
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any, Callable, Iterable
 
-from .jd_skills import FitReport, extract_requirements, score_fit, skills_in
+from .jd_skills import FitReport, canonical_skill, extract_requirements, score_fit, skills_in
 
 logger = logging.getLogger(__name__)
 
-TAILOR_VERSION = "1"
+TAILOR_VERSION = "2"
+
+# Which Skills row a canonical skill belongs to (matched against row labels).
+_SKILL_ROWS: tuple[tuple[str, frozenset[str]], ...] = (
+    (r"language", frozenset({"Python", "Java", "JavaScript", "TypeScript", "C++", "C#", "Golang", "Rust", "Ruby",
+                             "PHP", "Kotlin", "Swift", "Scala", "SQL", "Bash"})),
+    (r"frontend|backend|web|framework", frozenset({
+        "React", "React Native", "Next.js", "Vue", "Angular", "Svelte", "Redux", "Node.js", "Express.js", "NestJS",
+        "Django", "FastAPI", "Flask", "Spring Boot", "Tailwind CSS", "HTML", "CSS", "GraphQL", "REST APIs", "gRPC",
+        "WebSockets", "Microservices", "Celery"})),
+    (r"\bai\b|machine learning|\bml\b", frozenset({
+        "Machine Learning", "Deep Learning", "PyTorch", "TensorFlow", "scikit-learn", "LLMs", "RAG", "AI Agents",
+        "LangChain", "Prompt Engineering", "NLP", "Computer Vision", "Hugging Face", "Ollama", "Embeddings",
+        "Pandas", "NumPy"})),
+    (r"database|infra|cloud|devops|tool", frozenset({
+        "PostgreSQL", "MySQL", "MongoDB", "Redis", "Neo4j", "Elasticsearch", "Kafka", "RabbitMQ", "SQLite",
+        "DynamoDB", "Snowflake", "BigQuery", "Spark", "Airflow", "dbt", "ETL", "Vector Databases", "Docker",
+        "Kubernetes", "Terraform", "AWS", "GCP", "Azure", "CI/CD", "Linux", "Git", "Nginx"})),
+)
+
+
+def verified_profile_skills() -> dict[str, float]:
+    """Skills the applicant confirmed with years (dashboard fact), years > 0."""
+    try:
+        from apps.profile.services import get_value
+
+        raw = get_value("default", "skills.experience_years")
+    except Exception:
+        raw = None
+    out: dict[str, float] = {}
+    for name, years in (raw or {}).items() if isinstance(raw, dict) else []:
+        try:
+            value = float(str(years).strip())
+        except ValueError:
+            continue
+        if value > 0 and str(name).strip():
+            out[str(name).strip()] = value
+    return out
+
+
+def skill_additions(master: "MasterResume", wanted: set[str], profile_skills: dict[str, float]) -> dict[str, str]:
+    """JD skills the applicant verifiably has but the resume omits.
+
+    Returns {display name: row-label regex}. Only lexicon skills with a
+    known Skills row qualify, so the item lands in a sensible row."""
+    on_resume = {s.lower() for s in master.skills}
+    additions: dict[str, str] = {}
+    for name in profile_skills:
+        canonical = canonical_skill(name)
+        if canonical not in wanted or canonical.lower() in on_resume:
+            continue
+        row = next((pattern for pattern, members in _SKILL_ROWS if canonical in members), None)
+        if row:
+            additions[name] = row
+    return additions
 
 _DEFAULTS: dict[str, Any] = {
     "enabled": True,
@@ -51,6 +105,8 @@ _DEFAULTS: dict[str, Any] = {
     "min_fit": 0.40,
     "use_compiled_master": True,
     "compile_timeout_s": 60,
+    "add_verified_skills": True,
+    "select_jobs_by_fit": True,
 }
 
 # Packages that some templates load without using; when missing from the
@@ -266,9 +322,13 @@ def _reorder_entries(lines: list[str], section: Section, rel: Relevance) -> tupl
     return new_block, 1
 
 
-def _reorder_skills(lines: list[str], start: int, end: int, rel: Relevance) -> int:
+def _reorder_skills(
+    lines: list[str], start: int, end: int, rel: Relevance, additions: dict[str, str] | None = None,
+    added: list[str] | None = None,
+) -> int:
     moves = 0
     skill_rows: list[int] = []
+    pending = dict(additions or {})
     for idx in range(start, end):
         line = lines[idx]
         if not _active(line):
@@ -278,8 +338,16 @@ def _reorder_skills(lines: list[str], start: int, end: int, rel: Relevance) -> i
             continue
         skill_rows.append(idx)
         items = _split_items(m.group("items"))
+        label = latex_to_text(m.group("label")).lower()
+        for name, pattern in list(pending.items()):
+            if re.search(pattern, label):
+                items.append(name.replace("&", "\\&"))
+                pending.pop(name)
+                if added is not None:
+                    added.append(name)
         ordered = [it for _, it in _stable_sorted(list(enumerate(items)), rel.skill_score)]
-        if ordered != items:
+        original = _split_items(m.group("items"))
+        if ordered != original:
             moves += 1
             newline = "\n" if line.endswith("\n") else ""
             lines[idx] = m.group("head") + ", ".join(ordered) + m.group("tail") + newline
@@ -293,9 +361,15 @@ def _reorder_skills(lines: list[str], start: int, end: int, rel: Relevance) -> i
     return moves
 
 
-def tailor_source(master: MasterResume, rel: Relevance) -> tuple[str, dict[str, int]]:
+def tailor_source(
+    master: MasterResume, rel: Relevance, additions: dict[str, str] | None = None,
+) -> tuple[str, dict[str, Any]]:
     lines = list(master.lines)
-    stats = {"bullet_lists_reordered": 0, "project_sections_reordered": 0, "skill_rows_reordered": 0}
+    added: list[str] = []
+    stats: dict[str, Any] = {
+        "bullet_lists_reordered": 0, "project_sections_reordered": 0, "skill_rows_reordered": 0,
+        "skills_added": added,
+    }
     # Process sections from the bottom so earlier indices stay valid.
     for section in sorted(master.sections, key=lambda s: s.start, reverse=True):
         if _REORDER_ENTRY_SECTIONS.search(section.title):
@@ -305,7 +379,8 @@ def tailor_source(master: MasterResume, rel: Relevance) -> tuple[str, dict[str, 
         if _REORDER_BULLET_SECTIONS.search(section.title):
             stats["bullet_lists_reordered"] += _reorder_bullet_runs(lines, section.start, section.end, rel)
         if _SKILL_SECTIONS.search(section.title):
-            stats["skill_rows_reordered"] += _reorder_skills(lines, section.start, section.end, rel)
+            stats["skill_rows_reordered"] += _reorder_skills(
+                lines, section.start, section.end, rel, additions, added)
     return "".join(lines), stats
 
 
@@ -313,8 +388,9 @@ def tailor_source(master: MasterResume, rel: Relevance) -> tuple[str, dict[str, 
 # Verification
 # ====================================================================
 
-def verify_permutation(master_text: str, tailored_text: str) -> list[str]:
-    """Return problems; empty means the tailored source adds/drops nothing."""
+def verify_permutation(master_text: str, tailored_text: str, allowed_additions: Iterable[str] = ()) -> list[str]:
+    """Return problems; empty means nothing was dropped and the only new
+    content is skill items from ``allowed_additions`` (verified facts)."""
     problems: list[str] = []
 
     def split(text: str) -> tuple[list[str], list[list[str]]]:
@@ -331,8 +407,20 @@ def verify_permutation(master_text: str, tailored_text: str) -> list[str]:
     tailored_plain, tailored_skills = split(tailored_text)
     if sorted(master_plain) != sorted(tailored_plain):
         problems.append("tailored source is not a permutation of the master lines")
-    if sorted(map(tuple, master_skills)) != sorted(map(tuple, tailored_skills)):
-        problems.append("skill items changed")
+    allowed = {a.replace("&", "\\&") for a in allowed_additions} | set(allowed_additions)
+    master_items = sorted(i for row in master_skills for i in row)
+    tailored_items = sorted(i for row in tailored_skills for i in row)
+    remaining = list(tailored_items)
+    for item in master_items:
+        if item in remaining:
+            remaining.remove(item)
+        else:
+            problems.append(f"skill item dropped: {item}")
+    extra = [i for i in remaining if i not in allowed]
+    if extra:
+        problems.append("unverified skill items added: " + ", ".join(extra))
+    if len(master_skills) != len(tailored_skills):
+        problems.append("skill rows added or removed")
     return problems
 
 
@@ -457,6 +545,7 @@ def tailor_resume_for_job(
     job_id: str = "",
     candidate_years: float | None = None,
     settings: dict[str, Any] | None = None,
+    profile_skills: dict[str, float] | None = None,
 ) -> TailorResult:
     """Return the PDF to upload for this job (tailored, or master on any doubt)."""
     started = time.monotonic()
@@ -476,7 +565,11 @@ def tailor_resume_for_job(
         return finish(TailorResult(fallback, False, f"master unreadable ({type(exc).__name__})"))
 
     requirements = extract_requirements(jd_text or "", title, extra_skills=master.skills)
-    fit: FitReport = score_fit(requirements, master.skills, candidate_years)
+    if profile_skills is None:
+        profile_skills = verified_profile_skills() if settings.get("add_verified_skills", True) else {}
+    additions = skill_additions(master, requirements.required | requirements.preferred, profile_skills)
+    shown_skills = set(master.skills) | {canonical_skill(name) for name in additions}
+    fit: FitReport = score_fit(requirements, shown_skills, candidate_years)
     fit_dict = fit.as_dict()
 
     if not settings.get("enabled"):
@@ -489,15 +582,16 @@ def tailor_resume_for_job(
         return finish(TailorResult(None, False, f"master does not compile ({master_msg})", fit_dict))
 
     relevance = Relevance(requirements.required, requirements.preferred, requirements.keywords)
-    tailored_text, stats = tailor_source(master, relevance)
-    problems = verify_permutation(master.text, tailored_text)
+    tailored_text, stats = tailor_source(master, relevance, additions)
+    problems = verify_permutation(master.text, tailored_text, stats["skills_added"])
     if problems:
         return finish(TailorResult(fallback, False, "verification failed: " + "; ".join(problems), fit_dict, stats))
     if tailored_text == master.text:
         return finish(TailorResult(fallback, False, "master order already optimal", fit_dict, stats))
 
     digest = hashlib.sha256(
-        "\x00".join([TAILOR_VERSION, master.text, title or "", company or "", jd_text]).encode("utf-8")
+        "\x00".join([TAILOR_VERSION, master.text, title or "", company or "", jd_text,
+                     json.dumps(sorted(additions))]).encode("utf-8")
     ).hexdigest()[:16]
     out_dir = Path(settings["output_dir"]) / digest
     out_pdf = out_dir / _file_name(master)
@@ -505,7 +599,23 @@ def tailor_resume_for_job(
     if out_pdf.exists() and report_path.exists():
         return finish(TailorResult(str(out_pdf), True, "cached tailored resume", fit_dict, stats, str(out_dir)))
 
-    ok, pages, message = compile_pdf(tailored_text, out_pdf, timeout_s=float(settings["compile_timeout_s"]))
+    timeout = float(settings["compile_timeout_s"])
+    ok, pages, message = compile_pdf(tailored_text, out_pdf, timeout_s=timeout)
+    if ok and master_pages and pages and pages > master_pages and stats["skills_added"]:
+        # Added skills pushed it over the page budget. Drop the least
+        # relevant additions one at a time (required before preferred)
+        # and keep the largest set that still fits.
+        ranked = sorted(
+            additions,
+            key=lambda name: (canonical_skill(name) not in requirements.required, name),
+        )
+        dropped: list[str] = []
+        while ranked and ok and pages and pages > master_pages:
+            dropped.append(ranked.pop())
+            subset = {name: additions[name] for name in ranked}
+            tailored_text, stats = tailor_source(master, relevance, subset)
+            ok, pages, message = compile_pdf(tailored_text, out_pdf, timeout_s=timeout)
+        stats["skills_dropped_for_length"] = dropped
     if not ok:
         return finish(TailorResult(fallback, False, f"LaTeX failed ({message})", fit_dict, stats))
     if master_pages and pages and pages > master_pages:

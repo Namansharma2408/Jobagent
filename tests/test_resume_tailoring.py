@@ -72,6 +72,12 @@ Nice to have:
 """ + ("We value ownership and clear communication. " * 10)
 
 
+@pytest.fixture(autouse=True)
+def _no_real_profile_skills(monkeypatch):
+    """Never read the applicant's real skills fact in tests."""
+    monkeypatch.setattr(lt, "verified_profile_skills", lambda: {})
+
+
 @pytest.fixture
 def master_file(tmp_path: Path) -> Path:
     path = tmp_path / "resume.tex"
@@ -235,3 +241,37 @@ def test_resolver_uploads_the_per_job_resume(tmp_path):
     assert resolver.resolve(field).answer == str(pdf.resolve())
     resolver.resume_override = str(tmp_path / "missing.pdf")
     assert resolver.resolve(field).answer != str(tmp_path / "missing.pdf")
+
+
+# ---------------------------------------------------------------- verified skill additions
+
+def test_adds_only_jd_requested_verified_skills_to_the_right_row(master_file):
+    master = lt.parse_master(master_file)
+    req = extract_requirements(JD_AI + "\nRequirements:\nNode.js and Git\n", "AI Engineer")
+    profile = {"Node.js": 1.5, "Git": 2, "Haskell": 3, "GraphQL": 0}
+    additions = lt.skill_additions(master, req.required | req.preferred, profile)
+    assert set(additions) == {"Git"} or set(additions) == {"Git", "Node.js"}
+    # Node.js has no Frontend/Backend row in this synthetic resume, Git goes to Infra.
+    rel = lt.Relevance(req.required, req.preferred, req.keywords)
+    text, stats = lt.tailor_source(master, rel, additions)
+    infra = next(line for line in text.splitlines() if "Infra" in line)
+    assert "Git" in infra and "Haskell" not in text and "GraphQL" not in text
+    assert lt.verify_permutation(master.text, text, stats["skills_added"]) == []
+
+
+def test_verification_rejects_unverified_additions(master_file):
+    master = lt.parse_master(master_file)
+    sneaky = master.text.replace("Docker, Linux, PostgreSQL", "Docker, Linux, PostgreSQL, Kubernetes")
+    assert lt.verify_permutation(master.text, sneaky, allowed_additions=["Git"])
+    assert lt.verify_permutation(master.text, sneaky, allowed_additions=["Kubernetes"]) == []
+
+
+@needs_latex
+def test_tailored_pdf_includes_verified_skill(tmp_path, master_file):
+    st = _settings(tmp_path, master_file)
+    jd = JD_AI + "\nRequirements:\nGit workflows\n"
+    result = lt.tailor_resume_for_job(
+        title="AI Engineer", company="Acme", jd_text=jd, settings=st, profile_skills={"Git": 2})
+    assert result.tailored, result.reason
+    assert result.stats["skills_added"] == ["Git"]
+    assert "Git" in (Path(result.build_dir) / "resume.tex").read_text()
