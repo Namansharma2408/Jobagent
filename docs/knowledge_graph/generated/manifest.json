@@ -38,9 +38,9 @@
   "counts": {
     "config_files": 5,
     "non_code_assets": 29,
-    "notes": 698,
-    "source_files": 698,
-    "test_files": 136
+    "notes": 700,
+    "source_files": 700,
+    "test_files": 137
   },
   "files": {
     "apps/analytics/apps.py": {
@@ -8228,6 +8228,79 @@
             "_audit",
             "_revoke",
             "_prune"
+          ],
+          "name": "Command"
+        }
+      ],
+      "tables": []
+    },
+    "apps/applications/management/commands/archive_old_applications.py": {
+      "config_refs": [
+        "data/jobagent.db"
+      ],
+      "docstring": "Learn from old unfinished applications, then archive them.",
+      "entry_points": [
+        {
+          "kind": "public_class",
+          "line": 51,
+          "name": "Command",
+          "via": ""
+        },
+        {
+          "kind": "management_command",
+          "line": 1,
+          "name": "archive_old_applications",
+          "via": "django.management"
+        }
+      ],
+      "env_vars": [],
+      "extraction": "exact",
+      "import_details": [
+        {
+          "dotted": "apps.forms.intents",
+          "line": 59,
+          "target": "apps/forms/intents.py"
+        },
+        {
+          "dotted": "apps.notifications.models",
+          "line": 60,
+          "target": "apps/notifications/models.py"
+        },
+        {
+          "dotted": "apps.profile.services",
+          "line": 61,
+          "target": "apps/profile/services.py"
+        }
+      ],
+      "imports": [
+        "apps/forms/intents.py",
+        "apps/notifications/models.py",
+        "apps/profile/services.py"
+      ],
+      "kind": "module",
+      "language": "python",
+      "limitations": "Static analysis only. Import edges prove a module reference, not that a symbol is executed at runtime. Decorated, injected and dynamically dispatched call sites are not resolved.",
+      "models": [],
+      "path": "apps/applications/management/commands/archive_old_applications.py",
+      "sha256": "cf947a5fa6c6a90b2e19a21155ac1305875a325d821c648d6b9888803499bb72",
+      "size": 6672,
+      "subsystem": "applications",
+      "symbols": [
+        {
+          "kind": "function",
+          "line": 42,
+          "name": "_reason",
+          "signature": "_reason(note: str)"
+        },
+        {
+          "bases": [
+            "BaseCommand"
+          ],
+          "kind": "class",
+          "line": 51,
+          "methods": [
+            "add_arguments",
+            "handle"
           ],
           "name": "Command"
         }
@@ -66985,6 +67058,71 @@
       ],
       "tables": []
     },
+    "tests/test_archive_old_applications.py": {
+      "config_refs": [],
+      "docstring": "archive_old_applications: report by default, archive only with --apply.",
+      "entry_points": [
+        {
+          "kind": "public_function",
+          "line": 31,
+          "name": "test_report_only_changes_nothing",
+          "via": "pytest.mark.django_db"
+        },
+        {
+          "kind": "public_function",
+          "line": 40,
+          "name": "test_apply_archives_held_jobs_but_never_uncertain_submissions",
+          "via": "pytest.mark.django_db"
+        }
+      ],
+      "env_vars": [],
+      "extraction": "exact",
+      "import_details": [],
+      "imports": [],
+      "kind": "test",
+      "language": "python",
+      "limitations": "Static analysis only. Import edges prove a module reference, not that a symbol is executed at runtime. Decorated, injected and dynamically dispatched call sites are not resolved.",
+      "models": [],
+      "path": "tests/test_archive_old_applications.py",
+      "sha256": "302f1686ef30bc42eafabd5a028cc109d56341e86677fd642b82b3935182f685",
+      "size": 1745,
+      "subsystem": "tests",
+      "symbols": [
+        {
+          "kind": "function",
+          "line": 11,
+          "name": "_db",
+          "signature": "_db(path)"
+        },
+        {
+          "kind": "function",
+          "line": 22,
+          "name": "_statuses",
+          "signature": "_statuses(path)"
+        },
+        {
+          "decorators": [
+            "pytest.mark.django_db"
+          ],
+          "kind": "function",
+          "line": 31,
+          "name": "test_report_only_changes_nothing",
+          "signature": "test_report_only_changes_nothing(tmp_path, monkeypatch)"
+        },
+        {
+          "decorators": [
+            "pytest.mark.django_db"
+          ],
+          "kind": "function",
+          "line": 40,
+          "name": "test_apply_archives_held_jobs_but_never_uncertain_submissions",
+          "signature": "test_apply_archives_held_jobs_but_never_uncertain_submissions(tmp_path, monkeypatch)"
+        }
+      ],
+      "tables": [
+        "applied_jobs_tracking"
+      ]
+    },
     "tests/test_ats_ashby.py": {
       "config_refs": [],
       "docstring": "Ashby provider tests (mocked HTTP, no network).",
@@ -95527,6 +95665,7 @@
     "apps/applications/management/commands/application_submit.py": "docs/knowledge_graph/generated/modules/apps__applications__management__commands__application_submit.md",
     "apps/applications/management/commands/application_worker.py": "docs/knowledge_graph/generated/modules/apps__applications__management__commands__application_worker.md",
     "apps/applications/management/commands/approval_ledger.py": "docs/knowledge_graph/generated/modules/apps__applications__management__commands__approval_ledger.md",
+    "apps/applications/management/commands/archive_old_applications.py": "docs/knowledge_graph/generated/modules/apps__applications__management__commands__archive_old_applications.md",
     "apps/applications/management/commands/explore_applications.py": "docs/knowledge_graph/generated/modules/apps__applications__management__commands__explore_applications.md",
     "apps/applications/management/commands/explore_indeed_applications.py": "docs/knowledge_graph/generated/modules/apps__applications__management__commands__explore_indeed_applications.md",
     "apps/applications/management/commands/harvest_needs_review.py": "docs/knowledge_graph/generated/modules/apps__applications__management__commands__harvest_needs_review.md",
@@ -96037,6 +96176,7 @@
     "tests/test_application_matrix.py": "docs/knowledge_graph/generated/modules/tests__test_application_matrix.md",
     "tests/test_application_worker.py": "docs/knowledge_graph/generated/modules/tests__test_application_worker.md",
     "tests/test_approval_ledger_isolation.py": "docs/knowledge_graph/generated/modules/tests__test_approval_ledger_isolation.md",
+    "tests/test_archive_old_applications.py": "docs/knowledge_graph/generated/modules/tests__test_archive_old_applications.md",
     "tests/test_ats_ashby.py": "docs/knowledge_graph/generated/modules/tests__test_ats_ashby.md",
     "tests/test_ats_greenhouse.py": "docs/knowledge_graph/generated/modules/tests__test_ats_greenhouse.md",
     "tests/test_ats_indeed.py": "docs/knowledge_graph/generated/modules/tests__test_ats_indeed.md",

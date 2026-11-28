@@ -66,6 +66,7 @@ Generated structural note. Source file is authoritative: `apps/applications/mana
 - [[tests__test_indeed_exploration|tests/test_indeed_exploration.py]] — evidence: `test_reference`
 
 Name-based candidates (weak evidence, not verified by imports):
+- [[tests__test_archive_old_applications|tests/test_archive_old_applications.py]] — evidence: `name_heuristic`
 - [[tests__test_ats_indeed|tests/test_ats_indeed.py]] — evidence: `name_heuristic`
 - [[tests__test_external_applications|tests/test_external_applications.py]] — evidence: `name_heuristic`
 - [[tests__test_indeed_browser_discovery|tests/test_indeed_browser_discovery.py]] — evidence: `name_heuristic`

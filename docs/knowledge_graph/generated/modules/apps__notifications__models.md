@@ -60,6 +60,7 @@ Generated structural note. Source file is authoritative: `apps/notifications/mod
 
 ## Dependents
 
+- [[apps__applications__management__commands__archive_old_applications|apps/applications/management/commands/archive_old_applications.py]] — evidence: `static_import`
 - [[apps__applications__services|apps/applications/services.py]] — evidence: `static_import`
 - [[apps__configs__admin|apps/configs/admin.py]] — evidence: `static_import`
 - [[apps__configs__admin_api|apps/configs/admin_api.py]] — evidence: `static_import`

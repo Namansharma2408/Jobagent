@@ -75,6 +75,7 @@ Generated structural note. Source file is authoritative: `apps/forms/intents.py`
 
 ## Dependents
 
+- [[apps__applications__management__commands__archive_old_applications|apps/applications/management/commands/archive_old_applications.py]] — evidence: `static_import`
 - [[apps__forms__answer_learning|apps/forms/answer_learning.py]] — evidence: `static_import`
 - [[apps__forms__dynamic|apps/forms/dynamic.py]] — evidence: `static_import`
 - [[apps__forms__llm_key_picker|apps/forms/llm_key_picker.py]] — evidence: `static_import`

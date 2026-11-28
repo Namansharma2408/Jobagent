@@ -65,6 +65,7 @@ Name-based candidates (weak evidence, not verified by imports):
 - [[tests__test_application_matrix|tests/test_application_matrix.py]] — evidence: `name_heuristic`
 - [[tests__test_application_worker|tests/test_application_worker.py]] — evidence: `name_heuristic`
 - [[tests__test_approval_ledger_isolation|tests/test_approval_ledger_isolation.py]] — evidence: `name_heuristic`
+- [[tests__test_archive_old_applications|tests/test_archive_old_applications.py]] — evidence: `name_heuristic`
 - [[tests__test_ats_ashby|tests/test_ats_ashby.py]] — evidence: `name_heuristic`
 - [[tests__test_ats_greenhouse|tests/test_ats_greenhouse.py]] — evidence: `name_heuristic`
 - [[tests__test_ats_indeed|tests/test_ats_indeed.py]] — evidence: `name_heuristic`

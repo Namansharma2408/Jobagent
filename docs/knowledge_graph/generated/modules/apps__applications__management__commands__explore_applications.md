@@ -67,6 +67,7 @@ Generated structural note. Source file is authoritative: `apps/applications/mana
 - No test imports this module directly.
 
 Name-based candidates (weak evidence, not verified by imports):
+- [[tests__test_archive_old_applications|tests/test_archive_old_applications.py]] — evidence: `name_heuristic`
 - [[tests__test_external_applications|tests/test_external_applications.py]] — evidence: `name_heuristic`
 
 ## Configuration referenced

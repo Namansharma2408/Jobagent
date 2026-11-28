@@ -10,7 +10,7 @@ scope: source-tests
 
 Test files and the first-party modules they import. The import link is the strongest available static signal; it does not prove the test exercises every symbol in the module.
 
-Indexed test files: **136**
+Indexed test files: **137**
 
 ## [[tests__browser__test_identity|tests/browser/test_identity.py]]
 
@@ -165,6 +165,14 @@ Imports under test:
 - [[apps__pacing__state_machine|apps/pacing/state_machine.py]] — evidence: `test_reference`
 
 Test functions: 14
+
+## [[tests__test_archive_old_applications|tests/test_archive_old_applications.py]]
+
+> archive_old_applications: report by default, archive only with --apply.
+
+No first-party imports detected (dynamic or fixture-driven test).
+
+Test functions: 4
 
 ## [[tests__test_ats_ashby|tests/test_ats_ashby.py]]
 

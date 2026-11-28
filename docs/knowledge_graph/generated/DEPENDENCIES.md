@@ -10,7 +10,7 @@ scope: dependency-edges
 
 Directed first-party import edges (`importer` -> `imported`). Evidence category: `static_import`. An import proves a reference, not an executed call.
 
-Total edges: **1978**
+Total edges: **1981**
 
 - [[apps__analytics__urls|apps/analytics/urls.py]] → [[apps__analytics__views|apps/analytics/views.py]]
 - [[apps__analytics__views|apps/analytics/views.py]] → [[apps__core__api|apps/core/api.py]]
@@ -181,6 +181,9 @@ Total edges: **1978**
 - [[apps__applications__management__commands__application_worker|apps/applications/management/commands/application_worker.py]] → [[apps__applications__providers__fake|apps/applications/providers/fake.py]]
 - [[apps__applications__management__commands__application_worker|apps/applications/management/commands/application_worker.py]] → [[apps__applications__worker|apps/applications/worker.py]]
 - [[apps__applications__management__commands__approval_ledger|apps/applications/management/commands/approval_ledger.py]] → [[apps__applications__readiness|apps/applications/readiness.py]]
+- [[apps__applications__management__commands__archive_old_applications|apps/applications/management/commands/archive_old_applications.py]] → [[apps__forms__intents|apps/forms/intents.py]]
+- [[apps__applications__management__commands__archive_old_applications|apps/applications/management/commands/archive_old_applications.py]] → [[apps__notifications__models|apps/notifications/models.py]]
+- [[apps__applications__management__commands__archive_old_applications|apps/applications/management/commands/archive_old_applications.py]] → [[apps__profile__services|apps/profile/services.py]]
 - [[apps__applications__management__commands__explore_applications|apps/applications/management/commands/explore_applications.py]] → [[apps__applications__exploration__aggregate|apps/applications/exploration/aggregate.py]]
 - [[apps__applications__management__commands__explore_applications|apps/applications/management/commands/explore_applications.py]] → [[apps__applications__exploration__artifacts|apps/applications/exploration/artifacts.py]]
 - [[apps__applications__management__commands__explore_applications|apps/applications/management/commands/explore_applications.py]] → [[apps__applications__exploration__runner|apps/applications/exploration/runner.py]]

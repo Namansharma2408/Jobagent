@@ -248,3 +248,20 @@ Resume: `config/resume.pdf` was removed; every upload is compiled from
 `data/resume.tex` (tailored, or the compiled master;
 `FormResolver` falls back to `latex_tailor.compiled_master()`).
 
+## Archiving old held applications (2026-11-29)
+
+`manage.py archive_old_applications` writes
+`data/learning/archive-<stamp>.json`. The report covers why held jobs
+stopped, and each distinct held HITL question with whether today's
+rules answer it from facts. Values are never written to the report.
+
+With `--apply` it does three things:
+- backs up `data/jobagent.db`;
+- moves `needs_review` / `ready_to_submit` / `processing` tracking rows
+  to `archived` (old status kept in the note; still "seen");
+- expires pending HITL questions.
+
+`unknown` and `confirmation_wait` are never touched. It was run on
+2026-11-29: 819 jobs archived and 199 questions expired. At that point
+the rules answered 62 of the 145 distinct questions, after the operator's
+language facts were added.
