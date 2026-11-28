@@ -16,8 +16,8 @@
     },
     "config/automation.yaml": {
       "language": "yaml",
-      "sha256": "3c39ef096ce12cc11171f03a43b01e9e1bd2bd9930e9dd780e71ae2e54ce498f",
-      "size": 5433
+      "sha256": "a2c652a8e08eb655ae95dfaeb17e343bb901016fedecabe0e7bf470677e2e94c",
+      "size": 5530
     },
     "config/people_campaign.yaml": {
       "language": "yaml",
@@ -2793,79 +2793,85 @@
         },
         {
           "kind": "public_function",
-          "line": 131,
+          "line": 132,
           "name": "load_settings",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 153,
+          "line": 154,
           "name": "latex_to_text",
           "via": ""
         },
         {
           "kind": "public_class",
-          "line": 172,
+          "line": 173,
           "name": "Section",
           "via": "dataclass"
         },
         {
           "kind": "public_class",
-          "line": 179,
+          "line": 180,
           "name": "MasterResume",
           "via": "dataclass"
         },
         {
           "kind": "public_function",
-          "line": 191,
+          "line": 192,
           "name": "parse_master",
           "via": ""
         },
         {
           "kind": "public_class",
-          "line": 240,
+          "line": 241,
           "name": "Relevance",
           "via": "dataclass"
         },
         {
           "kind": "public_function",
-          "line": 364,
+          "line": 365,
           "name": "tailor_source",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 391,
+          "line": 392,
           "name": "verify_permutation",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 448,
+          "line": 449,
           "name": "compile_pdf",
           "via": ""
         },
         {
           "kind": "public_class",
-          "line": 498,
+          "line": 499,
           "name": "TailorResult",
           "via": "dataclass"
         },
         {
           "kind": "public_function",
-          "line": 516,
+          "line": 517,
           "name": "compiled_master",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 540,
+          "line": 545,
+          "name": "prune_old_builds",
+          "via": ""
+        },
+        {
+          "kind": "public_function",
+          "line": 577,
           "name": "tailor_resume_for_job",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 656,
+          "line": 702,
           "name": "candidate_years_from_facts",
           "via": ""
         }
@@ -2888,7 +2894,7 @@
         },
         {
           "dotted": "apps.profile.services",
-          "line": 658,
+          "line": 704,
           "target": "apps/profile/services.py"
         }
       ],
@@ -2901,8 +2907,8 @@
       "limitations": "Static analysis only. Import edges prove a module reference, not that a symbol is executed at runtime. Decorated, injected and dynamically dispatched call sites are not resolved.",
       "models": [],
       "path": "apps/application_intelligence/resume/latex_tailor.py",
-      "sha256": "a423e4bbf62d2a58014436aa512b73c008f1f61e076efb77d9f716fa2e9501dd",
-      "size": 29090,
+      "sha256": "d4267d5f338a9f2b5e99be78357c4a5f39f4371c9b365904ba6c5b6bd09e974a",
+      "size": 30679,
       "subsystem": "application_intelligence",
       "symbols": [
         {
@@ -2921,20 +2927,20 @@
         },
         {
           "kind": "function",
-          "line": 131,
+          "line": 132,
           "name": "load_settings",
           "signature": "load_settings(path: Path | None=None)"
         },
         {
           "doc": "Rough plain text of a LaTeX fragment (for scoring, not rendering).",
           "kind": "function",
-          "line": 153,
+          "line": 154,
           "name": "latex_to_text",
           "signature": "latex_to_text(fragment: str)"
         },
         {
           "kind": "function",
-          "line": 163,
+          "line": 164,
           "name": "_active",
           "signature": "_active(line: str)"
         },
@@ -2943,7 +2949,7 @@
             "dataclass"
           ],
           "kind": "class",
-          "line": 172,
+          "line": 173,
           "name": "Section"
         },
         {
@@ -2951,7 +2957,7 @@
             "dataclass"
           ],
           "kind": "class",
-          "line": 179,
+          "line": 180,
           "methods": [
             "text"
           ],
@@ -2959,14 +2965,14 @@
         },
         {
           "kind": "function",
-          "line": 191,
+          "line": 192,
           "name": "parse_master",
           "signature": "parse_master(path: Path)"
         },
         {
           "doc": "Split a comma list, ignoring commas inside braces/parentheses.",
           "kind": "function",
-          "line": 218,
+          "line": 219,
           "name": "_split_items",
           "signature": "_split_items(items: str)"
         },
@@ -2975,7 +2981,7 @@
             "dataclass"
           ],
           "kind": "class",
-          "line": 240,
+          "line": 241,
           "methods": [
             "skill_score",
             "score"
@@ -2984,59 +2990,59 @@
         },
         {
           "kind": "function",
-          "line": 258,
+          "line": 259,
           "name": "_stable_sorted",
           "signature": "_stable_sorted(items: list[tuple[int, Any]], key: Callable[[Any], float])"
         },
         {
           "doc": "Reorder \\resumeItem lines inside each item list; returns moves.",
           "kind": "function",
-          "line": 266,
+          "line": 267,
           "name": "_reorder_bullet_runs",
           "signature": "_reorder_bullet_runs(lines: list[str], start: int, end: int, rel: Relevance)"
         },
         {
           "doc": "Reorder project entries inside a section; returns (new section lines, moved?).",
           "kind": "function",
-          "line": 303,
+          "line": 304,
           "name": "_reorder_entries",
           "signature": "_reorder_entries(lines: list[str], section: Section, rel: Relevance)"
         },
         {
           "kind": "function",
-          "line": 325,
+          "line": 326,
           "name": "_reorder_skills",
           "signature": "_reorder_skills(lines: list[str], start: int, end: int, rel: Relevance, additions: dict[str, str] | None=None, added: list[str] | None=None)"
         },
         {
           "kind": "function",
-          "line": 364,
+          "line": 365,
           "name": "tailor_source",
           "signature": "tailor_source(master: MasterResume, rel: Relevance, additions: dict[str, str] | None=None)"
         },
         {
           "doc": "Return problems; empty means nothing was dropped and the only new content is skill items from ``allowed_additions`` (verified facts).",
           "kind": "function",
-          "line": 391,
+          "line": 392,
           "name": "verify_permutation",
           "signature": "verify_permutation(master_text: str, tailored_text: str, allowed_additions: Iterable[str]=())"
         },
         {
           "kind": "function",
-          "line": 434,
+          "line": 435,
           "name": "_package_installed",
           "signature": "_package_installed(name: str)"
         },
         {
           "doc": "Compile with pdflatex in a temp dir. Returns (ok, pages, message).",
           "kind": "function",
-          "line": 448,
+          "line": 449,
           "name": "compile_pdf",
           "signature": "compile_pdf(tex_source: str, out_pdf: Path, *, timeout_s: float=60)"
         },
         {
           "kind": "function",
-          "line": 481,
+          "line": 482,
           "name": "_pdf_text",
           "signature": "_pdf_text(path: Path)"
         },
@@ -3045,7 +3051,7 @@
             "dataclass"
           ],
           "kind": "class",
-          "line": 498,
+          "line": 499,
           "methods": [
             "as_dict"
           ],
@@ -3053,33 +3059,40 @@
         },
         {
           "kind": "function",
-          "line": 511,
+          "line": 512,
           "name": "_file_name",
           "signature": "_file_name(master: MasterResume)"
         },
         {
           "doc": "Build (or reuse) the PDF of the current master source.",
           "kind": "function",
-          "line": 516,
+          "line": 517,
           "name": "compiled_master",
           "signature": "compiled_master(settings: dict[str, Any] | None=None)"
         },
         {
+          "doc": "Delete per-job build folders older than ``keep_days`` (default 7). Only ``<sha16>`` / ``master-<sha16>`` folders directly under ``output_dir`` are touched; ``index.jsonl`` (the audit log) is kept. Re\u2026",
+          "kind": "function",
+          "line": 545,
+          "name": "prune_old_builds",
+          "signature": "prune_old_builds(settings: dict[str, Any], *, now: float | None=None)"
+        },
+        {
           "doc": "Return the PDF to upload for this job (tailored, or master on any doubt).",
           "kind": "function",
-          "line": 540,
+          "line": 577,
           "name": "tailor_resume_for_job",
           "signature": "tailor_resume_for_job(*, title: str, company: str, jd_text: str, job_id: str='', candidate_years: float | None=None, settings: dict[str, Any] | None=None, profile_skills: dict[str, float] | None=None)"
         },
         {
           "kind": "function",
-          "line": 640,
+          "line": 686,
           "name": "_append_index",
           "signature": "_append_index(settings: dict[str, Any], job_id: str, title: str, company: str, result: TailorResult)"
         },
         {
           "kind": "function",
-          "line": 656,
+          "line": 702,
           "name": "candidate_years_from_facts",
           "signature": "candidate_years_from_facts(profile: dict[str, Any] | None=None)"
         }
@@ -91549,6 +91562,12 @@
           "line": 280,
           "name": "test_tailored_pdf_includes_verified_skill",
           "via": "needs_latex"
+        },
+        {
+          "kind": "public_function",
+          "line": 290,
+          "name": "test_old_resume_builds_are_pruned_after_keep_days",
+          "via": ""
         }
       ],
       "env_vars": [],
@@ -91573,6 +91592,11 @@
           "dotted": "apps.forms.resolver",
           "line": 239,
           "target": "apps/forms/resolver.py"
+        },
+        {
+          "dotted": "apps.application_intelligence.resume.latex_tailor",
+          "line": 294,
+          "target": "apps/application_intelligence/resume/latex_tailor.py"
         }
       ],
       "imports": [
@@ -91586,8 +91610,8 @@
       "limitations": "Static analysis only. Import edges prove a module reference, not that a symbol is executed at runtime. Decorated, injected and dynamically dispatched call sites are not resolved.",
       "models": [],
       "path": "tests/test_resume_tailoring.py",
-      "sha256": "e0db2e422f258c4b9aabd61b32a92f6762114bc4c2ace9e23393665014bd9fce",
-      "size": 12296,
+      "sha256": "ff272c833d75d6a0e94c189f3f4565acfd972100e8dd225a0f0379bda981eb4a",
+      "size": 13232,
       "subsystem": "tests",
       "symbols": [
         {
@@ -91737,6 +91761,12 @@
           "line": 280,
           "name": "test_tailored_pdf_includes_verified_skill",
           "signature": "test_tailored_pdf_includes_verified_skill(tmp_path, master_file)"
+        },
+        {
+          "kind": "function",
+          "line": 290,
+          "name": "test_old_resume_builds_are_pruned_after_keep_days",
+          "signature": "test_old_resume_builds_are_pruned_after_keep_days(tmp_path)"
         }
       ],
       "tables": []

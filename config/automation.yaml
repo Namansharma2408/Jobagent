@@ -189,3 +189,5 @@ resume_tailoring:
   add_verified_skills: true
   # Skip a job before opening Easy Apply when fit < min_fit.
   select_jobs_by_fit: true
+  # Delete per-job resume builds older than this many days (index.jsonl is kept).
+  keep_days: 7

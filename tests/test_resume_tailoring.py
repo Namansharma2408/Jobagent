@@ -285,3 +285,25 @@ def test_tailored_pdf_includes_verified_skill(tmp_path, master_file):
     assert result.tailored, result.reason
     assert result.stats["skills_added"] == ["Git"]
     assert "Git" in (Path(result.build_dir) / "resume.tex").read_text()
+
+
+def test_old_resume_builds_are_pruned_after_keep_days(tmp_path):
+    import os
+    import time as _time
+
+    from apps.application_intelligence.resume.latex_tailor import prune_old_builds
+
+    now = _time.time()
+    old = tmp_path / "0123456789abcdef"
+    fresh = tmp_path / "master-fedcba9876543210"
+    other = tmp_path / "not-a-build"
+    for folder in (old, fresh, other):
+        folder.mkdir()
+        (folder / "resume.pdf").write_bytes(b"%PDF")
+    (tmp_path / "index.jsonl").write_text("{}\n")
+    stale = now - 8 * 86400
+    for path in (old, old / "resume.pdf", other, other / "resume.pdf"):
+        os.utime(path, (stale, stale))
+    assert prune_old_builds({"output_dir": str(tmp_path), "keep_days": 7}, now=now) == 1
+    assert not old.exists() and fresh.exists() and other.exists() and (tmp_path / "index.jsonl").exists()
+    assert prune_old_builds({"output_dir": str(tmp_path), "keep_days": 0}, now=now + 10**7) == 0

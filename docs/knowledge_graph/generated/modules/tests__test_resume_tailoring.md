@@ -7,14 +7,14 @@ evidence_type: static_analysis
 subsystem: tests
 language: python
 extraction: exact
-sha256: e0db2e422f258c4b9aabd61b32a92f6762114bc4c2ace9e23393665014bd9fce
+sha256: ff272c833d75d6a0e94c189f3f4565acfd972100e8dd225a0f0379bda981eb4a
 ---
 
 # tests/test_resume_tailoring.py
 
 > Reorder-only resume tailoring (latex_tailor) and JD fit scoring (jd_skills). Uses a synthetic LaTeX resume; never the applicant's data/resume.tex. Compilation tests skip when pdflatex is not installed.
 
-Generated structural note. Source file is authoritative: `tests/test_resume_tailoring.py` (sha256 `e0db2e422f258c4b…`).
+Generated structural note. Source file is authoritative: `tests/test_resume_tailoring.py` (sha256 `ff272c833d75d6a0…`).
 
 ## Metadata
 
@@ -25,8 +25,8 @@ Generated structural note. Source file is authoritative: `tests/test_resume_tail
 | Language | `python` |
 | Extraction | `exact` |
 | Role | `test` |
-| Source size | 12296 bytes |
-| Source sha256 | `e0db2e422f258c4b9aabd61b32a92f6762114bc4c2ace9e23393665014bd9fce` |
+| Source size | 13232 bytes |
+| Source sha256 | `ff272c833d75d6a0e94c189f3f4565acfd972100e8dd225a0f0379bda981eb4a` |
 
 ## Entry points
 
@@ -49,6 +49,7 @@ Generated structural note. Source file is authoritative: `tests/test_resume_tail
 - `test_adds_only_jd_requested_verified_skills_to_the_right_row` (public_function, line 258)
 - `test_verification_rejects_unverified_additions` (public_function, line 272)
 - `test_tailored_pdf_includes_verified_skill` (public_function, line 280) — via `needs_latex`
+- `test_old_resume_builds_are_pruned_after_keep_days` (public_function, line 290)
 
 ## Classes
 
@@ -78,6 +79,7 @@ Generated structural note. Source file is authoritative: `tests/test_resume_tail
 - `test_adds_only_jd_requested_verified_skills_to_the_right_row(master_file)` (line 258)
 - `test_verification_rejects_unverified_additions(master_file)` (line 272)
 - `test_tailored_pdf_includes_verified_skill(tmp_path, master_file)` (line 280)
+- `test_old_resume_builds_are_pruned_after_keep_days(tmp_path)` (line 290)
 
 ## Imports (first-party)
 

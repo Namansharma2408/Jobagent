@@ -1443,7 +1443,7 @@ Imports under test:
 - [[apps__forms__models|apps/forms/models.py]] — evidence: `test_reference`
 - [[apps__forms__resolver|apps/forms/resolver.py]] — evidence: `test_reference`
 
-Test functions: 22
+Test functions: 23
 
 ## [[tests__test_role_classification|tests/test_role_classification.py]]
 

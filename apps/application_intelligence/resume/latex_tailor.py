@@ -107,6 +107,7 @@ _DEFAULTS: dict[str, Any] = {
     "compile_timeout_s": 60,
     "add_verified_skills": True,
     "select_jobs_by_fit": True,
+    "keep_days": 7,
 }
 
 # Packages that some templates load without using; when missing from the
@@ -537,6 +538,42 @@ def compiled_master(settings: dict[str, Any] | None = None) -> tuple[Path | None
     return out_pdf, pages, "built"
 
 
+_BUILD_DIR = re.compile(r"^(master-)?[0-9a-f]{16}$")
+_PRUNED: set[str] = set()
+
+
+def prune_old_builds(settings: dict[str, Any], *, now: float | None = None) -> int:
+    """Delete per-job build folders older than ``keep_days`` (default 7).
+
+    Only ``<sha16>`` / ``master-<sha16>`` folders directly under
+    ``output_dir`` are touched; ``index.jsonl`` (the audit log) is kept.
+    Returns the number of folders removed.
+    """
+    import shutil
+
+    keep_days = settings.get("keep_days", 7)
+    if keep_days is None or float(keep_days) <= 0:
+        return 0
+    root = Path(settings["output_dir"])
+    cutoff = (now if now is not None else time.time()) - float(keep_days) * 86400
+    removed = 0
+    try:
+        entries = list(root.iterdir())
+    except OSError:
+        return 0
+    for entry in entries:
+        if not entry.is_dir() or not _BUILD_DIR.match(entry.name):
+            continue
+        try:
+            newest = max([entry.stat().st_mtime] + [f.stat().st_mtime for f in entry.iterdir()])
+        except OSError:
+            continue
+        if newest < cutoff:
+            shutil.rmtree(entry, ignore_errors=True)
+            removed += 1
+    return removed
+
+
 def tailor_resume_for_job(
     *,
     title: str,
@@ -550,6 +587,15 @@ def tailor_resume_for_job(
     """Return the PDF to upload for this job (tailored, or master on any doubt)."""
     started = time.monotonic()
     settings = settings or load_settings()
+    root_key = str(settings.get("output_dir"))
+    if root_key not in _PRUNED:  # once per process and output folder
+        _PRUNED.add(root_key)
+        try:
+            removed = prune_old_builds(settings)
+            if removed:
+                print(f"[resume] removed {removed} resume build(s) older than {settings.get('keep_days')} days")
+        except Exception:
+            pass
 
     def finish(result: TailorResult) -> TailorResult:
         result.seconds = round(time.monotonic() - started, 2)
