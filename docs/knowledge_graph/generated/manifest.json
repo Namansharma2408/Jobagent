@@ -3804,77 +3804,77 @@
         },
         {
           "dotted": "apps.applications",
-          "line": 723,
+          "line": 745,
           "target": "apps/applications/__init__.py"
         },
         {
           "dotted": "apps.applications",
-          "line": 723,
+          "line": 745,
           "target": "apps/applications/job_policy.py"
         },
         {
           "dotted": "apps.notifications.telegram_client",
-          "line": 2885,
+          "line": 2907,
           "target": "apps/notifications/telegram_client.py"
         },
         {
           "dotted": "apps.jobboards.search",
-          "line": 685,
+          "line": 707,
           "target": "apps/jobboards/search.py"
         },
         {
           "dotted": "apps.application_intelligence.resume.latex_tailor",
-          "line": 707,
+          "line": 729,
           "target": "apps/application_intelligence/resume/latex_tailor.py"
         },
         {
           "dotted": "apps.application_intelligence.resume.latex_tailor",
-          "line": 754,
+          "line": 776,
           "target": "apps/application_intelligence/resume/latex_tailor.py"
         },
         {
           "dotted": "apps.applications.application_method",
-          "line": 1092,
+          "line": 1114,
           "target": "apps/applications/application_method.py"
         },
         {
           "dotted": "apps.observability.code_stats",
-          "line": 2536,
+          "line": 2558,
           "target": "apps/observability/code_stats.py"
         },
         {
           "dotted": "apps.applications.easy_apply",
-          "line": 2631,
+          "line": 2653,
           "target": "apps/applications/easy_apply.py"
         },
         {
           "dotted": "apps.configs.models",
-          "line": 2636,
+          "line": 2658,
           "target": "apps/configs/models.py"
         },
         {
           "dotted": "apps.application_intelligence.resume.latex_tailor",
-          "line": 512,
+          "line": 534,
           "target": "apps/application_intelligence/resume/latex_tailor.py"
         },
         {
           "dotted": "apps.forms.scanner",
-          "line": 796,
+          "line": 818,
           "target": "apps/forms/scanner.py"
         },
         {
           "dotted": "apps.applications.intelligence.adaptive_hints",
-          "line": 1568,
+          "line": 1590,
           "target": "apps/applications/intelligence/adaptive_hints.py"
         },
         {
           "dotted": "apps.forms.scanner",
-          "line": 2486,
+          "line": 2508,
           "target": "apps/forms/scanner.py"
         },
         {
           "dotted": "apps.forms.scanner",
-          "line": 1534,
+          "line": 1556,
           "target": "apps/forms/scanner.py"
         }
       ],
@@ -3903,8 +3903,8 @@
       "limitations": "Static analysis only. Import edges prove a module reference, not that a symbol is executed at runtime. Decorated, injected and dynamically dispatched call sites are not resolved.",
       "models": [],
       "path": "apps/applications/application.py",
-      "sha256": "897385ba7b2c515b2747fcb3a570ca2532b92474f167a4e8ab8ade1ca5eabdc0",
-      "size": 96010,
+      "sha256": "b66d2fd92b8c1986c14f523ec10ba18cd903e0942ef97f1472c35c5e6f8ad48d",
+      "size": 96937,
       "subsystem": "applications",
       "symbols": [
         {
@@ -3924,6 +3924,7 @@
             "_result",
             "run",
             "_field_is_empty",
+            "_treat_as_required",
             "_plan_unanswerable",
             "_ask_human",
             "_resume_radio_state",
@@ -3957,21 +3958,21 @@
         },
         {
           "kind": "function",
-          "line": 2749,
+          "line": 2771,
           "name": "_new_question_token",
           "signature": "_new_question_token()"
         },
         {
           "doc": "Map a form control to the HITL answer type and option labels. Choice controls now carry their options, so the human sees the real choices and the answer can be replayed into the same control.",
           "kind": "function",
-          "line": 2761,
+          "line": 2783,
           "name": "_hitl_answer_shape",
           "signature": "_hitl_answer_shape(field)"
         },
         {
           "doc": "Send a HITL question to the authorized Telegram user. This function is normally called after the pending question has been persisted, often through ``transaction.on_commit``. Args: pending_question_i\u2026",
           "kind": "function",
-          "line": 2789,
+          "line": 2811,
           "name": "_send_telegram_hitl_question",
           "signature": "_send_telegram_hitl_question(pending_question_id: int, application_id: int)"
         }
@@ -92197,6 +92198,12 @@
           "line": 105,
           "name": "test_validation_stop_discards_and_reports",
           "via": ""
+        },
+        {
+          "kind": "public_function",
+          "line": 120,
+          "name": "test_linkedin_choice_questions_count_as_required",
+          "via": ""
         }
       ],
       "env_vars": [],
@@ -92244,8 +92251,8 @@
       "limitations": "Static analysis only. Import edges prove a module reference, not that a symbol is executed at runtime. Decorated, injected and dynamically dispatched call sites are not resolved.",
       "models": [],
       "path": "tests/test_selective_apply.py",
-      "sha256": "65cb9e3a2537da7801b7f304cb27f506bd0569e1db7b18f38a40a26d56b73e90",
-      "size": 6126,
+      "sha256": "95700bbe3a7c1f687ec127d99b1dcb5f7aa9930edf4f04b19ef52180127f4f95",
+      "size": 7039,
       "subsystem": "tests",
       "symbols": [
         {
@@ -92308,6 +92315,13 @@
           "line": 105,
           "name": "test_validation_stop_discards_and_reports",
           "signature": "test_validation_stop_discards_and_reports(monkeypatch)"
+        },
+        {
+          "doc": "Live 2026-11-28: an unmarked required radio stalled Review.",
+          "kind": "function",
+          "line": 120,
+          "name": "test_linkedin_choice_questions_count_as_required",
+          "signature": "test_linkedin_choice_questions_count_as_required()"
         }
       ],
       "tables": []

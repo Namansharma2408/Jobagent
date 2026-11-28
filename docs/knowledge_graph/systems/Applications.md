@@ -213,6 +213,12 @@ LinkedIn Easy Apply now decides before typing:
    required empty field is resolved offline first. Any unanswerable →
    nothing is typed, all of them go to HITL in one batch, the dialog is
    discarded (`_discard_application`), `CODE=PLAN_BLOCKED`.
+   On LinkedIn, `_treat_as_required` also counts every unmarked radio /
+   select / combobox as required unless its label says optional: the
+   current markup does not mark required choices (Staffington,
+   2026-11-28: unmarked commute radio → Review stalled). LinkedIn only
+   shows step N+1 after step N's required answers are in, so the gate
+   runs per step; a block on a later step discards the whole draft.
 3. **Error gate** — `_inline_form_errors` before Next, before Review,
    after an unverified transition and when Review does not reach the
    submit state (`_validation_stop`); any visible validation message →

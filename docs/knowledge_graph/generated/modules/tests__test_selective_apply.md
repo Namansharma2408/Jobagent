@@ -7,14 +7,14 @@ evidence_type: static_analysis
 subsystem: tests
 language: python
 extraction: exact
-sha256: 65cb9e3a2537da7801b7f304cb27f506bd0569e1db7b18f38a40a26d56b73e90
+sha256: 95700bbe3a7c1f687ec127d99b1dcb5f7aa9930edf4f04b19ef52180127f4f95
 ---
 
 # tests/test_selective_apply.py
 
 > Selective LinkedIn application: fit gate and plan-before-typing gate.
 
-Generated structural note. Source file is authoritative: `tests/test_selective_apply.py` (sha256 `65cb9e3a2537da78…`).
+Generated structural note. Source file is authoritative: `tests/test_selective_apply.py` (sha256 `95700bbe3a7c1f68…`).
 
 ## Metadata
 
@@ -25,8 +25,8 @@ Generated structural note. Source file is authoritative: `tests/test_selective_a
 | Language | `python` |
 | Extraction | `exact` |
 | Role | `test` |
-| Source size | 6126 bytes |
-| Source sha256 | `65cb9e3a2537da7801b7f304cb27f506bd0569e1db7b18f38a40a26d56b73e90` |
+| Source size | 7039 bytes |
+| Source sha256 | `95700bbe3a7c1f687ec127d99b1dcb5f7aa9930edf4f04b19ef52180127f4f95` |
 
 ## Entry points
 
@@ -38,6 +38,7 @@ Generated structural note. Source file is authoritative: `tests/test_selective_a
 - `test_component_card_parsing_live_shape` (public_function, line 81)
 - `test_success_toast_is_not_a_validation_error` (public_function, line 94)
 - `test_validation_stop_discards_and_reports` (public_function, line 105)
+- `test_linkedin_choice_questions_count_as_required` (public_function, line 120)
 
 ## Classes
 
@@ -55,6 +56,7 @@ Generated structural note. Source file is authoritative: `tests/test_selective_a
 - `test_component_card_parsing_live_shape()` (line 81)
 - `test_success_toast_is_not_a_validation_error()` (line 94)
 - `test_validation_stop_discards_and_reports(monkeypatch)` (line 105)
+- `test_linkedin_choice_questions_count_as_required()` (line 120) — Live 2026-11-28: an unmarked required radio stalled Review.
 
 ## Imports (first-party)
 

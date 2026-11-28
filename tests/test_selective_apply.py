@@ -115,3 +115,17 @@ def test_validation_stop_discards_and_reports(monkeypatch):
 
     monkeypatch.setattr(agent, "_inline_form_errors", lambda: [], raising=False)
     assert agent._validation_stop("before Review") is None
+
+
+def test_linkedin_choice_questions_count_as_required():
+    """Live 2026-11-28: an unmarked required radio stalled Review."""
+    agent = _agent({})
+    agent.page = SimpleNamespace(url="https://www.linkedin.com/jobs/view/1/")
+    commute = _field("Are you comfortable commuting to this job's location?", kind=FieldKind.RADIO,
+                     required=False, options=[FormOption("y", "Yes"), FormOption("n", "No")])
+    optional_choice = _field("Pronouns (optional)", kind=FieldKind.SELECT, required=False, value="Select an option")
+    optional_text = _field("Enter city or location", required=False)
+    snapshot = SimpleNamespace(fields=[commute, optional_choice, optional_text])
+    assert [f.question for f in agent._plan_unanswerable(snapshot)] == [commute.question]
+    agent.page = SimpleNamespace(url="https://boards.greenhouse.io/acme/jobs/1")
+    assert agent._plan_unanswerable(snapshot) == []

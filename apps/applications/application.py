@@ -418,12 +418,34 @@ class DeterministicApplicationAgent:
             return True
         return not value
 
+    def _treat_as_required(self, field) -> bool:
+        """Required as far as the plan gate is concerned.
+
+        LinkedIn's current Easy Apply markup does not mark required radio
+        groups and dropdowns (observed 2026-11-28: "Are you comfortable
+        commuting to this job's location?" scanned as optional, then
+        Review refused to advance). Every LinkedIn screening choice is
+        required unless its label says optional.
+        """
+        if getattr(field, "required", False):
+            return True
+        kind = getattr(getattr(field, "kind", None), "value", "")
+        if kind not in {"radio", "select", "combobox"}:
+            return False
+        if "optional" in str(getattr(field, "question", "") or "").lower():
+            return False
+        try:
+            url = str(getattr(self.page, "url", "") or "")
+        except Exception:
+            url = ""
+        return "linkedin.com" in url
+
     def _plan_unanswerable(self, snapshot) -> list:
         """Required empty fields the pipeline cannot answer (nothing typed)."""
         runner = self.form_engine.runner
         blocked = []
         for field in getattr(snapshot, "fields", []) or []:
-            if not getattr(field, "required", False) or not self._field_is_empty(field):
+            if not self._treat_as_required(field) or not self._field_is_empty(field):
                 continue
             try:
                 resolution = runner._resolve_with_pipeline(field)

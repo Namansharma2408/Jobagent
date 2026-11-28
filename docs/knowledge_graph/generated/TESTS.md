@@ -1474,7 +1474,7 @@ Imports under test:
 - [[apps__forms__models|apps/forms/models.py]] — evidence: `test_reference`
 - [[apps__jobboards__search|apps/jobboards/search.py]] — evidence: `test_reference`
 
-Test functions: 10
+Test functions: 11
 
 ## [[tests__test_soak|tests/test_soak.py]]
 
