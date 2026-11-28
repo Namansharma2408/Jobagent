@@ -10,7 +10,7 @@ scope: dependency-edges
 
 Directed first-party import edges (`importer` -> `imported`). Evidence category: `static_import`. An import proves a reference, not an executed call.
 
-Total edges: **1971**
+Total edges: **1975**
 
 - [[apps__analytics__urls|apps/analytics/urls.py]] → [[apps__analytics__views|apps/analytics/views.py]]
 - [[apps__analytics__views|apps/analytics/views.py]] → [[apps__core__api|apps/core/api.py]]
@@ -94,6 +94,7 @@ Total edges: **1971**
 - [[apps__applications__application|apps/applications/application.py]] → [[apps__jobboards__search|apps/jobboards/search.py]]
 - [[apps__applications__application|apps/applications/application.py]] → [[apps__notifications__telegram_client|apps/notifications/telegram_client.py]]
 - [[apps__applications__application|apps/applications/application.py]] → [[apps__observability__code_stats|apps/observability/code_stats.py]]
+- [[apps__applications__application|apps/applications/application.py]] → [[apps__pacing__linkedin|apps/pacing/linkedin.py]]
 - [[apps__applications__easy_apply|apps/applications/easy_apply.py]] → [[apps__configs__models|apps/configs/models.py]]
 - [[apps__applications__easy_apply|apps/applications/easy_apply.py]] → [[apps__core__logging|apps/core/logging.py]]
 - [[apps__applications__exploration__iframe_scan|apps/applications/exploration/iframe_scan.py]] → [[apps__applications__exploration__redact|apps/applications/exploration/redact.py]]
@@ -1309,6 +1310,7 @@ Total edges: **1971**
 - [[main|main.py]] → [[apps__outreach__people_config|apps/outreach/people_config.py]]
 - [[main|main.py]] → [[apps__outreach__people_store|apps/outreach/people_store.py]]
 - [[main|main.py]] → [[apps__outreach__people_workflow|apps/outreach/people_workflow.py]]
+- [[main|main.py]] → [[apps__pacing__daily_cap|apps/pacing/daily_cap.py]]
 - [[main|main.py]] → [[apps__pacing__linkedin|apps/pacing/linkedin.py]]
 - [[main|main.py]] → [[apps__wellfound_dom__orchestrator|apps/wellfound_dom/orchestrator.py]]
 - [[main|main.py]] → [[apps__wellfound_dom__pipeline|apps/wellfound_dom/pipeline.py]]
@@ -1568,6 +1570,8 @@ Total edges: **1971**
 - [[tests__test_company_intel_waas_browser|tests/test_company_intel_waas_browser.py]] → [[apps__discovery__models|apps/discovery/models.py]]
 - [[tests__test_company_intel_waas_browser|tests/test_company_intel_waas_browser.py]] → [[apps__leadgen__models|apps/leadgen/models.py]]
 - [[tests__test_config_validation|tests/test_config_validation.py]] → [[apps__core__config|apps/core/config.py]]
+- [[tests__test_daily_cap|tests/test_daily_cap.py]] → [[apps__pacing__daily_cap|apps/pacing/daily_cap.py]]
+- [[tests__test_daily_cap|tests/test_daily_cap.py]] → [[apps__pacing__linkedin|apps/pacing/linkedin.py]]
 - [[tests__test_database_graph|tests/test_database_graph.py]] → apps/core/__init__.py
 - [[tests__test_database_graph|tests/test_database_graph.py]] → [[apps__core__config|apps/core/config.py]]
 - [[tests__test_database_graph|tests/test_database_graph.py]] → [[apps__knowledge__db__init|apps/knowledge/db/__init__.py]]

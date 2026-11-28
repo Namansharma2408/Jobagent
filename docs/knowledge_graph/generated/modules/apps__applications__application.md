@@ -7,12 +7,12 @@ evidence_type: static_analysis
 subsystem: applications
 language: python
 extraction: exact
-sha256: 5626e644243ee05651c3ad8de24d6ebf3488432c77d4e44b5cbbb161c0303302
+sha256: fc13e981397b28c8d170f4440062482c69848a6099cf5d54c38574ef0766c3a1
 ---
 
 # apps/applications/application.py
 
-Generated structural note. Source file is authoritative: `apps/applications/application.py` (sha256 `5626e644243ee056…`).
+Generated structural note. Source file is authoritative: `apps/applications/application.py` (sha256 `fc13e981397b28c8…`).
 
 ## Metadata
 
@@ -23,8 +23,8 @@ Generated structural note. Source file is authoritative: `apps/applications/appl
 | Language | `python` |
 | Extraction | `exact` |
 | Role | `module` |
-| Source size | 97725 bytes |
-| Source sha256 | `5626e644243ee05651c3ad8de24d6ebf3488432c77d4e44b5cbbb161c0303302` |
+| Source size | 98675 bytes |
+| Source sha256 | `fc13e981397b28c8d170f4440062482c69848a6099cf5d54c38574ef0766c3a1` |
 
 ## Entry points
 
@@ -35,13 +35,13 @@ Generated structural note. Source file is authoritative: `apps/applications/appl
 
 - `ApplicationResult` (line 48)
 - `DeterministicApplicationAgent` (line 60) — High-level application workflow controller. This class is responsible only for: JOB_DETAILS ↓ EASY APPLY ↓ APPLICATION_FORM ↓ REVIEW ↓ SUBMITTED All form-specific intelligence is delegated to FormEng…
-  - methods: `__init__`, `_result`, `run`, `_field_is_empty`, `_treat_as_required`, `_plan_unanswerable`, `_ask_human`, `_resume_radio_state`, `_ensure_resume_uploaded`, `_looks_like_error`, `_inline_form_errors`, `_validation_stop`, `_discard_application`, `_page_job_header`, `_job_description_text`, `_selection_decision`, `_prepare_resume`, `_set_job_context`, `_record_intelligence_outcome`, `_reset`, `_validate_state_preconditions`, `_wait_for_readiness`, `_transition_state`, `_update_state`, `_handle_job_details`, `_verify_application_form_loaded`, `_handle_form`, `_safe_next`, `_safe_review`, `_safe_submit`, `_next_key`, `_wait_transition`, `_handle_review`, `_validated_application_id`
+  - methods: `__init__`, `_result`, `run`, `_field_is_empty`, `_treat_as_required`, `_plan_unanswerable`, `_ask_human`, `_resume_radio_state`, `_ensure_resume_uploaded`, `_looks_like_error`, `_inline_form_errors`, `_validation_stop`, `_discard_application`, `_page_job_header`, `_job_description_text`, `_selection_decision`, `_prepare_resume`, `_set_job_context`, `_record_intelligence_outcome`, `_reset`, `_validate_state_preconditions`, `_wait_for_readiness`, `_transition_state`, `_update_state`, `_handle_job_details`, `_verify_application_form_loaded`, `_daily_limit_text`, `_handle_form`, `_safe_next`, `_safe_review`, `_safe_submit`, `_next_key`, `_wait_transition`, `_handle_review`, `_validated_application_id`
 
 ## Functions
 
-- `_new_question_token()` (line 2788)
-- `_hitl_answer_shape(field)` (line 2800) — Map a form control to the HITL answer type and option labels. Choice controls now carry their options, so the human sees the real choices and the answer can be replayed into the same control.
-- `_send_telegram_hitl_question(pending_question_id: int, application_id: int)` (line 2828) — Send a HITL question to the authorized Telegram user. This function is normally called after the pending question has been persisted, often through ``transaction.on_commit``. Args: pending_question_i…
+- `_new_question_token()` (line 2810)
+- `_hitl_answer_shape(field)` (line 2822) — Map a form control to the HITL answer type and option labels. Choice controls now carry their options, so the human sees the real choices and the answer can be replayed into the same control.
+- `_send_telegram_hitl_question(pending_question_id: int, application_id: int)` (line 2850) — Send a HITL question to the authorized Telegram user. This function is normally called after the pending question has been persisted, often through ``transaction.on_commit``. Args: pending_question_i…
 
 ## Imports (first-party)
 
@@ -63,6 +63,7 @@ Generated structural note. Source file is authoritative: `apps/applications/appl
 - [[apps__jobboards__search|apps/jobboards/search.py]] — evidence: `static_import`
 - [[apps__notifications__telegram_client|apps/notifications/telegram_client.py]] — evidence: `static_import`
 - [[apps__observability__code_stats|apps/observability/code_stats.py]] — evidence: `static_import`
+- [[apps__pacing__linkedin|apps/pacing/linkedin.py]] — evidence: `static_import`
 
 ## Dependents
 

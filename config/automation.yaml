@@ -137,6 +137,20 @@ answers:
 applications:
   require_per_job_approval: false
 
+# Self-adjusting daily submission cap (apps/pacing/daily_cap.py). Only
+# verified submissions count; dry runs never do. When the board shows its
+# daily-limit message the run stops and the next day's cap is
+# target_share of the count reached; a day that used its whole cap
+# without a limit message grows the cap by `growth`.
+daily_caps:
+  linkedin:
+    enabled: true
+    start_cap: 20
+    min_cap: 5
+    max_cap: 150
+    growth: 1.2
+    target_share: 0.8
+
 # Which jobs to apply to, decided before Easy Apply opens
 # (apps/applications/job_policy.py). Titles above the candidate's level,
 # postings asking more than max_years_required, foreign jobs that are

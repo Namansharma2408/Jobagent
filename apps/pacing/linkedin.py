@@ -61,6 +61,11 @@ _PAUSE_TERMS = (
     "easy apply paused",
     "you've reached the easy apply limit",
     "easy apply limit",
+    "easy apply application limit",
+    "reached the daily limit",
+    "reached today's limit",
+    "application limit for today",
+    "limit for today",
     "applications are paused",
 )
 _RATE_LIMIT_TERMS = (

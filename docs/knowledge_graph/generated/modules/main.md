@@ -7,12 +7,12 @@ evidence_type: static_analysis
 subsystem: root
 language: python
 extraction: exact
-sha256: a7e6c7f3d1858f210c5e2344d64e997b49292f3eae88ae1922a5d9aeb6b2d3ed
+sha256: e20597eabc73fdbffed7385a9e2cefd0905e53978025d43d9137ee0aa53cb2d0
 ---
 
 # main.py
 
-Generated structural note. Source file is authoritative: `main.py` (sha256 `a7e6c7f3d1858f21…`).
+Generated structural note. Source file is authoritative: `main.py` (sha256 `e20597eabc73fdbf…`).
 
 ## Metadata
 
@@ -23,26 +23,26 @@ Generated structural note. Source file is authoritative: `main.py` (sha256 `a7e6
 | Language | `python` |
 | Extraction | `exact` |
 | Role | `module` |
-| Source size | 119814 bytes |
-| Source sha256 | `a7e6c7f3d1858f210c5e2344d64e997b49292f3eae88ae1922a5d9aeb6b2d3ed` |
+| Source size | 120896 bytes |
+| Source sha256 | `e20597eabc73fdbffed7385a9e2cefd0905e53978025d43d9137ee0aa53cb2d0` |
 
 ## Entry points
 
 - `parse_args` (public_function, line 66)
 - `load_json` (public_function, line 524)
 - `run_board` (public_function, line 651)
-- `run_career_pages` (public_function, line 1282)
-- `run_browser_profile_status` (public_function, line 1485)
-- `run_browser_login` (public_function, line 1521)
-- `reconcile_discovery_counts` (public_function, line 1547)
-- `run_discovery_only` (public_function, line 1602)
-- `run_outreach` (public_function, line 2022)
-- `run_people_outreach` (public_function, line 2064)
-- `run_people_outreach_command` (public_function, line 2252)
-- `run_wellfound_dom_command` (public_function, line 2675)
-- `print_wellfound_dom_summary` (public_function, line 2763)
-- `run_auth` (public_function, line 2788)
-- `main` (public_function, line 2831)
+- `run_career_pages` (public_function, line 1304)
+- `run_browser_profile_status` (public_function, line 1507)
+- `run_browser_login` (public_function, line 1543)
+- `reconcile_discovery_counts` (public_function, line 1569)
+- `run_discovery_only` (public_function, line 1624)
+- `run_outreach` (public_function, line 2044)
+- `run_people_outreach` (public_function, line 2086)
+- `run_people_outreach_command` (public_function, line 2274)
+- `run_wellfound_dom_command` (public_function, line 2697)
+- `print_wellfound_dom_summary` (public_function, line 2785)
+- `run_auth` (public_function, line 2810)
+- `main` (public_function, line 2853)
 - `__main__` (script, line 1) — via `__main__`
 
 ## Classes
@@ -59,27 +59,27 @@ Generated structural note. Source file is authoritative: `main.py` (sha256 `a7e6
 - `_filter_stream_kwargs(board, kwargs: dict)` (line 590) — Pass only the stream_jobs params a board actually accepts. Boards evolve independently; without this, a LinkedIn-only parameter (e.g. experience_levels) crashes other boards with TypeError and kills…
 - `_stream_board_jobs(board, kwargs: dict, board_name: str)` (line 618) — Stream a board's jobs over its configured location dimensions. LinkedIn's search adapter consumes the full matrix internally so its query scheduler can rotate across pairs. Legacy adapters accept a s…
 - `run_board(board_name: str, ctx: BoardContext, search_config: dict, logger: AppliedJobsLogger, max_applications: int | None=None, target_confirmed: int | None=None, max_attempts: int | None=None, confirmed_count: int=0, attempted_count: int=0)` (line 651)
-- `run_career_pages(ctx: BoardContext, search_config: dict, logger: AppliedJobsLogger, max_applications: int, career_urls: list[str] | None=None, only_url: str | None=None)` (line 1282)
-- `run_browser_profile_status()` (line 1485) — Print the configured browser profile and whether it is launchable. Read-only: only the account marker metadata is read, never cookies or tokens.
-- `run_browser_login()` (line 1521) — Open the configured shared browser profile for manual sign-in. This command never reads, types or stores a credential: the operator signs in inside the visible browser window. The profile is closed o…
-- `reconcile_discovery_counts(board_counters: dict, *, discovered: int, recorded: int, duplicates: int, rejected_non_remote: int, dropped_by_cap: int)` (line 1547) — Check that a discovery run's card accounting adds up. Two identities must hold: ``cards_parsed`` ``= cards_duplicate_in_search + cards_rejected_remote + cards_below_min_salary + cards_accepted`` ``ca…
-- `run_discovery_only(board_name: str, search_config: dict, *, profile: dict, headless: bool=False, enrich_details: bool=False, max_discoveries: int | None=None)` (line 1602) — Discover and persist jobs from one board WITHOUT applying. Discovery-only is structurally incapable of submitting an application: ``apply_to_job`` is never called and no queue claim is taken. Each jo…
-- `run_outreach(page, profile: dict, search_config: dict)` (line 2022)
-- `run_people_outreach(page, *, config=None, store=None)` (line 2064) — Run the isolated company People workflow.
-- `run_people_outreach_command(*, headless: bool=False, dry_run: bool=False)` (line 2252) — Run People Outreach using the existing persistent LinkedIn session.
-- `_people_queue_status(store: PeopleCandidateStore)` (line 2420) — Show queue status and outstanding counts.
-- `_people_queue_list(store: PeopleCandidateStore, state_filter: str | None)` (line 2437) — List candidates filtered by queue state.
-- `_people_gate_check(store: PeopleCandidateStore)` (line 2484) — Check whether a new exploration run is permitted.
-- `_people_queue_resume(store: PeopleCandidateStore, *, batch_size: int=25, limit: int | None=None)` (line 2507) — Resume offline processing of already-persisted candidates. Drains ``classified``/``queued``/``failed`` rows in configurable batches toward ``in_review`` for human review, using only validated state-m…
-- `_people_review(store: PeopleCandidateStore, state_filter: str | None)` (line 2551) — List outstanding candidates for manual review (read-only).
-- `_people_manual_decision(store: PeopleCandidateStore, *, profile_url: str, action: str, reason: str | None)` (line 2588) — Apply one explicit manual resolve/skip decision.
-- `_classify_linkedin_session_state(*, url_lower: str, signal_event: str='')` (line 2617) — Deterministic session classification; detection only, no bypass.
-- `_log_linkedin_session_check(*, page, signal_event: str='', signal_matched: str='', reason: str='', auth_state: str='')` (line 2640) — Deterministic diagnostics for the startup session check. Never logs secrets.
-- `run_wellfound_dom_command(args)` (line 2675) — Offline Wellfound DOM bulk run. Safe defaults: dry-run, no submit.
-- `print_wellfound_dom_summary(mode: str, summary: dict, files_created: list[str] | None=None)` (line 2763) — Concise, single-screen run summary (stdout only).
-- `run_auth(args)` (line 2788) — Standalone auth mode: log in / sign up on any URL using .env credentials and the MANDATORY Chrome profile.
-- `main()` (line 2831)
-- `_print_batch_report(target_confirmed: int, max_attempts: int | str, dry_run: bool, auto_submit: bool, logger: AppliedJobsLogger, search_config: dict, queue_tracker, resource_monitor, current_run_attempted: int=0, current_run_confirmed: int=0, current_run_discovered: int=0, current_run_statuses: dict | None=None)` (line 3464) — Print comprehensive batch execution report.
+- `run_career_pages(ctx: BoardContext, search_config: dict, logger: AppliedJobsLogger, max_applications: int, career_urls: list[str] | None=None, only_url: str | None=None)` (line 1304)
+- `run_browser_profile_status()` (line 1507) — Print the configured browser profile and whether it is launchable. Read-only: only the account marker metadata is read, never cookies or tokens.
+- `run_browser_login()` (line 1543) — Open the configured shared browser profile for manual sign-in. This command never reads, types or stores a credential: the operator signs in inside the visible browser window. The profile is closed o…
+- `reconcile_discovery_counts(board_counters: dict, *, discovered: int, recorded: int, duplicates: int, rejected_non_remote: int, dropped_by_cap: int)` (line 1569) — Check that a discovery run's card accounting adds up. Two identities must hold: ``cards_parsed`` ``= cards_duplicate_in_search + cards_rejected_remote + cards_below_min_salary + cards_accepted`` ``ca…
+- `run_discovery_only(board_name: str, search_config: dict, *, profile: dict, headless: bool=False, enrich_details: bool=False, max_discoveries: int | None=None)` (line 1624) — Discover and persist jobs from one board WITHOUT applying. Discovery-only is structurally incapable of submitting an application: ``apply_to_job`` is never called and no queue claim is taken. Each jo…
+- `run_outreach(page, profile: dict, search_config: dict)` (line 2044)
+- `run_people_outreach(page, *, config=None, store=None)` (line 2086) — Run the isolated company People workflow.
+- `run_people_outreach_command(*, headless: bool=False, dry_run: bool=False)` (line 2274) — Run People Outreach using the existing persistent LinkedIn session.
+- `_people_queue_status(store: PeopleCandidateStore)` (line 2442) — Show queue status and outstanding counts.
+- `_people_queue_list(store: PeopleCandidateStore, state_filter: str | None)` (line 2459) — List candidates filtered by queue state.
+- `_people_gate_check(store: PeopleCandidateStore)` (line 2506) — Check whether a new exploration run is permitted.
+- `_people_queue_resume(store: PeopleCandidateStore, *, batch_size: int=25, limit: int | None=None)` (line 2529) — Resume offline processing of already-persisted candidates. Drains ``classified``/``queued``/``failed`` rows in configurable batches toward ``in_review`` for human review, using only validated state-m…
+- `_people_review(store: PeopleCandidateStore, state_filter: str | None)` (line 2573) — List outstanding candidates for manual review (read-only).
+- `_people_manual_decision(store: PeopleCandidateStore, *, profile_url: str, action: str, reason: str | None)` (line 2610) — Apply one explicit manual resolve/skip decision.
+- `_classify_linkedin_session_state(*, url_lower: str, signal_event: str='')` (line 2639) — Deterministic session classification; detection only, no bypass.
+- `_log_linkedin_session_check(*, page, signal_event: str='', signal_matched: str='', reason: str='', auth_state: str='')` (line 2662) — Deterministic diagnostics for the startup session check. Never logs secrets.
+- `run_wellfound_dom_command(args)` (line 2697) — Offline Wellfound DOM bulk run. Safe defaults: dry-run, no submit.
+- `print_wellfound_dom_summary(mode: str, summary: dict, files_created: list[str] | None=None)` (line 2785) — Concise, single-screen run summary (stdout only).
+- `run_auth(args)` (line 2810) — Standalone auth mode: log in / sign up on any URL using .env credentials and the MANDATORY Chrome profile.
+- `main()` (line 2853)
+- `_print_batch_report(target_confirmed: int, max_attempts: int | str, dry_run: bool, auto_submit: bool, logger: AppliedJobsLogger, search_config: dict, queue_tracker, resource_monitor, current_run_attempted: int=0, current_run_confirmed: int=0, current_run_discovered: int=0, current_run_statuses: dict | None=None)` (line 3486) — Print comprehensive batch execution report.
 
 ## Imports (first-party)
 
@@ -110,6 +110,7 @@ Generated structural note. Source file is authoritative: `main.py` (sha256 `a7e6
 - [[apps__outreach__people_config|apps/outreach/people_config.py]] — evidence: `static_import`
 - [[apps__outreach__people_store|apps/outreach/people_store.py]] — evidence: `static_import`
 - [[apps__outreach__people_workflow|apps/outreach/people_workflow.py]] — evidence: `static_import`
+- [[apps__pacing__daily_cap|apps/pacing/daily_cap.py]] — evidence: `static_import`
 - [[apps__pacing__linkedin|apps/pacing/linkedin.py]] — evidence: `static_import`
 - [[apps__wellfound_dom__orchestrator|apps/wellfound_dom/orchestrator.py]] — evidence: `static_import`
 - [[apps__wellfound_dom__pipeline|apps/wellfound_dom/pipeline.py]] — evidence: `static_import`

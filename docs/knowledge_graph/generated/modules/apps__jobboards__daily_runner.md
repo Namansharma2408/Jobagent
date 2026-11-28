@@ -60,6 +60,9 @@ Generated structural note. Source file is authoritative: `apps/jobboards/daily_r
 
 - No test imports this module directly.
 
+Name-based candidates (weak evidence, not verified by imports):
+- [[tests__test_daily_cap|tests/test_daily_cap.py]] — evidence: `name_heuristic`
+
 ## Configuration referenced
 
 - None detected statically.

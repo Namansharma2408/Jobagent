@@ -1472,10 +1472,32 @@ class DeterministicApplicationAgent:
     # Form
     # ========================================================
 
+    def _daily_limit_text(self) -> str | None:
+        """LinkedIn's "daily Easy Apply limit reached" message, if shown."""
+        try:
+            from apps.pacing.linkedin import LinkedInEvent, classify_linkedin_text
+
+            dialog = get_open_dialog(self.page)
+            text = dialog.inner_text(timeout=1_500) if dialog is not None else ""
+            signal = classify_linkedin_text(text[:4000])
+        except Exception:
+            return None
+        if signal.event is LinkedInEvent.EASY_APPLY_PAUSE:
+            return signal.matched_text
+        return None
+
     def _handle_form(
         self,
     ) -> ApplicationResult | None:
         print("[form] Starting intelligence-driven form pipeline...")
+
+        limit = self._daily_limit_text()
+        if limit:
+            print(f"[form] CODE=EASY_APPLY_DAILY_LIMIT LinkedIn says: {limit!r}; stopping for today.")
+            self._discard_application()
+            result = self._result("rate_limited", f"CODE=EASY_APPLY_DAILY_LIMIT {limit}")
+            self._record_intelligence_outcome(result)
+            return result
 
         # ====================================================
         # Phase 1: SCAN the form (no filling yet)

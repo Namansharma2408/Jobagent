@@ -10,7 +10,7 @@ scope: source-tests
 
 Test files and the first-party modules they import. The import link is the strongest available static signal; it does not prove the test exercises every symbol in the module.
 
-Indexed test files: **135**
+Indexed test files: **136**
 
 ## [[tests__browser__test_identity|tests/browser/test_identity.py]]
 
@@ -452,6 +452,16 @@ Imports under test:
 - [[apps__core__config|apps/core/config.py]] — evidence: `test_reference`
 
 Test functions: 5
+
+## [[tests__test_daily_cap|tests/test_daily_cap.py]]
+
+> Self-adjusting daily submission cap.
+
+Imports under test:
+- [[apps__pacing__daily_cap|apps/pacing/daily_cap.py]] — evidence: `test_reference`
+- [[apps__pacing__linkedin|apps/pacing/linkedin.py]] — evidence: `test_reference`
+
+Test functions: 10
 
 ## [[tests__test_database_graph|tests/test_database_graph.py]]
 

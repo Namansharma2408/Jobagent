@@ -16,8 +16,8 @@
     },
     "config/automation.yaml": {
       "language": "yaml",
-      "sha256": "51dc1104004559eca5b198a0991cffadb199fc3678af4ca18e550bb22c87ba69",
-      "size": 4735
+      "sha256": "bdaa425b07b8187c15141e69f0a917ab0d8c312014aa5d30bb96b2b5da0bebf9",
+      "size": 5193
     },
     "config/people_campaign.yaml": {
       "language": "yaml",
@@ -38,9 +38,9 @@
   "counts": {
     "config_files": 5,
     "non_code_assets": 29,
-    "notes": 696,
-    "source_files": 696,
-    "test_files": 135
+    "notes": 698,
+    "source_files": 698,
+    "test_files": 136
   },
   "files": {
     "apps/analytics/apps.py": {
@@ -3814,7 +3814,7 @@
         },
         {
           "dotted": "apps.notifications.telegram_client",
-          "line": 2924,
+          "line": 2946,
           "target": "apps/notifications/telegram_client.py"
         },
         {
@@ -3843,18 +3843,23 @@
           "target": "apps/applications/application_method.py"
         },
         {
+          "dotted": "apps.pacing.linkedin",
+          "line": 1478,
+          "target": "apps/pacing/linkedin.py"
+        },
+        {
           "dotted": "apps.observability.code_stats",
-          "line": 2575,
+          "line": 2597,
           "target": "apps/observability/code_stats.py"
         },
         {
           "dotted": "apps.applications.easy_apply",
-          "line": 2670,
+          "line": 2692,
           "target": "apps/applications/easy_apply.py"
         },
         {
           "dotted": "apps.configs.models",
-          "line": 2675,
+          "line": 2697,
           "target": "apps/configs/models.py"
         },
         {
@@ -3869,17 +3874,17 @@
         },
         {
           "dotted": "apps.applications.intelligence.adaptive_hints",
-          "line": 1607,
+          "line": 1629,
           "target": "apps/applications/intelligence/adaptive_hints.py"
         },
         {
           "dotted": "apps.forms.scanner",
-          "line": 2525,
+          "line": 2547,
           "target": "apps/forms/scanner.py"
         },
         {
           "dotted": "apps.forms.scanner",
-          "line": 1573,
+          "line": 1595,
           "target": "apps/forms/scanner.py"
         }
       ],
@@ -3901,15 +3906,16 @@
         "apps/jobboards/remote_filter.py",
         "apps/jobboards/search.py",
         "apps/notifications/telegram_client.py",
-        "apps/observability/code_stats.py"
+        "apps/observability/code_stats.py",
+        "apps/pacing/linkedin.py"
       ],
       "kind": "module",
       "language": "python",
       "limitations": "Static analysis only. Import edges prove a module reference, not that a symbol is executed at runtime. Decorated, injected and dynamically dispatched call sites are not resolved.",
       "models": [],
       "path": "apps/applications/application.py",
-      "sha256": "5626e644243ee05651c3ad8de24d6ebf3488432c77d4e44b5cbbb161c0303302",
-      "size": 97725,
+      "sha256": "fc13e981397b28c8d170f4440062482c69848a6099cf5d54c38574ef0766c3a1",
+      "size": 98675,
       "subsystem": "applications",
       "symbols": [
         {
@@ -3951,6 +3957,7 @@
             "_update_state",
             "_handle_job_details",
             "_verify_application_form_loaded",
+            "_daily_limit_text",
             "_handle_form",
             "_safe_next",
             "_safe_review",
@@ -3964,21 +3971,21 @@
         },
         {
           "kind": "function",
-          "line": 2788,
+          "line": 2810,
           "name": "_new_question_token",
           "signature": "_new_question_token()"
         },
         {
           "doc": "Map a form control to the HITL answer type and option labels. Choice controls now carry their options, so the human sees the real choices and the answer can be replayed into the same control.",
           "kind": "function",
-          "line": 2800,
+          "line": 2822,
           "name": "_hitl_answer_shape",
           "signature": "_hitl_answer_shape(field)"
         },
         {
           "doc": "Send a HITL question to the authorized Telegram user. This function is normally called after the pending question has been persisted, often through ``transaction.on_commit``. Args: pending_question_i\u2026",
           "kind": "function",
-          "line": 2828,
+          "line": 2850,
           "name": "_send_telegram_hitl_question",
           "signature": "_send_telegram_hitl_question(pending_question_id: int, application_id: int)"
         }
@@ -52988,6 +52995,70 @@
       ],
       "tables": []
     },
+    "apps/pacing/daily_cap.py": {
+      "config_refs": [
+        "config/automation.yaml",
+        "data/daily_caps.json"
+      ],
+      "docstring": "Self-adjusting daily submission cap per board.",
+      "entry_points": [
+        {
+          "kind": "public_function",
+          "line": 38,
+          "name": "load_settings",
+          "via": ""
+        },
+        {
+          "kind": "public_class",
+          "line": 54,
+          "name": "DailyCap",
+          "via": "dataclass"
+        }
+      ],
+      "env_vars": [
+        "JOBAGENT_AUTOMATION_CONFIG"
+      ],
+      "extraction": "exact",
+      "import_details": [],
+      "imports": [],
+      "kind": "module",
+      "language": "python",
+      "limitations": "Static analysis only. Import edges prove a module reference, not that a symbol is executed at runtime. Decorated, injected and dynamically dispatched call sites are not resolved.",
+      "models": [],
+      "path": "apps/pacing/daily_cap.py",
+      "sha256": "9eca37e56d22c4082bf9b90bfa62bf667761c00c3cdbd7de1297f4e33581152a",
+      "size": 5500,
+      "subsystem": "pacing",
+      "symbols": [
+        {
+          "kind": "function",
+          "line": 38,
+          "name": "load_settings",
+          "signature": "load_settings(board: str, path: Path | None=None)"
+        },
+        {
+          "decorators": [
+            "dataclass"
+          ],
+          "kind": "class",
+          "line": 54,
+          "methods": [
+            "load",
+            "_roll_over",
+            "_save",
+            "enabled",
+            "cap",
+            "count",
+            "remaining",
+            "record_submission",
+            "record_limit_hit",
+            "describe"
+          ],
+          "name": "DailyCap"
+        }
+      ],
+      "tables": []
+    },
     "apps/pacing/errors.py": {
       "config_refs": [],
       "docstring": "Error classification and retry policy decisions.",
@@ -53320,43 +53391,43 @@
         },
         {
           "kind": "public_class",
-          "line": 81,
+          "line": 86,
           "name": "LinkedInSignal",
           "via": "dataclass(frozen=True)"
         },
         {
           "kind": "public_class",
-          "line": 86,
+          "line": 91,
           "name": "LinkedInProtectionError",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 101,
+          "line": 106,
           "name": "classify_linkedin_text",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 118,
+          "line": 123,
           "name": "classify_linkedin_url",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 126,
+          "line": 131,
           "name": "check_linkedin_page",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 140,
+          "line": 145,
           "name": "assert_linkedin_allowed",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 157,
+          "line": 162,
           "name": "redact_secrets",
           "via": ""
         }
@@ -53370,8 +53441,8 @@
       "limitations": "Static analysis only. Import edges prove a module reference, not that a symbol is executed at runtime. Decorated, injected and dynamically dispatched call sites are not resolved.",
       "models": [],
       "path": "apps/pacing/linkedin.py",
-      "sha256": "9d280a6a33cfc93549ddd85543cb02a925060e557b59060b30dd8bd0a412088c",
-      "size": 4598,
+      "sha256": "6bc9d7250f3ec8d75fd3de5d4eb22e69936f9d1abbd6cb89d8c21bc63460fa78",
+      "size": 4752,
       "subsystem": "pacing",
       "symbols": [
         {
@@ -53388,7 +53459,7 @@
             "dataclass(frozen=True)"
           ],
           "kind": "class",
-          "line": 81,
+          "line": 86,
           "name": "LinkedInSignal"
         },
         {
@@ -53397,7 +53468,7 @@
           ],
           "doc": "Raised when a LinkedIn protection signal is observed. Automation must stop, state must be persisted, and the user must be notified. It is never retryable automatically.",
           "kind": "class",
-          "line": 86,
+          "line": 91,
           "methods": [
             "__init__"
           ],
@@ -53405,33 +53476,33 @@
         },
         {
           "kind": "function",
-          "line": 101,
+          "line": 106,
           "name": "classify_linkedin_text",
           "signature": "classify_linkedin_text(text: str)"
         },
         {
           "kind": "function",
-          "line": 118,
+          "line": 123,
           "name": "classify_linkedin_url",
           "signature": "classify_linkedin_url(url: str)"
         },
         {
           "kind": "function",
-          "line": 126,
+          "line": 131,
           "name": "check_linkedin_page",
           "signature": "check_linkedin_page(*, url: str='', text: str='', status_code: int | None=None)"
         },
         {
           "doc": "Raise LinkedInProtectionError when a protection signal appears.",
           "kind": "function",
-          "line": 140,
+          "line": 145,
           "name": "assert_linkedin_allowed",
           "signature": "assert_linkedin_allowed(*, url: str='', text: str='', status_code: int | None=None)"
         },
         {
           "doc": "Strip cookies/tokens/passwords from a log line.",
           "kind": "function",
-          "line": 157,
+          "line": 162,
           "name": "redact_secrets",
           "signature": "redact_secrets(text: str)"
         }
@@ -57286,73 +57357,73 @@
         },
         {
           "kind": "public_function",
-          "line": 1282,
+          "line": 1304,
           "name": "run_career_pages",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 1485,
+          "line": 1507,
           "name": "run_browser_profile_status",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 1521,
+          "line": 1543,
           "name": "run_browser_login",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 1547,
+          "line": 1569,
           "name": "reconcile_discovery_counts",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 1602,
+          "line": 1624,
           "name": "run_discovery_only",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 2022,
+          "line": 2044,
           "name": "run_outreach",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 2064,
+          "line": 2086,
           "name": "run_people_outreach",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 2252,
+          "line": 2274,
           "name": "run_people_outreach_command",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 2675,
+          "line": 2697,
           "name": "run_wellfound_dom_command",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 2763,
+          "line": 2785,
           "name": "print_wellfound_dom_summary",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 2788,
+          "line": 2810,
           "name": "run_auth",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 2831,
+          "line": 2853,
           "name": "main",
           "via": ""
         },
@@ -57463,87 +57534,87 @@
         },
         {
           "dotted": "apps.browser",
-          "line": 1490,
+          "line": 1512,
           "target": "apps/browser/__init__.py"
         },
         {
           "dotted": "apps.browser",
-          "line": 1490,
+          "line": 1512,
           "target": "apps/browser/manager.py"
         },
         {
           "dotted": "apps.browser",
-          "line": 1529,
+          "line": 1551,
           "target": "apps/browser/__init__.py"
         },
         {
           "dotted": "apps.browser",
-          "line": 1529,
+          "line": 1551,
           "target": "apps/browser/manager.py"
         },
         {
           "dotted": "apps.browser.login",
-          "line": 1530,
+          "line": 1552,
           "target": "apps/browser/login.py"
         },
         {
           "dotted": "apps.authagent.auth",
-          "line": 1627,
+          "line": 1649,
           "target": "apps/authagent/auth.py"
         },
         {
           "dotted": "apps.outreach.people_config",
-          "line": 2066,
+          "line": 2088,
           "target": "apps/outreach/people_config.py"
         },
         {
           "dotted": "apps.outreach.people_workflow",
-          "line": 2070,
+          "line": 2092,
           "target": "apps/outreach/people_workflow.py"
         },
         {
           "dotted": "apps.outreach.people_store",
-          "line": 2071,
+          "line": 2093,
           "target": "apps/outreach/people_store.py"
         },
         {
           "dotted": "apps.outreach.people_config",
-          "line": 2258,
+          "line": 2280,
           "target": "apps/outreach/people_config.py"
         },
         {
           "dotted": "apps.pacing.linkedin",
-          "line": 2261,
+          "line": 2283,
           "target": "apps/pacing/linkedin.py"
         },
         {
           "dotted": "apps.outreach.people_store",
-          "line": 2418,
+          "line": 2440,
           "target": "apps/outreach/people_store.py"
         },
         {
           "dotted": "apps.outreach.people_workflow",
-          "line": 2523,
+          "line": 2545,
           "target": "apps/outreach/people_workflow.py"
         },
         {
           "dotted": "apps.wellfound_dom.orchestrator",
-          "line": 2679,
+          "line": 2701,
           "target": "apps/wellfound_dom/orchestrator.py"
         },
         {
           "dotted": "apps.wellfound_dom.pipeline",
-          "line": 2680,
+          "line": 2702,
           "target": "apps/wellfound_dom/pipeline.py"
         },
         {
           "dotted": "apps.browser",
-          "line": 2803,
+          "line": 2825,
           "target": "apps/browser/__init__.py"
         },
         {
           "dotted": "apps.browser",
-          "line": 2803,
+          "line": 2825,
           "target": "apps/browser/manager.py"
         },
         {
@@ -57553,47 +57624,37 @@
         },
         {
           "dotted": "apps.outreach.people_store",
-          "line": 2557,
+          "line": 2579,
           "target": "apps/outreach/people_store.py"
         },
         {
           "dotted": "apps.configs.services",
-          "line": 2861,
+          "line": 2883,
           "target": "apps/configs/services.py"
         },
         {
           "dotted": "apps.outreach.people_store",
-          "line": 2937,
+          "line": 2959,
           "target": "apps/outreach/people_store.py"
         },
         {
           "dotted": "apps.outreach.people_store",
-          "line": 2944,
+          "line": 2966,
           "target": "apps/outreach/people_store.py"
         },
         {
           "dotted": "apps.outreach.people_store",
-          "line": 2951,
+          "line": 2973,
           "target": "apps/outreach/people_store.py"
         },
         {
           "dotted": "apps.outreach.people_store",
-          "line": 2958,
+          "line": 2980,
           "target": "apps/outreach/people_store.py"
         },
         {
           "dotted": "apps.outreach.people_store",
-          "line": 2969,
-          "target": "apps/outreach/people_store.py"
-        },
-        {
-          "dotted": "apps.outreach.people_store",
-          "line": 2976,
-          "target": "apps/outreach/people_store.py"
-        },
-        {
-          "dotted": "apps.outreach.people_store",
-          "line": 2987,
+          "line": 2991,
           "target": "apps/outreach/people_store.py"
         },
         {
@@ -57602,23 +57663,38 @@
           "target": "apps/outreach/people_store.py"
         },
         {
+          "dotted": "apps.outreach.people_store",
+          "line": 3009,
+          "target": "apps/outreach/people_store.py"
+        },
+        {
+          "dotted": "apps.outreach.people_store",
+          "line": 3020,
+          "target": "apps/outreach/people_store.py"
+        },
+        {
           "dotted": "apps.jobboards.daily_runner",
-          "line": 3052,
+          "line": 3074,
           "target": "apps/jobboards/daily_runner.py"
         },
         {
           "dotted": "apps.observability.code_stats",
-          "line": 3664,
+          "line": 3686,
           "target": "apps/observability/code_stats.py"
         },
         {
+          "dotted": "apps.pacing.daily_cap",
+          "line": 836,
+          "target": "apps/pacing/daily_cap.py"
+        },
+        {
           "dotted": "apps.llm.mistral",
-          "line": 2714,
+          "line": 2736,
           "target": "apps/llm/mistral.py"
         },
         {
           "dotted": "apps.observability.code_stats",
-          "line": 1266,
+          "line": 1288,
           "target": "apps/observability/code_stats.py"
         }
       ],
@@ -57650,6 +57726,7 @@
         "apps/outreach/people_config.py",
         "apps/outreach/people_store.py",
         "apps/outreach/people_workflow.py",
+        "apps/pacing/daily_cap.py",
         "apps/pacing/linkedin.py",
         "apps/wellfound_dom/orchestrator.py",
         "apps/wellfound_dom/pipeline.py"
@@ -57659,8 +57736,8 @@
       "limitations": "Static analysis only. Import edges prove a module reference, not that a symbol is executed at runtime. Decorated, injected and dynamically dispatched call sites are not resolved.",
       "models": [],
       "path": "main.py",
-      "sha256": "a7e6c7f3d1858f210c5e2344d64e997b49292f3eae88ae1922a5d9aeb6b2d3ed",
-      "size": 119814,
+      "sha256": "e20597eabc73fdbffed7385a9e2cefd0905e53978025d43d9137ee0aa53cb2d0",
+      "size": 120896,
       "subsystem": "root",
       "symbols": [
         {
@@ -57719,145 +57796,145 @@
         },
         {
           "kind": "function",
-          "line": 1282,
+          "line": 1304,
           "name": "run_career_pages",
           "signature": "run_career_pages(ctx: BoardContext, search_config: dict, logger: AppliedJobsLogger, max_applications: int, career_urls: list[str] | None=None, only_url: str | None=None)"
         },
         {
           "doc": "Print the configured browser profile and whether it is launchable. Read-only: only the account marker metadata is read, never cookies or tokens.",
           "kind": "function",
-          "line": 1485,
+          "line": 1507,
           "name": "run_browser_profile_status",
           "signature": "run_browser_profile_status()"
         },
         {
           "doc": "Open the configured shared browser profile for manual sign-in. This command never reads, types or stores a credential: the operator signs in inside the visible browser window. The profile is closed o\u2026",
           "kind": "function",
-          "line": 1521,
+          "line": 1543,
           "name": "run_browser_login",
           "signature": "run_browser_login()"
         },
         {
           "doc": "Check that a discovery run's card accounting adds up. Two identities must hold: ``cards_parsed`` ``= cards_duplicate_in_search + cards_rejected_remote + cards_below_min_salary + cards_accepted`` ``ca\u2026",
           "kind": "function",
-          "line": 1547,
+          "line": 1569,
           "name": "reconcile_discovery_counts",
           "signature": "reconcile_discovery_counts(board_counters: dict, *, discovered: int, recorded: int, duplicates: int, rejected_non_remote: int, dropped_by_cap: int)"
         },
         {
           "doc": "Discover and persist jobs from one board WITHOUT applying. Discovery-only is structurally incapable of submitting an application: ``apply_to_job`` is never called and no queue claim is taken. Each jo\u2026",
           "kind": "function",
-          "line": 1602,
+          "line": 1624,
           "name": "run_discovery_only",
           "signature": "run_discovery_only(board_name: str, search_config: dict, *, profile: dict, headless: bool=False, enrich_details: bool=False, max_discoveries: int | None=None)"
         },
         {
           "kind": "function",
-          "line": 2022,
+          "line": 2044,
           "name": "run_outreach",
           "signature": "run_outreach(page, profile: dict, search_config: dict)"
         },
         {
           "doc": "Run the isolated company People workflow.",
           "kind": "function",
-          "line": 2064,
+          "line": 2086,
           "name": "run_people_outreach",
           "signature": "run_people_outreach(page, *, config=None, store=None)"
         },
         {
           "doc": "Run People Outreach using the existing persistent LinkedIn session.",
           "kind": "function",
-          "line": 2252,
+          "line": 2274,
           "name": "run_people_outreach_command",
           "signature": "run_people_outreach_command(*, headless: bool=False, dry_run: bool=False)"
         },
         {
           "doc": "Show queue status and outstanding counts.",
           "kind": "function",
-          "line": 2420,
+          "line": 2442,
           "name": "_people_queue_status",
           "signature": "_people_queue_status(store: PeopleCandidateStore)"
         },
         {
           "doc": "List candidates filtered by queue state.",
           "kind": "function",
-          "line": 2437,
+          "line": 2459,
           "name": "_people_queue_list",
           "signature": "_people_queue_list(store: PeopleCandidateStore, state_filter: str | None)"
         },
         {
           "doc": "Check whether a new exploration run is permitted.",
           "kind": "function",
-          "line": 2484,
+          "line": 2506,
           "name": "_people_gate_check",
           "signature": "_people_gate_check(store: PeopleCandidateStore)"
         },
         {
           "doc": "Resume offline processing of already-persisted candidates. Drains ``classified``/``queued``/``failed`` rows in configurable batches toward ``in_review`` for human review, using only validated state-m\u2026",
           "kind": "function",
-          "line": 2507,
+          "line": 2529,
           "name": "_people_queue_resume",
           "signature": "_people_queue_resume(store: PeopleCandidateStore, *, batch_size: int=25, limit: int | None=None)"
         },
         {
           "doc": "List outstanding candidates for manual review (read-only).",
           "kind": "function",
-          "line": 2551,
+          "line": 2573,
           "name": "_people_review",
           "signature": "_people_review(store: PeopleCandidateStore, state_filter: str | None)"
         },
         {
           "doc": "Apply one explicit manual resolve/skip decision.",
           "kind": "function",
-          "line": 2588,
+          "line": 2610,
           "name": "_people_manual_decision",
           "signature": "_people_manual_decision(store: PeopleCandidateStore, *, profile_url: str, action: str, reason: str | None)"
         },
         {
           "doc": "Deterministic session classification; detection only, no bypass.",
           "kind": "function",
-          "line": 2617,
+          "line": 2639,
           "name": "_classify_linkedin_session_state",
           "signature": "_classify_linkedin_session_state(*, url_lower: str, signal_event: str='')"
         },
         {
           "doc": "Deterministic diagnostics for the startup session check. Never logs secrets.",
           "kind": "function",
-          "line": 2640,
+          "line": 2662,
           "name": "_log_linkedin_session_check",
           "signature": "_log_linkedin_session_check(*, page, signal_event: str='', signal_matched: str='', reason: str='', auth_state: str='')"
         },
         {
           "doc": "Offline Wellfound DOM bulk run. Safe defaults: dry-run, no submit.",
           "kind": "function",
-          "line": 2675,
+          "line": 2697,
           "name": "run_wellfound_dom_command",
           "signature": "run_wellfound_dom_command(args)"
         },
         {
           "doc": "Concise, single-screen run summary (stdout only).",
           "kind": "function",
-          "line": 2763,
+          "line": 2785,
           "name": "print_wellfound_dom_summary",
           "signature": "print_wellfound_dom_summary(mode: str, summary: dict, files_created: list[str] | None=None)"
         },
         {
           "doc": "Standalone auth mode: log in / sign up on any URL using .env credentials and the MANDATORY Chrome profile.",
           "kind": "function",
-          "line": 2788,
+          "line": 2810,
           "name": "run_auth",
           "signature": "run_auth(args)"
         },
         {
           "kind": "function",
-          "line": 2831,
+          "line": 2853,
           "name": "main",
           "signature": "main()"
         },
         {
           "doc": "Print comprehensive batch execution report.",
           "kind": "function",
-          "line": 3464,
+          "line": 3486,
           "name": "_print_batch_report",
           "signature": "_print_batch_report(target_confirmed: int, max_attempts: int | str, dry_run: bool, auto_submit: bool, logger: AppliedJobsLogger, search_config: dict, queue_tracker, resource_monitor, current_run_attempted: int=0, current_run_confirmed: int=0, current_run_discovered: int=0, current_run_statuses: dict | None=None)"
         }
@@ -71434,6 +71511,149 @@
           "line": 33,
           "name": "test_auto_submit_and_indeed_modes_default_off",
           "signature": "test_auto_submit_and_indeed_modes_default_off(monkeypatch)"
+        }
+      ],
+      "tables": []
+    },
+    "tests/test_daily_cap.py": {
+      "config_refs": [],
+      "docstring": "Self-adjusting daily submission cap.",
+      "entry_points": [
+        {
+          "kind": "public_function",
+          "line": 21,
+          "name": "test_starts_at_start_cap_and_counts",
+          "via": ""
+        },
+        {
+          "kind": "public_function",
+          "line": 28,
+          "name": "test_full_clean_day_grows_the_cap",
+          "via": ""
+        },
+        {
+          "kind": "public_function",
+          "line": 33,
+          "name": "test_partial_day_keeps_the_cap",
+          "via": ""
+        },
+        {
+          "kind": "public_function",
+          "line": 38,
+          "name": "test_limit_hit_stops_today_and_sets_80_percent",
+          "via": ""
+        },
+        {
+          "kind": "public_function",
+          "line": 47,
+          "name": "test_growth_never_passes_80_percent_of_a_known_limit",
+          "via": ""
+        },
+        {
+          "kind": "public_function",
+          "line": 59,
+          "name": "test_hit_before_any_submission_does_not_record_a_limit",
+          "via": ""
+        },
+        {
+          "kind": "public_function",
+          "line": 66,
+          "name": "test_disabled_cap_is_unlimited",
+          "via": ""
+        },
+        {
+          "kind": "public_function",
+          "line": 71,
+          "name": "test_daily_limit_text_is_a_pause_signal",
+          "via": ""
+        }
+      ],
+      "env_vars": [],
+      "extraction": "exact",
+      "import_details": [
+        {
+          "dotted": "apps.pacing.daily_cap",
+          "line": 7,
+          "target": "apps/pacing/daily_cap.py"
+        },
+        {
+          "dotted": "apps.pacing.linkedin",
+          "line": 72,
+          "target": "apps/pacing/linkedin.py"
+        }
+      ],
+      "imports": [
+        "apps/pacing/daily_cap.py",
+        "apps/pacing/linkedin.py"
+      ],
+      "kind": "test",
+      "language": "python",
+      "limitations": "Static analysis only. Import edges prove a module reference, not that a symbol is executed at runtime. Decorated, injected and dynamically dispatched call sites are not resolved.",
+      "models": [],
+      "path": "tests/test_daily_cap.py",
+      "sha256": "6139ee2e68111a8c2122098d5aa9b0ce89ab75e06590cc67debc116ae1ccf170",
+      "size": 2300,
+      "subsystem": "tests",
+      "symbols": [
+        {
+          "kind": "function",
+          "line": 12,
+          "name": "_cap",
+          "signature": "_cap(tmp_path, day)"
+        },
+        {
+          "kind": "function",
+          "line": 16,
+          "name": "_submit",
+          "signature": "_submit(cap, n)"
+        },
+        {
+          "kind": "function",
+          "line": 21,
+          "name": "test_starts_at_start_cap_and_counts",
+          "signature": "test_starts_at_start_cap_and_counts(tmp_path)"
+        },
+        {
+          "kind": "function",
+          "line": 28,
+          "name": "test_full_clean_day_grows_the_cap",
+          "signature": "test_full_clean_day_grows_the_cap(tmp_path)"
+        },
+        {
+          "kind": "function",
+          "line": 33,
+          "name": "test_partial_day_keeps_the_cap",
+          "signature": "test_partial_day_keeps_the_cap(tmp_path)"
+        },
+        {
+          "kind": "function",
+          "line": 38,
+          "name": "test_limit_hit_stops_today_and_sets_80_percent",
+          "signature": "test_limit_hit_stops_today_and_sets_80_percent(tmp_path)"
+        },
+        {
+          "kind": "function",
+          "line": 47,
+          "name": "test_growth_never_passes_80_percent_of_a_known_limit",
+          "signature": "test_growth_never_passes_80_percent_of_a_known_limit(tmp_path)"
+        },
+        {
+          "kind": "function",
+          "line": 59,
+          "name": "test_hit_before_any_submission_does_not_record_a_limit",
+          "signature": "test_hit_before_any_submission_does_not_record_a_limit(tmp_path)"
+        },
+        {
+          "kind": "function",
+          "line": 66,
+          "name": "test_disabled_cap_is_unlimited",
+          "signature": "test_disabled_cap_is_unlimited(tmp_path)"
+        },
+        {
+          "kind": "function",
+          "line": 71,
+          "name": "test_daily_limit_text_is_a_pause_signal",
+          "signature": "test_daily_limit_text_is_a_pause_signal()"
         }
       ],
       "tables": []
@@ -95569,6 +95789,7 @@
     "apps/pacing/circuit_breaker.py": "docs/knowledge_graph/generated/modules/apps__pacing__circuit_breaker.md",
     "apps/pacing/config.py": "docs/knowledge_graph/generated/modules/apps__pacing__config.md",
     "apps/pacing/controller.py": "docs/knowledge_graph/generated/modules/apps__pacing__controller.md",
+    "apps/pacing/daily_cap.py": "docs/knowledge_graph/generated/modules/apps__pacing__daily_cap.md",
     "apps/pacing/errors.py": "docs/knowledge_graph/generated/modules/apps__pacing__errors.md",
     "apps/pacing/form_engine.py": "docs/knowledge_graph/generated/modules/apps__pacing__form_engine.md",
     "apps/pacing/handoff.py": "docs/knowledge_graph/generated/modules/apps__pacing__handoff.md",
@@ -95689,6 +95910,7 @@
     "tests/test_company_intel_waas.py": "docs/knowledge_graph/generated/modules/tests__test_company_intel_waas.md",
     "tests/test_company_intel_waas_browser.py": "docs/knowledge_graph/generated/modules/tests__test_company_intel_waas_browser.md",
     "tests/test_config_validation.py": "docs/knowledge_graph/generated/modules/tests__test_config_validation.md",
+    "tests/test_daily_cap.py": "docs/knowledge_graph/generated/modules/tests__test_daily_cap.md",
     "tests/test_database_graph.py": "docs/knowledge_graph/generated/modules/tests__test_database_graph.md",
     "tests/test_dialog_guard.py": "docs/knowledge_graph/generated/modules/tests__test_dialog_guard.md",
     "tests/test_discovery_concurrency.py": "docs/knowledge_graph/generated/modules/tests__test_discovery_concurrency.md",

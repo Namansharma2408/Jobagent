@@ -830,6 +830,14 @@ def run_board(
         if board_name == "linkedin":
             stream_kwargs["rate_limiter"] = source_limiter
 
+        # Self-adjusting daily cap: real (non-dry-run) LinkedIn submissions only.
+        daily_cap = None
+        if board_name == "linkedin" and not getattr(ctx, "dry_run", True) and getattr(ctx, "auto_submit", False):
+            from apps.pacing.daily_cap import DailyCap
+
+            daily_cap = DailyCap.load("linkedin")
+            print(f"[main] {daily_cap.describe()}")
+
         for job in _stream_board_jobs(
             board,
             stream_kwargs,
@@ -837,6 +845,10 @@ def run_board(
         ):
             discovered += 1
             source_limiter.ensure_available()
+
+            if daily_cap is not None and daily_cap.remaining() <= 0:
+                print(f"[main] {board_name}: {daily_cap.describe()}; stopping.")
+                break
 
             if (
                 max_attempts is not None
@@ -1068,6 +1080,16 @@ def run_board(
                     result, "confirmed", False
                 ):
                     confirmed_this_run += 1
+                    if daily_cap is not None:
+                        daily_cap.record_submission()
+
+                if "EASY_APPLY_DAILY_LIMIT" in str(getattr(result, "note", "") or ""):
+                    if daily_cap is not None:
+                        daily_cap.record_limit_hit()
+                        print(f"[main] {board_name}: daily limit reached; {daily_cap.describe()}")
+                    else:
+                        print(f"[main] {board_name}: daily limit message seen; stopping.")
+                    break
 
             except KeyboardInterrupt:
                 logger.record(

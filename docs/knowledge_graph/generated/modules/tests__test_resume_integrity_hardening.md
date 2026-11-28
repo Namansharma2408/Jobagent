@@ -103,6 +103,7 @@ Name-based candidates (weak evidence, not verified by imports):
 - [[tests__test_company_intel_waas|tests/test_company_intel_waas.py]] — evidence: `name_heuristic`
 - [[tests__test_company_intel_waas_browser|tests/test_company_intel_waas_browser.py]] — evidence: `name_heuristic`
 - [[tests__test_config_validation|tests/test_config_validation.py]] — evidence: `name_heuristic`
+- [[tests__test_daily_cap|tests/test_daily_cap.py]] — evidence: `name_heuristic`
 - [[tests__test_database_graph|tests/test_database_graph.py]] — evidence: `name_heuristic`
 - [[tests__test_dialog_guard|tests/test_dialog_guard.py]] — evidence: `name_heuristic`
 - [[tests__test_discovery_concurrency|tests/test_discovery_concurrency.py]] — evidence: `name_heuristic`

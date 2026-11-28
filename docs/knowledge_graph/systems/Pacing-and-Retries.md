@@ -186,6 +186,29 @@ controller because it must survive a process restart:
 
 `SourceRateLimited` is the exception raised when a source is blocked.
 
+## The daily submission cap (2026-11-29)
+
+`apps/pacing/daily_cap.py:DailyCap` with settings `daily_caps.<board>` in
+`config/automation.yaml` and state in `data/daily_caps.json`. It is used
+by `main.run_board` only for real LinkedIn runs (`ctx.auto_submit` and not
+`ctx.dry_run`). Only verified submissions are counted.
+
+- Start cap: 20.
+- When the cap is used up, the run stops before the next job.
+- `DeterministicApplicationAgent._daily_limit_text` reads the open dialog
+  at the start of every form step. When LinkedIn's daily-limit wording
+  (`EASY_APPLY_PAUSE` terms in `apps/pacing/linkedin.py`) is there, the
+  agent returns `rate_limited` with `CODE=EASY_APPLY_DAILY_LIMIT` and
+  discards the draft. `run_board` then records the hit (`limit_seen` = the
+  count reached that day) and stops.
+- After a hit day, the next cap is `floor(0.8 × count)`.
+- After a clean day that used the whole cap, the next cap is
+  `ceil(1.2 × cap)`, never more than `0.8 × limit_seen`.
+- The cap is clamped to `[min_cap, max_cap]`.
+
+The exact wording of LinkedIn's limit message has not been seen live;
+the terms are a best guess. Evidence: `tests/test_daily_cap.py`.
+
 ## Related
 
 - [[docs/knowledge_graph/SAFETY_AND_POLICIES]] #S6, #S11, #S13.
