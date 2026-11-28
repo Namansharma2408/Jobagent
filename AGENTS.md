@@ -13,8 +13,8 @@ rule needs to change, change it here.
 
 JobAgent is a multi-board job discovery and application agent built on
 Playwright, Django and local LLMs. It finds jobs, fills application
-forms, asks a human when it cannot answer a question, and submits only
-under explicit approval.
+forms, asks a human when it cannot answer a question, and submits
+automatically once every form gate has passed.
 
 Key entry points:
 
@@ -161,8 +161,8 @@ Read that note before touching anything in `apps/browser/`,
 - **A click is never proof of a submission.** Without an observable
   confirmation the job becomes `UNKNOWN_SUBMISSION_STATE` and is never
   auto-resubmitted.
-- **Approval is per job id.** There is no "approve all" and no global
-  submit flag.
+- **When approval is switched on, it is per job id.** There is no
+  "approve all".
 - **Discovery-only never applies.** `--discover-only` must not call
   `apply_to_job` and must not take a queue claim.
 - **Never commit credentials.** The browser profile lives in
