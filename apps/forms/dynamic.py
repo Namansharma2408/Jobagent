@@ -447,6 +447,9 @@ class DynamicFormRunner:
         """Canonical DB fact first, then the (DB-overlaid) profile dict."""
         if not key:
             return None
+        if key.startswith("job."):
+            # Per-job context set by the application agent (board, country).
+            return (getattr(self, "job_context", None) or {}).get(key[4:]) or None
         try:
             from apps.profile.services import get_value as _get_value
 

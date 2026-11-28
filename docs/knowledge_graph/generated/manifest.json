@@ -3814,7 +3814,7 @@
         },
         {
           "dotted": "apps.notifications.telegram_client",
-          "line": 2907,
+          "line": 2924,
           "target": "apps/notifications/telegram_client.py"
         },
         {
@@ -3829,27 +3829,32 @@
         },
         {
           "dotted": "apps.application_intelligence.resume.latex_tailor",
-          "line": 776,
+          "line": 777,
           "target": "apps/application_intelligence/resume/latex_tailor.py"
         },
         {
+          "dotted": "apps.applications.job_policy",
+          "line": 811,
+          "target": "apps/applications/job_policy.py"
+        },
+        {
           "dotted": "apps.applications.application_method",
-          "line": 1114,
+          "line": 1131,
           "target": "apps/applications/application_method.py"
         },
         {
           "dotted": "apps.observability.code_stats",
-          "line": 2558,
+          "line": 2575,
           "target": "apps/observability/code_stats.py"
         },
         {
           "dotted": "apps.applications.easy_apply",
-          "line": 2653,
+          "line": 2670,
           "target": "apps/applications/easy_apply.py"
         },
         {
           "dotted": "apps.configs.models",
-          "line": 2658,
+          "line": 2675,
           "target": "apps/configs/models.py"
         },
         {
@@ -3859,22 +3864,22 @@
         },
         {
           "dotted": "apps.forms.scanner",
-          "line": 818,
+          "line": 835,
           "target": "apps/forms/scanner.py"
         },
         {
           "dotted": "apps.applications.intelligence.adaptive_hints",
-          "line": 1590,
+          "line": 1607,
           "target": "apps/applications/intelligence/adaptive_hints.py"
         },
         {
           "dotted": "apps.forms.scanner",
-          "line": 2508,
+          "line": 2525,
           "target": "apps/forms/scanner.py"
         },
         {
           "dotted": "apps.forms.scanner",
-          "line": 1556,
+          "line": 1573,
           "target": "apps/forms/scanner.py"
         }
       ],
@@ -3903,8 +3908,8 @@
       "limitations": "Static analysis only. Import edges prove a module reference, not that a symbol is executed at runtime. Decorated, injected and dynamically dispatched call sites are not resolved.",
       "models": [],
       "path": "apps/applications/application.py",
-      "sha256": "b66d2fd92b8c1986c14f523ec10ba18cd903e0942ef97f1472c35c5e6f8ad48d",
-      "size": 96937,
+      "sha256": "5626e644243ee05651c3ad8de24d6ebf3488432c77d4e44b5cbbb161c0303302",
+      "size": 97725,
       "subsystem": "applications",
       "symbols": [
         {
@@ -3937,6 +3942,7 @@
             "_job_description_text",
             "_selection_decision",
             "_prepare_resume",
+            "_set_job_context",
             "_record_intelligence_outcome",
             "_reset",
             "_validate_state_preconditions",
@@ -3958,21 +3964,21 @@
         },
         {
           "kind": "function",
-          "line": 2771,
+          "line": 2788,
           "name": "_new_question_token",
           "signature": "_new_question_token()"
         },
         {
           "doc": "Map a form control to the HITL answer type and option labels. Choice controls now carry their options, so the human sees the real choices and the answer can be replayed into the same control.",
           "kind": "function",
-          "line": 2783,
+          "line": 2800,
           "name": "_hitl_answer_shape",
           "signature": "_hitl_answer_shape(field)"
         },
         {
           "doc": "Send a HITL question to the authorized Telegram user. This function is normally called after the pending question has been persisted, often through ``transaction.on_commit``. Args: pending_question_i\u2026",
           "kind": "function",
-          "line": 2811,
+          "line": 2828,
           "name": "_send_telegram_hitl_question",
           "signature": "_send_telegram_hitl_question(pending_question_id: int, application_id: int)"
         }
@@ -27694,77 +27700,77 @@
         },
         {
           "dotted": "apps.profile.services",
-          "line": 451,
+          "line": 454,
           "target": "apps/profile/services.py"
         },
         {
           "dotted": "intents",
-          "line": 475,
+          "line": 478,
           "target": "apps/forms/intents.py"
         },
         {
           "dotted": "intents",
-          "line": 511,
+          "line": 514,
           "target": "apps/forms/intents.py"
         },
         {
           "dotted": "apps.knowledge.resolution.answer_cache",
-          "line": 561,
+          "line": 564,
           "target": "apps/knowledge/resolution/answer_cache.py"
         },
         {
           "dotted": "llm_key_picker",
-          "line": 540,
+          "line": 543,
           "target": "apps/forms/llm_key_picker.py"
         },
         {
           "dotted": "apps.applications.easy_apply",
-          "line": 1031,
+          "line": 1034,
           "target": "apps/applications/easy_apply.py"
         },
         {
           "dotted": "apps.profile.models",
-          "line": 543,
+          "line": 546,
           "target": "apps/profile/models.py"
         },
         {
           "dotted": "apps.forms.scanner",
-          "line": 944,
+          "line": 947,
           "target": "apps/forms/scanner.py"
         },
         {
           "dotted": "apps.forms.scanner",
-          "line": 1105,
+          "line": 1108,
           "target": "apps/forms/scanner.py"
         },
         {
           "dotted": "apps.observability.field_trace",
-          "line": 1183,
+          "line": 1186,
           "target": "apps/observability/field_trace.py"
         },
         {
           "dotted": "apps.observability.pii",
-          "line": 1189,
+          "line": 1192,
           "target": "apps/observability/pii.py"
         },
         {
           "dotted": "apps.observability.field_trace",
-          "line": 1338,
+          "line": 1341,
           "target": "apps/observability/field_trace.py"
         },
         {
           "dotted": "apps.observability.field_trace",
-          "line": 1372,
+          "line": 1375,
           "target": "apps/observability/field_trace.py"
         },
         {
           "dotted": "apps.observability.field_trace",
-          "line": 1411,
+          "line": 1414,
           "target": "apps/observability/field_trace.py"
         },
         {
           "dotted": "apps.observability.field_trace",
-          "line": 1455,
+          "line": 1458,
           "target": "apps/observability/field_trace.py"
         }
       ],
@@ -27796,8 +27802,8 @@
       "limitations": "Static analysis only. Import edges prove a module reference, not that a symbol is executed at runtime. Decorated, injected and dynamically dispatched call sites are not resolved.",
       "models": [],
       "path": "apps/forms/dynamic.py",
-      "sha256": "6e81e0ca46ffa4a6888ee9e02d229e56872884e54d8f0a78e6085e6ec92cad65",
-      "size": 66965,
+      "sha256": "a6431442083be441975111786c99d2ce769b2c69a44ac1b94a96acddea191158",
+      "size": 67160,
       "subsystem": "forms",
       "symbols": [
         {
@@ -27892,7 +27898,7 @@
         {
           "doc": "Structural form signature. Covers identity/kind/required/visibility/enabled/checked state and option shape \u2014 but NOT field values, so ordinary typing does not read as a structural DOM mutation (no fi\u2026",
           "kind": "function",
-          "line": 1693,
+          "line": 1696,
           "name": "_signature",
           "signature": "_signature(fields)"
         }
@@ -28175,52 +28181,60 @@
         },
         {
           "kind": "public_function",
-          "line": 269,
+          "line": 314,
           "name": "classify",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 473,
+          "line": 545,
           "name": "choose_numeric_option",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 502,
+          "line": 574,
           "name": "level_rank",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 510,
+          "line": 582,
           "name": "choose_level_option",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 542,
+          "line": 629,
           "name": "resolve",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 710,
+          "line": 868,
           "name": "human_only_reason",
           "via": ""
         }
       ],
       "env_vars": [],
       "extraction": "exact",
-      "import_details": [],
-      "imports": [],
+      "import_details": [
+        {
+          "dotted": "apps.applications.job_policy",
+          "line": 300,
+          "target": "apps/applications/job_policy.py"
+        }
+      ],
+      "imports": [
+        "apps/applications/job_policy.py"
+      ],
       "kind": "module",
       "language": "python",
       "limitations": "Static analysis only. Import edges prove a module reference, not that a symbol is executed at runtime. Decorated, injected and dynamically dispatched call sites are not resolved.",
       "models": [],
       "path": "apps/forms/intents.py",
-      "sha256": "3b222d02de7b63adea587eed87757c5953ae877c0641be4f2d7df68b3d695dd5",
-      "size": 33330,
+      "sha256": "b4c78f418c188f713c39821d1a8cf663b6325d0558bfcc21aa68ac47cb852f47",
+      "size": 41954,
       "subsystem": "forms",
       "symbols": [
         {
@@ -28275,78 +28289,91 @@
           "signature": "_scale_in(text: str)"
         },
         {
+          "doc": "Country a question names (``authorized to work in the UK?``).",
+          "kind": "function",
+          "line": 297,
+          "name": "_country_in",
+          "signature": "_country_in(text: str)"
+        },
+        {
           "doc": "Return the intent of a screening question, or None when unsure.",
           "kind": "function",
-          "line": 269,
+          "line": 314,
           "name": "classify",
           "signature": "classify(question: str, kind: str='', options: Iterable[str]=())"
         },
         {
           "kind": "function",
-          "line": 406,
+          "line": 478,
           "name": "_to_number",
           "signature": "_to_number(value: Any)"
         },
         {
           "kind": "function",
-          "line": 420,
+          "line": 492,
           "name": "_format_number",
           "signature": "_format_number(value: float, *, integer: bool)"
         },
         {
           "kind": "function",
-          "line": 428,
+          "line": 500,
           "name": "_first",
           "signature": "_first(lookup: Lookup, keys: Iterable[str])"
         },
         {
           "kind": "function",
-          "line": 440,
+          "line": 512,
           "name": "_skill_years_from_map",
           "signature": "_skill_years_from_map(years_map: Any, slot: str)"
         },
         {
           "kind": "function",
-          "line": 457,
+          "line": 529,
           "name": "_option_range",
           "signature": "_option_range(label: str)"
         },
         {
           "doc": "Pick the option whose numeric range contains ``value``.",
           "kind": "function",
-          "line": 473,
+          "line": 545,
           "name": "choose_numeric_option",
           "signature": "choose_numeric_option(value: float, options: list[str])"
         },
         {
           "kind": "function",
-          "line": 502,
+          "line": 574,
           "name": "level_rank",
           "signature": "level_rank(text: str)"
         },
         {
           "kind": "function",
-          "line": 510,
+          "line": 582,
           "name": "choose_level_option",
           "signature": "choose_level_option(level_text: str, options: list[str])"
         },
         {
           "kind": "function",
-          "line": 530,
+          "line": 602,
           "name": "_years_answer",
           "signature": "_years_answer(years: float, kind: str, options: list[str], text: str)"
         },
         {
+          "kind": "function",
+          "line": 617,
+          "name": "_yes_no",
+          "signature": "_yes_no(yes: bool, kind: str, options: list[str])"
+        },
+        {
           "doc": "Answer ``question`` from facts via ``lookup(key)``, or return None.",
           "kind": "function",
-          "line": 542,
+          "line": 629,
           "name": "resolve",
           "signature": "resolve(question: str, *, kind: str='', options: Iterable[str]=(), lookup: Lookup, intent: Intent | None=None)"
         },
         {
           "doc": "Why no automatic layer may answer this question, or None. Used to stop the legacy alias resolver from filling a value that the question's qualifier makes untrue: an INR CTC for a EUR/USD/AUD or hourl\u2026",
           "kind": "function",
-          "line": 710,
+          "line": 868,
           "name": "human_only_reason",
           "signature": "human_only_reason(question: str, kind: str='')"
         }
@@ -28712,25 +28739,25 @@
       "entry_points": [
         {
           "kind": "public_function",
-          "line": 1006,
+          "line": 1008,
           "name": "normalize",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 1219,
+          "line": 1221,
           "name": "deterministic_answer",
           "via": ""
         },
         {
           "kind": "public_function",
-          "line": 2060,
+          "line": 2062,
           "name": "is_generative_question",
           "via": ""
         },
         {
           "kind": "public_class",
-          "line": 2079,
+          "line": 2081,
           "name": "FormResolver",
           "via": ""
         }
@@ -28762,12 +28789,12 @@
         },
         {
           "dotted": "normalizer",
-          "line": 1007,
+          "line": 1009,
           "target": "apps/forms/normalizer.py"
         },
         {
           "dotted": "normalizer",
-          "line": 1156,
+          "line": 1158,
           "target": "apps/forms/normalizer.py"
         },
         {
@@ -28777,27 +28804,27 @@
         },
         {
           "dotted": "apps.profile.aliases",
-          "line": 1051,
+          "line": 1053,
           "target": "apps/profile/aliases.py"
         },
         {
           "dotted": "apps.profile.services",
-          "line": 1052,
+          "line": 1054,
           "target": "apps/profile/services.py"
         },
         {
           "dotted": "apps.profile.models",
-          "line": 1080,
+          "line": 1082,
           "target": "apps/profile/models.py"
         },
         {
           "dotted": "apps.observability.field_trace",
-          "line": 2270,
+          "line": 2272,
           "target": "apps/observability/field_trace.py"
         },
         {
           "dotted": "apps.application_intelligence.resume.latex_tailor",
-          "line": 2143,
+          "line": 2145,
           "target": "apps/application_intelligence/resume/latex_tailor.py"
         }
       ],
@@ -28819,8 +28846,8 @@
       "limitations": "Static analysis only. Import edges prove a module reference, not that a symbol is executed at runtime. Decorated, injected and dynamically dispatched call sites are not resolved.",
       "models": [],
       "path": "apps/forms/resolver.py",
-      "sha256": "318bd6a6096d462889451db13b2e75ab2b31379835442d56d4665084f2913e63",
-      "size": 69830,
+      "sha256": "400a6bf729280f53abdf15f89a7e21c0f4240d7dcae37a5d4a306a69c9594eba",
+      "size": 69951,
       "subsystem": "forms",
       "symbols": [
         {
@@ -28839,13 +28866,13 @@
         },
         {
           "kind": "function",
-          "line": 71,
+          "line": 73,
           "name": "_alias_pattern",
           "signature": "_alias_pattern(alias: str)"
         },
         {
           "kind": "class",
-          "line": 86,
+          "line": 88,
           "methods": [
             "__enter__",
             "__exit__"
@@ -28854,83 +28881,83 @@
         },
         {
           "kind": "function",
-          "line": 1006,
+          "line": 1008,
           "name": "normalize",
           "signature": "normalize(value: object)"
         },
         {
           "kind": "function",
-          "line": 1012,
+          "line": 1014,
           "name": "_matches",
           "signature": "_matches(text: str, alias: str)"
         },
         {
           "doc": "Canonical DB-first lookup. Returns None when unavailable/unresolved. Never raises: resolver must fail open to the next source during migrations, tests without DB, or legacy call sites.",
           "kind": "function",
-          "line": 1044,
+          "line": 1046,
           "name": "_db_fact_value",
           "signature": "_db_fact_value(key: str)"
         },
         {
           "kind": "function",
-          "line": 1068,
+          "line": 1070,
           "name": "_profile_value",
           "signature": "_profile_value(key: str, profile: dict[str, Any])"
         },
         {
           "doc": "Map configured booleans to yes/no answers. Profile booleans surface as \"True\"/\"False\" strings. LinkedIn yes/no controls (radios/selects/checkboxes/text) expect literal yes/no \u2014 answering \"False\" woul\u2026",
           "kind": "function",
-          "line": 1124,
+          "line": 1126,
           "name": "_yes_no",
           "signature": "_yes_no(value: str | None)"
         },
         {
           "kind": "function",
-          "line": 1153,
+          "line": 1155,
           "name": "_canonical",
           "signature": "_canonical(value: str)"
         },
         {
           "kind": "function",
-          "line": 1161,
+          "line": 1163,
           "name": "_default_answer",
           "signature": "_default_answer(field: FormField, profile: dict[str, Any])"
         },
         {
           "doc": "Resolve only from trusted deterministic profile data. Never invent an answer.",
           "kind": "function",
-          "line": 1219,
+          "line": 1221,
           "name": "deterministic_answer",
           "signature": "deterministic_answer(field: FormField, profile: dict[str, Any], timing_ctx: TimingContext | None=None)"
         },
         {
           "doc": "Normalize phone country code: strip '+' and return digits only. Ensures exact matching: +91 -> 91, +591 -> 591. Never matches +591 when looking for +91.",
           "kind": "function",
-          "line": 1242,
+          "line": 1244,
           "name": "_normalize_phone_country_code",
           "signature": "_normalize_phone_country_code(value: str | None)"
         },
         {
           "kind": "function",
-          "line": 1260,
+          "line": 1262,
           "name": "_normalize_phone_number",
           "signature": "_normalize_phone_number(value: str | None, country_code: str | None=None)"
         },
         {
           "kind": "function",
-          "line": 1296,
+          "line": 1298,
           "name": "_deterministic_inner",
           "signature": "_deterministic_inner(field: FormField, profile: dict[str, Any])"
         },
         {
           "kind": "function",
-          "line": 2060,
+          "line": 2062,
           "name": "is_generative_question",
           "signature": "is_generative_question(field: FormField)"
         },
         {
           "kind": "class",
-          "line": 2079,
+          "line": 2081,
           "methods": [
             "__init__",
             "deterministic",
@@ -90242,6 +90269,42 @@
           "line": 287,
           "name": "test_scanner_meta_detects_linkedin_numeric_text_inputs",
           "via": ""
+        },
+        {
+          "kind": "public_function",
+          "line": 321,
+          "name": "test_compensation_rules",
+          "via": "pytest.mark.parametrize('question,kind,expected', [('What is your current CTC?', 'text', '0'), (\"What's your current / last drawn salary package in LPA?\", 'text', '1.8'), ('Last drawn salary per month?', 'text', '15000'), ('What is your expected CTC?', 'text', 'Negotiable'), ('Expected CTC (in LPA)', 'text', '12'), ('Expected CTC', 'number', '12')])"
+        },
+        {
+          "kind": "public_function",
+          "line": 332,
+          "name": "test_professional_vs_developer_years",
+          "via": "pytest.mark.parametrize('question,expected', [('How many years of work experience do you have?', '1'), ('How many years of professional experience do you have?', '1'), ('How many years of experience do you have?', '3'), ('How many years of software development experience do you have?', '3'), ('How many years of work experience do you have with Azure?', '1')])"
+        },
+        {
+          "kind": "public_function",
+          "line": 336,
+          "name": "test_referral_source_is_the_board",
+          "via": ""
+        },
+        {
+          "kind": "public_function",
+          "line": 342,
+          "name": "test_sponsorship_and_authorisation_follow_the_job_country",
+          "via": ""
+        },
+        {
+          "kind": "public_function",
+          "line": 359,
+          "name": "test_willingness_defaults_to_yes",
+          "via": "pytest.mark.parametrize('question', [\"Are you comfortable commuting to this job's location?\", 'Are you willing to sign a 2-year service agreement?', 'Are you comfortable with rotational shifts?', 'Are you willing to relocate to Bangalore?', 'Are you able to join immediately?'])"
+        },
+        {
+          "kind": "public_function",
+          "line": 369,
+          "name": "test_facts_and_bad_terms_are_not_willingness",
+          "via": "pytest.mark.parametrize('question', ['Are you okay with an unpaid internship?', 'Are you comfortable with a CTC of 4 LPA?', \"Do you have a Bachelor's degree?\", 'Are you currently based in Bangalore?'])"
         }
       ],
       "env_vars": [],
@@ -90308,8 +90371,8 @@
       "limitations": "Static analysis only. Import edges prove a module reference, not that a symbol is executed at runtime. Decorated, injected and dynamically dispatched call sites are not resolved.",
       "models": [],
       "path": "tests/test_question_intents.py",
-      "sha256": "470a869b13a3477d812a77169db8c16d9943915467209483abe3679375a6a2a1",
-      "size": 12911,
+      "sha256": "a21a59af0db06396b275b5560a095966d9b07cfffff2f599bf52af48c9ecebb6",
+      "size": 16445,
       "subsystem": "tests",
       "symbols": [
         {
@@ -90468,6 +90531,60 @@
           "line": 287,
           "name": "test_scanner_meta_detects_linkedin_numeric_text_inputs",
           "signature": "test_scanner_meta_detects_linkedin_numeric_text_inputs()"
+        },
+        {
+          "kind": "function",
+          "line": 307,
+          "name": "_op_answer",
+          "signature": "_op_answer(question, kind='text', options=(), country='India', board='LinkedIn')"
+        },
+        {
+          "decorators": [
+            "pytest.mark.parametrize('question,kind,expected', [('What is your current CTC?', 'text', '0'), (\"What's your current / last drawn salary package in LPA?\", 'text', '1.8'), ('Last drawn salary per month?', 'text', '15000'), ('What is your expected CTC?', 'text', 'Negotiable'), ('Expected CTC (in LPA)', 'text', '12'), ('Expected CTC', 'number', '12')])"
+          ],
+          "kind": "function",
+          "line": 321,
+          "name": "test_compensation_rules",
+          "signature": "test_compensation_rules(question, kind, expected)"
+        },
+        {
+          "decorators": [
+            "pytest.mark.parametrize('question,expected', [('How many years of work experience do you have?', '1'), ('How many years of professional experience do you have?', '1'), ('How many years of experience do you have?', '3'), ('How many years of software development experience do you have?', '3'), ('How many years of work experience do you have with Azure?', '1')])"
+          ],
+          "kind": "function",
+          "line": 332,
+          "name": "test_professional_vs_developer_years",
+          "signature": "test_professional_vs_developer_years(question, expected)"
+        },
+        {
+          "kind": "function",
+          "line": 336,
+          "name": "test_referral_source_is_the_board",
+          "signature": "test_referral_source_is_the_board()"
+        },
+        {
+          "kind": "function",
+          "line": 342,
+          "name": "test_sponsorship_and_authorisation_follow_the_job_country",
+          "signature": "test_sponsorship_and_authorisation_follow_the_job_country()"
+        },
+        {
+          "decorators": [
+            "pytest.mark.parametrize('question', [\"Are you comfortable commuting to this job's location?\", 'Are you willing to sign a 2-year service agreement?', 'Are you comfortable with rotational shifts?', 'Are you willing to relocate to Bangalore?', 'Are you able to join immediately?'])"
+          ],
+          "kind": "function",
+          "line": 359,
+          "name": "test_willingness_defaults_to_yes",
+          "signature": "test_willingness_defaults_to_yes(question)"
+        },
+        {
+          "decorators": [
+            "pytest.mark.parametrize('question', ['Are you okay with an unpaid internship?', 'Are you comfortable with a CTC of 4 LPA?', \"Do you have a Bachelor's degree?\", 'Are you currently based in Bangalore?'])"
+          ],
+          "kind": "function",
+          "line": 369,
+          "name": "test_facts_and_bad_terms_are_not_willingness",
+          "signature": "test_facts_and_bad_terms_are_not_willingness(question)"
         }
       ],
       "tables": []

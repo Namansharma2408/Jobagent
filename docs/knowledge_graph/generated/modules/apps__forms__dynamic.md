@@ -7,12 +7,12 @@ evidence_type: static_analysis
 subsystem: forms
 language: python
 extraction: exact
-sha256: 6e81e0ca46ffa4a6888ee9e02d229e56872884e54d8f0a78e6085e6ec92cad65
+sha256: a6431442083be441975111786c99d2ce769b2c69a44ac1b94a96acddea191158
 ---
 
 # apps/forms/dynamic.py
 
-Generated structural note. Source file is authoritative: `apps/forms/dynamic.py` (sha256 `6e81e0ca46ffa4a6…`).
+Generated structural note. Source file is authoritative: `apps/forms/dynamic.py` (sha256 `a6431442083be441…`).
 
 ## Metadata
 
@@ -23,8 +23,8 @@ Generated structural note. Source file is authoritative: `apps/forms/dynamic.py`
 | Language | `python` |
 | Extraction | `exact` |
 | Role | `module` |
-| Source size | 66965 bytes |
-| Source sha256 | `6e81e0ca46ffa4a6888ee9e02d229e56872884e54d8f0a78e6085e6ec92cad65` |
+| Source size | 67160 bytes |
+| Source sha256 | `a6431442083be441975111786c99d2ce769b2c69a44ac1b94a96acddea191158` |
 
 ## Entry points
 
@@ -46,7 +46,7 @@ Generated structural note. Source file is authoritative: `apps/forms/dynamic.py`
 - `_unresolved_signature(self, fields: list[FormField])` (line 161) — Signature of unresolved live field state. Unlike the structural scanner signature, this includes current values and checked state so normal input filling counts as progress.
 - `_is_middle_name_question(field)` (line 194) — True for any middle-name/initial question. The applicant profile has no middle name, so these questions must never be answered — not from cache, not from deterministic aliases ("middle name" contains…
 - `_is_identity_question(field)` (line 208) — True for first/last/full/middle name identity questions. Identity answers are single-source-of-truth profile facts. A stale cross-run cache must never outrank live deterministic resolution for these…
-- `_signature(fields)` (line 1693) — Structural form signature. Covers identity/kind/required/visibility/enabled/checked state and option shape — but NOT field values, so ordinary typing does not read as a structural DOM mutation (no fi…
+- `_signature(fields)` (line 1696) — Structural form signature. Covers identity/kind/required/visibility/enabled/checked state and option shape — but NOT field values, so ordinary typing does not read as a structural DOM mutation (no fi…
 
 ## Imports (first-party)
 

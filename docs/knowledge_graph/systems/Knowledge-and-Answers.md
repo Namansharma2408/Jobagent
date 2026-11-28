@@ -86,6 +86,26 @@ three answer paths (`webhook.py`, `telegram_poll.py`,
 `services.handle_user_answer`). All unresolved required fields of a step
 are asked in one batch (`application.py:_hitl_answer_shape`).
 
+**Operator answer rules (2026-11-29).** These intents are in
+`FORMAT_SENSITIVE_INTENTS`, so they answer (or veto) before the legacy
+resolver:
+
+| Intent | Answer |
+| --- | --- |
+| `current_ctc` | `compensation.current_ctc`; 0 is a valid answer (not employed) |
+| `last_drawn` | `compensation.last_drawn_monthly_inr`, monthly or annualised (LPA / INR) |
+| `expected_ctc` | free text → `compensation.expected_ctc_text` ("Negotiable"); numeric or unit-asked → `compensation.expected_ctc` (LPA) |
+| `total_years` | "work / professional / industry / employment / paid" → `experience.total_years`; otherwise `experience.developer_years` (student and freelance development included) |
+| `referral_source` | the board the application is made on (`job.board`) |
+| `sponsorship` | country from the question, else `job.country`: Yes outside the home country, No at home; unknown country → veto |
+| `work_authorization` | Yes only for the home country; "work … without sponsorship" is this intent |
+| `willingness` | choice/checkbox "are you comfortable / willing / open / able …" → Yes, unless the question states a fact (degree, years, authorisation) or terms (salary, unpaid, fee) |
+
+Whole-number years round 0 < y < 1 up to 1 (intents and
+`resolver._whole_years`). `job.*` keys are per-job context the agent sets
+on the runner (`DeterministicApplicationAgent._set_job_context`), not
+facts.
+
 Learned canonical keys: `experience.years.<skill>`,
 `language.<lang>.level`, `language.<lang>.scale_<n>`,
 `skill_rating.<skill>.scale_<n>`.

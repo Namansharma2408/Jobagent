@@ -7,14 +7,14 @@ evidence_type: static_analysis
 subsystem: forms
 language: python
 extraction: exact
-sha256: 3b222d02de7b63adea587eed87757c5953ae877c0641be4f2d7df68b3d695dd5
+sha256: b4c78f418c188f713c39821d1a8cf663b6325d0558bfcc21aa68ac47cb852f47
 ---
 
 # apps/forms/intents.py
 
 > Multilingual question-intent detection with fact-backed answers. This layer sits between the deterministic alias resolver (``apps.forms.resolver``) and human-in-the-loop. It recognises the *shape* of the everyday screening questions that the English-only alias tables miss — "wie viele jahre erfahrung haben sie mit: java?", "what is your ctc?", "quel est votre niveau en anglais ?" — and answers th…
 
-Generated structural note. Source file is authoritative: `apps/forms/intents.py` (sha256 `3b222d02de7b63ad…`).
+Generated structural note. Source file is authoritative: `apps/forms/intents.py` (sha256 `b4c78f418c188f71…`).
 
 ## Metadata
 
@@ -25,8 +25,8 @@ Generated structural note. Source file is authoritative: `apps/forms/intents.py`
 | Language | `python` |
 | Extraction | `exact` |
 | Role | `module` |
-| Source size | 33330 bytes |
-| Source sha256 | `3b222d02de7b63adea587eed87757c5953ae877c0641be4f2d7df68b3d695dd5` |
+| Source size | 41954 bytes |
+| Source sha256 | `b4c78f418c188f713c39821d1a8cf663b6325d0558bfcc21aa68ac47cb852f47` |
 
 ## Entry points
 
@@ -34,12 +34,12 @@ Generated structural note. Source file is authoritative: `apps/forms/intents.py`
 - `slot_key` (public_function, line 49)
 - `Intent` (public_class, line 59) — via `dataclass(frozen=True)`
 - `IntentAnswer` (public_class, line 82) — via `dataclass(frozen=True)`
-- `classify` (public_function, line 269)
-- `choose_numeric_option` (public_function, line 473)
-- `level_rank` (public_function, line 502)
-- `choose_level_option` (public_function, line 510)
-- `resolve` (public_function, line 542)
-- `human_only_reason` (public_function, line 710)
+- `classify` (public_function, line 314)
+- `choose_numeric_option` (public_function, line 545)
+- `level_rank` (public_function, line 574)
+- `choose_level_option` (public_function, line 582)
+- `resolve` (public_function, line 629)
+- `human_only_reason` (public_function, line 868)
 
 ## Classes
 
@@ -54,22 +54,24 @@ Generated structural note. Source file is authoritative: `apps/forms/intents.py`
 - `_clean_slot(raw: str)` (line 220)
 - `_language_in(text: str)` (line 252)
 - `_scale_in(text: str)` (line 260)
-- `classify(question: str, kind: str='', options: Iterable[str]=())` (line 269) — Return the intent of a screening question, or None when unsure.
-- `_to_number(value: Any)` (line 406)
-- `_format_number(value: float, *, integer: bool)` (line 420)
-- `_first(lookup: Lookup, keys: Iterable[str])` (line 428)
-- `_skill_years_from_map(years_map: Any, slot: str)` (line 440)
-- `_option_range(label: str)` (line 457)
-- `choose_numeric_option(value: float, options: list[str])` (line 473) — Pick the option whose numeric range contains ``value``.
-- `level_rank(text: str)` (line 502)
-- `choose_level_option(level_text: str, options: list[str])` (line 510)
-- `_years_answer(years: float, kind: str, options: list[str], text: str)` (line 530)
-- `resolve(question: str, *, kind: str='', options: Iterable[str]=(), lookup: Lookup, intent: Intent | None=None)` (line 542) — Answer ``question`` from facts via ``lookup(key)``, or return None.
-- `human_only_reason(question: str, kind: str='')` (line 710) — Why no automatic layer may answer this question, or None. Used to stop the legacy alias resolver from filling a value that the question's qualifier makes untrue: an INR CTC for a EUR/USD/AUD or hourl…
+- `_country_in(text: str)` (line 297) — Country a question names (``authorized to work in the UK?``).
+- `classify(question: str, kind: str='', options: Iterable[str]=())` (line 314) — Return the intent of a screening question, or None when unsure.
+- `_to_number(value: Any)` (line 478)
+- `_format_number(value: float, *, integer: bool)` (line 492)
+- `_first(lookup: Lookup, keys: Iterable[str])` (line 500)
+- `_skill_years_from_map(years_map: Any, slot: str)` (line 512)
+- `_option_range(label: str)` (line 529)
+- `choose_numeric_option(value: float, options: list[str])` (line 545) — Pick the option whose numeric range contains ``value``.
+- `level_rank(text: str)` (line 574)
+- `choose_level_option(level_text: str, options: list[str])` (line 582)
+- `_years_answer(years: float, kind: str, options: list[str], text: str)` (line 602)
+- `_yes_no(yes: bool, kind: str, options: list[str])` (line 617)
+- `resolve(question: str, *, kind: str='', options: Iterable[str]=(), lookup: Lookup, intent: Intent | None=None)` (line 629) — Answer ``question`` from facts via ``lookup(key)``, or return None.
+- `human_only_reason(question: str, kind: str='')` (line 868) — Why no automatic layer may answer this question, or None. Used to stop the legacy alias resolver from filling a value that the question's qualifier makes untrue: an INR CTC for a EUR/USD/AUD or hourl…
 
 ## Imports (first-party)
 
-- No first-party imports detected.
+- [[apps__applications__job_policy|apps/applications/job_policy.py]] — evidence: `static_import`
 
 ## Dependents
 

@@ -291,3 +291,80 @@ def test_scanner_meta_detects_linkedin_numeric_text_inputs():
     meta = {"input_type": "text", "tag_name": "input", "id": "single-line-text-form-component-x-numeric"}
     assert _kind_from_meta(meta) == FieldKind.NUMBER
     assert _kind_from_meta({"input_type": "text", "tag_name": "input", "id": "name"}) == FieldKind.TEXT
+
+
+# ------------------------------------------------- operator rules (2026-11-29)
+
+_OPERATOR_FACTS = {
+    "compensation.current_ctc": "0", "compensation.expected_ctc": "12",
+    "compensation.expected_ctc_text": "Negotiable", "compensation.last_drawn_monthly_inr": 15000,
+    "experience.total_years": 1, "experience.developer_years": 3, "availability.notice_period_days": 0,
+    "skills.experience_years": {"Azure": "0.5", "Node.js": "2"},
+}
+_YN = ["Yes", "No"]
+
+
+def _op_answer(question, kind="text", options=(), country="India", board="LinkedIn"):
+    facts = {**_OPERATOR_FACTS, "job.country": country, "job.board": board}
+    hit = resolve(question, kind=kind, options=list(options), lookup=facts.get)
+    return hit.answer if hit else None
+
+
+@pytest.mark.parametrize("question,kind,expected", [
+    ("What is your current CTC?", "text", "0"),
+    ("What's your current / last drawn salary package in LPA?", "text", "1.8"),
+    ("Last drawn salary per month?", "text", "15000"),
+    ("What is your expected CTC?", "text", "Negotiable"),
+    ("Expected CTC (in LPA)", "text", "12"),
+    ("Expected CTC", "number", "12"),
+])
+def test_compensation_rules(question, kind, expected):
+    assert _op_answer(question, kind) == expected
+
+
+@pytest.mark.parametrize("question,expected", [
+    ("How many years of work experience do you have?", "1"),
+    ("How many years of professional experience do you have?", "1"),
+    ("How many years of experience do you have?", "3"),
+    ("How many years of software development experience do you have?", "3"),
+    ("How many years of work experience do you have with Azure?", "1"),   # 0.5 -> 1 when whole
+])
+def test_professional_vs_developer_years(question, expected):
+    assert _op_answer(question) == expected
+
+
+def test_referral_source_is_the_board():
+    assert _op_answer("How did you hear about us?") == "LinkedIn"
+    assert _op_answer("How did you hear about this job?", "select", ["Friend", "LinkedIn", "Indeed"]) == "LinkedIn"
+    assert _op_answer("How did you hear about us?", "select", ["Friend", "Job portal", "Other"]) == "Job portal"
+
+
+def test_sponsorship_and_authorisation_follow_the_job_country():
+    sponsor = "Will you now or in the future require sponsorship for employment visa status?"
+    assert _op_answer(sponsor, "radio", _YN, country="India") == "No"
+    assert _op_answer(sponsor, "radio", _YN, country="United States") == "Yes"
+    assert _op_answer(sponsor, "radio", _YN, country=None) is None
+    assert _op_answer("Are you legally authorized to work in India?", "radio", _YN, country="United States") == "Yes"
+    assert _op_answer("Are you legally authorized to work in the United States?", "radio", _YN) == "No"
+    assert _op_answer("Are you able to work in the US without sponsorship?", "radio", _YN) == "No"
+
+
+@pytest.mark.parametrize("question", [
+    "Are you comfortable commuting to this job's location?",
+    "Are you willing to sign a 2-year service agreement?",
+    "Are you comfortable with rotational shifts?",
+    "Are you willing to relocate to Bangalore?",
+    "Are you able to join immediately?",
+])
+def test_willingness_defaults_to_yes(question):
+    assert _op_answer(question, "radio", _YN) == "Yes"
+
+
+@pytest.mark.parametrize("question", [
+    "Are you okay with an unpaid internship?",
+    "Are you comfortable with a CTC of 4 LPA?",
+    "Do you have a Bachelor's degree?",
+    "Are you currently based in Bangalore?",
+])
+def test_facts_and_bad_terms_are_not_willingness(question):
+    assert _op_answer(question, "radio", _YN) is None

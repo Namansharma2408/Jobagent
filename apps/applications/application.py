@@ -763,6 +763,7 @@ class DeterministicApplicationAgent:
         """Choose the resume PDF for this job and hand it to the form engine."""
         self.resume_choice = None
         self._jd_text = ""
+        self._set_job_context(job)
         title = str(getattr(job, "title", "") or "").strip()
         company = str(getattr(job, "company", "") or "").strip()
         if len(title) < 4 or title.lower() in {"more", "see more", "view", "apply"} or not company:
@@ -802,6 +803,22 @@ class DeterministicApplicationAgent:
                 self.form_engine.runner.resolver.resume_override = result.pdf_path
             except Exception:
                 pass
+
+    def _set_job_context(self, job) -> None:
+        """Board and country for answers that depend on the job
+        ("how did you hear about us", sponsorship, work authorisation)."""
+        try:
+            from apps.applications.job_policy import job_country
+
+            url = str(getattr(job, "url", "") or getattr(self.page, "url", "") or "")
+            board = "LinkedIn" if "linkedin.com" in url else (str(getattr(job, "board", "") or "").title() or None)
+            country = job_country(str(getattr(job, "location", "") or ""))
+            self.form_engine.runner.job_context = {
+                "board": board,
+                "country": country if country != "other" else "other",
+            }
+        except Exception:
+            pass
 
     def _record_intelligence_outcome(
         self,

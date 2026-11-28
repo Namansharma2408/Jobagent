@@ -65,6 +65,8 @@ def _whole_years(value, text: str, field) -> str:
         return str(value)
     if re.search(r"\bdecimal\b|e\.g\.?\s*\d+\.\d", text or "", re.I):
         return f"{number:g}"
+    if 0 < number < 1:
+        return "1"  # operator rule: half a year is answered as 1 when a whole number is required
     return str(int(math.floor(number + 1e-9)))
 
 

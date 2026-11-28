@@ -60,6 +60,7 @@ Generated structural note. Source file is authoritative: `apps/applications/job_
 ## Dependents
 
 - [[apps__applications__application|apps/applications/application.py]] — evidence: `static_import`
+- [[apps__forms__intents|apps/forms/intents.py]] — evidence: `static_import`
 - [[tests__test_job_policy|tests/test_job_policy.py]] — evidence: `static_import`
 
 ## Related tests

@@ -10,7 +10,7 @@ scope: dependency-edges
 
 Directed first-party import edges (`importer` -> `imported`). Evidence category: `static_import`. An import proves a reference, not an executed call.
 
-Total edges: **1970**
+Total edges: **1971**
 
 - [[apps__analytics__urls|apps/analytics/urls.py]] → [[apps__analytics__views|apps/analytics/views.py]]
 - [[apps__analytics__views|apps/analytics/views.py]] → [[apps__core__api|apps/core/api.py]]
@@ -697,6 +697,7 @@ Total edges: **1970**
 - [[apps__forms__executor|apps/forms/executor.py]] → [[apps__observability__field_trace|apps/observability/field_trace.py]]
 - [[apps__forms__executor|apps/forms/executor.py]] → [[apps__observability__pii|apps/observability/pii.py]]
 - [[apps__forms__form_adapter|apps/forms/form_adapter.py]] → [[apps__forms__engine|apps/forms/engine.py]]
+- [[apps__forms__intents|apps/forms/intents.py]] → [[apps__applications__job_policy|apps/applications/job_policy.py]]
 - [[apps__forms__phone|apps/forms/phone.py]] → [[apps__forms__models|apps/forms/models.py]]
 - [[apps__forms__phone|apps/forms/phone.py]] → [[apps__forms__normalizer|apps/forms/normalizer.py]]
 - [[apps__forms__resolver|apps/forms/resolver.py]] → [[apps__application_intelligence__resume__jd_skills|apps/application_intelligence/resume/jd_skills.py]]

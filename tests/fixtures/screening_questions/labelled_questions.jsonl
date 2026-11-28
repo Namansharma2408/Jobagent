@@ -6,7 +6,7 @@
 {"question": "can you start immediately and work 40 hours per week without conflicts from classes and exams?", "intent": "none", "slot": "", "qualifier": ""}
 {"question": "choose languages?", "intent": "none", "slot": "", "qualifier": ""}
 {"question": "choose option?", "intent": "none", "slot": "", "qualifier": ""}
-{"question": "comment avez-vous entendu parler de nakisa ?", "intent": "none", "slot": "", "qualifier": ""}
+{"question": "comment avez-vous entendu parler de nakisa ?", "intent": "referral_source", "slot": "", "qualifier": ""}
 {"question": "current location", "intent": "none", "slot": "", "qualifier": ""}
 {"question": "depuis combien d’années utilisez-vous ai ?", "intent": "skill_years", "slot": "ai", "qualifier": ""}
 {"question": "depuis combien d’années utilisez-vous c++ ?", "intent": "skill_years", "slot": "c++", "qualifier": ""}
@@ -23,7 +23,7 @@
 {"question": "experience with aws", "intent": "none", "slot": "", "qualifier": ""}
 {"question": "first name", "intent": "none", "slot": "", "qualifier": ""}
 {"question": "have you deployed any ai-powered full-stack applications to a cloud environment such as azure, aws, or gcp?", "intent": "none", "slot": "", "qualifier": ""}
-{"question": "how did you hear about us?", "intent": "none", "slot": "", "qualifier": ""}
+{"question": "how did you hear about us?", "intent": "referral_source", "slot": "", "qualifier": ""}
 {"question": "how many ai automation or llm projects have you shipped to real users?", "intent": "none", "slot": "", "qualifier": ""}
 {"question": "how many years of banking experience do you currently have?", "intent": "skill_years", "slot": "banking", "qualifier": ""}
 {"question": "how many years of defense and space manufacturing experience do you currently have?", "intent": "skill_years", "slot": "defense and space manufacturing", "qualifier": ""}
@@ -99,7 +99,7 @@
 {"question": "what is your current annual ctc? (please provide answers in full numeric values e.g. 100,000 or 200,000)", "intent": "current_ctc", "slot": "", "qualifier": ""}
 {"question": "what is your current fixed compensation (or last fixed, if not working)? (please enter only \"fixed salary\", do not include variable pay or bonus component)?", "intent": "none", "slot": "", "qualifier": ""}
 {"question": "what is your current location?", "intent": "none", "slot": "", "qualifier": ""}
-{"question": "what is your current/last ctc?", "intent": "current_ctc", "slot": "", "qualifier": ""}
+{"question": "what is your current/last ctc?", "intent": "last_drawn", "slot": "", "qualifier": ""}
 {"question": "what is your expectations regarding ctc?", "intent": "expected_ctc", "slot": "", "qualifier": ""}
 {"question": "what is your expected gross hourly salary in eur?", "intent": "none", "slot": "", "qualifier": ""}
 {"question": "what is your expected hourly freelance rate in your local currency and how soon can you start?", "intent": "none", "slot": "", "qualifier": ""}
@@ -117,7 +117,7 @@
 {"question": "what motivates you?", "intent": "none", "slot": "", "qualifier": ""}
 {"question": "what nationalities do you have? (all)", "intent": "nationality", "slot": "", "qualifier": ""}
 {"question": "what was your previous stipend?", "intent": "none", "slot": "", "qualifier": ""}
-{"question": "what's your current / last drawn salary package in lpa?", "intent": "current_ctc", "slot": "", "qualifier": ""}
+{"question": "what's your current / last drawn salary package in lpa?", "intent": "last_drawn", "slot": "", "qualifier": ""}
 {"question": "whats your cctc?", "intent": "current_ctc", "slot": "", "qualifier": ""}
 {"question": "when are you available to start working with us?", "intent": "start_date", "slot": "", "qualifier": ""}
 {"question": "where are you currently located? (city, state)", "intent": "none", "slot": "", "qualifier": ""}

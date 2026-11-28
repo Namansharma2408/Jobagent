@@ -262,6 +262,51 @@ def _scale_in(text: str) -> int:
     return int(match.group(1)) if match else 0
 
 
+_REFERRAL = re.compile(
+    r"(how did you (hear|learn|find out|come to know|come across|get to know)|where did you (hear|find|see|learn)"
+    r"|how (did you|have you) (find|found|discover)|source of (this )?(application|job|candidature)"
+    r"|referral source|how were you referred|wie sind sie auf|comment avez-vous)"
+)
+_SPONSORSHIP = re.compile(r"(sponsor|h-?1b|visa (support|transfer|status)|work visa|employment visa)")
+_WORK_AUTH = re.compile(
+    r"(authori[sz]ed to work|authori[sz]ation to work|work authori[sz]ation|eligible to work|legally (able|allowed|permitted|entitled) to work"
+    r"|right to work|permission to work|work permit|allowed to work|employment eligibility|can you legally work)"
+)
+_WILLING = re.compile(
+    r"^(are|r) you (comfortable|willing|open|ok|okay|fine|able|ready|happy|flexible|available|agreeable|keen|interested|prepared)\b"
+    r"|^would you be (comfortable|willing|open|ok|okay|fine|able|ready|happy|flexible)\b"
+    r"|^(do|will|would) you (agree|accept|consent)\b|^can you (commute|relocate|work (in|from|on|night|rotational|weekend)|join|travel|attend|reliably commute)\b"
+    r"|^(is|are) (working|work|relocating|commuting|a .{0,30}(bond|agreement|shift)).{0,40}(ok|okay|fine|acceptable)\b"
+)
+# Yes/no questions that state a fact about the candidate are never
+# answered by willingness, nor ones that accept bad terms.
+_NOT_WILLINGNESS = re.compile(
+    r"(authori[sz]|sponsor|visa|citizen|clearance|legally|permit|degree|bachelor|master|diploma|certif|licen[cs]"
+    r"|years? (of|in|with|working)|experience|worked|proficien|fluent|criminal|convicted|disabilit|veteran|gender|race|ethnic"
+    r"|unpaid|without (pay|salary|stipend)|commission|deposit|fee\b|pay (a|the|for)|stipend"
+    r"|salary|ctc|compensation|package|lpa|\d+\s*(k|lakh|lac|inr|usd|\$))"
+)
+_PROFESSIONAL = re.compile(
+    r"\b(work|working|professional|industry|industrial|employment|employed|paid|full[- ]?time|corporate|job"
+    r"|company|post[- ]?graduation|commercial|relevant work)\b"
+)
+_LAST_DRAWN = re.compile(r"\b(last drawn|last|previous|prior|most recent|former)\b")
+_MONTHLY = re.compile(r"\b(monthly|per month|a month|/ ?month|pm)\b")
+
+
+def _country_in(text: str) -> str | None:
+    """Country a question names (``authorized to work in the UK?``)."""
+    try:
+        from apps.applications.job_policy import job_country
+    except Exception:
+        return None
+    match = re.search(r"\b(?:in|for|within|to) (?:the )?([a-z][a-z .]{1,30}?)(?:\?|$|,| without| and| for| now| at)", text)
+    if not match:
+        return None
+    country = job_country(match.group(1))
+    return country if country not in (None, "other") else None
+
+
 # ====================================================================
 # Classification
 # ====================================================================
@@ -303,12 +348,35 @@ def classify(question: str, kind: str = "", options: Iterable[str] = ()) -> Inte
     ):
         return Intent("nationality")
 
+    # ---------------- how did you hear ----------------
+    if _REFERRAL.search(text):
+        return Intent("referral_source")
+
+    # ---------------- sponsorship / work authorisation ----------------
+    if _SPONSORSHIP.search(text) and re.search(
+        r"without (the need for |needing |requiring |any )?(visa |employer |company )?sponsorship|no sponsorship", text
+    ):
+        # "able to work in the US without sponsorship?" asks about authorisation.
+        return Intent("work_authorization", slot=_country_in(text) or "")
+    if _SPONSORSHIP.search(text) and not re.search(r"(sponsor(ed|ing)? (event|program)|company sponsor)", text):
+        return Intent("sponsorship", slot=_country_in(text) or "")
+    if _WORK_AUTH.search(text):
+        return Intent("work_authorization", slot=_country_in(text) or "")
+
     # ---------------- compensation ----------------
+    if _SALARY.search(text) and kind in _CHOICE_KINDS and _WILLING.search(text):
+        return None  # "are you ok with 4 LPA?" is a decision for the human
     if _SALARY.search(text):
         if re.search(r"stipend", text):
             return None
         if _HOURLY.search(text) or _FOREIGN_CURRENCY.search(text):
             return None
+        last_drawn = bool(_LAST_DRAWN.search(text)) and not _EXPECTED.search(text)
+        if last_drawn and not re.search(r"\b(fixed|base salary|basic salary|in[- ]hand|take[- ]home)\b", text):
+            unit = "monthly" if _MONTHLY.search(text) else (
+                "lpa" if _LPA_UNIT.search(text) else ("inr" if _FULL_INR_UNIT.search(text) else ""))
+            if not (_HOURLY.search(text) or _FOREIGN_CURRENCY.search(text)):
+                return Intent("last_drawn", unit=unit)
         if re.search(r"\b(fixed|base salary|basic salary|in[- ]hand|take[- ]home|monthly|per month)\b", text):
             return None
         if _NON_ENGLISH_SALARY.search(text) and not _INR_HINT.search(text):
@@ -343,6 +411,10 @@ def classify(question: str, kind: str = "", options: Iterable[str] = ()) -> Inte
         if slot and not re.search(r"\d", slot) and len(slot) <= 60:
             return Intent("skill_rating", slot=slot, scale=_scale_in(text) or 10)
         return None
+
+    # ---------------- willingness (yes/no) ----------------
+    if kind in _CHOICE_KINDS | {"checkbox"} and _WILLING.search(text) and not _NOT_WILLINGNESS.search(text):
+        return Intent("willingness")
 
     # ---------------- years of experience ----------------
     if _YEARS.search(text) and not _MONTHS.search(text):
@@ -536,7 +608,22 @@ def _years_answer(years: float, kind: str, options: list[str], text: str) -> str
     # decimals ("Enter a whole number"). A floored whole number is valid
     # everywhere and never overstates; keep decimals only when asked.
     wants_decimal = bool(re.search(r"\bdecimal\b|e\.g\.?\s*\d+\.\d", text or "", re.I))
-    return _format_number(years, integer=kind in _NUMERIC_KINDS or not wants_decimal)
+    integer = kind in _NUMERIC_KINDS or not wants_decimal
+    if integer and 0 < years < 1:
+        years = 1.0  # operator rule: half a year is answered as 1 when a whole number is required
+    return _format_number(years, integer=integer)
+
+
+def _yes_no(yes: bool, kind: str, options: list[str]) -> str | None:
+    if kind == "checkbox":
+        return "true" if yes else None
+    if kind in _CHOICE_KINDS and options:
+        want = r"^(yes|y|ja|oui|si|sí|true)\b" if yes else r"^(no|n|nein|non|false)\b"
+        for option in options:
+            if re.match(want, fold(option)):
+                return option
+        return None
+    return "Yes" if yes else "No"
 
 
 def resolve(
@@ -572,8 +659,15 @@ def resolve(
         return done(value, key, "nationality fact")
 
     if intent.name == "total_years":
-        keys = ("experience.total_years_excluding_internships",) if intent.qualifiers else (
-            "experience.total_years", "experience_years")
+        # Professional (paid, employed) experience and all development
+        # experience (student and freelance work included) are separate
+        # facts; the wording decides which one the question asks for.
+        if intent.qualifiers:
+            keys: tuple[str, ...] = ("experience.total_years_excluding_internships",)
+        elif _PROFESSIONAL.search(text):
+            keys = ("experience.total_years", "experience_years")
+        else:
+            keys = ("experience.developer_years", "experience.total_years", "experience_years")
         value, key = _first(lookup, keys)
         years = _to_number(value)
         if years is None:
@@ -611,12 +705,38 @@ def resolve(
                 return done(_years_answer(0.0, kind, option_list, text), f"skill.{name}", "skill marked absent: 0 years")
         return None
 
+    if intent.name == "last_drawn":
+        value, key = _first(lookup, ("compensation.last_drawn_monthly_inr",))
+        monthly = _to_number(value)
+        if monthly is None or monthly < 0:
+            return None
+        if intent.unit == "monthly":
+            return done(str(int(round(monthly))), key, "last drawn monthly pay fact")
+        if kind in _CHOICE_KINDS:
+            return None
+        lakhs = monthly * 12 / 100000.0
+        if intent.unit == "inr":
+            return done(str(int(round(monthly * 12))), key, "last drawn pay fact (annualised)")
+        if kind in _NUMERIC_KINDS or intent.unit == "lpa":
+            return done(_format_number(lakhs, integer=False), key, "last drawn pay fact (annualised, LPA)")
+        return done(f"{_format_number(lakhs, integer=False)} LPA", key, "last drawn pay fact (annualised)")
+
+    if intent.name == "expected_ctc" and kind not in _NUMERIC_KINDS | _CHOICE_KINDS and not intent.unit:
+        # Free text: do not anchor the negotiation with a number.
+        value, key = _first(lookup, ("compensation.expected_ctc_text",))
+        if value is not None:
+            return done(value, key, "expected CTC text fact")
+
     if intent.name in {"current_ctc", "expected_ctc"}:
         prefix = "current" if intent.name == "current_ctc" else "expected"
         value, key = _first(lookup, (f"compensation.{prefix}_ctc",))
         amount = _to_number(value)
-        if amount is None or amount <= 0:
+        if amount is None or amount < 0 or (amount == 0 and prefix == "expected"):
             return None
+        if amount == 0:
+            if kind in _CHOICE_KINDS:
+                return None
+            return done("0", key, "current CTC fact (not employed)")
         lakhs = amount if amount < 1000 else amount / 100000.0
         unit = intent.unit
         if unit == "inr":
@@ -655,8 +775,43 @@ def resolve(
             immediate = [o for o in option_list if re.search(r"(immediate|sofort|right away|asap)", fold(o))]
             if days == 0 and immediate:
                 return done(immediate[0], key, "notice period fact")
+            if days == 0 and _yes_no(True, kind, option_list):
+                return done(_yes_no(True, kind, option_list), key, "available immediately")
             return done(choose_numeric_option(days, option_list), key, "notice period fact")
         return done("Immediately" if days == 0 else f"{int(days)} days notice", key, "notice period fact")
+
+    if intent.name == "referral_source":
+        board, key = _first(lookup, ("job.board",))
+        if board is None:
+            return None
+        if kind in _CHOICE_KINDS and option_list:
+            exact = [o for o in option_list if fold(board) in fold(o)]
+            generic = [o for o in option_list if re.search(r"(job (board|portal|site)|online|social media|internet|website)", fold(o))]
+            other = [o for o in option_list if re.fullmatch(r"others?", fold(o))]
+            pick = (exact or generic or other or [None])[0]
+            return done(pick, key, "board the application is made on")
+        return done(str(board), key, "board the application is made on")
+
+    if intent.name in {"sponsorship", "work_authorization"}:
+        country = intent.slot or None
+        key = "question country"
+        if country is None:
+            country, key = _first(lookup, ("job.country",))
+        if not country:
+            return None
+        home, _ = _first(lookup, ("location.current_country",))
+        home_country = "India" if home is None or "india" in fold(home) else str(home)
+        at_home = fold(country) == fold(home_country)
+        if intent.name == "sponsorship":
+            yes = not at_home
+            reason = "sponsorship needed outside the home country" if yes else "no sponsorship needed at home"
+        else:
+            yes = at_home
+            reason = "authorised to work only in the home country"
+        return done(_yes_no(yes, kind, option_list), key, reason)
+
+    if intent.name == "willingness":
+        return done(_yes_no(True, kind, option_list), "operator rule", "willing (operator default: yes)")
 
     if intent.name == "language_level":
         level, key = _first(lookup, (intent.memory_key or "",))
@@ -704,7 +859,10 @@ def resolve(
 # Intents whose answer depends on unit/format handling the legacy alias
 # layer does not do ("in lakhs", "full numeric values"), so the intent
 # layer must answer first.
-FORMAT_SENSITIVE_INTENTS = {"current_ctc", "expected_ctc"}
+FORMAT_SENSITIVE_INTENTS = {
+    "current_ctc", "expected_ctc", "last_drawn", "total_years", "referral_source", "sponsorship",
+    "work_authorization", "willingness",
+}
 
 
 def human_only_reason(question: str, kind: str = "") -> str | None:

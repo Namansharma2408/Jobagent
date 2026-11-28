@@ -37,7 +37,7 @@
 {"question": "Rate your proficiency in Python on a scale of 1 to 5", "intent": "skill_rating", "slot": "python", "qualifier": ""}
 {"question": "On a scale of 1-10, how strong are your SQL skills?", "intent": "skill_rating", "slot": "sql", "qualifier": ""}
 {"question": "What is your nationality?", "intent": "nationality", "slot": "", "qualifier": ""}
-{"question": "Do you require visa sponsorship?", "intent": "none", "slot": "", "qualifier": ""}
+{"question": "Do you require visa sponsorship?", "intent": "sponsorship", "slot": "", "qualifier": ""}
 {"question": "Why do you want to work here?", "intent": "none", "slot": "", "qualifier": ""}
 {"question": "Describe your experience with AWS.", "intent": "none", "slot": "", "qualifier": ""}
 {"question": "How many months of experience do you have with Go?", "intent": "none", "slot": "", "qualifier": ""}

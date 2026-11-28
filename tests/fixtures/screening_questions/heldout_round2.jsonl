@@ -25,8 +25,8 @@
 {"question": "Niveau d'anglais", "intent": "language_level", "slot": "english", "qualifier": ""}
 {"question": "Rate your React skills from 1 to 10", "intent": "skill_rating", "slot": "react", "qualifier": ""}
 {"question": "What is your citizenship?", "intent": "nationality", "slot": "", "qualifier": ""}
-{"question": "Are you authorized to work in the US?", "intent": "none", "slot": "", "qualifier": ""}
+{"question": "Are you authorized to work in the US?", "intent": "work_authorization", "slot": "United States", "qualifier": ""}
 {"question": "Tell us about a project you are proud of", "intent": "none", "slot": "", "qualifier": ""}
 {"question": "How many people have you managed?", "intent": "none", "slot": "", "qualifier": ""}
 {"question": "Are you willing to relocate?", "intent": "none", "slot": "", "qualifier": ""}
-{"question": "How did you hear about this job?", "intent": "none", "slot": "", "qualifier": ""}
+{"question": "How did you hear about this job?", "intent": "referral_source", "slot": "", "qualifier": ""}
